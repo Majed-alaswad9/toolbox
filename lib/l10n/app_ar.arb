@@ -1,0 +1,175 @@
+{
+  "@@locale": "ar",
+  "appName": "Toolix",
+  "settings": "التفضيلات",
+  "personalize": "خصّص Toolix",
+  "settingsHint": "تُحفظ تفضيلاتك على هذا الجهاز.",
+  "appearance": "المظهر",
+  "language": "اللغة",
+  "system": "النظام",
+  "light": "فاتح",
+  "dark": "داكن",
+  "english": "English",
+  "arabic": "العربية",
+  "development": "التطوير",
+  "showcase": "معرض المكوّنات",
+  "showcaseHint": "استكشف نظام التصميم",
+  "readFailed": "تعذّر تحميل تفضيلاتك. سنستخدم إعدادات النظام.",
+  "saveFailed": "تعذّر حفظ التفضيلات على هذا الجهاز.",
+  "missing": "الصفحة غير متاحة",
+  "home": "العودة إلى التفضيلات",
+  "retry": "إعادة المحاولة",
+  "dismiss": "إغلاق",
+  "clear": "مسح",
+  "search": "البحث في الأقسام",
+  "noMatches": "لا توجد أقسام مطابقة",
+  "colors": "الألوان والخطوط",
+  "primary": "أساسي",
+  "accent": "إضافي",
+  "success": "نجاح",
+  "error": "خطأ",
+  "titleSample": "كل أداة في مكانها",
+  "bodySample": "عاين النصوص والألوان وعناصر التحكّم باللغتين.",
+  "actions": "الإجراءات والنوافذ",
+  "dialog": "فتح مربع حوار",
+  "sheet": "عرض اللوحة",
+  "snackbar": "عرض رسالة",
+  "message": "هذه معاينة لرسالة قصيرة.",
+  "favorite": "المفضلة",
+  "inputs": "عناصر النموذج",
+  "name": "الاسم المعروض",
+  "checked": "تضمين التفاصيل",
+  "enabled": "عرض المعاينة",
+  "level": "المستوى",
+  "states": "حالات التحميل والفراغ والخطأ",
+  "loading": "جارٍ التحميل…",
+  "empty": "لم يتم اختيار ملفات",
+  "problem": "حدث خطأ ما",
+  "chooseState": "حالة المعاينة",
+  "emptyLabel": "فارغ",
+  "busy": "تحميل",
+  "files": "اختيار الملفات",
+  "chooseFile": "اختيار ملف",
+  "fileHint": "عاين اسم الملف وحجمه محليًا. لن يُرفع أي ملف.",
+  "fileFailed": "تعذّرت قراءة الملف. اختر ملفًا آخر.",
+  "storageFull": "لا توجد مساحة كافية على هذا الجهاز.",
+  "unsupported": "نوع الملف غير مدعوم.",
+  "remove": "إزالة التحديد",
+  "bytes": "{count} بايت",
+  "processing": "التقدّم والنتائج",
+  "sampleOnly": "هذه معاينة للمكوّنات فقط. حرّك شريط التمرير لتغيير نسبة التقدّم.",
+  "progress": "التقدّم",
+  "cancel": "إلغاء",
+  "reset": "إعادة ضبط",
+  "result": "معاينة النتيجة",
+  "comparison": "قبل وبعد",
+  "before": "قبل",
+  "after": "بعد",
+  "reveal": "إظهار الأصل",
+  "@bytes": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "kilobytes": "{size} كيلوبايت",
+  "megabytes": "{size} ميغابايت",
+  "@kilobytes": {
+    "placeholders": {
+      "size": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "@megabytes": {
+    "placeholders": {
+      "size": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "imageTools": "أدوات الصور",
+  "imageCompression": "ضغط الصورة",
+  "compressionHint": "إنشاء نسخة JPEG بحجم أصغر",
+  "imageResize": "تغيير أبعاد الصورة",
+  "resizeHint": "إنشاء نسخة بأبعاد أصغر",
+  "newSize": "الأبعاد الجديدة",
+  "widthPx": "العرض (بكسل)",
+  "heightPx": "الارتفاع (بكسل)",
+  "sizeRange": "أدخل رقمًا من 1 إلى {most}",
+  "dimensions": "{width} × {height}",
+  "resizeInfo": "تبقى نسبة الأبعاد كما هي. تُحفظ صور PNG بصيغة PNG وباقي الصور بصيغة JPEG، بحد أقصى 4,096 بكسل للضلع الأطول. تُحذف البيانات الوصفية الأصلية.",
+  "resizeAction": "تغيير الأبعاد وحفظ",
+  "resizingPhoto": "جارٍ تغيير الأبعاد…",
+  "choosePhoto": "اختيار صورة",
+  "selectedPhoto": "الصورة المختارة",
+  "changePhoto": "تغيير الصورة",
+  "photoHelp": "اختر صورة JPEG أو PNG أو HEIC إذا كان جهازك يدعمها. ستبقى الصورة الأصلية كما هي.",
+  "jpegInfo": "تُحفظ الصورة بصيغة JPEG بحد أقصى 2,560 بكسل للضلع الأطول. تصبح المناطق الشفافة بيضاء وتُحذف البيانات الوصفية الأصلية.",
+  "quality": "جودة JPEG",
+  "percentValue": "{value}٪",
+  "smaller": "حجم أصغر",
+  "clearer": "جودة أعلى",
+  "compressAction": "ضغط وحفظ",
+  "encodingPhoto": "جارٍ ضغط الصورة…",
+  "savingPhoto": "جارٍ حفظ النسخة…",
+  "finishingPhoto": "جارٍ تسجيل النتيجة…",
+  "cancellingPhoto": "جارٍ إنهاء الخطوة الحالية قبل الإلغاء…",
+  "cancelledPhoto": "أُلغيت العملية ولم تُحفظ أي نسخة.",
+  "savedInApp": "تم الحفظ في Toolix",
+  "savedBytes": "تم توفير {size}",
+  "anotherPhoto": "اختيار صورة أخرى",
+  "shareCopy": "مشاركة النسخة",
+  "recentCopies": "النسخ الأخيرة",
+  "photoUnsupported": "اختر صورة ثابتة بصيغة JPEG أو PNG أو HEIC مدعومة.",
+  "photoTooLarge": "الذاكرة المتاحة لا تكفي لمعالجة هذه الصورة. اختر صورة أصغر.",
+  "photoBusy": "تجري عملية أخرى حاليًا. أعد المحاولة بعد قليل.",
+  "photoNotSmaller": "لم يُقلّل هذا الإعداد حجم الملف، لذا لم تُحفظ نسخة. جرّب جودة أقل أو صورة أخرى.",
+  "photoProcessFailed": "تعذّرت معالجة الصورة. جرّب صورة أخرى.",
+  "photoShareFailed": "تعذّر فتح هذه النسخة للمشاركة.",
+  "photoHistoryFailed": "تعذّر تحميل النسخ الأخيرة.",
+  "photoPreview": "معاينة الصورة",
+  "@percentValue": {
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@savedBytes": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "@dimensions": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "@sizeRange": {
+    "placeholders": {
+      "most": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  }
+}

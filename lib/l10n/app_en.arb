@@ -1,0 +1,175 @@
+{
+  "@@locale": "en",
+  "appName": "Toolix",
+  "settings": "Preferences",
+  "personalize": "Make Toolix yours",
+  "settingsHint": "Your preferences stay on this device.",
+  "appearance": "Appearance",
+  "language": "Language",
+  "system": "System",
+  "light": "Light",
+  "dark": "Dark",
+  "english": "English",
+  "arabic": "العربية",
+  "development": "Development",
+  "showcase": "Component gallery",
+  "showcaseHint": "Explore the design system",
+  "readFailed": "Couldn’t load your preferences. Using system defaults.",
+  "saveFailed": "Couldn’t save preferences on this device.",
+  "missing": "Page unavailable",
+  "home": "Back to preferences",
+  "retry": "Try again",
+  "dismiss": "Dismiss",
+  "clear": "Clear",
+  "search": "Search sections",
+  "noMatches": "No matching sections",
+  "colors": "Color and type",
+  "primary": "Primary",
+  "accent": "Accent",
+  "success": "Success",
+  "error": "Error",
+  "titleSample": "A place for every tool",
+  "bodySample": "Preview text, colors and controls in both languages.",
+  "actions": "Actions and overlays",
+  "dialog": "Open dialog",
+  "sheet": "Show sheet",
+  "snackbar": "Show message",
+  "message": "This is a preview of a short message.",
+  "favorite": "Favorite",
+  "inputs": "Form controls",
+  "name": "Display name",
+  "checked": "Include details",
+  "enabled": "Show preview",
+  "level": "Level",
+  "states": "Loading, empty and error states",
+  "loading": "Loading…",
+  "empty": "No files selected",
+  "problem": "Something went wrong",
+  "chooseState": "Preview state",
+  "emptyLabel": "Empty",
+  "busy": "Loading",
+  "files": "File selection",
+  "chooseFile": "Choose a file",
+  "fileHint": "Preview the file name and size locally. Nothing is uploaded.",
+  "fileFailed": "Couldn’t read this file. Choose another one.",
+  "storageFull": "There isn’t enough space on this device.",
+  "unsupported": "This file type isn’t supported.",
+  "remove": "Remove selection",
+  "bytes": "{count} bytes",
+  "processing": "Progress and results",
+  "sampleOnly": "Component preview only. Move the slider to change the progress.",
+  "progress": "Progress",
+  "cancel": "Cancel",
+  "reset": "Reset",
+  "result": "Result preview",
+  "comparison": "Before and after",
+  "before": "Before",
+  "after": "After",
+  "reveal": "Reveal original",
+  "@bytes": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "kilobytes": "{size} KB",
+  "megabytes": "{size} MB",
+  "@kilobytes": {
+    "placeholders": {
+      "size": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "@megabytes": {
+    "placeholders": {
+      "size": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "imageTools": "Image tools",
+  "imageCompression": "Compress image",
+  "compressionHint": "Make a smaller JPEG copy",
+  "imageResize": "Resize image",
+  "resizeHint": "Make a copy with smaller dimensions",
+  "newSize": "New size",
+  "widthPx": "Width (px)",
+  "heightPx": "Height (px)",
+  "sizeRange": "Enter 1 to {most}",
+  "dimensions": "{width} × {height}",
+  "resizeInfo": "The aspect ratio is kept. PNG stays PNG, and other photos are saved as JPEG. Up to 4,096 px on the longest side. Original metadata is removed.",
+  "resizeAction": "Resize and save",
+  "resizingPhoto": "Resizing photo…",
+  "choosePhoto": "Choose a photo",
+  "selectedPhoto": "Selected photo",
+  "changePhoto": "Change photo",
+  "photoHelp": "Choose a JPEG, PNG or a supported HEIC photo. Your original stays unchanged.",
+  "jpegInfo": "JPEG · Up to 2,560 px on the longest side. Transparent areas become white. Original metadata is removed.",
+  "quality": "JPEG quality",
+  "percentValue": "{value}%",
+  "smaller": "Smaller file",
+  "clearer": "Higher quality",
+  "compressAction": "Compress and save",
+  "encodingPhoto": "Compressing photo…",
+  "savingPhoto": "Saving copy…",
+  "finishingPhoto": "Recording result…",
+  "cancellingPhoto": "Finishing the current step before cancelling…",
+  "cancelledPhoto": "Cancelled. No copy was saved.",
+  "savedInApp": "Saved in Toolix",
+  "savedBytes": "Saved {size}",
+  "anotherPhoto": "Choose another photo",
+  "shareCopy": "Share copy",
+  "recentCopies": "Recent copies",
+  "photoUnsupported": "Choose a still JPEG, PNG or a supported HEIC photo.",
+  "photoTooLarge": "This photo is too large for the available memory. Choose a smaller one.",
+  "photoBusy": "Another operation is running. Try again shortly.",
+  "photoNotSmaller": "This setting didn’t reduce the file size. No copy was saved. Try a lower quality or another photo.",
+  "photoProcessFailed": "Couldn’t process this photo. Try a different one.",
+  "photoShareFailed": "Couldn’t open this copy for sharing.",
+  "photoHistoryFailed": "Recent copies couldn’t be loaded.",
+  "photoPreview": "Photo preview",
+  "@percentValue": {
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@savedBytes": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "@dimensions": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "@sizeRange": {
+    "placeholders": {
+      "most": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  }
+}

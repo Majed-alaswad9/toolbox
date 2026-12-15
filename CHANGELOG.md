@@ -1,0 +1,28 @@
+# Changelog
+
+## Unreleased · 2026-12-16
+
+### Image resizing
+
+- Added image resizing with 25, 50 and 75% presets and linked width and height fields.
+- Kept PNG output and transparency when resizing PNG photos. Original dimensions now appear in both image tools.
+- Moved picking, processing, saving, sharing and the tool page to a shared image feature. Compression behaves as before.
+- Added a number field that accepts Arabic, Persian and Latin digits.
+
+### Phase 1
+
+- Added image compression: choose a photo, set JPEG quality, follow or cancel progress, compare, share and revisit recent copies.
+- Added native JPEG encoders for Android and iOS that limit dimensions, apply rotation, flatten transparency to white and drop source metadata.
+- Added an iOS photo picker that avoids the plugin's re-encoding, so HEIC sizes and quality describe the real photo.
+- Added cleanup for interrupted jobs and temporary picker copies, and history filtering by operation.
+- Applied the bundled Tajawal font across the app, with centered line metrics and no letter spacing.
+- Added readable file sizes and centered empty and error messages. Added localized iOS photo permission text.
+
+### Phase 0
+
+- Replaced the Flutter counter scaffold with a Material 3 preferences screen and GoRouter navigation.
+- Added injectable registrations, scoped Cubits, Equatable states and serialized local preference writes with recovery.
+- Added English and Arabic translations, RTL layout, system appearance, light and dark themes, and shared design components.
+- Added a searchable debug gallery with working overlays, live preferences, native file selection and visual progress and comparison samples.
+- Added safe local workspace and output primitives, SQLite history and privacy-conscious failure handling.
+- Added host and widget tests, mobile build checks and project documentation.

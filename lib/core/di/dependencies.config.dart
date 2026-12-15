@@ -1,0 +1,79 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format width=80
+
+// **************************************************************************
+// InjectableConfigGenerator
+// **************************************************************************
+
+// ignore_for_file: type=lint
+// coverage:ignore-file
+
+// ignore_for_file: no_leading_underscores_for_library_prefixes
+
+import 'package:get_it/get_it.dart' as _i174;
+import 'package:injectable/injectable.dart' as _i526;
+import 'package:sqflite/sqflite.dart' as _i779;
+import 'package:toolix/core/di/dependencies.dart' as _i316;
+import 'package:toolix/core/services/file_selection.dart' as _i88;
+import 'package:toolix/core/services/history.dart' as _i657;
+import 'package:toolix/core/services/local_files.dart' as _i68;
+import 'package:toolix/features/image_compression/presentation/compression_cubit.dart'
+    as _i468;
+import 'package:toolix/features/image_resize/presentation/resize_cubit.dart'
+    as _i810;
+import 'package:toolix/features/images/data/image_codec.dart' as _i467;
+import 'package:toolix/features/images/data/local_photos.dart' as _i1040;
+import 'package:toolix/features/images/data/photo_picker.dart' as _i754;
+import 'package:toolix/features/images/domain/photo.dart' as _i948;
+import 'package:toolix/features/settings/data/local_preferences.dart' as _i845;
+import 'package:toolix/features/settings/domain/preferences.dart' as _i737;
+import 'package:toolix/features/settings/presentation/settings_cubit.dart'
+    as _i66;
+
+extension GetItInjectableX on _i174.GetIt {
+  // initializes the registration of main-scope dependencies inside of GetIt
+  _i174.GetIt init({
+    String? environment,
+    _i526.EnvironmentFilter? environmentFilter,
+  }) {
+    final gh = _i526.GetItHelper(this, environment, environmentFilter);
+    final platformModule = _$PlatformModule();
+    gh.factory<_i779.DatabaseFactory>(() => platformModule.database);
+    gh.lazySingleton<_i88.FileSelection>(() => _i88.FileSelection());
+    gh.lazySingleton<_i68.AppDirectories>(() => _i68.AppDirectories());
+    gh.lazySingleton<_i467.ImageCodec>(() => _i467.ImageCodec());
+    gh.lazySingleton<_i754.PhotoPicker>(() => _i754.PhotoPicker());
+    gh.lazySingleton<_i657.HistoryStore>(
+      () => _i657.HistoryStore(gh<_i779.DatabaseFactory>()),
+      dispose: (i) => i.close(),
+    );
+    gh.lazySingleton<_i737.PreferencesRepository>(
+      () => _i845.LocalPreferences(),
+    );
+    gh.factory<_i66.SettingsCubit>(
+      () => _i66.SettingsCubit(gh<_i737.PreferencesRepository>()),
+    );
+    gh.lazySingleton<_i68.LocalFiles>(
+      () =>
+          _i68.LocalFiles(gh<_i68.AppDirectories>(), gh<_i657.HistoryStore>()),
+    );
+    gh.lazySingleton<_i948.PhotoRepository>(
+      () => _i1040.LocalPhotos(
+        gh<_i68.LocalFiles>(),
+        gh<_i657.HistoryStore>(),
+        gh<_i68.AppDirectories>(),
+        gh<_i467.ImageCodec>(),
+        gh<_i754.PhotoPicker>(),
+      ),
+    );
+    gh.factory<_i468.CompressionCubit>(
+      () => _i468.CompressionCubit(gh<_i948.PhotoRepository>()),
+    );
+    gh.factory<_i810.ResizeCubit>(
+      () => _i810.ResizeCubit(gh<_i948.PhotoRepository>()),
+    );
+    return this;
+  }
+}
+
+class _$PlatformModule extends _i316.PlatformModule {}

@@ -1,0 +1,149 @@
+import 'dart:io';
+
+import 'package:injectable/injectable.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+
+import 'errors.dart';
+import 'history.dart';
+
+@lazySingleton
+class AppDirectories {
+  Future<Directory> temporary() => getTemporaryDirectory();
+  Future<Directory> documents() => getApplicationDocumentsDirectory();
+}
+
+/// A single app-scoped worker slot. Cancellation is cooperative.
+@lazySingleton
+class LocalFiles {
+  LocalFiles(this._paths, this._history);
+  final AppDirectories _paths;
+  final HistoryStore _history;
+  bool _busy = false;
+  bool _swept = false;
+
+  // Only these prefixes are ever swept. Finished outputs never carry them.
+  static const _scratch = 'toolix-work-';
+  static const _partial = 'toolix-part-';
+
+  Future<T> withWorkspace<T>(
+    Future<T> Function(Directory scratch) operation,
+  ) async {
+    if (_busy) throw AppFailure.busy;
+    _busy = true;
+    try {
+      final temporary = await _paths.temporary();
+      if (!_swept) {
+        _swept = true;
+        await _sweep(temporary, _scratch);
+        await _sweep(await _paths.documents(), _partial);
+      }
+      final scratch = await temporary.createTemp(_scratch);
+      try {
+        return await operation(scratch);
+      } finally {
+        await _discard(scratch);
+      }
+    } on FileSystemException catch (error) {
+      throw AppFailure.from(error);
+    } finally {
+      _busy = false;
+    }
+  }
+
+  /// A unique parent prevents name collisions. Store only a relative path
+  /// because iOS can move the app's documents directory between launches.
+  Future<File> save({
+    required String operation,
+    required String name,
+    required Stream<List<int>> chunks,
+    bool Function()? isCancelled,
+    void Function(int bytes)? onProgress,
+    void Function()? onCommitting,
+  }) async {
+    if (name.trim().isEmpty ||
+        name == '.' ||
+        name == '..' ||
+        name.contains(RegExp(r'[/\\\x00]'))) {
+      throw AppFailure.unsupported;
+    }
+    void checkCancelled() {
+      if (isCancelled?.call() ?? false) throw AppFailure.cancelled;
+    }
+
+    checkCancelled();
+    Directory? folder;
+    try {
+      final root = await _paths.documents();
+      folder = await root.createTemp(_partial);
+      final sink = await File(p.join(folder.path, name))
+          .open(mode: FileMode.writeOnly);
+      var bytes = 0;
+      try {
+        await for (final chunk in chunks) {
+          checkCancelled();
+          await sink.writeFrom(chunk);
+          bytes += chunk.length;
+          onProgress?.call(bytes);
+        }
+      } finally {
+        await sink.close();
+      }
+      checkCancelled();
+      onCommitting?.call();
+      // Renaming marks the output as complete, so an interrupted write is
+      // always recognizable and a finished copy is never swept.
+      folder = await folder.rename(
+        p.join(
+          root.path,
+          p.basename(folder.path).replaceFirst(_partial, 'toolix-'),
+        ),
+      );
+      final output = File(p.join(folder.path, name));
+      await _history.record((
+        operation: operation,
+        output: p.relative(output.path, from: root.path),
+        bytes: bytes,
+        created: DateTime.now().toUtc(),
+      ));
+      return output;
+    } catch (error) {
+      if (folder != null) await _discard(folder);
+      throw AppFailure.from(error);
+    }
+  }
+
+  /// Remove a picker's private copy. Anything outside the app's temporary
+  /// directory could be an original and is left alone.
+  Future<void> discardTemporary(String path) async {
+    try {
+      final root = await (await _paths.temporary()).resolveSymbolicLinks();
+      final file = File(await File(path).resolveSymbolicLinks());
+      if (p.isWithin(root, file.path)) await file.delete();
+    } on FileSystemException {
+      // Already evicted by the OS.
+    }
+  }
+
+  /// Clear what a killed process left behind, once, before the first job.
+  Future<void> _sweep(Directory root, String prefix) async {
+    try {
+      await for (final entry in root.list(followLinks: false)) {
+        if (entry is Directory && p.basename(entry.path).startsWith(prefix)) {
+          await _discard(entry);
+        }
+      }
+    } on FileSystemException {
+      // Cleanup is best effort and must not block new work.
+    }
+  }
+
+  Future<void> _discard(Directory folder) async {
+    try {
+      await folder.delete(recursive: true);
+    } on FileSystemException {
+      // The OS may already have evicted a temporary directory. Never retry
+      // against a parent directory or mask the original operation's error.
+    }
+  }
+}

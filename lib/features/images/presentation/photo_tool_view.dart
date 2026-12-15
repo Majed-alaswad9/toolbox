@@ -1,0 +1,434 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../core/design/design.dart';
+import '../../../l10n/generated/app_localizations.dart';
+import '../../../l10n/l10n.dart';
+import '../domain/photo.dart';
+import 'photo_tool_cubit.dart';
+
+typedef PhotoTool = PhotoToolCubit<Object?>;
+typedef PhotoToolStatus = PhotoToolState<Object?>;
+
+/// The page shared by single-photo tools. Each tool supplies its options and
+/// describes its outcome.
+class PhotoToolView extends StatelessWidget {
+  const PhotoToolView({
+    super.key,
+    required this.cubit,
+    required this.title,
+    required this.action,
+    required this.actionIcon,
+    required this.working,
+    required this.options,
+    required this.outcome,
+  });
+  final PhotoTool cubit;
+  final String title;
+  final String action;
+  final IconData actionIcon;
+
+  /// Progress text while the photo is being processed.
+  final String working;
+  final Widget Function(bool enabled) options;
+  final Widget Function(Photo source, SavedPhoto copy) outcome;
+
+  @override
+  Widget build(BuildContext context) => AppScaffold(
+    title: title,
+    // Options and progress have their own selectors further down.
+    body: BlocBuilder<PhotoTool, PhotoToolStatus>(
+      bloc: cubit,
+      buildWhen: (before, after) =>
+          before.phase != after.phase ||
+          before.source != after.source ||
+          before.failure != after.failure,
+      builder: (context, state) => switch (state.phase) {
+        PhotoPhase.loading => const AppLoading(),
+        PhotoPhase.done => _Page(
+          // A new scroll position keeps the result title on screen.
+          key: const ValueKey(PhotoPhase.done),
+          children: [
+            _Result(
+              cubit: cubit,
+              source: state.source!,
+              copy: state.recent.first,
+              outcome: outcome(state.source!, state.recent.first),
+            ),
+          ],
+        ),
+        _ when state.source == null => _Page(
+          children: [
+            _ChoosePhoto(
+              onPick: state.phase == PhotoPhase.picking ? null : cubit.pick,
+            ),
+            if (state.failure case final failure?) _Failure(failure),
+            if (state.recent.isNotEmpty) _RecentCopies(cubit, state.recent),
+          ],
+        ),
+        _ => _Page(
+          children: [
+            _SelectedPhoto(
+              source: state.source!,
+              onRemove: state.phase == PhotoPhase.ready ? cubit.clear : null,
+            ),
+            if (state.failure case final failure?) _Failure(failure),
+            if (state.processing)
+              _Progress(cubit: cubit, working: working)
+            else ...[
+              AppCard(child: options(state.phase == PhotoPhase.ready)),
+              _Actions(
+                cubit: cubit,
+                label: action,
+                icon: actionIcon,
+                busy: state.phase == PhotoPhase.picking,
+              ),
+            ],
+          ],
+        ),
+      },
+    ),
+  );
+}
+
+class _Page extends StatelessWidget {
+  const _Page({super.key, required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+    padding: AppSpacing.gutter,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.lg,
+      children: children,
+    ),
+  );
+}
+
+class _ChoosePhoto extends StatelessWidget {
+  const _ChoosePhoto({required this.onPick});
+
+  /// Null while the picker is open.
+  final VoidCallback? onPick;
+
+  @override
+  Widget build(BuildContext context) => AppCard(
+    child: AppEmptyView(
+      icon: Icons.add_photo_alternate_outlined,
+      message: context.l10n.photoHelp,
+      action: onPick == null
+          ? const AppLoading()
+          : AppButton(
+              context.l10n.choosePhoto,
+              icon: Icons.photo_library_outlined,
+              onPressed: onPick,
+            ),
+    ),
+  );
+}
+
+class _SelectedPhoto extends StatelessWidget {
+  const _SelectedPhoto({required this.source, required this.onRemove});
+  final Photo source;
+  final VoidCallback? onRemove;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: AppSpacing.md,
+    children: [
+      ClipRRect(
+        borderRadius: AppRadius.card,
+        child: AspectRatio(
+          aspectRatio: _previewRatio,
+          child: ColoredBox(
+            color: context.colors.surfaceContainerHighest,
+            child: _PhotoImage(MemoryImage(source.preview)),
+          ),
+        ),
+      ),
+      AppFileCard(
+        preview: AppFilePreview(
+          name: source.name ?? context.l10n.selectedPhoto,
+          bytes: source.bytes,
+          detail: context.l10n.photoSize(source.size),
+          thumbnail: const AppGlyph(Icons.image_outlined),
+        ),
+        onRemove: onRemove,
+      ),
+    ],
+  );
+}
+
+class _Actions extends StatelessWidget {
+  const _Actions({
+    required this.cubit,
+    required this.label,
+    required this.icon,
+    required this.busy,
+  });
+  final PhotoTool cubit;
+  final String label;
+  final IconData icon;
+  final bool busy;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: AppSpacing.md,
+    children: [
+      BlocSelector<PhotoTool, PhotoToolStatus, bool>(
+        bloc: cubit,
+        selector: (_) => cubit.canRun,
+        builder: (context, enabled) =>
+            AppButton(label, icon: icon, onPressed: enabled ? cubit.run : null),
+      ),
+      AppTextButton(
+        context.l10n.changePhoto,
+        onPressed: busy ? null : cubit.pick,
+      ),
+    ],
+  );
+}
+
+class _Progress extends StatelessWidget {
+  const _Progress({required this.cubit, required this.working});
+  final PhotoTool cubit;
+  final String working;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.l10n;
+    return AppCard(
+      child: BlocSelector<PhotoTool, PhotoToolStatus, (PhotoPhase, double?)>(
+        bloc: cubit,
+        selector: (state) => (state.phase, state.progress),
+        builder: (context, status) {
+          final (phase, progress) = status;
+          final cancellable =
+              phase == PhotoPhase.encoding || phase == PhotoPhase.saving;
+          return ProcessingProgress(
+            label: switch (phase) {
+              PhotoPhase.saving => strings.savingPhoto,
+              PhotoPhase.committing => strings.finishingPhoto,
+              PhotoPhase.cancelling => strings.cancellingPhoto,
+              _ => working,
+            },
+            value: progress,
+            onCancel: cancellable ? cubit.cancel : null,
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _Result extends StatelessWidget {
+  const _Result({
+    required this.cubit,
+    required this.source,
+    required this.copy,
+    required this.outcome,
+  });
+  final PhotoTool cubit;
+  final Photo source;
+  final SavedPhoto copy;
+  final Widget outcome;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.l10n;
+    return AppCard(
+      child: ProcessingResultView(
+        title: strings.savedInApp,
+        action: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.sm,
+          children: [
+            Builder(
+              builder: (context) => AppButton(
+                strings.shareCopy,
+                icon: Icons.ios_share_rounded,
+                onPressed: () => _share(context, cubit, copy),
+              ),
+            ),
+            AppTextButton(strings.anotherPhoto, onPressed: cubit.clear),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.md,
+          children: [
+            BeforeAfterPreview(
+              aspectRatio: _previewRatio,
+              before: ColoredBox(
+                color: context.colors.surfaceContainerHighest,
+                child: _PhotoImage(MemoryImage(source.preview)),
+              ),
+              after: ColoredBox(
+                color: context.colors.surfaceContainerHighest,
+                child: _PhotoImage(_savedImage(copy, _previewEdge)),
+              ),
+            ),
+            outcome,
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RecentCopies extends StatelessWidget {
+  const _RecentCopies(this.cubit, this.recent);
+  final PhotoTool cubit;
+  final List<SavedPhoto> recent;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.md,
+      children: [
+        AppText(context.l10n.recentCopies, role: TextRole.title),
+        for (final copy in recent)
+          AppCard(
+            key: ValueKey(copy.path),
+            child: Row(
+              children: [
+                Expanded(
+                  child: AppFilePreview(
+                    name: copy.name,
+                    bytes: copy.bytes,
+                    thumbnail: ClipRRect(
+                      borderRadius: AppRadius.control,
+                      child: SizedBox.square(
+                        dimension: AppSpacing.iconTile,
+                        child: _PhotoImage(
+                          _savedImage(copy, _thumbnailEdge),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Builder(
+                  builder: (context) => AppIconButton(
+                    Icons.ios_share_rounded,
+                    tooltip: context.l10n.shareCopy,
+                    onPressed: () => _share(context, cubit, copy),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _Failure extends StatelessWidget {
+  const _Failure(this.failure);
+  final PhotoFailure failure;
+
+  @override
+  Widget build(BuildContext context) {
+    final message = _message(context.l10n, failure);
+    // Cancelling is the user's own choice, so it is not styled as an error.
+    return failure == PhotoFailure.cancelled
+        ? Semantics(
+            liveRegion: true,
+            child: AppText(message, role: TextRole.hint),
+          )
+        : AppErrorView(message: message);
+  }
+
+  static String _message(AppLocalizations strings, PhotoFailure failure) =>
+      switch (failure) {
+        PhotoFailure.unsupported => strings.photoUnsupported,
+        PhotoFailure.tooLarge => strings.photoTooLarge,
+        PhotoFailure.storageFull => strings.storageFull,
+        PhotoFailure.busy => strings.photoBusy,
+        PhotoFailure.cancelled => strings.cancelledPhoto,
+        PhotoFailure.noReduction => strings.photoNotSmaller,
+        PhotoFailure.read => strings.fileFailed,
+        PhotoFailure.process => strings.photoProcessFailed,
+        PhotoFailure.history => strings.photoHistoryFailed,
+      };
+}
+
+/// Two facts about the original and the copy, under the comparison.
+class PhotoComparison extends StatelessWidget {
+  const PhotoComparison({super.key, required this.before, required this.after});
+  final String before;
+  final String after;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    alignment: WrapAlignment.spaceBetween,
+    spacing: AppSpacing.lg,
+    children: [
+      AppText(before, role: TextRole.hint),
+      AppText(after, role: TextRole.hint),
+    ],
+  );
+}
+
+extension PhotoSizes on AppLocalizations {
+  /// Isolated as left-to-right, or Arabic text would show the height first.
+  String photoSize(PixelSize size) =>
+      '\u2066${dimensions(size.width, size.height)}\u2069';
+}
+
+class _PhotoImage extends StatelessWidget {
+  const _PhotoImage(this.image, {this.fit = BoxFit.contain});
+  final ImageProvider image;
+  final BoxFit fit;
+
+  @override
+  Widget build(BuildContext context) => Image(
+    image: image,
+    fit: fit,
+    gaplessPlayback: true,
+    semanticLabel: context.l10n.photoPreview,
+    errorBuilder: (context, _, _) => Center(
+      child: Icon(
+        Icons.broken_image_outlined,
+        color: context.colors.onSurfaceVariant,
+      ),
+    ),
+  );
+}
+
+const _previewRatio = 4 / 3;
+const _previewEdge = 960;
+const _thumbnailEdge = 144;
+
+/// Decode at display size. Saved copies can be 4,096 px wide.
+ImageProvider _savedImage(SavedPhoto copy, int edge) => ResizeImage(
+  FileImage(File(copy.path)),
+  width: edge,
+  height: edge,
+  policy: ResizeImagePolicy.fit,
+);
+
+Future<void> _share(
+  BuildContext context,
+  PhotoTool cubit,
+  SavedPhoto copy,
+) async {
+  // iPad anchors the share sheet to the button that opened it.
+  final box = context.findRenderObject()! as RenderBox;
+  final origin = box.localToGlobal(Offset.zero);
+  final shared = await cubit.share(copy, (
+    x: origin.dx,
+    y: origin.dy,
+    width: box.size.width,
+    height: box.size.height,
+  ));
+  if (!shared && context.mounted) {
+    AppSnackbar.show(context, context.l10n.photoShareFailed);
+  }
+}

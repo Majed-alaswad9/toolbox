@@ -1,0 +1,386 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get appName => 'Toolix';
+
+  @override
+  String get settings => 'التفضيلات';
+
+  @override
+  String get personalize => 'خصّص Toolix';
+
+  @override
+  String get settingsHint => 'تُحفظ تفضيلاتك على هذا الجهاز.';
+
+  @override
+  String get appearance => 'المظهر';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get system => 'النظام';
+
+  @override
+  String get light => 'فاتح';
+
+  @override
+  String get dark => 'داكن';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get arabic => 'العربية';
+
+  @override
+  String get development => 'التطوير';
+
+  @override
+  String get showcase => 'معرض المكوّنات';
+
+  @override
+  String get showcaseHint => 'استكشف نظام التصميم';
+
+  @override
+  String get readFailed => 'تعذّر تحميل تفضيلاتك. سنستخدم إعدادات النظام.';
+
+  @override
+  String get saveFailed => 'تعذّر حفظ التفضيلات على هذا الجهاز.';
+
+  @override
+  String get missing => 'الصفحة غير متاحة';
+
+  @override
+  String get home => 'العودة إلى التفضيلات';
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String get dismiss => 'إغلاق';
+
+  @override
+  String get clear => 'مسح';
+
+  @override
+  String get search => 'البحث في الأقسام';
+
+  @override
+  String get noMatches => 'لا توجد أقسام مطابقة';
+
+  @override
+  String get colors => 'الألوان والخطوط';
+
+  @override
+  String get primary => 'أساسي';
+
+  @override
+  String get accent => 'إضافي';
+
+  @override
+  String get success => 'نجاح';
+
+  @override
+  String get error => 'خطأ';
+
+  @override
+  String get titleSample => 'كل أداة في مكانها';
+
+  @override
+  String get bodySample => 'عاين النصوص والألوان وعناصر التحكّم باللغتين.';
+
+  @override
+  String get actions => 'الإجراءات والنوافذ';
+
+  @override
+  String get dialog => 'فتح مربع حوار';
+
+  @override
+  String get sheet => 'عرض اللوحة';
+
+  @override
+  String get snackbar => 'عرض رسالة';
+
+  @override
+  String get message => 'هذه معاينة لرسالة قصيرة.';
+
+  @override
+  String get favorite => 'المفضلة';
+
+  @override
+  String get inputs => 'عناصر النموذج';
+
+  @override
+  String get name => 'الاسم المعروض';
+
+  @override
+  String get checked => 'تضمين التفاصيل';
+
+  @override
+  String get enabled => 'عرض المعاينة';
+
+  @override
+  String get level => 'المستوى';
+
+  @override
+  String get states => 'حالات التحميل والفراغ والخطأ';
+
+  @override
+  String get loading => 'جارٍ التحميل…';
+
+  @override
+  String get empty => 'لم يتم اختيار ملفات';
+
+  @override
+  String get problem => 'حدث خطأ ما';
+
+  @override
+  String get chooseState => 'حالة المعاينة';
+
+  @override
+  String get emptyLabel => 'فارغ';
+
+  @override
+  String get busy => 'تحميل';
+
+  @override
+  String get files => 'اختيار الملفات';
+
+  @override
+  String get chooseFile => 'اختيار ملف';
+
+  @override
+  String get fileHint => 'عاين اسم الملف وحجمه محليًا. لن يُرفع أي ملف.';
+
+  @override
+  String get fileFailed => 'تعذّرت قراءة الملف. اختر ملفًا آخر.';
+
+  @override
+  String get storageFull => 'لا توجد مساحة كافية على هذا الجهاز.';
+
+  @override
+  String get unsupported => 'نوع الملف غير مدعوم.';
+
+  @override
+  String get remove => 'إزالة التحديد';
+
+  @override
+  String bytes(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString بايت';
+  }
+
+  @override
+  String get processing => 'التقدّم والنتائج';
+
+  @override
+  String get sampleOnly =>
+      'هذه معاينة للمكوّنات فقط. حرّك شريط التمرير لتغيير نسبة التقدّم.';
+
+  @override
+  String get progress => 'التقدّم';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get reset => 'إعادة ضبط';
+
+  @override
+  String get result => 'معاينة النتيجة';
+
+  @override
+  String get comparison => 'قبل وبعد';
+
+  @override
+  String get before => 'قبل';
+
+  @override
+  String get after => 'بعد';
+
+  @override
+  String get reveal => 'إظهار الأصل';
+
+  @override
+  String kilobytes(double size) {
+    final intl.NumberFormat sizeNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String sizeString = sizeNumberFormat.format(size);
+
+    return '$sizeString كيلوبايت';
+  }
+
+  @override
+  String megabytes(double size) {
+    final intl.NumberFormat sizeNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String sizeString = sizeNumberFormat.format(size);
+
+    return '$sizeString ميغابايت';
+  }
+
+  @override
+  String get imageTools => 'أدوات الصور';
+
+  @override
+  String get imageCompression => 'ضغط الصورة';
+
+  @override
+  String get compressionHint => 'إنشاء نسخة JPEG بحجم أصغر';
+
+  @override
+  String get imageResize => 'تغيير أبعاد الصورة';
+
+  @override
+  String get resizeHint => 'إنشاء نسخة بأبعاد أصغر';
+
+  @override
+  String get newSize => 'الأبعاد الجديدة';
+
+  @override
+  String get widthPx => 'العرض (بكسل)';
+
+  @override
+  String get heightPx => 'الارتفاع (بكسل)';
+
+  @override
+  String sizeRange(int most) {
+    final intl.NumberFormat mostNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String mostString = mostNumberFormat.format(most);
+
+    return 'أدخل رقمًا من 1 إلى $mostString';
+  }
+
+  @override
+  String dimensions(int width, int height) {
+    return '$width × $height';
+  }
+
+  @override
+  String get resizeInfo =>
+      'تبقى نسبة الأبعاد كما هي. تُحفظ صور PNG بصيغة PNG وباقي الصور بصيغة JPEG، بحد أقصى 4,096 بكسل للضلع الأطول. تُحذف البيانات الوصفية الأصلية.';
+
+  @override
+  String get resizeAction => 'تغيير الأبعاد وحفظ';
+
+  @override
+  String get resizingPhoto => 'جارٍ تغيير الأبعاد…';
+
+  @override
+  String get choosePhoto => 'اختيار صورة';
+
+  @override
+  String get selectedPhoto => 'الصورة المختارة';
+
+  @override
+  String get changePhoto => 'تغيير الصورة';
+
+  @override
+  String get photoHelp =>
+      'اختر صورة JPEG أو PNG أو HEIC إذا كان جهازك يدعمها. ستبقى الصورة الأصلية كما هي.';
+
+  @override
+  String get jpegInfo =>
+      'تُحفظ الصورة بصيغة JPEG بحد أقصى 2,560 بكسل للضلع الأطول. تصبح المناطق الشفافة بيضاء وتُحذف البيانات الوصفية الأصلية.';
+
+  @override
+  String get quality => 'جودة JPEG';
+
+  @override
+  String percentValue(int value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString٪';
+  }
+
+  @override
+  String get smaller => 'حجم أصغر';
+
+  @override
+  String get clearer => 'جودة أعلى';
+
+  @override
+  String get compressAction => 'ضغط وحفظ';
+
+  @override
+  String get encodingPhoto => 'جارٍ ضغط الصورة…';
+
+  @override
+  String get savingPhoto => 'جارٍ حفظ النسخة…';
+
+  @override
+  String get finishingPhoto => 'جارٍ تسجيل النتيجة…';
+
+  @override
+  String get cancellingPhoto => 'جارٍ إنهاء الخطوة الحالية قبل الإلغاء…';
+
+  @override
+  String get cancelledPhoto => 'أُلغيت العملية ولم تُحفظ أي نسخة.';
+
+  @override
+  String get savedInApp => 'تم الحفظ في Toolix';
+
+  @override
+  String savedBytes(String size) {
+    return 'تم توفير $size';
+  }
+
+  @override
+  String get anotherPhoto => 'اختيار صورة أخرى';
+
+  @override
+  String get shareCopy => 'مشاركة النسخة';
+
+  @override
+  String get recentCopies => 'النسخ الأخيرة';
+
+  @override
+  String get photoUnsupported =>
+      'اختر صورة ثابتة بصيغة JPEG أو PNG أو HEIC مدعومة.';
+
+  @override
+  String get photoTooLarge =>
+      'الذاكرة المتاحة لا تكفي لمعالجة هذه الصورة. اختر صورة أصغر.';
+
+  @override
+  String get photoBusy => 'تجري عملية أخرى حاليًا. أعد المحاولة بعد قليل.';
+
+  @override
+  String get photoNotSmaller =>
+      'لم يُقلّل هذا الإعداد حجم الملف، لذا لم تُحفظ نسخة. جرّب جودة أقل أو صورة أخرى.';
+
+  @override
+  String get photoProcessFailed => 'تعذّرت معالجة الصورة. جرّب صورة أخرى.';
+
+  @override
+  String get photoShareFailed => 'تعذّر فتح هذه النسخة للمشاركة.';
+
+  @override
+  String get photoHistoryFailed => 'تعذّر تحميل النسخ الأخيرة.';
+
+  @override
+  String get photoPreview => 'معاينة الصورة';
+}

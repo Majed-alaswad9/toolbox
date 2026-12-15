@@ -1,0 +1,67 @@
+import 'package:flutter/services.dart';
+import 'package:injectable/injectable.dart';
+
+import '../domain/photo.dart';
+
+typedef SourceInfo = ({PixelSize size, PhotoFormat format});
+
+/// Decodes and encodes on a native background queue. Pixels stay native.
+@lazySingleton
+class ImageCodec {
+  static const _channel = MethodChannel('com.ma.toolix/images');
+
+  /// Writes a bounded preview and describes the source.
+  Future<SourceInfo> preview({
+    required String source,
+    required String target,
+    required int edge,
+  }) => _guard(() async {
+    final info = await _channel.invokeMapMethod<String, Object?>('preview', {
+      'source': source,
+      'target': target,
+      'edge': edge,
+    });
+    if (info case {
+      'width': final int width && > 0,
+      'height': final int height && > 0,
+      'png': final bool png,
+    }) {
+      return (
+        size: PixelSize(width, height),
+        format: png ? PhotoFormat.png : PhotoFormat.jpeg,
+      );
+    }
+    throw PhotoFailure.read;
+  });
+
+  /// Fails when [size] exceeds the source or 4,096 px, or [target] exists.
+  Future<void> encode({
+    required String source,
+    required String target,
+    required PixelSize size,
+    required PhotoFormat format,
+    required int quality,
+  }) => _guard(
+    () => _channel.invokeMethod<void>('encode', {
+      'source': source,
+      'target': target,
+      'width': size.width,
+      'height': size.height,
+      'png': format == PhotoFormat.png,
+      'quality': quality,
+    }),
+  );
+
+  static Future<T> _guard<T>(Future<T> Function() call) async {
+    try {
+      return await call();
+    } on PlatformException catch (error) {
+      throw switch (error.code) {
+        'unsupported' => PhotoFailure.unsupported,
+        'tooLarge' => PhotoFailure.tooLarge,
+        'ENOSPC' => PhotoFailure.storageFull,
+        _ => PhotoFailure.process,
+      };
+    }
+  }
+}

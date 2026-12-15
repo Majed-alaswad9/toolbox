@@ -1,0 +1,43 @@
+# Dependency register
+
+Toolix uses Flutter 3.47.9 and Dart 3.13.7. Versions below are the resolved packages in `pubspec.lock`. The review covered SDK constraints, package manifests, repository links, change histories and direct license files from the local package cache. Both target builds exercise the native dependency graph. This is a compatibility review of the chosen versions. It does not certify every transitive library or establish that a cached version is the newest release.
+
+## Runtime
+
+| Dependency | Version | License | Purpose and maintenance |
+| --- | --- | --- | --- |
+| Flutter, flutter_localizations | SDK | BSD-3-Clause | Flutter team, Material 3, generated translations and platform locales |
+| [intl](https://pub.dev/packages/intl) | 0.20.3 | BSD-3-Clause | Dart team, localized number and percentage formatting compatible with SDK localization |
+| [flutter_bloc](https://pub.dev/packages/flutter_bloc) | 9.1.2 | MIT | Bloc project, Cubit, providers and selectors |
+| [equatable](https://pub.dev/packages/equatable) | 3.0.0 | MIT | Bloc maintainer, value equality for immutable state |
+| [go_router](https://pub.dev/packages/go_router) | 18.2.1 | BSD-3-Clause | Flutter team, declarative routing and unknown-route handling |
+| [get_it](https://pub.dev/packages/get_it) | 9.3.0 | MIT | flutter-it, isolated registration container and lifecycle |
+| [injectable](https://pub.dev/packages/injectable) | 3.0.0 | MIT | Injectable project, registration annotations for GetIt 9 |
+| [shared_preferences](https://pub.dev/packages/shared_preferences) | 2.5.6 | BSD-3-Clause | Flutter team, non-critical settings via SharedPreferencesAsync |
+| [sqflite](https://pub.dev/packages/sqflite) | 2.4.7 | BSD-2-Clause | Tekartik, native SQLite history |
+| [file_selector](https://pub.dev/packages/file_selector) | 1.1.0 | BSD-3-Clause | Flutter team, native single-document selection |
+| [image_picker](https://pub.dev/packages/image_picker) | 1.2.4 | BSD-3-Clause, with Apache-2.0 parts on Android | Flutter team, Android photo picker and recovery after process loss. Not called on iOS because it re-encodes photos |
+| [share_plus](https://pub.dev/packages/share_plus) | 13.3.1 | BSD-3-Clause | Flutter Community, system share sheet for saved copies |
+| [path_provider](https://pub.dev/packages/path_provider) | 2.1.6 | BSD-3-Clause | Flutter team, application documents and temporary directories |
+| [path](https://pub.dev/packages/path) | 1.9.1 | BSD-3-Clause | Dart team, safe path composition and relative paths |
+
+The Android SDK minimum is 24. The iOS project targets 15.0. The preferences and directory plugins document Android 24 and iOS 13 minimums. File selection supports both targets. image_picker requires Android 24 and iOS 15, share_plus Android 21 and iOS 13. No broad Android storage permission was added. iOS declares an add-only photo permission for Save Image in the share sheet. The library usage text remains because the linked image_picker code references that API. The app does not request library access. File type filters must be checked separately when a feature requests them.
+
+## Bundled font
+
+Tajawal, copyright 2018 Boutros International, is bundled from `assets/fonts/tajawal` under the SIL Open Font License 1.1. The license ships with the app and is registered with Flutter's LicenseRegistry. Only Regular, Medium, Bold and ExtraBold are included, about 225 KB in total.
+
+The bundled files are modified. Their line metrics (`hhea` and `OS/2` typographic ascender, descender and line gap) changed from 643, -357, 200 to 900, -300, 0. The original values place text visibly above the center of buttons, fields and app bars. Glyphs are unchanged. The license permits this because no Reserved Font Name is declared. Reapply the change when replacing the files. `test/typography_test.dart` fails if it is missing.
+
+## Test and generation
+
+| Dependency | Version | License | Purpose |
+| --- | --- | --- | --- |
+| flutter_test | SDK | BSD-3-Clause | Flutter unit and widget tests |
+| [flutter_lints](https://pub.dev/packages/flutter_lints) | 6.0.0 | BSD-3-Clause | Flutter team's analyzer rules |
+| [build_runner](https://pub.dev/packages/build_runner) | 2.16.2 | BSD-3-Clause | Dart build tooling with build 4.x, compatible with the selected generator |
+| [injectable_generator](https://pub.dev/packages/injectable_generator) | 3.1.4 | MIT | Generates registrations. Missing dependencies fail generation |
+| [shared_preferences_platform_interface](https://pub.dev/packages/shared_preferences_platform_interface) | 2.4.2 | BSD-3-Clause | Flutter team's in-memory settings backend for tests |
+| [sqflite_common_ffi](https://pub.dev/packages/sqflite_common_ffi) | 2.3.7+1 | BSD-2-Clause | Tekartik's host SQLite test adapter. Pinned to the last sqlite3 v2 line for host library loading without native asset downloads |
+
+Revisit the test-only FFI pin when adopting sqlite3 v3 native assets. Before upgrading, check upstream changes, platform minimums and licenses, regenerate, analyze, run tests and build both mobile targets. Preserve required license notices when distributing builds.

@@ -1,0 +1,788 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ar.dart';
+import 'app_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('ar'),
+  ];
+
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'Toolix'**
+  String get appName;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get settings;
+
+  /// No description provided for @personalize.
+  ///
+  /// In en, this message translates to:
+  /// **'Make Toolix yours'**
+  String get personalize;
+
+  /// No description provided for @settingsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your preferences stay on this device.'**
+  String get settingsHint;
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @system.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get system;
+
+  /// No description provided for @light.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get light;
+
+  /// No description provided for @dark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get dark;
+
+  /// No description provided for @english.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get english;
+
+  /// No description provided for @arabic.
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get arabic;
+
+  /// No description provided for @development.
+  ///
+  /// In en, this message translates to:
+  /// **'Development'**
+  String get development;
+
+  /// No description provided for @showcase.
+  ///
+  /// In en, this message translates to:
+  /// **'Component gallery'**
+  String get showcase;
+
+  /// No description provided for @showcaseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore the design system'**
+  String get showcaseHint;
+
+  /// No description provided for @readFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your preferences. Using system defaults.'**
+  String get readFailed;
+
+  /// No description provided for @saveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save preferences on this device.'**
+  String get saveFailed;
+
+  /// No description provided for @missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Page unavailable'**
+  String get missing;
+
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to preferences'**
+  String get home;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry;
+
+  /// No description provided for @dismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get dismiss;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search sections'**
+  String get search;
+
+  /// No description provided for @noMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching sections'**
+  String get noMatches;
+
+  /// No description provided for @colors.
+  ///
+  /// In en, this message translates to:
+  /// **'Color and type'**
+  String get colors;
+
+  /// No description provided for @primary.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary'**
+  String get primary;
+
+  /// No description provided for @accent.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent'**
+  String get accent;
+
+  /// No description provided for @success.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get success;
+
+  /// No description provided for @error.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get error;
+
+  /// No description provided for @titleSample.
+  ///
+  /// In en, this message translates to:
+  /// **'A place for every tool'**
+  String get titleSample;
+
+  /// No description provided for @bodySample.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview text, colors and controls in both languages.'**
+  String get bodySample;
+
+  /// No description provided for @actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions and overlays'**
+  String get actions;
+
+  /// No description provided for @dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Open dialog'**
+  String get dialog;
+
+  /// No description provided for @sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Show sheet'**
+  String get sheet;
+
+  /// No description provided for @snackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Show message'**
+  String get snackbar;
+
+  /// No description provided for @message.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a preview of a short message.'**
+  String get message;
+
+  /// No description provided for @favorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite'**
+  String get favorite;
+
+  /// No description provided for @inputs.
+  ///
+  /// In en, this message translates to:
+  /// **'Form controls'**
+  String get inputs;
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get name;
+
+  /// No description provided for @checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Include details'**
+  String get checked;
+
+  /// No description provided for @enabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Show preview'**
+  String get enabled;
+
+  /// No description provided for @level.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get level;
+
+  /// No description provided for @states.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading, empty and error states'**
+  String get states;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get loading;
+
+  /// No description provided for @empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No files selected'**
+  String get empty;
+
+  /// No description provided for @problem.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get problem;
+
+  /// No description provided for @chooseState.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview state'**
+  String get chooseState;
+
+  /// No description provided for @emptyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty'**
+  String get emptyLabel;
+
+  /// No description provided for @busy.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get busy;
+
+  /// No description provided for @files.
+  ///
+  /// In en, this message translates to:
+  /// **'File selection'**
+  String get files;
+
+  /// No description provided for @chooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get chooseFile;
+
+  /// No description provided for @fileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview the file name and size locally. Nothing is uploaded.'**
+  String get fileHint;
+
+  /// No description provided for @fileFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t read this file. Choose another one.'**
+  String get fileFailed;
+
+  /// No description provided for @storageFull.
+  ///
+  /// In en, this message translates to:
+  /// **'There isn’t enough space on this device.'**
+  String get storageFull;
+
+  /// No description provided for @unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This file type isn’t supported.'**
+  String get unsupported;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove selection'**
+  String get remove;
+
+  /// No description provided for @bytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} bytes'**
+  String bytes(int count);
+
+  /// No description provided for @processing.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress and results'**
+  String get processing;
+
+  /// No description provided for @sampleOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Component preview only. Move the slider to change the progress.'**
+  String get sampleOnly;
+
+  /// No description provided for @progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progress;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
+
+  /// No description provided for @result.
+  ///
+  /// In en, this message translates to:
+  /// **'Result preview'**
+  String get result;
+
+  /// No description provided for @comparison.
+  ///
+  /// In en, this message translates to:
+  /// **'Before and after'**
+  String get comparison;
+
+  /// No description provided for @before.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get before;
+
+  /// No description provided for @after.
+  ///
+  /// In en, this message translates to:
+  /// **'After'**
+  String get after;
+
+  /// No description provided for @reveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Reveal original'**
+  String get reveal;
+
+  /// No description provided for @kilobytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} KB'**
+  String kilobytes(double size);
+
+  /// No description provided for @megabytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} MB'**
+  String megabytes(double size);
+
+  /// No description provided for @imageTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Image tools'**
+  String get imageTools;
+
+  /// No description provided for @imageCompression.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress image'**
+  String get imageCompression;
+
+  /// No description provided for @compressionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a smaller JPEG copy'**
+  String get compressionHint;
+
+  /// No description provided for @imageResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize image'**
+  String get imageResize;
+
+  /// No description provided for @resizeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a copy with smaller dimensions'**
+  String get resizeHint;
+
+  /// No description provided for @newSize.
+  ///
+  /// In en, this message translates to:
+  /// **'New size'**
+  String get newSize;
+
+  /// No description provided for @widthPx.
+  ///
+  /// In en, this message translates to:
+  /// **'Width (px)'**
+  String get widthPx;
+
+  /// No description provided for @heightPx.
+  ///
+  /// In en, this message translates to:
+  /// **'Height (px)'**
+  String get heightPx;
+
+  /// No description provided for @sizeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 1 to {most}'**
+  String sizeRange(int most);
+
+  /// No description provided for @dimensions.
+  ///
+  /// In en, this message translates to:
+  /// **'{width} × {height}'**
+  String dimensions(int width, int height);
+
+  /// No description provided for @resizeInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'The aspect ratio is kept. PNG stays PNG, and other photos are saved as JPEG. Up to 4,096 px on the longest side. Original metadata is removed.'**
+  String get resizeInfo;
+
+  /// No description provided for @resizeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize and save'**
+  String get resizeAction;
+
+  /// No description provided for @resizingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Resizing photo…'**
+  String get resizingPhoto;
+
+  /// No description provided for @choosePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get choosePhoto;
+
+  /// No description provided for @selectedPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected photo'**
+  String get selectedPhoto;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get changePhoto;
+
+  /// No description provided for @photoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a JPEG, PNG or a supported HEIC photo. Your original stays unchanged.'**
+  String get photoHelp;
+
+  /// No description provided for @jpegInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'JPEG · Up to 2,560 px on the longest side. Transparent areas become white. Original metadata is removed.'**
+  String get jpegInfo;
+
+  /// No description provided for @quality.
+  ///
+  /// In en, this message translates to:
+  /// **'JPEG quality'**
+  String get quality;
+
+  /// No description provided for @percentValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String percentValue(int value);
+
+  /// No description provided for @smaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller file'**
+  String get smaller;
+
+  /// No description provided for @clearer.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher quality'**
+  String get clearer;
+
+  /// No description provided for @compressAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress and save'**
+  String get compressAction;
+
+  /// No description provided for @encodingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Compressing photo…'**
+  String get encodingPhoto;
+
+  /// No description provided for @savingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving copy…'**
+  String get savingPhoto;
+
+  /// No description provided for @finishingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording result…'**
+  String get finishingPhoto;
+
+  /// No description provided for @cancellingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Finishing the current step before cancelling…'**
+  String get cancellingPhoto;
+
+  /// No description provided for @cancelledPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled. No copy was saved.'**
+  String get cancelledPhoto;
+
+  /// No description provided for @savedInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved in Toolix'**
+  String get savedInApp;
+
+  /// No description provided for @savedBytes.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {size}'**
+  String savedBytes(String size);
+
+  /// No description provided for @anotherPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another photo'**
+  String get anotherPhoto;
+
+  /// No description provided for @shareCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Share copy'**
+  String get shareCopy;
+
+  /// No description provided for @recentCopies.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent copies'**
+  String get recentCopies;
+
+  /// No description provided for @photoUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a still JPEG, PNG or a supported HEIC photo.'**
+  String get photoUnsupported;
+
+  /// No description provided for @photoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo is too large for the available memory. Choose a smaller one.'**
+  String get photoTooLarge;
+
+  /// No description provided for @photoBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Another operation is running. Try again shortly.'**
+  String get photoBusy;
+
+  /// No description provided for @photoNotSmaller.
+  ///
+  /// In en, this message translates to:
+  /// **'This setting didn’t reduce the file size. No copy was saved. Try a lower quality or another photo.'**
+  String get photoNotSmaller;
+
+  /// No description provided for @photoProcessFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t process this photo. Try a different one.'**
+  String get photoProcessFailed;
+
+  /// No description provided for @photoShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open this copy for sharing.'**
+  String get photoShareFailed;
+
+  /// No description provided for @photoHistoryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent copies couldn’t be loaded.'**
+  String get photoHistoryFailed;
+
+  /// No description provided for @photoPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo preview'**
+  String get photoPreview;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['ar', 'en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'en':
+      return AppLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

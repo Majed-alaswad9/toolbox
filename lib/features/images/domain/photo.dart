@@ -1,0 +1,109 @@
+import 'dart:math';
+import 'dart:typed_data';
+
+import 'package:equatable/equatable.dart';
+
+/// Pixels as displayed, after any EXIF rotation.
+final class PixelSize extends Equatable {
+  const PixelSize(this.width, this.height);
+  final int width;
+  final int height;
+
+  int get longest => max(width, height);
+
+  /// Keeps the aspect ratio and never enlarges.
+  PixelSize within(int edge) => scaled(min(1, edge / longest));
+
+  PixelSize scaled(double factor) => PixelSize(
+    max(1, (width * factor).round()),
+    max(1, (height * factor).round()),
+  );
+
+  @override
+  List<Object?> get props => [width, height];
+}
+
+enum PhotoFormat {
+  jpeg('jpg', 'image/jpeg'),
+  png('png', 'image/png');
+
+  const PhotoFormat(this.extension, this.mimeType);
+  final String extension;
+  final String mimeType;
+}
+
+/// The picker grants access for this session only. Never persist this path.
+final class Photo {
+  const Photo({
+    required this.path,
+    required this.name,
+    required this.bytes,
+    required this.size,
+    required this.format,
+    required this.preview,
+  });
+  final String path;
+
+  /// Null when the platform picker does not reveal the original name.
+  final String? name;
+  final int bytes;
+  final PixelSize size;
+
+  /// PNG stays PNG. Every other source is handled as JPEG.
+  final PhotoFormat format;
+  final Uint8List preview;
+}
+
+typedef SavedPhoto = ({String name, String path, int bytes});
+typedef ShareOrigin = ({double x, double y, double width, double height});
+
+/// What a tool asks for. [operation] also groups its history.
+final class PhotoJob extends Equatable {
+  const PhotoJob({
+    required this.operation,
+    required this.size,
+    required this.format,
+    required this.quality,
+    this.mustShrink = false,
+  });
+  final String operation;
+  final PixelSize size;
+  final PhotoFormat format;
+
+  /// Ignored by lossless formats.
+  final int quality;
+
+  /// Discard a copy whose file is not smaller than the original's.
+  final bool mustShrink;
+
+  @override
+  List<Object?> get props => [operation, size, format, quality, mustShrink];
+}
+
+enum PhotoFailure implements Exception {
+  unsupported,
+  tooLarge,
+  storageFull,
+  busy,
+  cancelled,
+  noReduction,
+  read,
+  process,
+  history,
+}
+
+abstract interface class PhotoRepository {
+  Future<Photo?> pick({bool recover = false});
+
+  /// Releases the picker's temporary copy. Never touches the original.
+  Future<void> discard(Photo source);
+  Future<List<SavedPhoto>> recent(String operation);
+  Future<SavedPhoto> process(
+    Photo source,
+    PhotoJob job, {
+    required bool Function() cancelled,
+    required void Function(double fraction) saving,
+    required void Function() committing,
+  });
+  Future<void> share(SavedPhoto photo, ShareOrigin origin);
+}

@@ -1,0 +1,31 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+
+import 'app/toolix.dart';
+import 'core/design/design.dart';
+import 'core/di/dependencies.dart';
+import 'core/services/errors.dart';
+import 'core/services/file_selection.dart';
+import 'features/image_compression/presentation/compression_cubit.dart';
+import 'features/image_resize/presentation/resize_cubit.dart';
+import 'features/settings/presentation/settings_cubit.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  installErrorHandlers();
+  AppTypography.registerLicense();
+  final services = configureDependencies();
+  final settings = services<SettingsCubit>();
+  await settings.restore();
+  runApp(
+    ToolixApp(
+      settings: settings,
+      images: (
+        compression: () => services<CompressionCubit>(),
+        resize: () => services<ResizeCubit>(),
+      ),
+      galleryFiles: kDebugMode ? services<FileSelection>() : null,
+      onDispose: () => services.reset(),
+    ),
+  );
+}

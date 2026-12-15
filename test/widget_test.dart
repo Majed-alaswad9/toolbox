@@ -1,0 +1,255 @@
+import 'package:file_selector/file_selector.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:toolix/app/toolix.dart';
+import 'package:toolix/core/design/design.dart';
+import 'package:toolix/core/services/file_selection.dart';
+import 'package:toolix/features/image_compression/presentation/compression_cubit.dart';
+import 'package:toolix/features/image_resize/presentation/resize_cubit.dart';
+import 'package:toolix/features/settings/domain/preferences.dart';
+import 'package:toolix/features/settings/presentation/settings_cubit.dart';
+import 'package:toolix/features/settings/presentation/settings_screen.dart';
+import 'package:toolix/features/showcase/presentation/gallery_screen.dart';
+
+import 'fakes.dart';
+
+Future<SettingsCubit> launch(
+  WidgetTester tester, {
+  Preferences initial = const Preferences(),
+  TestFiles? files,
+  TestPhotos? photos,
+}) async {
+  final cubit = SettingsCubit(MemoryPreferences(initial));
+  await cubit.restore();
+  await tester.pumpWidget(
+    ToolixApp(
+      settings: cubit,
+      galleryFiles: files,
+      images: (
+        compression: () => CompressionCubit(photos ?? TestPhotos()),
+        resize: () => ResizeCubit(photos ?? TestPhotos()),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return cubit;
+}
+
+Future<void> tapVisible(WidgetTester tester, Finder target) async {
+  // Lazy lists do not build rows beyond their cache extent.
+  if (target.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      target,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+  }
+  await tester.ensureVisible(target);
+  await tester.pumpAndSettle();
+  await tester.tap(target);
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets(
+    'system follows platform brightness and locale with English fallback',
+    (tester) async {
+      final platform = tester.binding.platformDispatcher;
+      addTearDown(platform.clearPlatformBrightnessTestValue);
+      addTearDown(platform.clearLocalesTestValue);
+      platform.localesTestValue = const [Locale('ar', 'SY')];
+      platform.platformBrightnessTestValue = Brightness.dark;
+      await launch(tester);
+      final view = tester.element(find.byType(SettingsScreen));
+      expect(Theme.of(view).brightness, Brightness.dark);
+      expect(Directionality.of(view), TextDirection.rtl);
+      platform.platformBrightnessTestValue = Brightness.light;
+      platform.localesTestValue = const [Locale('fr')];
+      await tester.pumpAndSettle();
+      expect(Theme.of(view).brightness, Brightness.light);
+      expect(find.text('Preferences'), findsOneWidget);
+    },
+  );
+
+  testWidgets('gallery exposes loading and error states through its dropdown', (
+    tester,
+  ) async {
+    await launch(tester, files: TestFiles());
+    await tapVisible(tester, find.text('Component gallery'));
+    await tester.enterText(
+      find.descendant(
+        of: find.byType(AppSearchField),
+        matching: find.byType(TextField),
+      ),
+      'states',
+    );
+    await tester.pumpAndSettle();
+    await tapVisible(
+      tester,
+      find.byWidgetPredicate((widget) => widget is DropdownMenu),
+    );
+    await tapVisible(tester, find.text('Error').last);
+    expect(find.byType(AppErrorView), findsOneWidget);
+    await tapVisible(
+      tester,
+      find.byWidgetPredicate((widget) => widget is DropdownMenu),
+    );
+    await tester.tap(find.text('Loading').last);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump();
+    expect(find.byType(AppLoading), findsOneWidget);
+  });
+
+  for (final language in [AppLanguage.en, AppLanguage.ar]) {
+    for (final appearance in [Appearance.light, Appearance.dark]) {
+      testWidgets(
+        'gallery on narrow screens in ${language.name} / ${appearance.name}',
+        (tester) async {
+          await tester.binding.setSurfaceSize(const Size(360, 780));
+          addTearDown(() => tester.binding.setSurfaceSize(null));
+          final settings = await launch(
+            tester,
+            files: TestFiles(),
+            initial: Preferences(language: language, appearance: appearance),
+          );
+          final title = language == AppLanguage.en
+              ? 'Component gallery'
+              : 'معرض المكوّنات';
+          await tapVisible(tester, find.text(title));
+          final context = tester.element(find.byType(GalleryScreen));
+          expect(
+            Directionality.of(context),
+            language == AppLanguage.en ? TextDirection.ltr : TextDirection.rtl,
+          );
+          expect(
+            Theme.of(context).brightness,
+            appearance == Appearance.dark ? Brightness.dark : Brightness.light,
+          );
+          expect(find.byType(BeforeAfterPreview), findsOneWidget);
+          expect(find.byType(ProcessingProgress), findsOneWidget);
+          expect(find.byType(AppFilePicker), findsOneWidget);
+          expect(tester.takeException(), isNull);
+          await tester.pumpWidget(const SizedBox.shrink());
+          await tester.pumpAndSettle();
+          expect(settings.isClosed, isTrue);
+        },
+      );
+    }
+  }
+
+  testWidgets(
+    'gallery cannot be opened without debug services, including direct routes',
+    (tester) async {
+      await launch(tester);
+      expect(find.text('Component gallery'), findsNothing);
+      GoRouter.of(tester.element(find.byType(SettingsScreen))).go('/gallery');
+      await tester.pumpAndSettle();
+      expect(find.text('Page unavailable'), findsOneWidget);
+      await tapVisible(tester, find.text('Back to preferences'));
+      expect(find.byType(SettingsScreen), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'live appearance and locale changes preserve gallery navigation',
+    (tester) async {
+      final settings = await launch(tester, files: TestFiles());
+      await tapVisible(tester, find.text('Dark'));
+      expect(settings.state.preferences.appearance, Appearance.dark);
+      await tapVisible(tester, find.text('Component gallery'));
+      await tapVisible(tester, find.byIcon(Icons.tune_rounded));
+      await tapVisible(tester, find.byType(DropdownMenu<AppLanguage>));
+      await tapVisible(tester, find.text('العربية').last);
+      expect(settings.state.preferences.language, AppLanguage.ar);
+      await tapVisible(tester, find.text('فاتح'));
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(GalleryScreen), findsOneWidget);
+      expect(find.text('معرض المكوّنات'), findsOneWidget);
+      expect(
+        Theme.of(tester.element(find.byType(GalleryScreen))).brightness,
+        Brightness.light,
+      );
+    },
+  );
+
+  testWidgets(
+    'search filters sections and file selection renders only real metadata',
+    (tester) async {
+      final files = TestFiles()
+        ..next = () async => SelectedFile(XFile('/private/notes.txt'), 42);
+      await launch(tester, files: files);
+      await tapVisible(tester, find.text('Component gallery'));
+      final search = find.descendant(
+        of: find.byType(AppSearchField),
+        matching: find.byType(TextField),
+      );
+      await tester.enterText(search, 'zzzz');
+      await tester.pumpAndSettle();
+      expect(find.text('No matching sections'), findsOneWidget);
+      await tapVisible(tester, find.byTooltip('Clear'));
+      expect(find.byType(ProcessingResultView), findsOneWidget);
+      await tester.enterText(search, 'file');
+      await tester.pumpAndSettle();
+      expect(find.byType(ProcessingResultView), findsNothing);
+      await tapVisible(tester, find.text('Choose a file'));
+      expect(find.text('notes.txt'), findsOneWidget);
+      expect(find.text('42 bytes'), findsOneWidget);
+      expect(find.textContaining('/private'), findsNothing);
+      await tapVisible(tester, find.byTooltip('Remove selection'));
+      expect(find.byType(AppFileCard), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'gallery dialog, sheet, snackbar and switches respond to interaction',
+    (tester) async {
+      await launch(tester, files: TestFiles());
+      await tapVisible(tester, find.text('Component gallery'));
+      await tapVisible(tester, find.text('Open dialog'));
+      expect(find.byType(AlertDialog), findsOneWidget);
+      await tapVisible(tester, find.text('Dismiss'));
+      await tapVisible(tester, find.text('Show sheet'));
+      expect(find.byType(BottomSheet), findsOneWidget);
+      await tapVisible(tester, find.text('Dismiss'));
+      await tapVisible(tester, find.text('Include details'));
+      expect(
+        tester.widget<AppCheckbox>(find.byType(AppCheckbox)).value,
+        isTrue,
+      );
+      await tapVisible(tester, find.text('Show preview'));
+      expect(tester.widget<AppSwitch>(find.byType(AppSwitch)).value, isFalse);
+      await tapVisible(tester, find.text('Show message'));
+      expect(find.byType(SnackBar), findsOneWidget);
+    },
+  );
+
+  testWidgets('progress and comparison sliders change independently', (
+    tester,
+  ) async {
+    await launch(tester, files: TestFiles());
+    await tapVisible(tester, find.text('Component gallery'));
+    final controls = find.byType(Slider);
+    await tapVisible(tester, controls.first);
+    expect(
+      tester
+          .widget<AppProgressIndicator>(find.byType(AppProgressIndicator))
+          .value,
+      isNot(0.6),
+    );
+    await tapVisible(tester, find.text('Reset'));
+    expect(
+      tester
+          .widget<AppProgressIndicator>(find.byType(AppProgressIndicator))
+          .value,
+      0.6,
+    );
+    await tester.ensureVisible(controls.last);
+    await tester.pumpAndSettle();
+    await tester.drag(controls.last, const Offset(85, 0));
+    await tester.pumpAndSettle();
+    expect(tester.widget<Slider>(controls.last).value, greaterThan(0.5));
+  });
+}
