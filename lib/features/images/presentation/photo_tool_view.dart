@@ -168,17 +168,7 @@ class _SelectedPhoto extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     spacing: AppSpacing.md,
     children: [
-      editor ??
-          ClipRRect(
-            borderRadius: AppRadius.card,
-            child: AspectRatio(
-              aspectRatio: _previewRatio,
-              child: ColoredBox(
-                color: context.colors.surfaceContainerHighest,
-                child: _PhotoImage(MemoryImage(source.preview)),
-              ),
-            ),
-          ),
+      editor ?? _PhotoPreview(source: source),
       AppFileCard(
         preview: AppFilePreview(
           name: source.name ?? context.l10n.selectedPhoto,
@@ -189,6 +179,23 @@ class _SelectedPhoto extends StatelessWidget {
         onRemove: onRemove,
       ),
     ],
+  );
+}
+
+class _PhotoPreview extends StatelessWidget {
+  const _PhotoPreview({required this.source});
+  final Photo source;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: AppRadius.card,
+    child: AspectRatio(
+      aspectRatio: _previewRatio,
+      child: ColoredBox(
+        color: context.colors.surfaceContainerHighest,
+        child: _PhotoImage(MemoryImage(source.preview)),
+      ),
+    ),
   );
 }
 

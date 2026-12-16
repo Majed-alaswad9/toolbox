@@ -45,6 +45,8 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
     /** What to write: a region of the displayed photo, scaled to a size. */
     private class Plan(val region: Rect, val target: Size)
 
+    private class Rotation(val turns: Int, val radians: Double, val zoom: Double)
+
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         if (call.method == "canWriteHeic") {
             val path = requireNotNull(call.argument<String>("target"))
@@ -81,7 +83,11 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
                         top + requireNotNull(call.argument<Int>("cropHeight"))
                     )
                 }
-                write(source, output, format, quality) {
+                val turns = call.argument<Int>("quarterTurns") ?: 0
+                val radians = call.argument<Double>("radians") ?: 0.0
+                val zoom = call.argument<Double>("zoom") ?: 1.0
+                require(turns in 0..3 && kotlin.math.abs(radians) <= Math.PI / 4 && zoom in 1.0..4097.0)
+                write(source, output, format, quality, Rotation(turns, radians, zoom)) {
                     val region = crop ?: Rect(0, 0, it.width, it.height)
                     require(region.left >= 0 && region.top >= 0 && !region.isEmpty)
                     require(region.right <= it.width && region.bottom <= it.height)
@@ -104,13 +110,13 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
     }
 
     /** A null [extension] keeps the source's kind, so previews show transparency. */
-    private fun write(source: String, output: File, extension: String?, quality: Int, plan: (Size) -> Plan): Decoded {
+    private fun write(source: String, output: File, extension: String?, quality: Int, rotation: Rotation? = null, plan: (Size) -> Plan): Decoded {
         var target = Size(1, 1)
         val choose = { size: Size -> plan(size).also { target = it.target } }
         val photo = if (Build.VERSION.SDK_INT >= 28) decode(File(source), choose) else decodeLegacy(source, choose)
         try {
             val asPng = extension == "png" || (extension == null && photo.mimeType == "image/png")
-            val image = render(photo, target, asPng)
+            val image = render(photo, target, asPng, rotation)
             try {
                 // The Dart caller supplies a fresh name inside its own workspace.
                 if (!output.createNewFile()) throw IOException()
@@ -225,12 +231,14 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
         return Size(max(1, (size.width * scale).roundToInt()), max(1, (size.height * scale).roundToInt()))
     }
 
-    private fun render(photo: Decoded, target: Size, keepAlpha: Boolean): Bitmap {
+    private fun render(photo: Decoded, target: Size, keepAlpha: Boolean, rotation: Rotation?): Bitmap {
+        val turns = rotation?.turns ?: 0
         val source = photo.bitmap
         val orientation = photo.orientation
         val (covers, region) = photo.covers to photo.region
-        if ((keepAlpha || !source.hasAlpha()) && orientation == 1 && covers == region &&
+        if (rotation == null && (keepAlpha || !source.hasAlpha()) && orientation == 1 && covers == region &&
             source.width == target.width && source.height == target.height) return source
+        val output = if (turns % 2 == 0) target else Size(target.height, target.width)
         val swap = orientation in 5..8
         val shownWidth = if (swap) source.height else source.width
         val shownHeight = if (swap) source.width else source.height
@@ -249,8 +257,14 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
             postScale(covers.width() / shownWidth, covers.height() / shownHeight)
             postTranslate(covers.left - region.left, covers.top - region.top)
             postScale(target.width / region.width(), target.height / region.height())
+            if (rotation != null) {
+                postTranslate(-target.width / 2f, -target.height / 2f)
+                postScale(rotation.zoom.toFloat(), rotation.zoom.toFloat())
+                postRotate(turns * 90f + Math.toDegrees(rotation.radians).toFloat())
+                postTranslate(output.width / 2f, output.height / 2f)
+            }
         }
-        return Bitmap.createBitmap(target.width, target.height, Bitmap.Config.ARGB_8888).also {
+        return Bitmap.createBitmap(output.width, output.height, Bitmap.Config.ARGB_8888).also {
             Canvas(it).apply {
                 if (!keepAlpha) drawColor(Color.WHITE)
                 drawBitmap(source, matrix, Paint(Paint.FILTER_BITMAP_FLAG))

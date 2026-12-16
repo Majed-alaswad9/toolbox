@@ -10,6 +10,7 @@ extension ToolText on AppLocalizations {
   /// The long name, used in lists and on the tool's own page.
   String toolTitle(Tool tool) => switch (tool) {
     Tool.crop => imageCrop,
+    Tool.rotate => imageRotate,
     Tool.compress => imageCompression,
     Tool.resize => imageResize,
     Tool.convert => imageConvert,
@@ -18,6 +19,7 @@ extension ToolText on AppLocalizations {
   /// The short name, used in grids.
   String toolName(Tool tool) => switch (tool) {
     Tool.crop => toolCrop,
+    Tool.rotate => toolRotate,
     Tool.compress => toolCompress,
     Tool.resize => toolResize,
     Tool.convert => toolConvert,
@@ -25,6 +27,7 @@ extension ToolText on AppLocalizations {
 
   String toolHint(Tool tool) => switch (tool) {
     Tool.crop => cropHint,
+    Tool.rotate => rotateHint,
     Tool.compress => compressionHint,
     Tool.resize => resizeHint,
     Tool.convert => convertShortHint,
@@ -45,6 +48,7 @@ extension ToolText on AppLocalizations {
 extension ToolIcons on Tool {
   IconData get icon => switch (this) {
     Tool.crop => Icons.crop_rounded,
+    Tool.rotate => Icons.rotate_right_rounded,
     Tool.compress => Icons.compress_rounded,
     Tool.resize => Icons.open_in_full_rounded,
     Tool.convert => Icons.sync_rounded,

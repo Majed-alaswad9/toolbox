@@ -311,5 +311,15 @@
   },
   "resetCrop": "Reset",
   "cropInfo": "Drag inside the frame to move it, or drag a corner to resize it. PNG stays PNG, and other photos are saved as JPEG. Original metadata is removed.",
-  "cropEditorLabel": "Crop frame. Drag inside to move it, or drag a corner to resize it."
+  "cropEditorLabel": "Crop frame. Drag inside to move it, or drag a corner to resize it.",
+  "imageRotate": "Rotate image",
+  "toolRotate": "Rotate",
+  "rotateHint": "Turn the photo clockwise",
+  "rotateAction": "Rotate and save",
+  "rotatingPhoto": "Rotating photo…",
+  "rotationAngle": "Fine rotation",
+  "quarterTurn": "Rotate 90° clockwise",
+  "resetRotation": "Reset rotation",
+  "rotateHelp": "Drag the scale or tap either side of the marker to adjust by 0.1°. The edges are cropped automatically to fill the frame.",
+  "rotateInfo": "PNG stays PNG. Other photos are saved as JPEG. Original metadata is removed."
 }

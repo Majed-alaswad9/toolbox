@@ -13,7 +13,9 @@ import '../features/image_compression/presentation/compression_screen.dart';
 import '../features/image_convert/presentation/convert_cubit.dart';
 import '../features/image_convert/presentation/convert_screen.dart';
 import '../features/image_crop/presentation/crop_cubit.dart';
+import '../features/image_rotate/presentation/rotate_cubit.dart';
 import '../features/image_crop/presentation/crop_screen.dart';
+import '../features/image_rotate/presentation/rotate_screen.dart';
 import '../features/image_resize/presentation/resize_cubit.dart';
 import '../features/image_resize/presentation/resize_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
@@ -25,6 +27,7 @@ import 'shell.dart';
 typedef ImageTools = ({
   CompressionCubit Function() compression,
   ConvertCubit Function() convert,
+  RotateCubit Function() rotate,
   CropCubit Function() crop,
   ResizeCubit Function() resize,
 });
@@ -68,6 +71,10 @@ GoRouter createRouter(FileSelection? galleryFiles, ImageTools images) {
         ),
       for (final entry in Tool.values)
         tool(entry, switch (entry) {
+          Tool.rotate => () => BlocProvider(
+            create: (_) => images.rotate()..initialize(),
+            child: const RotateScreen(),
+          ),
           Tool.crop => () => BlocProvider(
             create: (_) => images.crop()..initialize(),
             child: const CropScreen(),

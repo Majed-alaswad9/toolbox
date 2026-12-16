@@ -609,4 +609,36 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get cropEditorLabel =>
       'إطار القص. اسحب داخله لتحريكه، أو اسحب إحدى زواياه لتغيير حجمه.';
+
+  @override
+  String get imageRotate => 'تدوير الصورة';
+
+  @override
+  String get toolRotate => 'تدوير';
+
+  @override
+  String get rotateHint => 'تدوير الصورة باتجاه عقارب الساعة';
+
+  @override
+  String get rotateAction => 'تدوير وحفظ';
+
+  @override
+  String get rotatingPhoto => 'جارٍ تدوير الصورة…';
+
+  @override
+  String get rotationAngle => 'ضبط زاوية التدوير';
+
+  @override
+  String get quarterTurn => 'تدوير 90° باتجاه عقارب الساعة';
+
+  @override
+  String get resetRotation => 'إعادة ضبط التدوير';
+
+  @override
+  String get rotateHelp =>
+      'اسحب التدريج أو انقر على أحد جانبي المؤشر لتعديل الميل بمقدار 0.1°. تُقصّ الأطراف تلقائياً لملء الإطار.';
+
+  @override
+  String get rotateInfo =>
+      'تبقى صور PNG بصيغتها وتُحفظ الصور الأخرى بصيغة JPEG. تُزال البيانات الوصفية الأصلية.';
 }

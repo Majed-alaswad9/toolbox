@@ -9,6 +9,7 @@ import 'package:toolix/features/image_compression/presentation/compression_cubit
 import 'package:toolix/features/home/presentation/home_screen.dart';
 import 'package:toolix/features/image_convert/presentation/convert_cubit.dart';
 import 'package:toolix/features/image_crop/presentation/crop_cubit.dart';
+import 'package:toolix/features/image_rotate/presentation/rotate_cubit.dart';
 import 'package:toolix/features/image_resize/presentation/resize_cubit.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
 import 'package:toolix/features/settings/presentation/settings_cubit.dart';
@@ -33,6 +34,7 @@ Future<SettingsCubit> launch(
         compression: () => CompressionCubit(photos ?? TestPhotos()),
         convert: () => ConvertCubit(photos ?? TestPhotos()),
         crop: () => CropCubit(photos ?? TestPhotos()),
+        rotate: () => RotateCubit(photos ?? TestPhotos()),
         resize: () => ResizeCubit(photos ?? TestPhotos()),
       ),
     ),

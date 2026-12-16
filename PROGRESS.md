@@ -1,5 +1,21 @@
 # Progress
 
+## 2026-12-16 · Fine rotation, awaiting review
+
+- Replaced presets with a ruler, fixed marker, drag grid, reset and clockwise 90° button. Start at 0°. Drag from −45° to +45° or tap either side for one tenth. Save is disabled at the original angle. The preview and native outputs use the same centered zoom, which trims edges at non-right angles.
+- No new package, permission or DI registration. Regenerated both language catalogs. Formatting, analysis, 110 host tests and Android debug and iOS simulator builds passed. Widget tests exercise drags, taps, reset, combined angles, retry and sharing in both languages and themes.
+- Integration tests passed 15/15 on iPhone 17 Pro Max simulator and 14/15 on BRP NX1 Android 16. The known 12 MP conversion failure recurred on Android. All rotation tests passed, including checking gradient samples and opaque corners for fine angles with each quarter turn. No manual screen or real picker walkthrough.
+- Android test cleanup warning. The QA APK manifest used `com.ma.toolix.qa1216` but the Gradle namespace remained `com.ma.toolix`. Flutter attempted to uninstall the primary package on teardown. The last attempt failed. Only the QA package was found afterward for user 0. The primary package was present before the earlier rotation tests. The exact removal time and status of private data are unknown. See AGENTS.md for future test isolation.
+
+## 2026-12-16 · Image rotation, awaiting review
+
+- Added **Rotate image** at `/images/rotate` under Images, Tools and search. Choose 90°, 180° or 270° clockwise from the displayed original. The default is 90°. The preview and output dimensions update before saving. Copies have their own history.
+- JPEG, PNG and supported HEIC photos from the library. One photo at a time, longest side up to 4,096 px. PNG keeps transparency. Other photos become JPEG at quality 92. No new dependencies or permissions.
+- Regenerated Injectable and both localization catalogs (176 messages each). Formatting, analysis, 109 host tests and debug builds for Android and the iOS simulator passed. Widget tests cover both languages, both themes, storage failure, retry and sharing with a fake repository.
+- All 14 integration tests passed on the iPhone 17 Pro Max simulator (iOS 26.5). On a physical BRP NX1 (Android 16, API 36), 13 of 14 passed under a separate test application ID. Both platforms passed the crop tests and the two rotation tests, including pixel comparisons for every angle on an odd-sized transparent PNG, history, scaling and EXIF correction.
+- Android follow-up for conversion: the 12 MP conversion test failed on this phone before the rotation changes and again afterwards. The HEIC step returned PhotoFailure.process. A separate HEIC-only run with a longer writer timeout also failed. Cause unresolved. Production timeout unchanged.
+- Device tests used generated files and a substitute picker. The live picker and share sheet, physical iOS and older Android rendering were not exercised for rotation.
+
 ## 2026-12-16 · Image cropping and new home, awaiting review
 
 - Added **Crop image** at `/images/crop`, in `lib/features/image_crop`. The user picks free, original, 1:1, 4:3, 3:4, 16:9 or 9:16, then drags the frame. The size of the area shows before saving. PNG stays PNG and other photos become JPEG at quality 92.
@@ -12,7 +28,7 @@
 - Formatting and analysis are clean. All 104 host tests passed. Both language catalogs have 169 messages. New tests cover the frame geometry, the Cubit, real drags in both languages and themes, large text, Reset, storage failure, page scrolling beside the frame, search, tabs and categories.
 - All 12 integration tests passed on the iPhone 17 Pro Max simulator (iOS 26.5). The crop test checks exact quadrants, an off-center 37 × 23 region, a 1 × 1 corner, a scaled region, an EXIF-rotated JPEG and invalid regions.
 - By hand on iOS, a 3000 × 2002 photo was cropped to a 1553 × 1553 square by dragging a corner and moving the frame. The saved file matched the frame. Home, Tools and Settings were checked in English light, English dark and Arabic dark.
-- The Android debug APK compiled. The Android crop path was **not run**: the emulator was set aside at the owner's request and the phone was not connected. Run `flutter test integration_test -d <phone>` before approving.
+- The Android debug APK compiled. The Android crop tests subsequently passed on the connected phone during rotation validation.
 
 ### Cropping limits
 

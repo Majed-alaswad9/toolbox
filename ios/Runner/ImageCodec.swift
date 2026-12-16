@@ -53,6 +53,10 @@ enum ImageCodec {
   private static func encode(_ args: [String: Any]) throws -> Any? {
     let photo = try Photo(args)
     let region = try crop(args, photo)
+    let turns = args["quarterTurns"] as? Int ?? 0
+    let radians = args["radians"] as? Double ?? 0
+    let zoom = args["zoom"] as? Double ?? 1
+    guard (0...3).contains(turns), abs(radians) <= .pi / 4, (1...4097).contains(zoom) else { throw Failure(code: "unsupported") }
     guard let width = args["width"] as? Int, let height = args["height"] as? Int,
       let quality = args["quality"] as? Int, let format = args["format"] as? String,
       let type = ["jpg": UTType.jpeg, "png": .png, "heic": .heic][format],
@@ -61,7 +65,7 @@ enum ImageCodec {
       (1...100).contains(quality)
     else { throw Failure(code: "unsupported") }
     try write(
-      photo, args, width: width, height: height, type: type, quality: quality, region: region)
+      photo, args, width: width, height: height, type: type, quality: quality, region: region, turns: turns, radians: radians, zoom: zoom)
     return nil
   }
 
@@ -105,7 +109,7 @@ enum ImageCodec {
   /// so cropping a small region keeps its full detail.
   private static func write(
     _ photo: Photo, _ args: [String: Any], width: Int, height: Int, type: UTType, quality: Int,
-    region: CGRect
+    region: CGRect, turns: Int = 0, radians: Double = 0, zoom: Double = 1
   ) throws {
     guard let path = args["target"] as? String else { throw Failure(code: "unsupported") }
     guard !FileManager.default.fileExists(atPath: path) else { throw Failure(code: "io") }
@@ -129,12 +133,21 @@ enum ImageCodec {
       height: max(1, (region.height * actual).rounded())
     ).intersection(CGRect(x: 0, y: 0, width: decoded.width, height: decoded.height))
     guard let thumbnail = decoded.cropping(to: kept) else { throw Failure(code: "unsupported") }
+    let outputWidth = turns.isMultiple(of: 2) ? width : height
+    let outputHeight = turns.isMultiple(of: 2) ? height : width
     let alpha: CGImageAlphaInfo = type == .png ? .premultipliedLast : .noneSkipLast
     guard
       let context = CGContext(
-        data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+        data: nil, width: outputWidth, height: outputHeight, bitsPerComponent: 8, bytesPerRow: 0,
         space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: alpha.rawValue)
     else { throw Failure(code: "tooLarge") }
+    if turns != 0 || radians != 0 {
+      // Core Graphics has an upward y-axis, so clockwise angles are negative.
+      context.translateBy(x: CGFloat(outputWidth) / 2, y: CGFloat(outputHeight) / 2)
+      context.rotate(by: -CGFloat(turns) * .pi / 2 - CGFloat(radians))
+      context.scaleBy(x: CGFloat(zoom), y: CGFloat(zoom))
+      context.translateBy(x: -CGFloat(width) / 2, y: -CGFloat(height) / 2)
+    }
     let bounds = CGRect(x: 0, y: 0, width: width, height: height)
     if type != .png {
       context.setFillColor(UIColor.white.cgColor)

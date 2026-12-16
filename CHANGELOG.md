@@ -2,6 +2,11 @@
 
 ## Unreleased · 2026-12-16
 
+### Image rotation
+
+- Added a fine adjustment ruler with 0.1° steps, a live grid, reset, 90° turns and automatic zoom to fill the frame.
+- Added **Rotate image** with live clockwise previews, output dimensions, local saving, history and sharing in English and Arabic. Android and iOS apply the angle to pixels after correcting camera orientation.
+
 ### Image cropping and new home
 
 - Added **Crop image**: free and fixed shapes, a frame moved and resized by dragging, the exact size before saving, comparison and sharing.

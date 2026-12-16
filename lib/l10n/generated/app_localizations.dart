@@ -1111,6 +1111,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Crop frame. Drag inside to move it, or drag a corner to resize it.'**
   String get cropEditorLabel;
+
+  /// No description provided for @imageRotate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate image'**
+  String get imageRotate;
+
+  /// No description provided for @toolRotate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate'**
+  String get toolRotate;
+
+  /// No description provided for @rotateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the photo clockwise'**
+  String get rotateHint;
+
+  /// No description provided for @rotateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate and save'**
+  String get rotateAction;
+
+  /// No description provided for @rotatingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotating photo…'**
+  String get rotatingPhoto;
+
+  /// No description provided for @rotationAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fine rotation'**
+  String get rotationAngle;
+
+  /// No description provided for @quarterTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate 90° clockwise'**
+  String get quarterTurn;
+
+  /// No description provided for @resetRotation.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset rotation'**
+  String get resetRotation;
+
+  /// No description provided for @rotateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the scale or tap either side of the marker to adjust by 0.1°. The edges are cropped automatically to fill the frame.'**
+  String get rotateHelp;
+
+  /// No description provided for @rotateInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'PNG stays PNG. Other photos are saved as JPEG. Original metadata is removed.'**
+  String get rotateInfo;
 }
 
 class _AppLocalizationsDelegate

@@ -61,6 +61,9 @@ class PhotoTranscoder {
     required File output,
     required bool Function() cancelled,
   }) async {
+    if (job.rotation != null && (!source.format.native || !job.format.native)) {
+      throw PhotoFailure.unsupported;
+    }
     // Only the system codecs can crop.
     if (job.crop != null && !source.format.native) {
       throw PhotoFailure.unsupported;
@@ -125,6 +128,7 @@ class PhotoTranscoder {
       size: job.size,
       format: format,
       quality: job.quality,
+      rotation: job.rotation,
       crop: job.crop,
     );
   }

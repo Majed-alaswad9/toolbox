@@ -1,6 +1,6 @@
 # Toolix
 
-An offline-first Flutter app for Android and iOS. It currently offers image cropping, compression, resizing and format conversion, preferences, a development gallery and local services. Other utility tools are planned.
+An offline-first Flutter app for Android and iOS. It currently offers image cropping, rotation, compression, resizing and format conversion, preferences, a development gallery and local services. Other utility tools are planned.
 
 ## Run locally
 
@@ -18,6 +18,10 @@ The generated localization and injection sources belong with the app. Regenerate
 ## Find a tool
 
 Home lists the tool categories, a few quick tools and a search field that matches tool names in the current language. **Tools** lists every tool by category, and **Settings** holds appearance and language. Categories and tools appear only once they work.
+
+## Rotate an image
+
+Open **Images → Rotate** and choose a JPEG, PNG or HEIC photo. Drag the ruler under the fixed marker to straighten the photo by up to 45° either way. Tap the left or right side to subtract or add 0.1°. The grid appears during a drag. The 90° button turns clockwise without losing the fine angle. Reset returns to the original view. The preview and saved copy zoom in and trim edges to avoid empty corners. A steep angle on a panorama can remove much of the picture. Tap **Rotate and save** to create a separate copy, compare it and share it. The longest side is limited to 4,096 px. PNG keeps transparency. JPEG and HEIC are saved as JPEG at quality 92. Source metadata is removed.
 
 ## Crop an image
 

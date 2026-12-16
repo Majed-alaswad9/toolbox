@@ -614,4 +614,36 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cropEditorLabel =>
       'Crop frame. Drag inside to move it, or drag a corner to resize it.';
+
+  @override
+  String get imageRotate => 'Rotate image';
+
+  @override
+  String get toolRotate => 'Rotate';
+
+  @override
+  String get rotateHint => 'Turn the photo clockwise';
+
+  @override
+  String get rotateAction => 'Rotate and save';
+
+  @override
+  String get rotatingPhoto => 'Rotating photo…';
+
+  @override
+  String get rotationAngle => 'Fine rotation';
+
+  @override
+  String get quarterTurn => 'Rotate 90° clockwise';
+
+  @override
+  String get resetRotation => 'Reset rotation';
+
+  @override
+  String get rotateHelp =>
+      'Drag the scale or tap either side of the marker to adjust by 0.1°. The edges are cropped automatically to fill the frame.';
+
+  @override
+  String get rotateInfo =>
+      'PNG stays PNG. Other photos are saved as JPEG. Original metadata is removed.';
 }

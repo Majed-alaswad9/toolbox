@@ -36,6 +36,8 @@ A bottom NavigationBar switches between Home, Tools and Settings. Its selected i
 
 The crop tool replaces the preview with `CropEditor`: the photo with a shaded outside, a thirds grid, corner marks and, for a free frame, edge marks. Touch targets reach 24 px around the frame. The size label and Reset wrap onto two lines when text is large.
 
+Rotation uses the same fixed preview area. A horizontal ruler with fading ticks slides under a fixed gold marker. The total angle stays left-to-right above the marker. Reset is on the left and clockwise turn on the right in both locales. A thirds grid appears on the photo during drags. A tap either side of the marker changes the fine angle by 0.1°.
+
 ## Preview checklist
 
 Run in debug mode and open the gallery. Use the tune button to test both languages and both themes. Check RTL, long labels, keyboard visibility, accessible control names and enlarged text on a device. The gallery uses a small eager column for its seven searchable groups. Filtering out a sample resets its local controls. File selection remains route-scoped. The gallery never reports a utility job as completed.

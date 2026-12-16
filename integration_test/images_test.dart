@@ -13,6 +13,7 @@ import 'package:toolix/features/image_compression/domain/compression.dart';
 import 'package:toolix/features/image_convert/domain/conversion.dart';
 import 'package:toolix/features/image_crop/domain/crop.dart';
 import 'package:toolix/features/image_resize/domain/resize.dart';
+import 'package:toolix/features/image_rotate/domain/rotation.dart';
 import 'package:toolix/features/images/data/image_codec.dart';
 import 'package:toolix/features/images/data/photo_picker.dart';
 import 'package:toolix/features/images/data/raster.dart';
@@ -373,6 +374,130 @@ void main() {
         reason: '$region to $output',
       );
     }
+  });
+
+  testWidgets('rotation saves every PNG pixel clockwise and keeps alpha', (
+    tester,
+  ) async {
+    final services = configureDependencies();
+    addTearDown(services.reset);
+    final source = await png(83, 51);
+    final original = await source.readAsBytes();
+    final (_, pixels) = await _decode(source);
+    await services.unregister<PhotoPicker>();
+    services.registerSingleton<PhotoPicker>(_Picked(source.path));
+    final repository = services<PhotoRepository>();
+    final photo = (await repository.pick())!;
+    for (final turns in [1, 2, 3]) {
+      final angle = PhotoRotation(turns);
+      final job = rotationJob(photo, angle);
+      final copy = await repository.process(
+        photo,
+        job,
+        cancelled: () => false,
+        saving: (_) {},
+        committing: () {},
+      );
+      addTearDown(() => File(copy.path).parent.delete(recursive: true));
+      expect((await repository.recent(rotateOperation)).first, copy);
+      final (size, result) = await _decode(File(copy.path));
+      expect(
+        size,
+        angle == const PhotoRotation(2)
+            ? const PixelSize(83, 51)
+            : const PixelSize(51, 83),
+      );
+      for (var y = 0; y < 51; y++) {
+        for (var x = 0; x < 83; x++) {
+          final (dx, dy) = switch (turns) {
+            1 => (50 - y, x),
+            2 => (82 - x, 50 - y),
+            _ => (y, 82 - x),
+          };
+          expect(
+            result.getUint32((dy * size.width + dx) * 4),
+            pixels.getUint32((y * 83 + x) * 4),
+          );
+        }
+      }
+    }
+    expect(await source.readAsBytes(), original);
+    await repository.discard(photo);
+  });
+
+  testWidgets('fine rotation fills corners and follows the preview', (
+    tester,
+  ) async {
+    const size = PixelSize(121, 81);
+    final rgba = Uint8List(size.width * size.height * 4);
+    for (var y = 0; y < size.height; y++) {
+      for (var x = 0; x < size.width; x++) {
+        rgba.setAll((y * size.width + x) * 4, [x * 2, y * 3, 0, 255]);
+      }
+    }
+    final source = File(p.join(folder.path, 'gradient'));
+    writeRaster(
+      Raster(size, [(rgba: rgba, duration: Duration.zero)]),
+      PhotoFormat.png,
+      source.path,
+    );
+    for (final angle in const [
+      PhotoRotation(0, 123),
+      PhotoRotation(1, -450),
+      PhotoRotation(2, 1),
+      PhotoRotation(3, 450),
+    ]) {
+      final target = File(p.join(folder.path, 'fine-${outputs++}'));
+      final output = angle.apply(size);
+      await codec.encode(
+        source: source.path,
+        target: target.path,
+        size: output,
+        rotation: angle,
+        format: PhotoFormat.png,
+        quality: 92,
+      );
+      final (actual, pixels) = await _decode(target);
+      expect(actual, output);
+      final theta = angle.quarterTurns * pi / 2 + angle.radians;
+      for (final x in [0, actual.width ~/ 2, actual.width - 1]) {
+        for (final y in [0, actual.height ~/ 2, actual.height - 1]) {
+          final offset = (y * actual.width + x) * 4;
+          final dx = (x - actual.width ~/ 2) / angle.zoom(size);
+          final dy = (y - actual.height ~/ 2) / angle.zoom(size);
+          expect(pixels.getUint8(offset + 3), 255);
+          expect(
+            pixels.getUint8(offset),
+            closeTo(2 * (60 + dx * cos(theta) + dy * sin(theta)), 3),
+          );
+          expect(
+            pixels.getUint8(offset + 1),
+            closeTo(3 * (40 - dx * sin(theta) + dy * cos(theta)), 3),
+          );
+        }
+      }
+    }
+  });
+
+  testWidgets('rotation follows EXIF correction and scaling', (tester) async {
+    final tagged = await rotatedJpeg();
+    final target = File(p.join(folder.path, 'turned'));
+    await codec.encode(
+      source: tagged.path,
+      target: target.path,
+      size: const PixelSize(30, 40),
+      rotation: const PhotoRotation(2),
+      format: PhotoFormat.jpeg,
+      quality: 92,
+    );
+    final (size, rgba) = await _decode(target);
+    expect(size, const PixelSize(30, 40));
+    expect(_brightness(rgba, size, .125), lessThan(200));
+    expect(_brightness(rgba, size, .875), greaterThan(245));
+    expect(
+      String.fromCharCodes(await target.readAsBytes()),
+      isNot(contains('secret')),
+    );
   });
 
   testWidgets('a crop job saves through the real services', (tester) async {

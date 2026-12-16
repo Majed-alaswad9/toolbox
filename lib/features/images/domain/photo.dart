@@ -112,6 +112,33 @@ extension SavedPhotoFiles on SavedPhoto {
 
 typedef ShareOrigin = ({double x, double y, double width, double height});
 
+/// A clockwise quarter-turn preset plus a signed correction in tenths of a degree.
+final class PhotoRotation extends Equatable {
+  const PhotoRotation([this.quarterTurns = 0, this.tenths = 0])
+    : assert(quarterTurns >= 0 && quarterTurns < 4),
+      assert(tenths >= -450 && tenths <= 450);
+
+  final int quarterTurns;
+  final int tenths;
+
+  double get radians => tenths * pi / 1800;
+  bool get unchanged => quarterTurns == 0 && tenths == 0;
+
+  PixelSize apply(PixelSize size) =>
+      quarterTurns.isOdd ? PixelSize(size.height, size.width) : size;
+
+  /// Project the output frame back onto each source axis. The shorter
+  /// axis needs the larger scale to keep all four corners covered.
+  double zoom(PixelSize size) {
+    if (tenths == 0) return 1;
+    final ratio = size.longest / min(size.width, size.height);
+    return cos(radians) + ratio * sin(radians).abs();
+  }
+
+  @override
+  List<Object> get props => [quarterTurns, tenths];
+}
+
 /// What a tool asks for. [operation] also groups its history.
 final class PhotoJob extends Equatable {
   const PhotoJob({
@@ -121,6 +148,7 @@ final class PhotoJob extends Equatable {
     required this.quality,
     this.mustShrink = false,
     this.crop,
+    this.rotation,
   });
   final String operation;
 
@@ -137,6 +165,9 @@ final class PhotoJob extends Equatable {
   /// The part of the source to keep. Null keeps all of it.
   final PixelRect? crop;
 
+  /// Clockwise, after EXIF correction and cropping. [size] is the final size.
+  final PhotoRotation? rotation;
+
   @override
   List<Object?> get props => [
     operation,
@@ -145,6 +176,7 @@ final class PhotoJob extends Equatable {
     quality,
     mustShrink,
     crop,
+    rotation,
   ];
 }
 

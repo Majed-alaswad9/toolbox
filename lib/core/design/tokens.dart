@@ -24,6 +24,8 @@ abstract final class AppCategoryColors {
 
 /// Drawn over photos, so they stay the same in light and dark mode.
 abstract final class AppEditorColors {
+  static const rotationMarker = Color(0xffffc800);
+  static const rotationMarkerLight = Color(0xff976000);
   static const frame = Color(0xffffffff);
   static const guide = Color(0x80ffffff);
   static const shade = Color(0x99000000);

@@ -54,7 +54,7 @@ class ImageCodec {
     throw PhotoFailure.read;
   });
 
-  /// Fails when [size] exceeds [crop], the source or 4,096 px, or when
+  /// Fails when the pre-rotation size exceeds [crop], the source or 4,096 px, or when
   /// [target] exists. [crop] is in displayed pixels.
   Future<void> encode({
     required String source,
@@ -63,22 +63,32 @@ class ImageCodec {
     required PhotoFormat format,
     required int quality,
     PixelRect? crop,
-  }) => _guard(
-    () => _channel.invokeMethod<void>('encode', {
-      'source': source,
-      'target': target,
-      'width': size.width,
-      'height': size.height,
-      'format': format.extension,
-      'quality': quality,
-      if (crop != null) ...{
-        'cropLeft': crop.left,
-        'cropTop': crop.top,
-        'cropWidth': crop.width,
-        'cropHeight': crop.height,
-      },
-    }),
-  );
+    PhotoRotation? rotation,
+  }) {
+    // The decoders scale before rotating. Swapping axes undoes an odd turn.
+    final decoded = rotation?.apply(size) ?? size;
+    return _guard(
+      () => _channel.invokeMethod<void>('encode', {
+        'source': source,
+        'target': target,
+        'width': decoded.width,
+        'height': decoded.height,
+        if (rotation != null) ...{
+          'quarterTurns': rotation.quarterTurns,
+          'radians': rotation.radians,
+          'zoom': rotation.zoom(size),
+        },
+        'format': format.extension,
+        'quality': quality,
+        if (crop != null) ...{
+          'cropLeft': crop.left,
+          'cropTop': crop.top,
+          'cropWidth': crop.width,
+          'cropHeight': crop.height,
+        },
+      }),
+    );
+  }
 
   static Future<T> _guard<T>(Future<T> Function() call) async {
     try {

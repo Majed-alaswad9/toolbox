@@ -48,6 +48,7 @@ class _Codec extends ImageCodec {
     required PhotoFormat format,
     required int quality,
     PixelRect? crop,
+    PhotoRotation? rotation,
   }) {
     encoded.add((size, format, quality));
     cropped.add(crop);
