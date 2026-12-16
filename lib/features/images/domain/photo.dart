@@ -178,6 +178,7 @@ final class PhotoJob extends Equatable {
     required this.format,
     required this.quality,
     this.mustShrink = false,
+    this.removeBackground = false,
     this.crop,
     this.rotation,
     this.watermark,
@@ -193,6 +194,7 @@ final class PhotoJob extends Equatable {
 
   /// Discard a copy whose file is not smaller than the original's.
   final bool mustShrink;
+  final bool removeBackground;
 
   /// The part of the source to keep. Null keeps all of it.
   final PixelRect? crop;
@@ -208,6 +210,7 @@ final class PhotoJob extends Equatable {
     format,
     quality,
     mustShrink,
+    removeBackground,
     crop,
     rotation,
     watermark,
@@ -221,6 +224,7 @@ enum PhotoFailure implements Exception {
   busy,
   cancelled,
   noReduction,
+  noSubject,
   read,
   process,
   history,

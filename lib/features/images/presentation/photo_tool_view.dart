@@ -25,7 +25,9 @@ class PhotoToolView extends StatelessWidget {
     required this.options,
     required this.outcome,
     this.editor,
+    this.transparentResult = false,
   });
+  final bool transparentResult;
   final PhotoTool cubit;
   final String title;
   final String action;
@@ -57,6 +59,7 @@ class PhotoToolView extends StatelessWidget {
           key: const ValueKey(PhotoPhase.done),
           children: [
             _Result(
+              transparentResult: transparentResult,
               cubit: cubit,
               source: state.source!,
               copy: state.recent.first,
@@ -273,7 +276,9 @@ class _Result extends StatelessWidget {
     required this.source,
     required this.copy,
     required this.outcome,
+    required this.transparentResult,
   });
+  final bool transparentResult;
   final PhotoTool cubit;
   final Photo source;
   final SavedPhoto copy;
@@ -311,7 +316,23 @@ class _Result extends StatelessWidget {
               ),
               after: ColoredBox(
                 color: context.colors.surfaceContainerHighest,
-                child: _PhotoImage(_savedImage(copy, _previewEdge)),
+                child: transparentResult
+                    ? Center(
+                        child: AspectRatio(
+                          aspectRatio: source.size.width / source.size.height,
+                          child: ClipRect(
+                            child: CustomPaint(
+                              painter: _TransparencyGrid(
+                                context.colors.surface,
+                              ),
+                              child: _PhotoImage(
+                                _savedImage(copy, _previewEdge),
+                              ),
+                            ),
+                          ),
+                        ),
+                      )
+                    : _PhotoImage(_savedImage(copy, _previewEdge)),
               ),
             ),
             outcome,
@@ -320,6 +341,24 @@ class _Result extends StatelessWidget {
       ),
     );
   }
+}
+
+class _TransparencyGrid extends CustomPainter {
+  const _TransparencyGrid(this.color);
+  final Color color;
+  @override
+  void paint(Canvas canvas, Size size) {
+    const side = AppSpacing.md;
+    final paint = Paint()..color = color;
+    for (var row = 0; row * side < size.height; row++) {
+      for (var x = (row % 2) * side; x < size.width; x += side * 2) {
+        canvas.drawRect(Rect.fromLTWH(x, row * side, side, side), paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_TransparencyGrid old) => color != old.color;
 }
 
 class _RecentCopies extends StatelessWidget {
@@ -399,6 +438,7 @@ class _Failure extends StatelessWidget {
         PhotoFailure.noReduction => strings.photoNotSmaller,
         PhotoFailure.read => strings.fileFailed,
         PhotoFailure.process => strings.photoProcessFailed,
+        PhotoFailure.noSubject => strings.noSubject,
         PhotoFailure.history => strings.photoHistoryFailed,
       };
 }

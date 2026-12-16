@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/services.dart';
 import 'package:injectable/injectable.dart';
 
@@ -6,7 +8,7 @@ import 'watermark_renderer.dart';
 
 typedef SourceInfo = ({PixelSize size, PhotoFormat format});
 
-/// Decodes and encodes on a native background queue. Pixels stay native.
+/// Runs codecs and fixed-size model inference on the native background queue.
 @lazySingleton
 class ImageCodec {
   static const _channel = MethodChannel('com.ma.toolix/images');
@@ -53,6 +55,14 @@ class ImageCodec {
       );
     }
     throw PhotoFailure.read;
+  });
+
+  Future<Float32List> segment(Float32List input) => _guard(() async {
+    final mask = await _channel.invokeMethod<Float32List>('segment', {
+      'input': input,
+    });
+    if (mask == null) throw PhotoFailure.process;
+    return mask;
   });
 
   /// Fails when the pre-rotation size exceeds [crop], the source or 4,096 px, or when

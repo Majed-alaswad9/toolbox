@@ -2,6 +2,10 @@
 
 ## Unreleased · 2026-12-16
 
+### Background removal
+
+- Added on-device subject isolation and transparent PNG export with before/after comparison, sharing and history. Bundled U²-Net small and linked ONNX Runtime for Android and iOS. No new permissions.
+
 ### Rotate and flip
 
 - Added horizontal and vertical flips to the existing rotation editor. Both can be combined with fine rotation, undone independently or reset together.

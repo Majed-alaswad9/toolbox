@@ -1,5 +1,6 @@
 import Flutter
 import ImageIO
+import OnnxRuntimeBindings
 import UIKit
 import UniformTypeIdentifiers
 
@@ -15,13 +16,14 @@ enum ImageCodec {
   static func register(with messenger: FlutterBinaryMessenger) {
     let channel = FlutterMethodChannel(name: "com.ma.toolix/images", binaryMessenger: messenger)
     channel.setMethodCallHandler { call, result in
-      guard ["preview", "encode", "canWriteHeic"].contains(call.method) else {
+      guard ["preview", "encode", "canWriteHeic", "segment"].contains(call.method) else {
         return result(FlutterMethodNotImplemented)
       }
       let args = call.arguments as? [String: Any] ?? [:]
       queue.async {
         let response: Any? = autoreleasepool {
           do {
+            if call.method == "segment" { return try segment(args) }
             if call.method == "canWriteHeic" { return probeHeic() }
             return call.method == "preview" ? try preview(args) : try encode(args)
           } catch {
@@ -32,6 +34,26 @@ enum ImageCodec {
         DispatchQueue.main.async { result(response) }
       }
     }
+  }
+
+  private static func segment(_ args: [String: Any]) throws -> FlutterStandardTypedData {
+    let key = FlutterDartProject.lookupKey(forAsset: "assets/models/u2netp.onnx")
+    guard let path = Bundle.main.path(forResource: key, ofType: nil),
+      let input = args["input"] as? FlutterStandardTypedData,
+      input.data.count == 3 * 320 * 320 * MemoryLayout<Float>.size
+    else { throw Failure(code: "io") }
+    let environment = try ORTEnv(loggingLevel: .warning)
+    let options = try ORTSessionOptions()
+    try options.setIntraOpNumThreads(2)
+    let session = try ORTSession(env: environment, modelPath: path, sessionOptions: options)
+    guard let name = try session.inputNames().first, let output = try session.outputNames().first
+    else { throw Failure(code: "io") }
+    let tensor = try ORTValue(tensorData: NSMutableData(data: input.data),
+      elementType: .float, shape: [1, 3, 320, 320])
+    let results = try session.run(withInputs: [name: tensor], outputNames: [output], runOptions: nil)
+    guard let mask = results[output] else { throw Failure(code: "io") }
+    let bytes = try mask.tensorData()
+    return FlutterStandardTypedData(float32: Data(bytes: bytes.bytes, count: bytes.length))
   }
 
   private static func preview(_ args: [String: Any]) throws -> Any? {

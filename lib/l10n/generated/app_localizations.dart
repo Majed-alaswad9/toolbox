@@ -1333,6 +1333,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bottom right'**
   String get markBottomRight;
+
+  /// No description provided for @imageBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove background'**
+  String get imageBackground;
+
+  /// No description provided for @toolBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove background'**
+  String get toolBackground;
+
+  /// No description provided for @backgroundHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Isolate the main subject as a transparent PNG'**
+  String get backgroundHint;
+
+  /// No description provided for @backgroundAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove background and save'**
+  String get backgroundAction;
+
+  /// No description provided for @backgroundWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Separating the subject…'**
+  String get backgroundWorking;
+
+  /// No description provided for @backgroundOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Transparent PNG · {size} px'**
+  String backgroundOutput(String size);
+
+  /// No description provided for @backgroundHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Works offline. Choose a photo with a clear subject. Fine hair and overlapping objects may lose detail. The longest side is limited to 2,560 px.'**
+  String get backgroundHelp;
+
+  /// No description provided for @backgroundResult.
+  ///
+  /// In en, this message translates to:
+  /// **'The checkerboard shows transparency. It is not part of the saved PNG.'**
+  String get backgroundResult;
+
+  /// No description provided for @noSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t separate the subject. Try a photo with a clearer background.'**
+  String get noSubject;
 }
 
 class _AppLocalizationsDelegate

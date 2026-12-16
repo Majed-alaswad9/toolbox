@@ -17,6 +17,8 @@ import 'package:toolix/core/di/dependencies.dart' as _i316;
 import 'package:toolix/core/services/file_selection.dart' as _i88;
 import 'package:toolix/core/services/history.dart' as _i657;
 import 'package:toolix/core/services/local_files.dart' as _i68;
+import 'package:toolix/features/image_background/presentation/background_cubit.dart'
+    as _i885;
 import 'package:toolix/features/image_compression/presentation/compression_cubit.dart'
     as _i468;
 import 'package:toolix/features/image_convert/presentation/convert_cubit.dart'
@@ -77,6 +79,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1065.PhotoTranscoder>(),
         gh<_i754.PhotoPicker>(),
       ),
+    );
+    gh.factory<_i885.BackgroundCubit>(
+      () => _i885.BackgroundCubit(gh<_i948.PhotoRepository>()),
     );
     gh.factory<_i468.CompressionCubit>(
       () => _i468.CompressionCubit(gh<_i948.PhotoRepository>()),

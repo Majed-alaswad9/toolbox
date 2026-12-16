@@ -1,6 +1,14 @@
 # Progress
 
-## 2026-12-16 · Rotate and flip, awaiting review
+## 2026-12-16 · Background removal, awaiting review
+
+- Added **Remove background** at `/images/background` in the Images category, Tools and search. A single JPEG, PNG or supported HEIC becomes a transparent PNG copy up to 2,560 px on the longest side. The original stays unchanged. A checkerboard in the comparison indicates transparency. Copies use the shared history and sharing services.
+- Bundled U²-Net small with ONNX Runtime for Android and iOS. See [the dependency register](DEPENDENCIES.md) for provenance, licenses and the SwiftPM fork. No new permissions, server, runtime download or account. The model identifies the dominant subject at 320 × 320. Hair, translucent edges and multiple overlapping objects may lose detail. Flat or unusable results give a localized message.
+- Regenerated Injectable and 215 messages per locale. Formatting, analysis and 125 host tests passed. Widget tests cover both languages and themes, retry and sharing. Unit tests cover dimensions, RGB normalization, uniform images, existing transparency and erasure of hidden colors.
+- All 18 integration tests passed on each of a temporary Android API 36.1 emulator and an iPhone 17 Pro Max simulator (iOS 26.5). The new test ran the real model on a generated shaded sphere, decoded the PNG, checked opaque subject samples and transparent corners, verified history and compared original bytes.
+- Android debug and split ARM64 release APKs and the iOS simulator app built. The ARM64 APK measures 58.7 MB, including about 28.7 MB of native runtime libraries and a 4.6 MB model. Release uses the development signing key and was not run. No physical devices, live picker, real-world segmentation quality or manual share sheet tests. Android tests used a temporary emulator only.
+
+## 2026-12-16 · Rotate and flip, approved
 
 - Added horizontal and vertical toggles below the ruler in the existing rotation editor. The catalog and search use the same route and history. Each flip works alone or with the other and fine rotation. Reset clears all edits. Save is disabled when the combined operation leaves the original unchanged.
 - Reflection uses the displayed axes after EXIF correction and rotation. A clockwise quarter turn exchanges the active axes. Both native codecs apply the flips in the existing draw pass. No new dependencies, permissions or controllers.

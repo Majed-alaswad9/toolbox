@@ -9,6 +9,7 @@ import 'package:injectable/injectable.dart';
 import 'package:path/path.dart' as p;
 
 import '../domain/photo.dart';
+import 'foreground.dart';
 import 'image_codec.dart';
 import 'raster.dart';
 import 'watermark_renderer.dart';
@@ -62,6 +63,20 @@ class PhotoTranscoder {
     required File output,
     required bool Function() cancelled,
   }) async {
+    if (job.removeBackground) {
+      if (!source.format.native ||
+          job.format != PhotoFormat.png ||
+          job.watermark != null ||
+          job.rotation != null ||
+          job.crop != null) {
+        throw PhotoFailure.unsupported;
+      }
+      final mask = await _segment(source.preview, cancelled);
+      if (cancelled()) throw PhotoFailure.cancelled;
+      final raster = await _load(source, job.size, scratch, cancelled);
+      await _saveCutout(raster, mask, output.path);
+      return null;
+    }
     if (job.watermark != null && (job.rotation != null || job.crop != null)) {
       throw PhotoFailure.unsupported;
     }
@@ -107,6 +122,39 @@ class PhotoTranscoder {
     }
     return preview;
   }
+
+  Future<Float32List> _segment(
+    Uint8List preview,
+    bool Function() cancelled,
+  ) async {
+    final codec = await ui.instantiateImageCodec(
+      preview,
+      targetWidth: modelEdge,
+      targetHeight: modelEdge,
+    );
+    final Uint8List rgba;
+    try {
+      final frame = await codec.getNextFrame();
+      rgba = await _pixels(frame.image, const PixelSize(modelEdge, modelEdge));
+    } finally {
+      codec.dispose();
+    }
+    final input = await Isolate.run(() => modelInput(rgba));
+    if (cancelled()) throw PhotoFailure.cancelled;
+    final result = await _native.segment(input);
+    return Isolate.run(() {
+      // Channel buffers may be read-only.
+      final mask = Float32List.fromList(result);
+      normalizeMask(mask);
+      return mask;
+    });
+  }
+
+  static Future<void> _saveCutout(
+    Raster raster,
+    Float32List mask,
+    String path,
+  ) => Isolate.run(() => saveCutout(raster, mask, path));
 
   /// Writes a JPEG, PNG or HEIC, using the system codec directly if it can
   /// also read the source.

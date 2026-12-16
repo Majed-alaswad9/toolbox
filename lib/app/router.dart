@@ -15,9 +15,11 @@ import '../features/image_convert/presentation/convert_screen.dart';
 import '../features/image_crop/presentation/crop_cubit.dart';
 import '../features/image_rotate/presentation/rotate_cubit.dart';
 import '../features/image_watermark/presentation/watermark_cubit.dart';
+import '../features/image_background/presentation/background_cubit.dart';
 import '../features/image_crop/presentation/crop_screen.dart';
 import '../features/image_rotate/presentation/rotate_screen.dart';
 import '../features/image_watermark/presentation/watermark_screen.dart';
+import '../features/image_background/presentation/background_screen.dart';
 import '../features/image_resize/presentation/resize_cubit.dart';
 import '../features/image_resize/presentation/resize_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
@@ -31,6 +33,7 @@ typedef ImageTools = ({
   ConvertCubit Function() convert,
   RotateCubit Function() rotate,
   WatermarkCubit Function() watermark,
+  BackgroundCubit Function() background,
   CropCubit Function() crop,
   ResizeCubit Function() resize,
 });
@@ -81,6 +84,10 @@ GoRouter createRouter(FileSelection? galleryFiles, ImageTools images) {
           Tool.watermark => () => BlocProvider(
             create: (_) => images.watermark()..initialize(),
             child: const WatermarkScreen(),
+          ),
+          Tool.background => () => BlocProvider(
+            create: (_) => images.background()..initialize(),
+            child: const BackgroundScreen(),
           ),
           Tool.crop => () => BlocProvider(
             create: (_) => images.crop()..initialize(),

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter/services.dart';
 
 import 'app/toolix.dart';
 import 'core/design/design.dart';
@@ -11,6 +12,7 @@ import 'features/image_convert/presentation/convert_cubit.dart';
 import 'features/image_crop/presentation/crop_cubit.dart';
 import 'features/image_rotate/presentation/rotate_cubit.dart';
 import 'features/image_watermark/presentation/watermark_cubit.dart';
+import 'features/image_background/presentation/background_cubit.dart';
 import 'features/image_resize/presentation/resize_cubit.dart';
 import 'features/settings/presentation/settings_cubit.dart';
 
@@ -18,6 +20,16 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   installErrorHandlers();
   AppTypography.registerLicense();
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(const [
+      'U²-Net (Xuebin Qin et al.)',
+    ], await rootBundle.loadString('assets/models/U2NET_LICENSE.txt'));
+    for (final file in ['ORT_LICENSE', 'ORT_NOTICES']) {
+      yield LicenseEntryWithLineBreaks(const [
+        'ONNX Runtime',
+      ], await rootBundle.loadString('assets/models/$file.txt'));
+    }
+  });
   final services = configureDependencies();
   final settings = services<SettingsCubit>();
   await settings.restore();
@@ -30,6 +42,7 @@ Future<void> main() async {
         crop: () => services<CropCubit>(),
         rotate: () => services<RotateCubit>(),
         watermark: () => services<WatermarkCubit>(),
+        background: () => services<BackgroundCubit>(),
         resize: () => services<ResizeCubit>(),
       ),
       galleryFiles: kDebugMode ? services<FileSelection>() : null,

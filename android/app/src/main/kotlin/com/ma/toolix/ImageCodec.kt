@@ -1,6 +1,12 @@
 package com.ma.toolix
 
+import ai.onnxruntime.OnnxTensor
+import ai.onnxruntime.OrtEnvironment
+import ai.onnxruntime.OrtSession
 import android.annotation.TargetApi
+import android.content.Context
+import io.flutter.FlutterInjector
+import java.nio.FloatBuffer
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
@@ -25,10 +31,10 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 
 /**
- * Runs on the channel's serial background queue. Only paths cross the channel.
+ * Runs on the channel's serial background queue. Only paths, settings and bounded model tensors cross the channel.
  * Sizes always describe the photo as displayed, after EXIF rotation.
  */
-internal class ImageCodec : MethodChannel.MethodCallHandler {
+internal class ImageCodec(private val context: Context) : MethodChannel.MethodCallHandler {
     /**
      * [covers] is the part of the displayed photo, in full-size pixels, that
      * [bitmap] holds. [region] is the part to write.
@@ -55,9 +61,14 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
             val path = requireNotNull(call.argument<String>("target"))
             return result.success(Build.VERSION.SDK_INT >= 29 && probeHeic(File(path)))
         }
-        if (call.method != "preview" && call.method != "encode") return result.notImplemented()
+
         val target = call.argument<String>("target")
         try {
+            if (call.method == "segment") {
+                val input = requireNotNull(call.argument<FloatArray>("input"))
+                return result.success(segment(input))
+            }
+            if (call.method != "preview" && call.method != "encode") return result.notImplemented()
             val source = requireNotNull(call.argument<String>("source"))
             val output = File(requireNotNull(target))
             if (call.method == "preview") {
@@ -114,6 +125,28 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
                 runCatching { StatFs(File(target!!).parent!!).availableBytes == 0L }.getOrDefault(false)
             val malformed = Build.VERSION.SDK_INT >= 28 && error is ImageDecoder.DecodeException
             result.error(if (full) "ENOSPC" else if (malformed) "unsupported" else "io", null, null)
+        }
+    }
+
+    /** Run only the first (fused) saliency output. The environment is process-wide. */
+    private fun segment(input: FloatArray): FloatArray {
+        require(input.size == 3 * 320 * 320)
+        val key = FlutterInjector.instance().flutterLoader()
+            .getLookupKeyForAsset("assets/models/u2netp.onnx")
+        val model = context.assets.open(key).use { it.readBytes() }
+        val env = OrtEnvironment.getEnvironment()
+        OrtSession.SessionOptions().use { options ->
+            options.setIntraOpNumThreads(2)
+            env.createSession(model, options).use { session ->
+                val shape = longArrayOf(1, 3, 320, 320)
+                OnnxTensor.createTensor(env, FloatBuffer.wrap(input), shape).use { tensor ->
+                    val inputs = mapOf(session.inputNames.first() to tensor)
+                    session.run(inputs, setOf(session.outputNames.first())).use { outputs ->
+                        val values = (outputs[0] as OnnxTensor).floatBuffer
+                        return FloatArray(values.remaining()).also { values.get(it) }
+                    }
+                }
+            }
         }
     }
 

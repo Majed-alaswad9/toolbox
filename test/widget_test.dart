@@ -11,6 +11,7 @@ import 'package:toolix/features/image_convert/presentation/convert_cubit.dart';
 import 'package:toolix/features/image_crop/presentation/crop_cubit.dart';
 import 'package:toolix/features/image_rotate/presentation/rotate_cubit.dart';
 import 'package:toolix/features/image_watermark/presentation/watermark_cubit.dart';
+import 'package:toolix/features/image_background/presentation/background_cubit.dart';
 import 'package:toolix/features/image_resize/presentation/resize_cubit.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
 import 'package:toolix/features/settings/presentation/settings_cubit.dart';
@@ -37,6 +38,7 @@ Future<SettingsCubit> launch(
         crop: () => CropCubit(photos ?? TestPhotos()),
         rotate: () => RotateCubit(photos ?? TestPhotos()),
         watermark: () => WatermarkCubit(photos ?? TestPhotos()),
+        background: () => BackgroundCubit(photos ?? TestPhotos()),
         resize: () => ResizeCubit(photos ?? TestPhotos()),
       ),
     ),

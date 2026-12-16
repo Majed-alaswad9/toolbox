@@ -45,6 +45,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/fonts/tajawal/OFL.txt
+    - assets/models/
   # Only the weights used by AppTypography and Material text styles.
   fonts:
     - family: Tajawal

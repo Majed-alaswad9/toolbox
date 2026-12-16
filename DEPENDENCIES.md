@@ -30,6 +30,12 @@ The Android SDK minimum is 24. The iOS project targets 15.0. The preferences and
 
 Format conversion adds no permission and no minimum OS change. HeifWriter declares API 29, so the manifest overrides that check and `ImageCodec` only calls it on API 29 and later. HEIC input requires a compatible decoder on Android 28+ or iOS. The small HEIC integration fixture is an original two-color image generated with Apple ImageIO and is only part of the test suite.
 
+### Background removal
+
+- [U²-Net](https://github.com/xuebinqin/U-2-Net) by Xuebin Qin et al., small model, Apache-2.0. The unchanged [rembg ONNX export](https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx) is bundled at `assets/models/u2netp.onnx`, 4,574,861 bytes, SHA-256 `309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8`. Review accuracy, preprocessing and output order before replacing weights.
+- [ONNX Runtime](https://onnxruntime.ai/docs/get-started/with-mobile.html) 1.28.0, MIT. Android uses Microsoft's Maven artifact `com.microsoft.onnxruntime:onnxruntime-android` (API 24+) and the [recommended R8 keep rule](https://onnxruntime.ai/docs/build/android.html) in `android/app/proguard-rules.pro`. iOS uses the [MASIC AI Swift package fork](https://github.com/masicai/onnxruntime-swift-package-manager/releases/tag/1.28.1) pinned to 1.28.1 for the repackaged 1.28.0 static library (iOS 15+). This introduces a third-party binary distribution dependency. SwiftPM checks the archive against the hash in the pinned manifest. Recheck provenance, release size and physical-device memory when upgrading.
+- The model, runtime license and third-party notices are bundled in `assets/models`. The app registers the notices with Flutter. Native libraries increase app size beyond the model alone. The build downloads runtime binaries. Inference uses only bundled resources without uploading photos or requiring a network connection or new permissions.
+
 ### avif_native risks
 
 - The package is young and comes from an unverified publisher. Neither platform offers AVIF encoding on every supported device, so a bundled codec is needed. `PhotoTranscoder` and `raster.dart` are the only places that depend on it.

@@ -49,5 +49,6 @@ flutter {
 }
 
 dependencies {
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.28.0")
     implementation("androidx.heifwriter:heifwriter:1.2.0")
 }

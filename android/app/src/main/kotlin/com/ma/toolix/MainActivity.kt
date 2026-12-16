@@ -14,7 +14,7 @@ class MainActivity : FlutterActivity() {
         images = MethodChannel(
             messenger, "com.ma.toolix/images", StandardMethodCodec.INSTANCE,
             messenger.makeBackgroundTaskQueue()
-        ).apply { setMethodCallHandler(ImageCodec()) }
+        ).apply { setMethodCallHandler(ImageCodec(applicationContext)) }
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {

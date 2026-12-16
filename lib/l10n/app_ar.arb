@@ -348,5 +348,21 @@
   "markRight": "وسط اليمين",
   "markBottomLeft": "أسفل اليسار",
   "markBottom": "أسفل الوسط",
-  "markBottomRight": "أسفل اليمين"
+  "markBottomRight": "أسفل اليمين",
+  "imageBackground": "إزالة خلفية الصورة",
+  "toolBackground": "إزالة الخلفية",
+  "backgroundHint": "عزل العنصر الرئيسي وحفظه بصورة PNG شفافة",
+  "backgroundAction": "إزالة الخلفية وحفظ نسخة",
+  "backgroundWorking": "جارٍ عزل العنصر الرئيسي…",
+  "backgroundOutput": "PNG شفافة · {size} بكسل",
+  "backgroundHelp": "تتم المعالجة على جهازك دون إنترنت. اختر صورة بعنصر رئيسي واضح. قد تضيع بعض تفاصيل الشعر والعناصر المتداخلة. الحد الأقصى للضلع الأطول ٢٥٦٠ بكسل.",
+  "backgroundResult": "تُظهر المربعات المناطق الشفافة ولا تظهر في ملف PNG المحفوظ.",
+  "noSubject": "تعذّر عزل العنصر الرئيسي. جرّب صورة بخلفية أبسط.",
+  "@backgroundOutput": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  }
 }

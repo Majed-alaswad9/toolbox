@@ -9,6 +9,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:toolix/core/di/dependencies.dart';
 import 'package:toolix/core/services/local_files.dart';
+import 'package:toolix/features/image_background/domain/background.dart';
 import 'package:toolix/features/image_compression/domain/compression.dart';
 import 'package:toolix/features/image_convert/domain/conversion.dart';
 import 'package:toolix/features/image_crop/domain/crop.dart';
@@ -132,6 +133,68 @@ void main() {
     ]);
     return tagged;
   }
+
+  testWidgets(
+    'offline background removal isolates a sphere and saves a transparent PNG',
+    (tester) async {
+      const size = PixelSize(480, 360);
+      final rgba = Uint8List(size.width * size.height * 4);
+      for (var y = 0; y < size.height; y++) {
+        for (var x = 0; x < size.width; x++) {
+          final dx = (x - 240) / 110, dy = (y - 180) / 110;
+          final radius = dx * dx + dy * dy;
+          final light = (sqrt(max(0, 1 - radius)) * .8 - dx * .35 - dy * .4)
+              .clamp(0.0, 1.0);
+          final offset = (y * size.width + x) * 4;
+          rgba.setAll(
+            offset,
+            radius > 1
+                ? [245, 245, 245, 255]
+                : [
+                    90 + (light * 150).round(),
+                    15 + (light * 35).round(),
+                    25,
+                    255,
+                  ],
+          );
+        }
+      }
+      final file = File(p.join(folder.path, 'sphere.png'));
+      writeRaster(
+        Raster(size, [(rgba: rgba, duration: Duration.zero)]),
+        PhotoFormat.png,
+        file.path,
+      );
+      final original = await file.readAsBytes();
+      final services = configureDependencies();
+      addTearDown(services.reset);
+      await services.unregister<PhotoPicker>();
+      services.registerSingleton<PhotoPicker>(_Picked(file.path));
+      final repo = services<PhotoRepository>();
+      final photo = (await repo.pick())!;
+      final copy = await repo.process(
+        photo,
+        backgroundJob(photo),
+        cancelled: () => false,
+        saving: (_) {},
+        committing: () {},
+      );
+      addTearDown(() => File(copy.path).parent.delete(recursive: true));
+      expect(copy.name, endsWith('.png'));
+      expect((await repo.recent(backgroundOperation)).first, copy);
+      final (actual, pixels) = await _decode(File(copy.path));
+      expect(actual, size);
+      int alpha(int x, int y) => pixels.getUint8((y * size.width + x) * 4 + 3);
+      for (final (x, y) in [(240, 180), (200, 140), (280, 220)]) {
+        expect(alpha(x, y), greaterThan(230));
+      }
+      for (final (x, y) in [(20, 20), (455, 25), (30, 310), (445, 330)]) {
+        expect(alpha(x, y), 0);
+      }
+      expect(await file.readAsBytes(), original);
+      await repo.discard(photo);
+    },
+  );
 
   testWidgets('JPEG output is exact, white-backed and quality dependent', (
     tester,

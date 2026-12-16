@@ -1,6 +1,6 @@
 # Toolix
 
-An offline-first Flutter app for Android and iOS. It currently offers image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, preferences, a development gallery and local services. Other utility tools are planned.
+An offline-first Flutter app for Android and iOS. It currently offers background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, preferences, a development gallery and local services. Other utility tools are planned.
 
 ## Run locally
 
@@ -18,6 +18,12 @@ The generated localization and injection sources belong with the app. Regenerate
 ## Find a tool
 
 Home lists the tool categories, a few quick tools and a search field that matches tool names in the current language. **Tools** lists every tool by category, and **Settings** holds appearance and language. Categories and tools appear only once they work.
+
+## Remove a background
+
+Open **Images → Remove background**, choose a JPEG, PNG or supported HEIC photo, then tap **Remove background and save**. Toolix finds the main subject on the device, saves a separate transparent PNG and shows a comparison. The checkerboard represents transparency. Share the saved file to export it.
+
+Use a clear subject with a distinct outline. Small objects, fine hair, transparent materials and overlapping subjects can be missed. The output preserves proportions and existing transparency, up to 2,560 px on the longest edge. Cancellation waits for the current processing step. The U²-Net model ships with the app. A clean developer build needs Gradle and Swift Package Manager downloads for ONNX Runtime. See [dependencies and notices](DEPENDENCIES.md).
 
 ## Watermark an image
 

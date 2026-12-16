@@ -728,4 +728,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get markBottomRight => 'Bottom right';
+
+  @override
+  String get imageBackground => 'Remove background';
+
+  @override
+  String get toolBackground => 'Remove background';
+
+  @override
+  String get backgroundHint => 'Isolate the main subject as a transparent PNG';
+
+  @override
+  String get backgroundAction => 'Remove background and save';
+
+  @override
+  String get backgroundWorking => 'Separating the subject…';
+
+  @override
+  String backgroundOutput(String size) {
+    return 'Transparent PNG · $size px';
+  }
+
+  @override
+  String get backgroundHelp =>
+      'Works offline. Choose a photo with a clear subject. Fine hair and overlapping objects may lose detail. The longest side is limited to 2,560 px.';
+
+  @override
+  String get backgroundResult =>
+      'The checkerboard shows transparency. It is not part of the saved PNG.';
+
+  @override
+  String get noSubject =>
+      'Couldn’t separate the subject. Try a photo with a clearer background.';
 }

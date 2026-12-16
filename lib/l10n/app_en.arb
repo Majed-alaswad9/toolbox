@@ -348,5 +348,21 @@
   "markRight": "Middle right",
   "markBottomLeft": "Bottom left",
   "markBottom": "Bottom center",
-  "markBottomRight": "Bottom right"
+  "markBottomRight": "Bottom right",
+  "imageBackground": "Remove background",
+  "toolBackground": "Remove background",
+  "backgroundHint": "Isolate the main subject as a transparent PNG",
+  "backgroundAction": "Remove background and save",
+  "backgroundWorking": "Separating the subject…",
+  "backgroundOutput": "Transparent PNG · {size} px",
+  "backgroundHelp": "Works offline. Choose a photo with a clear subject. Fine hair and overlapping objects may lose detail. The longest side is limited to 2,560 px.",
+  "backgroundResult": "The checkerboard shows transparency. It is not part of the saved PNG.",
+  "noSubject": "Couldn’t separate the subject. Try a photo with a clearer background.",
+  "@backgroundOutput": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  }
 }

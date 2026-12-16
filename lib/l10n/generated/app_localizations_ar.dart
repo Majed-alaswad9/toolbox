@@ -723,4 +723,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get markBottomRight => 'أسفل اليمين';
+
+  @override
+  String get imageBackground => 'إزالة خلفية الصورة';
+
+  @override
+  String get toolBackground => 'إزالة الخلفية';
+
+  @override
+  String get backgroundHint => 'عزل العنصر الرئيسي وحفظه بصورة PNG شفافة';
+
+  @override
+  String get backgroundAction => 'إزالة الخلفية وحفظ نسخة';
+
+  @override
+  String get backgroundWorking => 'جارٍ عزل العنصر الرئيسي…';
+
+  @override
+  String backgroundOutput(String size) {
+    return 'PNG شفافة · $size بكسل';
+  }
+
+  @override
+  String get backgroundHelp =>
+      'تتم المعالجة على جهازك دون إنترنت. اختر صورة بعنصر رئيسي واضح. قد تضيع بعض تفاصيل الشعر والعناصر المتداخلة. الحد الأقصى للضلع الأطول ٢٥٦٠ بكسل.';
+
+  @override
+  String get backgroundResult =>
+      'تُظهر المربعات المناطق الشفافة ولا تظهر في ملف PNG المحفوظ.';
+
+  @override
+  String get noSubject => 'تعذّر عزل العنصر الرئيسي. جرّب صورة بخلفية أبسط.';
 }
