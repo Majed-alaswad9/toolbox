@@ -40,6 +40,8 @@ Rotation and flipping share the same fixed preview area. Two wrapping filter chi
 
 Watermark uses wrapping chips for text or logo and black or white lettering. The two percentage sliders and a physical 3 × 3 position grid stack on narrow layouts or with enlarged text. Positions remain physical in RTL. In the photo, the watermark fits inside a 3% inset on each edge. Only controls respond to the system text size.
 
+`PhotoBatchView` lists the chosen photos as outlined cards: a 48 px thumbnail, name, size and dimensions, and one status line. The line is a hint before running, the label style for the photo in progress, the success color for a saved copy and the error color for a failure. A remove button closes each card before running, and a share button replaces it after. Above the list, the count reads "N of 20 photos". Below it, an outlined **Add photos** button, the tool's options card, the filled action button with the photo count and **Clear all**. While running, one card shows the overall progress, "Photo i of n" and Cancel. The result card names how many copies were saved and offers **Share all copies** and **Start a new batch**. Single-photo tools that support batches show **Process several photos at once** as a text button in their empty state. Metadata kinds are joined with the locale's list separator.
+
 Background removal shows the destination dimensions and the model's limitations. The result uses the shared comparison slider. A checkerboard from the active surface colors is clipped to the output rectangle and is never exported.
 
 ## Preview checklist

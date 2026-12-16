@@ -25,6 +25,8 @@ import 'package:toolix/features/image_convert/presentation/convert_cubit.dart'
     as _i839;
 import 'package:toolix/features/image_crop/presentation/crop_cubit.dart'
     as _i160;
+import 'package:toolix/features/image_metadata/presentation/metadata_cubit.dart'
+    as _i907;
 import 'package:toolix/features/image_resize/presentation/resize_cubit.dart'
     as _i810;
 import 'package:toolix/features/image_rotate/presentation/rotate_cubit.dart'
@@ -86,8 +88,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i468.CompressionCubit>(
       () => _i468.CompressionCubit(gh<_i948.PhotoRepository>()),
     );
+    gh.factory<_i468.CompressionBatchCubit>(
+      () => _i468.CompressionBatchCubit(gh<_i948.PhotoRepository>()),
+    );
     gh.factory<_i839.ConvertCubit>(
       () => _i839.ConvertCubit(gh<_i948.PhotoRepository>()),
+    );
+    gh.factory<_i839.ConvertBatchCubit>(
+      () => _i839.ConvertBatchCubit(gh<_i948.PhotoRepository>()),
     );
     gh.factory<_i160.CropCubit>(
       () => _i160.CropCubit(gh<_i948.PhotoRepository>()),
@@ -95,8 +103,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i810.ResizeCubit>(
       () => _i810.ResizeCubit(gh<_i948.PhotoRepository>()),
     );
+    gh.factory<_i810.ResizeBatchCubit>(
+      () => _i810.ResizeBatchCubit(gh<_i948.PhotoRepository>()),
+    );
     gh.factory<_i542.RotateCubit>(
       () => _i542.RotateCubit(gh<_i948.PhotoRepository>()),
+    );
+    gh.factory<_i907.MetadataCubit>(
+      () => _i907.MetadataCubit(gh<_i948.PhotoRepository>()),
     );
     gh.factory<_i813.WatermarkCubit>(
       () => _i813.WatermarkCubit(gh<_i948.PhotoRepository>()),

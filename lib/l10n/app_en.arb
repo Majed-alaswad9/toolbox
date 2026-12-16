@@ -364,5 +364,188 @@
         "type": "String"
       }
     }
-  }
+  },
+  "severalPhotos": "Process several photos at once",
+  "batchWords": "batch several multiple photos bulk",
+  "batchPhotoHelp": "Choose up to 20 JPEG, PNG or supported HEIC photos. Each one gets its own copy. Your originals stay unchanged.",
+  "choosePhotos": "Choose photos",
+  "addPhotos": "Add photos",
+  "addImageFiles": "Add from Files",
+  "removePhoto": "Remove this photo",
+  "numberedPhoto": "Photo {number}",
+  "@numberedPhoto": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "batchCount": "{count} of {limit} photos",
+  "@batchCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "batchFull": "A batch holds up to {limit} photos.",
+  "@batchFull": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "batchNotAdded": "{count, plural, =1{1 file wasn’t added.} other{{count} files weren’t added.}}",
+  "@batchNotAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "batchLimited": "Only the first {limit} photos were added.",
+  "@batchLimited": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "clearAll": "Clear all",
+  "batchWorking": "Photo {index} of {total}…",
+  "@batchWorking": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "batchProcessing": "Working on this photo…",
+  "batchWaiting": "Waiting",
+  "batchNotProcessed": "Not processed",
+  "batchSaved": "{saved} of {total} copies saved",
+  "@batchSaved": {
+    "placeholders": {
+      "saved": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "batchNoneSaved": "No copies were saved.",
+  "shareAll": "Share all copies",
+  "newBatch": "Start a new batch",
+  "sizeChange": "{before} to {after}",
+  "@sizeChange": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "compressBatchAction": "{count, plural, =1{Compress 1 photo} other{Compress {count} photos}}",
+  "@compressBatchAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resizeBatchAction": "{count, plural, =1{Resize 1 photo} other{Resize {count} photos}}",
+  "@resizeBatchAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scaleBy": "Scale by",
+  "longestSide": "Or limit the longest side to",
+  "pixels": "{count} px",
+  "@pixels": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resizeTo": "Becomes {size} px",
+  "@resizeTo": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadySmaller": "Already this small. It will be skipped.",
+  "resizeBatchInfo": "Proportions are kept and photos are never enlarged. PNG stays PNG and other photos become JPEG at quality 92. Original metadata is removed.",
+  "convertBatchHelp": "Choose up to 20 photos from your library, or images such as SVG and TIFF from Files. Your originals stay unchanged.",
+  "convertBatchAction": "{count, plural, =1{Convert 1 image} other{Convert {count} images}}",
+  "@convertBatchAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "alreadyFormat": "Already {format}. It will be skipped.",
+  "@alreadyFormat": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "convertBatchInfo": "Images already in this format are skipped. Location and other original metadata are removed.",
+  "imageMetadata": "Remove metadata",
+  "toolMetadata": "Metadata",
+  "metadataHint": "Remove location and camera details before sharing",
+  "metadataWords": "privacy EXIF GPS location XMP IPTC",
+  "metadataHelp": "Choose up to 20 images. Toolix shows what each one carries, such as its location, then saves copies without it. Your originals stay unchanged.",
+  "metadataAction": "{count, plural, =1{Remove from 1 image} other{Remove from {count} images}}",
+  "@metadataAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "metadataInfo": "The picture, its dimensions, format and quality stay exactly the same because it isn’t re-encoded. Toolix keeps only the orientation and color profile. Anything visible in the picture itself stays.",
+  "metadataFound": "Contains {kinds}",
+  "@metadataFound": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      }
+    }
+  },
+  "metadataRemoved": "Removed {kinds}",
+  "@metadataRemoved": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      }
+    }
+  },
+  "metadataNone": "No metadata to remove",
+  "metadataUnreadable": "Couldn’t read this file’s metadata",
+  "metadataLocation": "location",
+  "metadataDevice": "device and camera",
+  "metadataDate": "dates",
+  "metadataAuthor": "author and descriptions",
+  "metadataSoftware": "software",
+  "metadataOther": "other details",
+  "listSeparator": ", "
 }

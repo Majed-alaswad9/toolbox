@@ -1,6 +1,7 @@
 import 'package:injectable/injectable.dart';
 
 import '../../images/domain/photo.dart';
+import '../../images/presentation/photo_batch_cubit.dart';
 import '../../images/presentation/photo_tool_cubit.dart';
 import '../domain/compression.dart';
 
@@ -21,6 +22,20 @@ class CompressionCubit extends PhotoToolCubit<int> {
 
   void setQuality(double fraction) =>
       update((_) => qualityFromSlider(fraction));
+
+  @override
+  PhotoJob jobFor(Photo source, int settings) =>
+      compressionJob(source, settings);
+}
+
+/// Compresses several photos at the same quality.
+@injectable
+class CompressionBatchCubit extends PhotoBatchCubit<int> {
+  CompressionBatchCubit(PhotoRepository repository)
+    : super(repository, compressionOperation, 80);
+
+  void setQuality(double fraction) =>
+      update((_) => CompressionCubit.qualityFromSlider(fraction));
 
   @override
   PhotoJob jobFor(Photo source, int settings) =>

@@ -20,6 +20,8 @@ import '../features/image_crop/presentation/crop_screen.dart';
 import '../features/image_rotate/presentation/rotate_screen.dart';
 import '../features/image_watermark/presentation/watermark_screen.dart';
 import '../features/image_background/presentation/background_screen.dart';
+import '../features/image_metadata/presentation/metadata_cubit.dart';
+import '../features/image_metadata/presentation/metadata_screen.dart';
 import '../features/image_resize/presentation/resize_cubit.dart';
 import '../features/image_resize/presentation/resize_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
@@ -36,6 +38,10 @@ typedef ImageTools = ({
   BackgroundCubit Function() background,
   CropCubit Function() crop,
   ResizeCubit Function() resize,
+  MetadataCubit Function() metadata,
+  CompressionBatchCubit Function() compressionBatch,
+  ResizeBatchCubit Function() resizeBatch,
+  ConvertBatchCubit Function() convertBatch,
 });
 
 /// Tabs keep their own stacks. Tools and categories open above the tabs and
@@ -105,7 +111,30 @@ GoRouter createRouter(FileSelection? galleryFiles, ImageTools images) {
             create: (_) => images.convert()..initialize(),
             child: const ConvertScreen(),
           ),
+          Tool.metadata => () => BlocProvider(
+            create: (_) => images.metadata()..initialize(),
+            child: const MetadataScreen(),
+          ),
         }),
+      for (final entry in Tool.batched)
+        GoRoute(
+          path: entry.batchPath,
+          builder: (_, _) => switch (entry) {
+            Tool.compress => BlocProvider(
+              create: (_) => images.compressionBatch()..initialize(),
+              child: const CompressionBatchScreen(),
+            ),
+            Tool.resize => BlocProvider(
+              create: (_) => images.resizeBatch()..initialize(),
+              child: const ResizeBatchScreen(),
+            ),
+            Tool.convert => BlocProvider(
+              create: (_) => images.convertBatch()..initialize(),
+              child: const ConvertBatchScreen(),
+            ),
+            _ => throw StateError('$entry has no batch page'),
+          },
+        ),
       if (enabled)
         GoRoute(
           path: gallery,

@@ -754,4 +754,241 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noSubject => 'تعذّر عزل العنصر الرئيسي. جرّب صورة بخلفية أبسط.';
+
+  @override
+  String get severalPhotos => 'معالجة عدة صور دفعة واحدة';
+
+  @override
+  String get batchWords => 'دفعة عدة صور مجموعة دفعات';
+
+  @override
+  String get batchPhotoHelp =>
+      'اختر حتى 20 صورة JPEG أو PNG أو HEIC مدعومة. تُحفظ نسخة منفصلة لكل صورة، وتبقى الصور الأصلية كما هي.';
+
+  @override
+  String get choosePhotos => 'اختيار صور';
+
+  @override
+  String get addPhotos => 'إضافة صور';
+
+  @override
+  String get addImageFiles => 'إضافة من الملفات';
+
+  @override
+  String get removePhoto => 'إزالة هذه الصورة';
+
+  @override
+  String numberedPhoto(int number) {
+    return 'الصورة $number';
+  }
+
+  @override
+  String batchCount(int count, int limit) {
+    return '$count من $limit صورة';
+  }
+
+  @override
+  String batchFull(int limit) {
+    return 'تتسع الدفعة لـ$limit صورة كحد أقصى.';
+  }
+
+  @override
+  String batchNotAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تعذّرت إضافة $count ملفًا.',
+      few: 'تعذّرت إضافة $count ملفات.',
+      two: 'تعذّرت إضافة ملفين.',
+      one: 'تعذّرت إضافة ملف واحد.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String batchLimited(int limit) {
+    return 'أُضيفت أول $limit صورة فقط.';
+  }
+
+  @override
+  String get clearAll => 'مسح الكل';
+
+  @override
+  String batchWorking(int index, int total) {
+    return 'الصورة $index من $total…';
+  }
+
+  @override
+  String get batchProcessing => 'جارٍ العمل على هذه الصورة…';
+
+  @override
+  String get batchWaiting => 'في الانتظار';
+
+  @override
+  String get batchNotProcessed => 'لم تُعالَج';
+
+  @override
+  String batchSaved(int saved, int total) {
+    return 'حُفظت $saved من $total نسخة';
+  }
+
+  @override
+  String get batchNoneSaved => 'لم تُحفظ أي نسخة.';
+
+  @override
+  String get shareAll => 'مشاركة كل النسخ';
+
+  @override
+  String get newBatch => 'بدء دفعة جديدة';
+
+  @override
+  String sizeChange(String before, String after) {
+    return 'من $before إلى $after';
+  }
+
+  @override
+  String compressBatchAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ضغط $count صورة',
+      few: 'ضغط $count صور',
+      two: 'ضغط صورتين',
+      one: 'ضغط صورة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resizeBatchAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تغيير حجم $count صورة',
+      few: 'تغيير حجم $count صور',
+      two: 'تغيير حجم صورتين',
+      one: 'تغيير حجم صورة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scaleBy => 'التصغير بنسبة';
+
+  @override
+  String get longestSide => 'أو تحديد أطول ضلع بـ';
+
+  @override
+  String pixels(int count) {
+    return '$count بكسل';
+  }
+
+  @override
+  String resizeTo(String size) {
+    return 'ستصبح $size بكسل';
+  }
+
+  @override
+  String get alreadySmaller => 'حجمها أصغر من ذلك أصلًا، لذا ستُتخطّى.';
+
+  @override
+  String get resizeBatchInfo =>
+      'تُحفظ النسب ولا تُكبَّر الصور أبدًا. تبقى PNG بصيغة PNG وتُحفظ بقية الصور بصيغة JPEG بجودة 92. تُحذف البيانات الوصفية الأصلية.';
+
+  @override
+  String get convertBatchHelp =>
+      'اختر حتى 20 صورة من مكتبتك، أو صورًا مثل SVG وTIFF من الملفات. تبقى الصور الأصلية كما هي.';
+
+  @override
+  String convertBatchAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تحويل $count صورة',
+      few: 'تحويل $count صور',
+      two: 'تحويل صورتين',
+      one: 'تحويل صورة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alreadyFormat(String format) {
+    return 'بصيغة $format أصلًا، لذا ستُتخطّى.';
+  }
+
+  @override
+  String get convertBatchInfo =>
+      'تُتخطّى الصور التي بهذه الصيغة أصلًا. يُحذف الموقع وبقية البيانات الوصفية الأصلية.';
+
+  @override
+  String get imageMetadata => 'إزالة البيانات الوصفية';
+
+  @override
+  String get toolMetadata => 'البيانات الوصفية';
+
+  @override
+  String get metadataHint => 'احذف الموقع وبيانات الكاميرا قبل المشاركة';
+
+  @override
+  String get metadataWords =>
+      'الخصوصية الموقع بيانات وصفية ميتاداتا EXIF GPS XMP IPTC';
+
+  @override
+  String get metadataHelp =>
+      'اختر حتى 20 صورة. يعرض Toolix ما تحمله كل صورة، مثل موقعها، ثم يحفظ نسخًا من دونه. تبقى الصور الأصلية كما هي.';
+
+  @override
+  String metadataAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'الحذف من $count صورة',
+      few: 'الحذف من $count صور',
+      two: 'الحذف من صورتين',
+      one: 'الحذف من صورة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get metadataInfo =>
+      'تبقى الصورة وأبعادها وصيغتها وجودتها كما هي تمامًا لأنها لا تُعاد ترميزها. يُبقي Toolix الاتجاه وملف الألوان فقط. ما يظهر داخل الصورة نفسها لا يُحذف.';
+
+  @override
+  String metadataFound(String kinds) {
+    return 'تحتوي على: $kinds';
+  }
+
+  @override
+  String metadataRemoved(String kinds) {
+    return 'حُذف: $kinds';
+  }
+
+  @override
+  String get metadataNone => 'لا توجد بيانات وصفية لحذفها';
+
+  @override
+  String get metadataUnreadable => 'تعذّرت قراءة البيانات الوصفية لهذا الملف';
+
+  @override
+  String get metadataLocation => 'الموقع';
+
+  @override
+  String get metadataDevice => 'الجهاز والكاميرا';
+
+  @override
+  String get metadataDate => 'التواريخ';
+
+  @override
+  String get metadataAuthor => 'المؤلف والأوصاف';
+
+  @override
+  String get metadataSoftware => 'البرامج';
+
+  @override
+  String get metadataOther => 'تفاصيل أخرى';
+
+  @override
+  String get listSeparator => '، ';
 }

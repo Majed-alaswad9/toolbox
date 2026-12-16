@@ -66,6 +66,18 @@ class _Picker implements PhotoPicker {
   Future<PickedPhoto?> pickFile() => next();
   @override
   Future<PickedPhoto?> recover() async => null;
+  List<PickedPhoto?> many = [];
+  final limits = <int>[];
+  @override
+  Future<List<PickedPhoto?>> pickMany(int limit) async {
+    limits.add(limit);
+    return many;
+  }
+
+  @override
+  Future<List<PickedPhoto>> pickFiles() async => [?await next()];
+  @override
+  Future<List<PickedPhoto>> recoverMany() async => const [];
 }
 
 Matcher _fails(PhotoFailure failure) => throwsA(failure);
@@ -306,6 +318,35 @@ void main() {
       await files.withWorkspace(
         (_) => expectLater(compress(testPhoto()), _fails(PhotoFailure.busy)),
       );
+    });
+
+    test('picks several photos and releases what it cannot use', () async {
+      Future<String> file(String name, int bytes) async =>
+          (await File(p.join(temporary.path, name))
+                  .writeAsBytes(List.filled(bytes, 1)))
+              .path;
+      final good = await file('good', 10);
+      final empty = await file('empty', 0);
+      final extra = await file('extra', 10);
+      picker.many = [
+        (path: good, name: 'good.png'),
+        null,
+        (path: empty, name: null),
+        (path: extra, name: null),
+      ];
+      final selection = await repository.pickMany(limit: 3);
+      expect(picker.limits, [3]);
+      expect(selection.photos.map((photo) => photo.name), ['good.png']);
+      expect(selection.failed, 2);
+      expect(selection.failure, PhotoFailure.read);
+      expect(selection.limited, isTrue);
+      expect(await File(good).exists(), isTrue);
+      expect(await File(empty).exists(), isFalse);
+      expect(await File(extra).exists(), isFalse);
+      // One free place uses the single-photo picker.
+      final one = await repository.pickMany(limit: 1);
+      expect(one.photos.single.name, 'secret trip.png');
+      expect(picker.limits, [3]);
     });
 
     test('recent copies skip missing files and unsafe paths', () async {

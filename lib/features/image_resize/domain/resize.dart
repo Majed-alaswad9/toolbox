@@ -57,3 +57,27 @@ PhotoJob resizeJob(Photo source, PixelSize size) => PhotoJob(
   format: source.format == PhotoFormat.png ? PhotoFormat.png : PhotoFormat.jpeg,
   quality: 92,
 );
+
+/// Longest sides offered for batches, common for sharing and the web.
+const resizeEdges = [1080, 1600, 2048];
+
+/// Scales every photo of a batch in the same way: by a percentage, or so
+/// that the longest side is at most [edge].
+final class ResizeRule extends Equatable {
+  const ResizeRule.percent(int this.percent) : edge = null;
+  const ResizeRule.edge(int this.edge) : percent = null;
+  final int? percent;
+  final int? edge;
+
+  /// Null when the photo is already this small.
+  PixelSize? sizeFor(PixelSize source) {
+    final size = switch (percent) {
+      final percent? => source.scaled(percent / 100),
+      null => source.within(edge!),
+    }.within(resizeLimit);
+    return size == source ? null : size;
+  }
+
+  @override
+  List<Object?> get props => [percent, edge];
+}

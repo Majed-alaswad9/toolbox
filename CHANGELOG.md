@@ -2,6 +2,12 @@
 
 ## Unreleased · 2026-12-16
 
+### Metadata removal and batches
+
+- Added **Remove metadata** for up to 20 images in JPEG, PNG, HEIC, GIF, WebP, AVIF, SVG, BMP and TIFF. It lists location, device, dates, author, software and other details per image, then saves copies without them, keeping the picture byte for byte and only its orientation and color profile.
+- Compression, resizing and conversion can process up to 20 photos with one setting, with progress, cancellation, per-photo results and sharing all copies at once. Resizing a batch uses a percentage or a longest side.
+- The iOS photo picker can return several photos in the order chosen. No new dependency or permission.
+
 ### Background removal
 
 - Added on-device subject isolation and transparent PNG export with before/after comparison, sharing and history. Bundled U²-Net small and linked ONNX Runtime for Android and iOS. No new permissions.

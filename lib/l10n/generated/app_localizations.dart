@@ -1387,6 +1387,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t separate the subject. Try a photo with a clearer background.'**
   String get noSubject;
+
+  /// No description provided for @severalPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Process several photos at once'**
+  String get severalPhotos;
+
+  /// No description provided for @batchWords.
+  ///
+  /// In en, this message translates to:
+  /// **'batch several multiple photos bulk'**
+  String get batchWords;
+
+  /// No description provided for @batchPhotoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose up to 20 JPEG, PNG or supported HEIC photos. Each one gets its own copy. Your originals stay unchanged.'**
+  String get batchPhotoHelp;
+
+  /// No description provided for @choosePhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose photos'**
+  String get choosePhotos;
+
+  /// No description provided for @addPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get addPhotos;
+
+  /// No description provided for @addImageFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Add from Files'**
+  String get addImageFiles;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this photo'**
+  String get removePhoto;
+
+  /// No description provided for @numberedPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {number}'**
+  String numberedPhoto(int number);
+
+  /// No description provided for @batchCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {limit} photos'**
+  String batchCount(int count, int limit);
+
+  /// No description provided for @batchFull.
+  ///
+  /// In en, this message translates to:
+  /// **'A batch holds up to {limit} photos.'**
+  String batchFull(int limit);
+
+  /// No description provided for @batchNotAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file wasn’t added.} other{{count} files weren’t added.}}'**
+  String batchNotAdded(int count);
+
+  /// No description provided for @batchLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first {limit} photos were added.'**
+  String batchLimited(int limit);
+
+  /// No description provided for @clearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get clearAll;
+
+  /// No description provided for @batchWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {index} of {total}…'**
+  String batchWorking(int index, int total);
+
+  /// No description provided for @batchProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Working on this photo…'**
+  String get batchProcessing;
+
+  /// No description provided for @batchWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get batchWaiting;
+
+  /// No description provided for @batchNotProcessed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not processed'**
+  String get batchNotProcessed;
+
+  /// No description provided for @batchSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {total} copies saved'**
+  String batchSaved(int saved, int total);
+
+  /// No description provided for @batchNoneSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'No copies were saved.'**
+  String get batchNoneSaved;
+
+  /// No description provided for @shareAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Share all copies'**
+  String get shareAll;
+
+  /// No description provided for @newBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new batch'**
+  String get newBatch;
+
+  /// No description provided for @sizeChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{before} to {after}'**
+  String sizeChange(String before, String after);
+
+  /// No description provided for @compressBatchAction.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Compress 1 photo} other{Compress {count} photos}}'**
+  String compressBatchAction(int count);
+
+  /// No description provided for @resizeBatchAction.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Resize 1 photo} other{Resize {count} photos}}'**
+  String resizeBatchAction(int count);
+
+  /// No description provided for @scaleBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale by'**
+  String get scaleBy;
+
+  /// No description provided for @longestSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Or limit the longest side to'**
+  String get longestSide;
+
+  /// No description provided for @pixels.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} px'**
+  String pixels(int count);
+
+  /// No description provided for @resizeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Becomes {size} px'**
+  String resizeTo(String size);
+
+  /// No description provided for @alreadySmaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Already this small. It will be skipped.'**
+  String get alreadySmaller;
+
+  /// No description provided for @resizeBatchInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Proportions are kept and photos are never enlarged. PNG stays PNG and other photos become JPEG at quality 92. Original metadata is removed.'**
+  String get resizeBatchInfo;
+
+  /// No description provided for @convertBatchHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose up to 20 photos from your library, or images such as SVG and TIFF from Files. Your originals stay unchanged.'**
+  String get convertBatchHelp;
+
+  /// No description provided for @convertBatchAction.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Convert 1 image} other{Convert {count} images}}'**
+  String convertBatchAction(int count);
+
+  /// No description provided for @alreadyFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Already {format}. It will be skipped.'**
+  String alreadyFormat(String format);
+
+  /// No description provided for @convertBatchInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Images already in this format are skipped. Location and other original metadata are removed.'**
+  String get convertBatchInfo;
+
+  /// No description provided for @imageMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove metadata'**
+  String get imageMetadata;
+
+  /// No description provided for @toolMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'Metadata'**
+  String get toolMetadata;
+
+  /// No description provided for @metadataHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove location and camera details before sharing'**
+  String get metadataHint;
+
+  /// No description provided for @metadataWords.
+  ///
+  /// In en, this message translates to:
+  /// **'privacy EXIF GPS location XMP IPTC'**
+  String get metadataWords;
+
+  /// No description provided for @metadataHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose up to 20 images. Toolix shows what each one carries, such as its location, then saves copies without it. Your originals stay unchanged.'**
+  String get metadataHelp;
+
+  /// No description provided for @metadataAction.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Remove from 1 image} other{Remove from {count} images}}'**
+  String metadataAction(int count);
+
+  /// No description provided for @metadataInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'The picture, its dimensions, format and quality stay exactly the same because it isn’t re-encoded. Toolix keeps only the orientation and color profile. Anything visible in the picture itself stays.'**
+  String get metadataInfo;
+
+  /// No description provided for @metadataFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains {kinds}'**
+  String metadataFound(String kinds);
+
+  /// No description provided for @metadataRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {kinds}'**
+  String metadataRemoved(String kinds);
+
+  /// No description provided for @metadataNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No metadata to remove'**
+  String get metadataNone;
+
+  /// No description provided for @metadataUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t read this file’s metadata'**
+  String get metadataUnreadable;
+
+  /// No description provided for @metadataLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'location'**
+  String get metadataLocation;
+
+  /// No description provided for @metadataDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'device and camera'**
+  String get metadataDevice;
+
+  /// No description provided for @metadataDate.
+  ///
+  /// In en, this message translates to:
+  /// **'dates'**
+  String get metadataDate;
+
+  /// No description provided for @metadataAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'author and descriptions'**
+  String get metadataAuthor;
+
+  /// No description provided for @metadataSoftware.
+  ///
+  /// In en, this message translates to:
+  /// **'software'**
+  String get metadataSoftware;
+
+  /// No description provided for @metadataOther.
+  ///
+  /// In en, this message translates to:
+  /// **'other details'**
+  String get metadataOther;
+
+  /// No description provided for @listSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get listSeparator;
 }
 
 class _AppLocalizationsDelegate

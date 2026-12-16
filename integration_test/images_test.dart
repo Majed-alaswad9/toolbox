@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:math';
 import 'dart:ui' as ui;
 
@@ -21,6 +22,11 @@ import 'package:toolix/features/images/domain/watermark.dart';
 import 'package:toolix/features/images/data/photo_picker.dart';
 import 'package:toolix/features/images/data/raster.dart';
 import 'package:toolix/features/images/domain/photo.dart';
+import 'package:toolix/features/image_metadata/domain/metadata_job.dart';
+import 'package:toolix/features/images/data/metadata.dart';
+import 'package:image/image.dart' as img;
+
+import 'metadata_fixtures.dart';
 
 /// Deterministic noisy pixels with 40 transparent columns on the left expose
 /// compression, white backing and transparency without the photo library.
@@ -78,6 +84,16 @@ class _Picked extends PhotoPicker {
   Future<PickedPhoto?> pick() async => (path: path, name: 'picked.png');
   @override
   Future<PickedPhoto?> pickFile() => pick();
+}
+
+/// Hands over several files, as the system file picker would.
+class _PickedFiles extends PhotoPicker {
+  _PickedFiles(this.paths);
+  final List<String> paths;
+  @override
+  Future<List<PickedPhoto>> pickFiles() async => [
+    for (final path in paths) (path: path, name: p.basename(path)),
+  ];
 }
 
 void main() {
@@ -985,6 +1001,107 @@ void main() {
     expect(await source.exists(), isTrue);
     await repository.discard(photo);
     expect(await source.exists(), isFalse);
+    await services.reset();
+  });
+
+  testWidgets('metadata is removed from every format without re-encoding', (
+    tester,
+  ) async {
+    final services = configureDependencies();
+    final temporary = await services<AppDirectories>().temporary();
+    final exif = img.ExifData();
+    exif.imageIfd
+      ..make = 'PhoneMaker'
+      ..['Artist'] = 'Jane Doe';
+    exif.gpsIfd.setGpsLocation(latitude: 21.42, longitude: 39.82);
+    final picture = img.Image(width: 30, height: 20);
+    for (final pixel in picture) {
+      pixel
+        ..r = pixel.x * 8
+        ..g = pixel.y * 12
+        ..b = 90;
+    }
+    final drawing = utf8.encode(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="20" '
+      'inkscape:export-filename="/Users/jane/a.png"><metadata><dc:creator>'
+      'Jane</dc:creator></metadata><rect width="30" height="20" '
+      'fill="#36c"/></svg>',
+    );
+    final fixtures = <String, List<int>>{
+      'apple.heic': base64Decode(heicFixture),
+      'apple.avif': base64Decode(avifFixture),
+      'apple.jpg': base64Decode(jpegFixture),
+      'apple.png': base64Decode(pngFixture),
+      'apple.tiff': base64Decode(tiffFixture),
+      'apple.gif': base64Decode(gifFixture),
+      'dart.jpg': img.encodeJpg(picture..exif = exif),
+      'drawing.svg': drawing,
+      'trailing.bmp': [...img.encodeBmp(picture), ...'Jane'.codeUnits],
+    };
+    final paths = <String>[];
+    for (final MapEntry(:key, :value) in fixtures.entries) {
+      final file = File(p.join(temporary.path, 'toolix-pick-$key'));
+      await file.writeAsBytes(value);
+      paths.add(file.path);
+    }
+    await services.unregister<PhotoPicker>();
+    services.registerSingleton<PhotoPicker>(_PickedFiles(paths));
+    final repository = services<PhotoRepository>();
+    final selection = await repository.pickMany(
+      limit: 20,
+      fromFiles: true,
+      anyFormat: true,
+    );
+    expect(selection.failed, 0, reason: '${selection.failure}');
+    expect(selection.photos, hasLength(fixtures.length));
+    for (final photo in selection.photos) {
+      final original = await File(photo.path).readAsBytes();
+      final found = await repository.metadata(photo);
+      expect(found, isNotEmpty, reason: photo.name);
+      final job = metadataJob(photo, MetadataFindings({photo.path: found}))!;
+      final copy = await repository.process(
+        photo,
+        job,
+        cancelled: () => false,
+        saving: (_) {},
+        committing: () {},
+      );
+      final file = File(copy.path);
+      expect(copy.format, photo.format, reason: photo.name);
+      expect(await file.length(), copy.bytes);
+      expect(
+        await Isolate.run(() => scanMetadata(file.path, photo.format)),
+        isEmpty,
+        reason: photo.name,
+      );
+      final text = latin1.decode(await file.readAsBytes());
+      for (final secret in ['Jane', 'PhoneMaker', '/Users']) {
+        expect(text.contains(secret), isFalse, reason: '${photo.name} $secret');
+      }
+      // The system decoder sees identical pixels in the same orientation.
+      if (photo.format.native) {
+        Future<(SourceInfo, Uint8List)> look(String path) async {
+          final preview = File('$path.look');
+          final info = await codec.preview(
+            source: path,
+            target: preview.path,
+            edge: 960,
+          );
+          final bytes = await preview.readAsBytes();
+          await preview.delete();
+          return (info, bytes);
+        }
+
+        final (before, beforePixels) = await look(photo.path);
+        final (after, afterPixels) = await look(copy.path);
+        expect(after, before, reason: photo.name);
+        expect(afterPixels, beforePixels, reason: photo.name);
+      }
+      expect(await File(photo.path).readAsBytes(), original);
+      expect((await repository.recent(metadataOperation)).first, copy);
+      await file.parent.delete(recursive: true);
+      await repository.discard(photo);
+    }
     await services.reset();
   });
 }

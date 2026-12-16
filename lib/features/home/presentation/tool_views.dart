@@ -16,6 +16,7 @@ extension ToolText on AppLocalizations {
     Tool.compress => imageCompression,
     Tool.resize => imageResize,
     Tool.convert => imageConvert,
+    Tool.metadata => imageMetadata,
   };
 
   /// The short name, used in grids.
@@ -27,6 +28,7 @@ extension ToolText on AppLocalizations {
     Tool.compress => toolCompress,
     Tool.resize => toolResize,
     Tool.convert => toolConvert,
+    Tool.metadata => toolMetadata,
   };
 
   String toolHint(Tool tool) => switch (tool) {
@@ -37,6 +39,7 @@ extension ToolText on AppLocalizations {
     Tool.compress => compressionHint,
     Tool.resize => resizeHint,
     Tool.convert => convertShortHint,
+    Tool.metadata => metadataHint,
   };
 
   String categoryName(ToolCategory category) => switch (category) {
@@ -48,6 +51,8 @@ extension ToolText on AppLocalizations {
     toolName(tool),
     toolHint(tool),
     categoryName(tool.category),
+    if (Tool.batched.contains(tool)) batchWords,
+    if (tool == Tool.metadata) metadataWords,
   ];
 }
 
@@ -60,6 +65,7 @@ extension ToolIcons on Tool {
     Tool.compress => Icons.compress_rounded,
     Tool.resize => Icons.open_in_full_rounded,
     Tool.convert => Icons.sync_rounded,
+    Tool.metadata => Icons.location_off_outlined,
   };
 }
 

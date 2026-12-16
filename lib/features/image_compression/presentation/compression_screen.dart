@@ -3,6 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/design/design.dart';
 import '../../../l10n/l10n.dart';
+
+import 'package:go_router/go_router.dart';
+
+import '../../home/domain/catalog.dart';
+import '../../images/presentation/photo_batch_view.dart';
 import '../../images/presentation/photo_tool_view.dart';
 import 'compression_cubit.dart';
 
@@ -18,13 +23,10 @@ class CompressionScreen extends StatelessWidget {
       action: strings.compressAction,
       actionIcon: Icons.compress_rounded,
       working: strings.encodingPhoto,
-      options: (enabled) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.sm,
-        children: [
-          _Quality(enabled: enabled),
-          AppText(strings.jpegInfo, role: TextRole.hint),
-        ],
+      onBatch: () => context.push(Tool.compress.batchPath),
+      options: (enabled) => _Options(
+        quality: (CompressionCubit cubit) => cubit.state.settings,
+        onChanged: enabled ? context.read<CompressionCubit>().setQuality : null,
       ),
       outcome: (source, copy) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -45,17 +47,57 @@ class CompressionScreen extends StatelessWidget {
   }
 }
 
-class _Quality extends StatelessWidget {
-  const _Quality({required this.enabled});
-  final bool enabled;
+/// Compresses several photos at once with one quality.
+class CompressionBatchScreen extends StatelessWidget {
+  const CompressionBatchScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final strings = context.l10n;
-    final cubit = context.read<CompressionCubit>();
-    final quality = context.select(
-      (CompressionCubit cubit) => cubit.state.settings,
+    final cubit = context.read<CompressionBatchCubit>();
+    return PhotoBatchView(
+      cubit: cubit,
+      title: strings.imageCompression,
+      help: strings.batchPhotoHelp,
+      action: strings.compressBatchAction,
+      actionIcon: Icons.compress_rounded,
+      options: (enabled) => _Options(
+        quality: (CompressionBatchCubit cubit) => cubit.state.settings,
+        onChanged: enabled ? cubit.setQuality : null,
+      ),
+      outcome: (source, copy) => strings.sizeChange(
+        strings.fileSize(source.bytes),
+        strings.fileSize(copy.bytes),
+      ),
+      skipped: (_) => strings.photoNotSmaller,
     );
+  }
+}
+
+class _Options<C extends StateStreamable<Object?>> extends StatelessWidget {
+  const _Options({required this.quality, required this.onChanged});
+  final int Function(C cubit) quality;
+  final ValueChanged<double>? onChanged;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: AppSpacing.sm,
+    children: [
+      _Quality(quality: context.select(quality), onChanged: onChanged),
+      AppText(context.l10n.jpegInfo, role: TextRole.hint),
+    ],
+  );
+}
+
+class _Quality extends StatelessWidget {
+  const _Quality({required this.quality, required this.onChanged});
+  final int quality;
+  final ValueChanged<double>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -71,7 +113,7 @@ class _Quality extends StatelessWidget {
           divisions: CompressionCubit.qualitySteps,
           semanticFormatterCallback: (value) =>
               strings.percentValue(CompressionCubit.qualityFromSlider(value)),
-          onChanged: enabled ? cubit.setQuality : null,
+          onChanged: onChanged,
         ),
         Wrap(
           alignment: WrapAlignment.spaceBetween,

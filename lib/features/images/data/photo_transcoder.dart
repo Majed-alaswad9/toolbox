@@ -8,9 +8,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:injectable/injectable.dart';
 import 'package:path/path.dart' as p;
 
+import '../domain/metadata.dart';
 import '../domain/photo.dart';
 import 'foreground.dart';
 import 'image_codec.dart';
+import 'metadata.dart';
 import 'raster.dart';
 import 'watermark_renderer.dart';
 
@@ -54,6 +56,10 @@ class PhotoTranscoder {
     return (size: picture.source, format: format, frames: picture.count);
   }
 
+  /// What a copy without metadata would leave out.
+  Future<Set<MetadataKind>> metadata(Photo source) =>
+      _scan(source.path, source.format);
+
   /// Writes [output]. Returns a still decoded from the written pixels when the
   /// app cannot display that format itself, which also proves it is readable.
   Future<File?> encode(
@@ -63,6 +69,7 @@ class PhotoTranscoder {
     required File output,
     required bool Function() cancelled,
   }) async {
+    if (job.stripMetadata) return _strip(source, job, scratch, output);
     if (job.removeBackground) {
       if (!source.format.native ||
           job.format != PhotoFormat.png ||
@@ -122,6 +129,50 @@ class PhotoTranscoder {
     }
     return preview;
   }
+
+  /// Copies [source] without metadata, then proves the copy opens with the
+  /// same dimensions and frames and has nothing left to remove.
+  Future<File?> _strip(
+    Photo source,
+    PhotoJob job,
+    Directory scratch,
+    File output,
+  ) async {
+    if (job.format != source.format ||
+        job.size != source.size ||
+        job.removeBackground ||
+        job.crop != null ||
+        job.rotation != null ||
+        job.watermark != null) {
+      throw PhotoFailure.unsupported;
+    }
+    await _stripFile(source.path, output.path, source.format);
+    final preview = File(p.join(scratch.path, 'output-preview'));
+    final PhotoInfo copy;
+    try {
+      copy = await inspect(output.path, preview: preview, anyFormat: true);
+    } on PhotoFailure {
+      throw PhotoFailure.process;
+    }
+    if (copy.size != source.size ||
+        copy.format != source.format ||
+        copy.frames != source.frames ||
+        (await _scan(output.path, source.format)).isNotEmpty) {
+      throw PhotoFailure.process;
+    }
+    return source.format.needsPreview ? preview : null;
+  }
+
+  static Future<Set<MetadataKind>> _scan(String path, PhotoFormat format) =>
+      Isolate.run(() => scanMetadata(path, format));
+
+  static Future<void> _stripFile(
+    String path,
+    String target,
+    PhotoFormat format,
+  ) => Isolate.run(() {
+    stripMetadata(path, target, format);
+  });
 
   Future<Float32List> _segment(
     Uint8List preview,

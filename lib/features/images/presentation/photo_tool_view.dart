@@ -25,6 +25,7 @@ class PhotoToolView extends StatelessWidget {
     required this.options,
     required this.outcome,
     this.editor,
+    this.onBatch,
     this.transparentResult = false,
   });
   final bool transparentResult;
@@ -41,6 +42,9 @@ class PhotoToolView extends StatelessWidget {
   /// Replaces the selected photo's preview, for tools that work on it
   /// directly. [enabled] is false while the photo is processed.
   final Widget Function(Photo source, bool enabled)? editor;
+
+  /// Opens the same tool for several photos.
+  final VoidCallback? onBatch;
 
   @override
   Widget build(BuildContext context) => AppScaffold(
@@ -71,11 +75,13 @@ class PhotoToolView extends StatelessWidget {
           children: [
             _ChoosePhoto(
               anyFormat: cubit.anyFormat,
+              onBatch: onBatch,
               onPick: state.phase == PhotoPhase.picking ? null : cubit.pick,
             ),
             if (state.failure case final failure?)
-              _Failure(failure, anyFormat: cubit.anyFormat),
-            if (state.recent.isNotEmpty) _RecentCopies(cubit, state.recent),
+              PhotoFailureView(failure, anyFormat: cubit.anyFormat),
+            if (state.recent.isNotEmpty)
+              RecentCopies(state.recent, onShare: cubit.share),
           ],
         ),
         _ => _Page(
@@ -89,7 +95,7 @@ class PhotoToolView extends StatelessWidget {
               ),
             ),
             if (state.failure case final failure?)
-              _Failure(failure, anyFormat: cubit.anyFormat),
+              PhotoFailureView(failure, anyFormat: cubit.anyFormat),
             if (state.processing)
               _Progress(cubit: cubit, working: working)
             else ...[
@@ -124,8 +130,13 @@ class _Page extends StatelessWidget {
 }
 
 class _ChoosePhoto extends StatelessWidget {
-  const _ChoosePhoto({required this.onPick, required this.anyFormat});
+  const _ChoosePhoto({
+    required this.onPick,
+    required this.anyFormat,
+    required this.onBatch,
+  });
   final bool anyFormat;
+  final VoidCallback? onBatch;
 
   /// Null while the picker is open.
   final Future<void> Function({bool fromFiles})? onPick;
@@ -150,6 +161,8 @@ class _ChoosePhoto extends StatelessWidget {
                     context.l10n.chooseImageFile,
                     onPressed: () => onPick!(fromFiles: true),
                   ),
+                if (onBatch != null)
+                  AppTextButton(context.l10n.severalPhotos, onPressed: onBatch),
               ],
             ),
     ),
@@ -196,7 +209,7 @@ class _PhotoPreview extends StatelessWidget {
       aspectRatio: _previewRatio,
       child: ColoredBox(
         color: context.colors.surfaceContainerHighest,
-        child: _PhotoImage(MemoryImage(source.preview)),
+        child: PhotoImage(MemoryImage(source.preview)),
       ),
     ),
   );
@@ -298,7 +311,8 @@ class _Result extends StatelessWidget {
               builder: (context) => AppButton(
                 strings.shareCopy,
                 icon: Icons.ios_share_rounded,
-                onPressed: () => _share(context, cubit, copy),
+                onPressed: () =>
+                    shareFrom(context, (origin) => cubit.share(copy, origin)),
               ),
             ),
             AppTextButton(strings.anotherPhoto, onPressed: cubit.clear),
@@ -312,7 +326,7 @@ class _Result extends StatelessWidget {
               aspectRatio: _previewRatio,
               before: ColoredBox(
                 color: context.colors.surfaceContainerHighest,
-                child: _PhotoImage(MemoryImage(source.preview)),
+                child: PhotoImage(MemoryImage(source.preview)),
               ),
               after: ColoredBox(
                 color: context.colors.surfaceContainerHighest,
@@ -325,14 +339,12 @@ class _Result extends StatelessWidget {
                               painter: _TransparencyGrid(
                                 context.colors.surface,
                               ),
-                              child: _PhotoImage(
-                                _savedImage(copy, _previewEdge),
-                              ),
+                              child: PhotoImage(savedImage(copy, _previewEdge)),
                             ),
                           ),
                         ),
                       )
-                    : _PhotoImage(_savedImage(copy, _previewEdge)),
+                    : PhotoImage(savedImage(copy, _previewEdge)),
               ),
             ),
             outcome,
@@ -361,10 +373,10 @@ class _TransparencyGrid extends CustomPainter {
   bool shouldRepaint(_TransparencyGrid old) => color != old.color;
 }
 
-class _RecentCopies extends StatelessWidget {
-  const _RecentCopies(this.cubit, this.recent);
-  final PhotoTool cubit;
+class RecentCopies extends StatelessWidget {
+  const RecentCopies(this.recent, {super.key, required this.onShare});
   final List<SavedPhoto> recent;
+  final Future<bool> Function(SavedPhoto copy, ShareOrigin origin) onShare;
 
   @override
   Widget build(BuildContext context) {
@@ -386,8 +398,8 @@ class _RecentCopies extends StatelessWidget {
                       borderRadius: AppRadius.control,
                       child: SizedBox.square(
                         dimension: AppSpacing.iconTile,
-                        child: _PhotoImage(
-                          _savedImage(copy, _thumbnailEdge),
+                        child: PhotoImage(
+                          savedImage(copy, thumbnailEdge),
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -398,7 +410,8 @@ class _RecentCopies extends StatelessWidget {
                   builder: (context) => AppIconButton(
                     Icons.ios_share_rounded,
                     tooltip: context.l10n.shareCopy,
-                    onPressed: () => _share(context, cubit, copy),
+                    onPressed: () =>
+                        shareFrom(context, (origin) => onShare(copy, origin)),
                   ),
                 ),
               ],
@@ -409,8 +422,8 @@ class _RecentCopies extends StatelessWidget {
   }
 }
 
-class _Failure extends StatelessWidget {
-  const _Failure(this.failure, {required this.anyFormat});
+class PhotoFailureView extends StatelessWidget {
+  const PhotoFailureView(this.failure, {super.key, required this.anyFormat});
   final PhotoFailure failure;
   final bool anyFormat;
 
@@ -418,7 +431,7 @@ class _Failure extends StatelessWidget {
   Widget build(BuildContext context) {
     final message = anyFormat && failure == PhotoFailure.unsupported
         ? context.l10n.convertUnsupported
-        : _message(context.l10n, failure);
+        : photoFailureMessage(context.l10n, failure);
     // Cancelling is the user's own choice, so it is not styled as an error.
     return failure == PhotoFailure.cancelled
         ? Semantics(
@@ -427,21 +440,21 @@ class _Failure extends StatelessWidget {
           )
         : AppErrorView(message: message);
   }
-
-  static String _message(AppLocalizations strings, PhotoFailure failure) =>
-      switch (failure) {
-        PhotoFailure.unsupported => strings.photoUnsupported,
-        PhotoFailure.tooLarge => strings.photoTooLarge,
-        PhotoFailure.storageFull => strings.storageFull,
-        PhotoFailure.busy => strings.photoBusy,
-        PhotoFailure.cancelled => strings.cancelledPhoto,
-        PhotoFailure.noReduction => strings.photoNotSmaller,
-        PhotoFailure.read => strings.fileFailed,
-        PhotoFailure.process => strings.photoProcessFailed,
-        PhotoFailure.noSubject => strings.noSubject,
-        PhotoFailure.history => strings.photoHistoryFailed,
-      };
 }
+
+String photoFailureMessage(AppLocalizations strings, PhotoFailure failure) =>
+    switch (failure) {
+      PhotoFailure.unsupported => strings.photoUnsupported,
+      PhotoFailure.tooLarge => strings.photoTooLarge,
+      PhotoFailure.storageFull => strings.storageFull,
+      PhotoFailure.busy => strings.photoBusy,
+      PhotoFailure.cancelled => strings.cancelledPhoto,
+      PhotoFailure.noReduction => strings.photoNotSmaller,
+      PhotoFailure.read => strings.fileFailed,
+      PhotoFailure.process => strings.photoProcessFailed,
+      PhotoFailure.noSubject => strings.noSubject,
+      PhotoFailure.history => strings.photoHistoryFailed,
+    };
 
 /// Two facts about the original and the copy, under the comparison.
 class PhotoComparison extends StatelessWidget {
@@ -466,8 +479,8 @@ extension PhotoSizes on AppLocalizations {
       '\u2066${dimensions(size.width, size.height)}\u2069';
 }
 
-class _PhotoImage extends StatelessWidget {
-  const _PhotoImage(this.image, {this.fit = BoxFit.contain});
+class PhotoImage extends StatelessWidget {
+  const PhotoImage(this.image, {super.key, this.fit = BoxFit.contain});
   final ImageProvider image;
   final BoxFit fit;
 
@@ -488,25 +501,24 @@ class _PhotoImage extends StatelessWidget {
 
 const _previewRatio = 4 / 3;
 const _previewEdge = 960;
-const _thumbnailEdge = 144;
+const thumbnailEdge = 144;
 
 /// Decode at display size. Saved copies can be 4,096 px wide.
-ImageProvider _savedImage(SavedPhoto copy, int edge) => ResizeImage(
+ImageProvider savedImage(SavedPhoto copy, int edge) => ResizeImage(
   FileImage(File(copy.previewPath)),
   width: edge,
   height: edge,
   policy: ResizeImagePolicy.fit,
 );
 
-Future<void> _share(
+/// Anchors the share sheet to the widget at [context], as iPad requires.
+Future<void> shareFrom(
   BuildContext context,
-  PhotoTool cubit,
-  SavedPhoto copy,
+  Future<bool> Function(ShareOrigin origin) share,
 ) async {
-  // iPad anchors the share sheet to the button that opened it.
   final box = context.findRenderObject()! as RenderBox;
   final origin = box.localToGlobal(Offset.zero);
-  final shared = await cubit.share(copy, (
+  final shared = await share((
     x: origin.dx,
     y: origin.dy,
     width: box.size.width,

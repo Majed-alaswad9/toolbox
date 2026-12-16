@@ -13,6 +13,7 @@ import 'features/image_crop/presentation/crop_cubit.dart';
 import 'features/image_rotate/presentation/rotate_cubit.dart';
 import 'features/image_watermark/presentation/watermark_cubit.dart';
 import 'features/image_background/presentation/background_cubit.dart';
+import 'features/image_metadata/presentation/metadata_cubit.dart';
 import 'features/image_resize/presentation/resize_cubit.dart';
 import 'features/settings/presentation/settings_cubit.dart';
 
@@ -44,6 +45,10 @@ Future<void> main() async {
         watermark: () => services<WatermarkCubit>(),
         background: () => services<BackgroundCubit>(),
         resize: () => services<ResizeCubit>(),
+        metadata: () => services<MetadataCubit>(),
+        compressionBatch: () => services<CompressionBatchCubit>(),
+        resizeBatch: () => services<ResizeBatchCubit>(),
+        convertBatch: () => services<ConvertBatchCubit>(),
       ),
       galleryFiles: kDebugMode ? services<FileSelection>() : null,
       onDispose: () => services.reset(),

@@ -5,6 +5,11 @@ import '../../../core/design/design.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../l10n/l10n.dart';
 import '../../images/domain/photo.dart';
+
+import 'package:go_router/go_router.dart';
+
+import '../../home/domain/catalog.dart';
+import '../../images/presentation/photo_batch_view.dart';
 import '../../images/presentation/photo_tool_view.dart';
 import '../domain/conversion.dart';
 import 'convert_cubit.dart';
@@ -22,6 +27,7 @@ class ConvertScreen extends StatelessWidget {
       action: strings.convertAction,
       actionIcon: Icons.swap_horiz_rounded,
       working: strings.convertingPhoto,
+      onBatch: () => context.push(Tool.convert.batchPath),
       options: (enabled) => _FormatOptions(enabled: enabled),
       outcome: (source, copy) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -112,6 +118,75 @@ class _FormatOptions extends StatelessWidget {
     return keepsAnimation(source, target)
         ? strings.animationKept(source.frames)
         : strings.animationLost(source.frames);
+  }
+}
+
+/// Converts several photos to one format at once.
+class ConvertBatchScreen extends StatelessWidget {
+  const ConvertBatchScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.l10n;
+    final cubit = context.read<ConvertBatchCubit>();
+    return PhotoBatchView(
+      cubit: cubit,
+      title: strings.imageConvert,
+      help: strings.convertBatchHelp,
+      action: strings.convertBatchAction,
+      actionIcon: Icons.swap_horiz_rounded,
+      options: (enabled) => _BatchFormats(enabled: enabled),
+      describe: (source) => strings.formatName(source.format),
+      outcome: (source, copy) => [
+        strings.formatName(cubit.state.settings),
+        strings.fileSize(copy.bytes),
+      ].join(' · '),
+      skipped: (source) => source.format == cubit.state.settings
+          ? strings.alreadyFormat(strings.formatName(source.format))
+          : strings.heicUnavailable,
+    );
+  }
+}
+
+class _BatchFormats extends StatelessWidget {
+  const _BatchFormats({required this.enabled});
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.l10n;
+    final cubit = context.read<ConvertBatchCubit>();
+    final target = context.select(
+      (ConvertBatchCubit cubit) => cubit.state.settings,
+    );
+    final heic = cubit.canWriteHeic;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.md,
+      children: [
+        AppText(strings.chooseFormat, role: TextRole.label),
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.xs,
+          children: [
+            for (final format in PhotoFormat.values)
+              if (format != PhotoFormat.heif || heic)
+                ChoiceChip(
+                  label: Text(strings.formatName(format)),
+                  selected: format == target,
+                  onSelected: enabled
+                      ? (_) => cubit.selectFormat(format)
+                      : null,
+                ),
+          ],
+        ),
+        if (!heic) AppText(strings.heicUnavailable, role: TextRole.hint),
+        AppText(
+          '${strings.formatInfo(target)} ${strings.convertBatchInfo}',
+          role: TextRole.hint,
+        ),
+      ],
+    );
   }
 }
 

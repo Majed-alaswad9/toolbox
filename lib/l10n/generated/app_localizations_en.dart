@@ -760,4 +760,231 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noSubject =>
       'Couldn’t separate the subject. Try a photo with a clearer background.';
+
+  @override
+  String get severalPhotos => 'Process several photos at once';
+
+  @override
+  String get batchWords => 'batch several multiple photos bulk';
+
+  @override
+  String get batchPhotoHelp =>
+      'Choose up to 20 JPEG, PNG or supported HEIC photos. Each one gets its own copy. Your originals stay unchanged.';
+
+  @override
+  String get choosePhotos => 'Choose photos';
+
+  @override
+  String get addPhotos => 'Add photos';
+
+  @override
+  String get addImageFiles => 'Add from Files';
+
+  @override
+  String get removePhoto => 'Remove this photo';
+
+  @override
+  String numberedPhoto(int number) {
+    return 'Photo $number';
+  }
+
+  @override
+  String batchCount(int count, int limit) {
+    return '$count of $limit photos';
+  }
+
+  @override
+  String batchFull(int limit) {
+    return 'A batch holds up to $limit photos.';
+  }
+
+  @override
+  String batchNotAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files weren’t added.',
+      one: '1 file wasn’t added.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String batchLimited(int limit) {
+    return 'Only the first $limit photos were added.';
+  }
+
+  @override
+  String get clearAll => 'Clear all';
+
+  @override
+  String batchWorking(int index, int total) {
+    return 'Photo $index of $total…';
+  }
+
+  @override
+  String get batchProcessing => 'Working on this photo…';
+
+  @override
+  String get batchWaiting => 'Waiting';
+
+  @override
+  String get batchNotProcessed => 'Not processed';
+
+  @override
+  String batchSaved(int saved, int total) {
+    return '$saved of $total copies saved';
+  }
+
+  @override
+  String get batchNoneSaved => 'No copies were saved.';
+
+  @override
+  String get shareAll => 'Share all copies';
+
+  @override
+  String get newBatch => 'Start a new batch';
+
+  @override
+  String sizeChange(String before, String after) {
+    return '$before to $after';
+  }
+
+  @override
+  String compressBatchAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Compress $count photos',
+      one: 'Compress 1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resizeBatchAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Resize $count photos',
+      one: 'Resize 1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scaleBy => 'Scale by';
+
+  @override
+  String get longestSide => 'Or limit the longest side to';
+
+  @override
+  String pixels(int count) {
+    return '$count px';
+  }
+
+  @override
+  String resizeTo(String size) {
+    return 'Becomes $size px';
+  }
+
+  @override
+  String get alreadySmaller => 'Already this small. It will be skipped.';
+
+  @override
+  String get resizeBatchInfo =>
+      'Proportions are kept and photos are never enlarged. PNG stays PNG and other photos become JPEG at quality 92. Original metadata is removed.';
+
+  @override
+  String get convertBatchHelp =>
+      'Choose up to 20 photos from your library, or images such as SVG and TIFF from Files. Your originals stay unchanged.';
+
+  @override
+  String convertBatchAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Convert $count images',
+      one: 'Convert 1 image',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alreadyFormat(String format) {
+    return 'Already $format. It will be skipped.';
+  }
+
+  @override
+  String get convertBatchInfo =>
+      'Images already in this format are skipped. Location and other original metadata are removed.';
+
+  @override
+  String get imageMetadata => 'Remove metadata';
+
+  @override
+  String get toolMetadata => 'Metadata';
+
+  @override
+  String get metadataHint =>
+      'Remove location and camera details before sharing';
+
+  @override
+  String get metadataWords => 'privacy EXIF GPS location XMP IPTC';
+
+  @override
+  String get metadataHelp =>
+      'Choose up to 20 images. Toolix shows what each one carries, such as its location, then saves copies without it. Your originals stay unchanged.';
+
+  @override
+  String metadataAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Remove from $count images',
+      one: 'Remove from 1 image',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get metadataInfo =>
+      'The picture, its dimensions, format and quality stay exactly the same because it isn’t re-encoded. Toolix keeps only the orientation and color profile. Anything visible in the picture itself stays.';
+
+  @override
+  String metadataFound(String kinds) {
+    return 'Contains $kinds';
+  }
+
+  @override
+  String metadataRemoved(String kinds) {
+    return 'Removed $kinds';
+  }
+
+  @override
+  String get metadataNone => 'No metadata to remove';
+
+  @override
+  String get metadataUnreadable => 'Couldn’t read this file’s metadata';
+
+  @override
+  String get metadataLocation => 'location';
+
+  @override
+  String get metadataDevice => 'device and camera';
+
+  @override
+  String get metadataDate => 'dates';
+
+  @override
+  String get metadataAuthor => 'author and descriptions';
+
+  @override
+  String get metadataSoftware => 'software';
+
+  @override
+  String get metadataOther => 'other details';
+
+  @override
+  String get listSeparator => ', ';
 }

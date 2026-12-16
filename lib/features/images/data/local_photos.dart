@@ -8,6 +8,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../../core/services/errors.dart';
 import '../../../core/services/history.dart';
 import '../../../core/services/local_files.dart';
+import '../domain/metadata.dart';
 import '../domain/photo.dart';
 import 'photo_picker.dart';
 import 'photo_transcoder.dart';
@@ -43,6 +44,62 @@ class LocalPhotos implements PhotoRepository {
       return picked == null ? null : await _prepare(picked, anyFormat);
     } catch (error) {
       if (picked != null) await _files.discardTemporary(picked.path);
+      throw _failure(error, PhotoFailure.read);
+    }
+  }
+
+  @override
+  Future<PhotoSelection> pickMany({
+    required int limit,
+    bool recover = false,
+    bool fromFiles = false,
+    bool anyFormat = false,
+  }) async {
+    final List<PickedPhoto?> picked;
+    try {
+      picked = recover
+          ? await _picker.recoverMany()
+          : fromFiles
+          ? await _picker.pickFiles()
+          // The library pickers need room for at least two photos.
+          : limit < 2
+          ? [?await _picker.pick()]
+          : await _picker.pickMany(limit);
+    } catch (error) {
+      throw _failure(error, PhotoFailure.read);
+    }
+    final photos = <Photo>[];
+    var failed = 0;
+    PhotoFailure? failure;
+    for (final (index, file) in picked.indexed) {
+      if (file == null) {
+        failed++;
+        failure ??= PhotoFailure.read;
+      } else if (index >= limit) {
+        await _files.discardTemporary(file.path);
+      } else {
+        try {
+          photos.add(await _prepare(file, anyFormat));
+        } catch (error) {
+          await _files.discardTemporary(file.path);
+          failed++;
+          failure ??= _failure(error, PhotoFailure.read);
+        }
+      }
+    }
+    return (
+      photos: List<Photo>.unmodifiable(photos),
+      failed: failed,
+      failure: failure,
+      limited: picked.length > limit,
+    );
+  }
+
+  @override
+  Future<Set<MetadataKind>> metadata(Photo source) async {
+    try {
+      return await _transcoder.metadata(source);
+    } catch (error) {
       throw _failure(error, PhotoFailure.read);
     }
   }
@@ -146,10 +203,17 @@ class LocalPhotos implements PhotoRepository {
   }
 
   @override
-  Future<void> share(SavedPhoto photo, ShareOrigin origin) async {
+  Future<void> share(SavedPhoto photo, ShareOrigin origin) =>
+      shareAll([photo], origin);
+
+  @override
+  Future<void> shareAll(List<SavedPhoto> photos, ShareOrigin origin) async {
     await SharePlus.instance.share(
       ShareParams(
-        files: [XFile(photo.path, mimeType: photo.format.mimeType)],
+        files: [
+          for (final photo in photos)
+            XFile(photo.path, mimeType: photo.format.mimeType),
+        ],
         sharePositionOrigin: Rect.fromLTWH(
           origin.x,
           origin.y,

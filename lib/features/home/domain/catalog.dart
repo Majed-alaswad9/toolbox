@@ -8,11 +8,18 @@ enum Tool {
   convert(ToolCategory.images, '/images/convert'),
   rotate(ToolCategory.images, '/images/rotate'),
   watermark(ToolCategory.images, '/images/watermark'),
-  background(ToolCategory.images, '/images/background');
+  background(ToolCategory.images, '/images/background'),
+  metadata(ToolCategory.images, '/images/metadata');
 
   const Tool(this.category, this.path);
   final ToolCategory category;
   final String path;
+
+  /// Tools that can also work on several photos at once.
+  static const batched = {compress, resize, convert};
+
+  /// The page for several photos, for tools in [batched].
+  String get batchPath => '$path/batch';
 }
 
 extension ToolCategories on ToolCategory {

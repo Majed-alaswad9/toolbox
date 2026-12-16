@@ -16,9 +16,9 @@ Toolix uses Flutter 3.47.9 and Dart 3.13.7. Versions below are the resolved pack
 | [shared_preferences](https://pub.dev/packages/shared_preferences) | 2.5.6 | BSD-3-Clause | Flutter team, non-critical settings via SharedPreferencesAsync |
 | [sqflite](https://pub.dev/packages/sqflite) | 2.4.7 | BSD-2-Clause | Tekartik, native SQLite history |
 | [file_selector](https://pub.dev/packages/file_selector) | 1.1.0 | BSD-3-Clause | Flutter team, native single-document selection |
-| [image_picker](https://pub.dev/packages/image_picker) | 1.2.4 | BSD-3-Clause, with Apache-2.0 parts on Android | Flutter team, Android photo picker and recovery after process loss. Not called on iOS because it re-encodes photos |
+| [image_picker](https://pub.dev/packages/image_picker) | 1.2.4 | BSD-3-Clause, with Apache-2.0 parts on Android | Flutter team, Android photo picker for one or several photos, and recovery after process loss. Not called on iOS because it re-encodes photos |
 | [share_plus](https://pub.dev/packages/share_plus) | 13.3.1 | BSD-3-Clause | Flutter Community, system share sheet for saved copies |
-| [file_picker](https://pub.dev/packages/file_picker) | 13.6.3 | MIT | Opens one image from the system file picker. file_selector returns whole files as bytes on Android, so conversion does not use it |
+| [file_picker](https://pub.dev/packages/file_picker) | 13.6.3 | MIT | Opens one or several images from the system file picker. file_selector returns whole files as bytes on Android, so conversion does not use it |
 | [image](https://pub.dev/packages/image) | 4.13.1 | MIT | Pure Dart TIFF decoding, PNG, GIF and WebP encoding, and scaling |
 | [flutter_svg](https://pub.dev/packages/flutter_svg) | 2.6.0 | MIT | Draws SVG input. It does not follow external links |
 | [avif_native](https://pub.dev/packages/avif_native) | 0.2.0 | MIT, with BSD-2-Clause libavif, libaom and dav1d | AVIF decoding and encoding through FFI. See the risks below |

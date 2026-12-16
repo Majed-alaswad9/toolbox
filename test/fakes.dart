@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 import 'package:toolix/core/services/local_files.dart';
+import 'package:toolix/features/images/domain/metadata.dart';
 import 'package:toolix/features/images/domain/photo.dart';
 import 'package:toolix/core/services/file_selection.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
@@ -83,7 +84,15 @@ class TestPhotos implements PhotoRepository {
   Future<List<SavedPhoto>> Function() history = () async => const [];
   Future<SavedPhoto> Function(ProcessCall call) work = (_) async => testCopy;
   Future<void> Function() sharing = () async {};
+  Future<PhotoSelection> Function(int limit) many = (_) async =>
+      (photos: const <Photo>[], failed: 0, failure: null, limited: false);
+  Future<PhotoSelection> Function() recoveredMany = () async =>
+      (photos: const <Photo>[], failed: 0, failure: null, limited: false);
+  Future<Set<MetadataKind>> Function(Photo source) found = (_) async => const {
+    MetadataKind.location,
+  };
   final picks = <({bool fromFiles, bool anyFormat})>[];
+  final limits = <int>[];
   final discarded = <String>[];
   final shared = <SavedPhoto>[];
 
@@ -96,6 +105,22 @@ class TestPhotos implements PhotoRepository {
     if (!recover) picks.add((fromFiles: fromFiles, anyFormat: anyFormat));
     return recover ? recovered() : next();
   }
+
+  @override
+  Future<PhotoSelection> pickMany({
+    required int limit,
+    bool recover = false,
+    bool fromFiles = false,
+    bool anyFormat = false,
+  }) {
+    if (recover) return recoveredMany();
+    picks.add((fromFiles: fromFiles, anyFormat: anyFormat));
+    limits.add(limit);
+    return many(limit);
+  }
+
+  @override
+  Future<Set<MetadataKind>> metadata(Photo source) => found(source);
 
   @override
   Future<void> discard(Photo source) async =>
@@ -118,6 +143,12 @@ class TestPhotos implements PhotoRepository {
   @override
   Future<void> share(SavedPhoto photo, ShareOrigin origin) async {
     shared.add(photo);
+    await sharing();
+  }
+
+  @override
+  Future<void> shareAll(List<SavedPhoto> photos, ShareOrigin origin) async {
+    shared.addAll(photos);
     await sharing();
   }
 }

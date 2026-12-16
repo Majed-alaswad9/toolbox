@@ -1,6 +1,6 @@
 # Toolix
 
-An offline-first Flutter app for Android and iOS. It currently offers background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, preferences, a development gallery and local services. Other utility tools are planned.
+An offline-first Flutter app for Android and iOS. It currently offers metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
 
 ## Run locally
 
@@ -18,6 +18,16 @@ The generated localization and injection sources belong with the app. Regenerate
 ## Find a tool
 
 Home lists the tool categories, a few quick tools and a search field that matches tool names in the current language. **Tools** lists every tool by category, and **Settings** holds appearance and language. Categories and tools appear only once they work.
+
+## Remove metadata
+
+Open **Images → Remove metadata** and choose up to 20 images from the photo library or Files. Every format Toolix reads is accepted: JPEG, PNG, HEIC, GIF, WebP, AVIF, SVG, BMP and TIFF. Each image lists what it carries: location, device and camera, dates, author and descriptions, software or other details. Tap **Remove from N images**. Images without metadata are skipped.
+
+The picture is never decoded or re-encoded. Its dimensions, format, quality and file type stay the same. Only the orientation and color profile remain. JPEG keeps its compressed data byte for byte. PNG, WebP, GIF and TIFF keep their image chunks, frames and pages. In HEIC and AVIF the EXIF and XMP items are overwritten in place. SVG loses its `<metadata>`, comments and Inkscape or Sodipodi editor state. BMP only loses data after its declared end. Before saving, each copy is opened again and must have the same dimensions and frames, and nothing left to remove. The originals stay unchanged. Anything visible inside the picture, such as text in a screenshot, is not affected.
+
+## Work on several photos
+
+**Compress**, **Resize** and **Convert** each offer **Process several photos at once** before a photo is chosen. A batch holds up to 20 photos, which can be added in several steps or removed one by one. One setting applies to all: a JPEG quality, a percentage (25, 50 or 75%) or a longest side (1,080, 1,600 or 2,048 px), or a target format. The photos are processed one at a time, with progress and cancellation. A photo that fails does not stop the others, but full storage does. Cancelling keeps the copies already saved. Photos already in the target format or size are skipped. Share all copies in one sheet or each copy alone.
 
 ## Remove a background
 

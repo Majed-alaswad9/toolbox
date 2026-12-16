@@ -23,21 +23,39 @@ final class PhotoPicker: NSObject, PHPickerViewControllerDelegate,
     let channel = FlutterMethodChannel(
       name: "com.ma.toolix/photos", binaryMessenger: registrar.messenger())
     channel.setMethodCallHandler { call, result in
-      guard call.method == "pick" else { return result(FlutterMethodNotImplemented) }
-      picker.pick(result)
+      switch call.method {
+      case "pick": picker.pick(result, limit: nil)
+      case "pickMany":
+        let limit = (call.arguments as? [String: Any])?["limit"] as? Int ?? 0
+        guard limit > 1 else {
+          return result(FlutterError(code: "io", message: nil, details: nil))
+        }
+        picker.pick(result, limit: limit)
+      default: result(FlutterMethodNotImplemented)
+      }
     }
   }
 
-  private func pick(_ result: @escaping FlutterResult) {
+  /// A nil [limit] picks one photo and replies with it alone. Otherwise the
+  /// reply lists up to [limit] copies in the order chosen, with NSNull for
+  /// each one that could not be copied.
+  private var limit: Int?
+
+  private func pick(_ result: @escaping FlutterResult, limit: Int?) {
     guard pending == nil, let presenter = presenter() else {
       return result(FlutterError(code: "io", message: nil, details: nil))
     }
     sweep()
     pending = result
+    self.limit = limit
     // No library permission is needed: the picker runs outside the app.
     var configuration = PHPickerConfiguration()
     configuration.filter = .images
     configuration.preferredAssetRepresentationMode = .current
+    if let limit {
+      configuration.selectionLimit = limit
+      configuration.selection = .ordered
+    }
     let controller = PHPickerViewController(configuration: configuration)
     controller.delegate = self
     controller.presentationController?.delegate = self
@@ -45,22 +63,45 @@ final class PhotoPicker: NSObject, PHPickerViewControllerDelegate,
   }
 
   func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
-    finish(nil)
+    finish(limit == nil ? nil : [Any]())
   }
 
   func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
     picker.dismiss(animated: true)
-    guard let provider = results.first?.itemProvider else { return finish(nil) }
+    guard limit != nil else { return pickOne(results.first) }
+    var copies = [Any](repeating: NSNull(), count: results.count)
+    let group = DispatchGroup()
+    let lock = NSLock()
+    for (index, result) in results.enumerated() {
+      group.enter()
+      Self.load(result.itemProvider) { response in
+        lock.lock()
+        if !(response is FlutterError) { copies[index] = response }
+        lock.unlock()
+        group.leave()
+      }
+    }
+    group.notify(queue: .main) { self.finish(copies) }
+  }
+
+  private func pickOne(_ result: PHPickerResult?) {
+    guard let provider = result?.itemProvider else { return finish(nil) }
+    Self.load(provider) { response in
+      DispatchQueue.main.async { self.finish(response) }
+    }
+  }
+
+  /// Replies with a copy's details or a FlutterError, on any queue.
+  private static func load(_ provider: NSItemProvider, _ done: @escaping (Any) -> Void) {
     guard let type = provider.registeredTypeIdentifiers.first(where: {
       UTType($0)?.conforms(to: .image) == true
     }) else {
-      return finish(FlutterError(code: "io", message: nil, details: nil))
+      return done(FlutterError(code: "io", message: nil, details: nil))
     }
     let title = provider.suggestedName
     provider.loadFileRepresentation(forTypeIdentifier: type) { url, _ in
       // The system deletes its file when this closure returns.
-      let response = Self.copy(url, title: title)
-      DispatchQueue.main.async { self.finish(response) }
+      done(copy(url, title: title))
     }
   }
 
@@ -83,6 +124,7 @@ final class PhotoPicker: NSObject, PHPickerViewControllerDelegate,
   private func finish(_ response: Any?) {
     pending?(response)
     pending = nil
+    limit = nil
   }
 
   /// Matches path_provider's temporary directory, where Dart may delete copies.

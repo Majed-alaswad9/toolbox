@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:equatable/equatable.dart';
 
+import 'metadata.dart';
 import 'watermark.dart';
 
 /// Maximum output edge supported by both native encoders.
@@ -179,6 +180,7 @@ final class PhotoJob extends Equatable {
     required this.quality,
     this.mustShrink = false,
     this.removeBackground = false,
+    this.stripMetadata = false,
     this.crop,
     this.rotation,
     this.watermark,
@@ -196,6 +198,10 @@ final class PhotoJob extends Equatable {
   final bool mustShrink;
   final bool removeBackground;
 
+  /// Copies the file without its metadata instead of re-encoding it. [size]
+  /// and [format] must match the source and no other edit is allowed.
+  final bool stripMetadata;
+
   /// The part of the source to keep. Null keeps all of it.
   final PixelRect? crop;
 
@@ -211,11 +217,22 @@ final class PhotoJob extends Equatable {
     quality,
     mustShrink,
     removeBackground,
+    stripMetadata,
     crop,
     rotation,
     watermark,
   ];
 }
+
+/// Photos chosen at once. [failed] counts files that could not be prepared,
+/// for the first of which [failure] gives the reason. [limited] is true when
+/// more were chosen than allowed and the rest were released.
+typedef PhotoSelection = ({
+  List<Photo> photos,
+  int failed,
+  PhotoFailure? failure,
+  bool limited,
+});
 
 enum PhotoFailure implements Exception {
   unsupported,
@@ -238,6 +255,17 @@ abstract interface class PhotoRepository {
     bool anyFormat = false,
   });
 
+  /// Up to [limit] photos, in the order chosen.
+  Future<PhotoSelection> pickMany({
+    required int limit,
+    bool recover = false,
+    bool fromFiles = false,
+    bool anyFormat = false,
+  });
+
+  /// What a copy without metadata would leave out.
+  Future<Set<MetadataKind>> metadata(Photo source);
+
   /// Releases the picker's temporary copy. Never touches the original.
   Future<void> discard(Photo source);
   Future<List<SavedPhoto>> recent(String operation);
@@ -249,4 +277,7 @@ abstract interface class PhotoRepository {
     required void Function() committing,
   });
   Future<void> share(SavedPhoto photo, ShareOrigin origin);
+
+  /// Hands several copies to one share sheet.
+  Future<void> shareAll(List<SavedPhoto> photos, ShareOrigin origin);
 }
