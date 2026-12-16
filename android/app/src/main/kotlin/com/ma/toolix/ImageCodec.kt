@@ -45,7 +45,10 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
     /** What to write: a region of the displayed photo, scaled to a size. */
     private class Plan(val region: Rect, val target: Size)
 
-    private class Rotation(val turns: Int, val radians: Double, val zoom: Double)
+    private class Rotation(
+        val turns: Int, val radians: Double, val zoom: Double,
+        val flipX: Boolean, val flipY: Boolean
+    )
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         if (call.method == "canWriteHeic") {
@@ -87,7 +90,12 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
                 val radians = call.argument<Double>("radians") ?: 0.0
                 val zoom = call.argument<Double>("zoom") ?: 1.0
                 require(turns in 0..3 && kotlin.math.abs(radians) <= Math.PI / 4 && zoom in 1.0..4097.0)
-                write(source, output, format, quality, Rotation(turns, radians, zoom)) {
+                val rotation = Rotation(
+                    turns, radians, zoom,
+                    call.argument<Boolean>("flipX") ?: false,
+                    call.argument<Boolean>("flipY") ?: false
+                )
+                write(source, output, format, quality, rotation, call) {
                     val region = crop ?: Rect(0, 0, it.width, it.height)
                     require(region.left >= 0 && region.top >= 0 && !region.isEmpty)
                     require(region.right <= it.width && region.bottom <= it.height)
@@ -110,7 +118,7 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
     }
 
     /** A null [extension] keeps the source's kind, so previews show transparency. */
-    private fun write(source: String, output: File, extension: String?, quality: Int, rotation: Rotation? = null, plan: (Size) -> Plan): Decoded {
+    private fun write(source: String, output: File, extension: String?, quality: Int, rotation: Rotation? = null, call: MethodCall? = null, plan: (Size) -> Plan): Decoded {
         var target = Size(1, 1)
         val choose = { size: Size -> plan(size).also { target = it.target } }
         val photo = if (Build.VERSION.SDK_INT >= 28) decode(File(source), choose) else decodeLegacy(source, choose)
@@ -118,6 +126,7 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
             val asPng = extension == "png" || (extension == null && photo.mimeType == "image/png")
             val image = render(photo, target, asPng, rotation)
             try {
+                call?.argument<String>("stamp")?.let { drawStamp(image, it, call) }
                 // The Dart caller supplies a fresh name inside its own workspace.
                 if (!output.createNewFile()) throw IOException()
                 if (extension == "heic") {
@@ -136,6 +145,23 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
             photo.bitmap.recycle()
         }
         return photo
+    }
+
+    private fun drawStamp(image: Bitmap, path: String, call: MethodCall) {
+        val x = requireNotNull(call.argument<Int>("stampLeft"))
+        val y = requireNotNull(call.argument<Int>("stampTop"))
+        val width = requireNotNull(call.argument<Int>("stampWidth"))
+        val height = requireNotNull(call.argument<Int>("stampHeight"))
+        val opacity = requireNotNull(call.argument<Int>("stampOpacity"))
+        require(x >= 0 && y >= 0 && width in 1..(image.width - x) &&
+            height in 1..(image.height - y) && opacity in 1..100)
+        val stamp = requireNotNull(BitmapFactory.decodeFile(path))
+        try {
+            val paint = Paint(Paint.FILTER_BITMAP_FLAG).apply { alpha = (opacity * 2.55).roundToInt() }
+            Canvas(image).drawBitmap(stamp, null, Rect(x, y, x + width, y + height), paint)
+        } finally {
+            stamp.recycle()
+        }
     }
 
     // A listed HEVC codec alone doesn't guarantee a working HEIF writer.
@@ -261,6 +287,9 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
                 postTranslate(-target.width / 2f, -target.height / 2f)
                 postScale(rotation.zoom.toFloat(), rotation.zoom.toFloat())
                 postRotate(turns * 90f + Math.toDegrees(rotation.radians).toFloat())
+                if (rotation.flipX || rotation.flipY) {
+                    postScale(if (rotation.flipX) -1f else 1f, if (rotation.flipY) -1f else 1f)
+                }
                 postTranslate(output.width / 2f, output.height / 2f)
             }
         }

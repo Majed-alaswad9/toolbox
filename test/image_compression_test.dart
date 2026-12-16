@@ -14,6 +14,7 @@ import 'package:toolix/features/images/data/image_codec.dart';
 import 'package:toolix/features/images/data/local_photos.dart';
 import 'package:toolix/features/images/data/photo_picker.dart';
 import 'package:toolix/features/images/data/photo_transcoder.dart';
+import 'package:toolix/features/images/data/watermark_renderer.dart';
 import 'package:toolix/features/images/domain/photo.dart';
 import 'package:toolix/features/images/presentation/photo_tool_cubit.dart';
 
@@ -49,6 +50,7 @@ class _Codec extends ImageCodec {
     required int quality,
     PixelRect? crop,
     PhotoRotation? rotation,
+    Stamp? stamp,
   }) {
     encoded.add((size, format, quality));
     cropped.add(crop);

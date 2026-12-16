@@ -166,8 +166,14 @@ class _BeforeAfterPreviewState extends State<BeforeAfterPreview> {
       Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          AppText(context.l10n.before, role: TextRole.label),
-          AppText(context.l10n.after, role: TextRole.label),
+          Flexible(child: AppText(context.l10n.before, role: TextRole.label)),
+          Flexible(
+            child: AppText(
+              context.l10n.after,
+              role: TextRole.label,
+              align: TextAlign.end,
+            ),
+          ),
         ],
       ),
     ],

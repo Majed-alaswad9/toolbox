@@ -1,5 +1,22 @@
 # Progress
 
+## 2026-12-16 · Rotate and flip, awaiting review
+
+- Added horizontal and vertical toggles below the ruler in the existing rotation editor. The catalog and search use the same route and history. Each flip works alone or with the other and fine rotation. Reset clears all edits. Save is disabled when the combined operation leaves the original unchanged.
+- Reflection uses the displayed axes after EXIF correction and rotation. A clockwise quarter turn exchanges the active axes. Both native codecs apply the flips in the existing draw pass. No new dependencies, permissions or controllers.
+- Formatting, analysis, 117 host tests, Android debug APK and iOS simulator app builds passed. Both localization catalogs contain 206 keys. Tests cover English and Arabic search, both themes, flip toggling, reset, a new photo, retry and sharing.
+- All 17 integration tests passed on each of a temporary Android API 36.1 emulator and an iPhone 17 Pro Max simulator (iOS 26.5). Tests checked exact PNG pixels and alpha, combined rotation and flips, fine angles and an EXIF-corrected JPEG. They used generated photos and a substitute picker. Physical devices, the live picker and manual sharing were not tested.
+
+## 2026-12-16 · Image watermarking, approved
+
+- Added **Watermark image** at `/images/watermark` in the Images category, Tools and search. Select one line of white or black text (80 characters maximum) or a logo from the library. Adjust size (10–90%), opacity (10–100%) and one of nine positions. The default is bottom right at 35% size and 70% opacity.
+- Reused the single-photo editor, cancellation, comparison, sharing and private history. The logo picker releases its temporary file and retains only a preview up to 960 px. Large logos may soften. The output edge is capped at 4,096 px. PNG keeps transparency. Other supported photos become JPEG at quality 92.
+- Both platforms draw the stamp after EXIF correction and scaling. Flutter renders just the text stamp using Tajawal. No new dependencies or permissions. Regenerated Injectable and 204 messages per locale.
+- Formatting, analysis and 116 host tests passed. Coverage includes cancellation, closing during a logo pick, both languages and themes, sliders, position, switching modes, storage failure, retry and sharing. Fixed an overflow in the comparison labels at double text size.
+- All 16 integration tests passed on iPhone 17 Pro Max simulator (iOS 26.5). The watermark test passed there and on Android API 36.1. It checks mixed Arabic and Latin lettering, placement, logo orientation and alpha, original bytes and saved history.
+- Android debug APK and iOS simulator app built. On an Android emulator with 466 MB available the 12 MP conversion test failed after GIF and its temporary directory was missing. All 16 tests passed on a new API 36.1 emulator with 9.2 GB available. This does not establish a cause for the initial failure or resolve the earlier physical phone HEIC issue.
+- Tests use generated files and a substitute picker. Physical devices, real picker and share-sheet interactions, Android process death during a logo pick, and older decoders were not exercised. No personal phone was used for this feature.
+
 ## 2026-12-16 · Fine rotation, awaiting review
 
 - Replaced presets with a ruler, fixed marker, drag grid, reset and clockwise 90° button. Start at 0°. Drag from −45° to +45° or tap either side for one tenth. Save is disabled at the original angle. The preview and native outputs use the same centered zoom, which trims edges at non-right angles.

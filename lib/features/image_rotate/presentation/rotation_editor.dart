@@ -62,13 +62,17 @@ class _RotationEditorState extends State<RotationEditor> {
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
-                            Transform.rotate(
-                              angle: angle.radians,
-                              child: Transform.scale(
-                                scale: angle.zoom(size),
-                                child: RotatedBox(
-                                  quarterTurns: angle.quarterTurns,
-                                  child: photo,
+                            Transform.flip(
+                              flipX: angle.flipX,
+                              flipY: angle.flipY,
+                              child: Transform.rotate(
+                                angle: angle.radians,
+                                child: Transform.scale(
+                                  scale: angle.zoom(size),
+                                  child: RotatedBox(
+                                    quarterTurns: angle.quarterTurns,
+                                    child: photo,
+                                  ),
                                 ),
                               ),
                             ),
@@ -87,6 +91,42 @@ class _RotationEditorState extends State<RotationEditor> {
           ),
         ),
         _Controls(enabled: widget.enabled, dragging: _dragging),
+        _FlipControls(enabled: widget.enabled),
+      ],
+    );
+  }
+}
+
+class _FlipControls extends StatelessWidget {
+  const _FlipControls({required this.enabled});
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<RotateCubit>();
+    final (horizontal, vertical) = context.select(
+      (RotateCubit c) => (c.state.settings.flipX, c.state.settings.flipY),
+    );
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.xs,
+      children: [
+        FilterChip(
+          avatar: const Icon(Icons.flip_rounded, size: AppSpacing.iconSmall),
+          label: Text(context.l10n.flipHorizontal),
+          selected: horizontal,
+          onSelected: enabled ? cubit.flipHorizontal : null,
+        ),
+        FilterChip(
+          avatar: const RotatedBox(
+            quarterTurns: 1,
+            child: Icon(Icons.flip_rounded, size: AppSpacing.iconSmall),
+          ),
+          label: Text(context.l10n.flipVertical),
+          selected: vertical,
+          onSelected: enabled ? cubit.flipVertical : null,
+        ),
       ],
     );
   }
@@ -120,7 +160,7 @@ class _Controls extends StatelessWidget {
           children: [
             IconButton(
               tooltip: strings.resetRotation,
-              onPressed: enabled && !angle.unchanged ? cubit.reset : null,
+              onPressed: enabled && !angle.atDefault ? cubit.reset : null,
               icon: const Icon(Icons.restart_alt_rounded),
             ),
             Expanded(

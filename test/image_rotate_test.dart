@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toolix/features/image_rotate/domain/rotation.dart';
+import 'package:toolix/features/image_rotate/presentation/rotate_cubit.dart';
 import 'package:toolix/features/images/domain/photo.dart';
 import 'package:toolix/features/image_rotate/presentation/rotation_editor.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
@@ -49,6 +50,32 @@ void main() {
     );
   });
 
+  test('flips toggle, follow a turn and reset for a new photo', () async {
+    final cubit = RotateCubit(TestPhotos());
+    addTearDown(cubit.close);
+    await cubit.initialize();
+    await cubit.pick();
+    expect(cubit.canRun, isFalse);
+    cubit.flipHorizontal(true);
+    expect(cubit.canRun, isTrue);
+    cubit.flipVertical(true);
+    expect(cubit.canRun, isTrue);
+    cubit.turn();
+    cubit.turn();
+    expect(cubit.canRun, isFalse);
+    expect(cubit.state.settings.atDefault, isFalse);
+    cubit.reset();
+    cubit.flipVertical(true);
+    cubit.adjust(25);
+    cubit.turn();
+    expect(
+      cubit.state.settings,
+      const PhotoRotation.edit(quarterTurns: 1, tenths: 25, flipX: true),
+    );
+    await cubit.pick();
+    expect(cubit.state.settings.atDefault, isTrue);
+  });
+
   for (final language in [AppLanguage.en, AppLanguage.ar]) {
     for (final appearance in [Appearance.light, Appearance.dark]) {
       testWidgets(
@@ -74,6 +101,24 @@ void main() {
           await tapVisible(tester, find.text(strings.categoryImages));
           await tapVisible(tester, find.text(strings.toolRotate));
           await tapVisible(tester, find.text(strings.choosePhoto));
+          final horizontal = find.widgetWithText(
+            FilterChip,
+            strings.flipHorizontal,
+          );
+          final vertical = find.widgetWithText(
+            FilterChip,
+            strings.flipVertical,
+          );
+          await tapVisible(tester, horizontal);
+          expect(tester.widget<FilterChip>(horizontal).selected, isTrue);
+          await tapVisible(tester, horizontal);
+          expect(tester.widget<FilterChip>(horizontal).selected, isFalse);
+          await tapVisible(tester, vertical);
+          await tapVisible(tester, find.byTooltip(strings.quarterTurn));
+          expect(tester.widget<FilterChip>(horizontal).selected, isTrue);
+          expect(tester.widget<FilterChip>(vertical).selected, isFalse);
+          await tapVisible(tester, find.byTooltip(strings.resetRotation));
+          expect(tester.widget<FilterChip>(horizontal).selected, isFalse);
           final ruler = find.byType(RotationRuler);
           expect(find.text('0.0°'), findsOneWidget);
           await tester.ensureVisible(ruler);
@@ -104,10 +149,14 @@ void main() {
             await tapVisible(tester, find.byTooltip(strings.quarterTurn));
           }
           expect(find.text('264.9°'), findsOneWidget);
+          await tapVisible(tester, vertical);
           await tapVisible(tester, find.text(strings.rotateAction));
           expect(find.text(strings.storageFull), findsOneWidget);
           await tapVisible(tester, find.text(strings.rotateAction));
-          expect(jobs.last.rotation, const PhotoRotation(3, -51));
+          expect(
+            jobs.last.rotation,
+            const PhotoRotation.edit(quarterTurns: 3, tenths: -51, flipY: true),
+          );
           expect(jobs.last.size, const PixelSize(400, 600));
           expect(jobs.last.operation, rotateOperation);
           expect(jobs.first, jobs.last);

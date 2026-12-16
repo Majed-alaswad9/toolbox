@@ -11,6 +11,7 @@ import 'package:path/path.dart' as p;
 import '../domain/photo.dart';
 import 'image_codec.dart';
 import 'raster.dart';
+import 'watermark_renderer.dart';
 
 typedef PhotoInfo = ({PixelSize size, PhotoFormat format, int frames});
 typedef _Picture = ({PixelSize source, int count, Raster raster});
@@ -61,7 +62,11 @@ class PhotoTranscoder {
     required File output,
     required bool Function() cancelled,
   }) async {
-    if (job.rotation != null && (!source.format.native || !job.format.native)) {
+    if (job.watermark != null && (job.rotation != null || job.crop != null)) {
+      throw PhotoFailure.unsupported;
+    }
+    if ((job.rotation != null || job.watermark != null) &&
+        (!source.format.native || !job.format.native)) {
       throw PhotoFailure.unsupported;
     }
     // Only the system codecs can crop.
@@ -122,7 +127,12 @@ class PhotoTranscoder {
       if (png) return;
       if (cancelled()) throw PhotoFailure.cancelled;
     }
+    final stamp = job.watermark == null
+        ? null
+        : await prepareStamp(job.watermark!, job.size, scratch);
+    if (cancelled()) throw PhotoFailure.cancelled;
     await _native.encode(
+      stamp: stamp,
       source: path,
       target: target,
       size: job.size,

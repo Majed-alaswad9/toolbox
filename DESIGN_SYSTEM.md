@@ -36,7 +36,9 @@ A bottom NavigationBar switches between Home, Tools and Settings. Its selected i
 
 The crop tool replaces the preview with `CropEditor`: the photo with a shaded outside, a thirds grid, corner marks and, for a free frame, edge marks. Touch targets reach 24 px around the frame. The size label and Reset wrap onto two lines when text is large.
 
-Rotation uses the same fixed preview area. A horizontal ruler with fading ticks slides under a fixed gold marker. The total angle stays left-to-right above the marker. Reset is on the left and clockwise turn on the right in both locales. A thirds grid appears on the photo during drags. A tap either side of the marker changes the fine angle by 0.1°.
+Rotation and flipping share the same fixed preview area. Two wrapping filter chips below the ruler toggle horizontal and vertical reflection independently. The axes stay physical in both locales. A horizontal ruler with fading ticks slides under a fixed gold marker. The total angle stays left-to-right above the marker. Reset is on the left and clockwise turn on the right in both locales. A thirds grid appears on the photo during drags. A tap either side of the marker changes the fine angle by 0.1°.
+
+Watermark uses wrapping chips for text or logo and black or white lettering. The two percentage sliders and a physical 3 × 3 position grid stack on narrow layouts or with enlarged text. Positions remain physical in RTL. In the photo, the watermark fits inside a 3% inset on each edge. Only controls respond to the system text size.
 
 ## Preview checklist
 

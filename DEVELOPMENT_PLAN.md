@@ -12,7 +12,7 @@ Establish the project foundation, design system, shared local services and appli
 | 2 | Global design system | Implemented |
 | 3 | Global services | Phase 0 primitives implemented |
 | 4 | Application shell | Preferences and development gallery implemented |
-| 5 | Image tools | Compression, resizing and conversion approved. Cropping and rotation awaiting review |
+| 5 | Image tools | Compression, resizing, conversion and watermarking approved. Cropping and combined rotation/flip awaiting review |
 | 6 | Video tools | Planned |
 | 7 | Network tools | Planned |
 | 8 | PDF tools | Planned |
@@ -25,11 +25,41 @@ Establish the project foundation, design system, shared local services and appli
 
 ## Phase 1 scope
 
-Compress one photo to JPEG with adjustable quality, then compare, share and list recent copies. The second tool resizes one photo in proportion. The third converts one image between JPEG, PNG, HEIC, GIF, WebP, AVIF, SVG, BMP and TIFF. The fourth crops one photo. The fifth rotates one photo in quarter turns with fine adjustment from −45° to +45° in 0.1° steps. Batch work, flipping, background removal, watermarks and other image tools need separate approval.
+Compress one photo to JPEG with adjustable quality, then compare, share and list recent copies. The second tool resizes one photo in proportion. The third converts one image between JPEG, PNG, HEIC, GIF, WebP, AVIF, SVG, BMP and TIFF. The fourth crops one photo. The fifth rotates one photo in quarter turns with fine adjustment from −45° to +45° in 0.1° steps. The same editor can flip the photo horizontally and vertically. The sixth adds a text or photo watermark to one image. Batch work, background removal and other image tools need separate approval.
 
 The home screen follows the owner's design: categories, quick tools, search and a bottom bar. Categories and tools are added to the catalog only when they work. A **My Files** tab for every saved copy was deferred as a separate feature.
 
 The supplied instructions define category order only. Use the detailed feature plan when available to select the next image tool. Do not infer a feature list from gallery samples.
+
+## Deferred backlog · ميزات Toolix المميّزة
+
+**مؤجّلة بالكامل. لم يبدأ التنفيذ.** الميزات الثلاث اختيارية وخارج متطلبات الإصدار الأول. يحدّد الترتيب التالي الأولوية داخل هذه القائمة فقط إذا تقرّر تنفيذها لاحقاً. تبقى كل ميزة بانتظار طلب تنفيذ صريح، حتى لو اكتملت متطلباتها الأساسية. لا تُضاف لها مكتبات أو صلاحيات أو إعدادات Kotlin أو Swift أو مشروع Python قبل ذلك الطلب.
+
+### 1. جهّز للإرسال
+
+يحدّد المستخدم النتيجة المطلوبة للدفعة، مثل «حوّل هالـ٥ صور إلى JPG، وبحدّ 2 MB لكل صورة». تستند الميزة إلى أدوات ضغط الصور وتحويلها وتصديرها في المسار الأساسي.
+
+- **النسخة الأولى** يختار المستخدم عدة صور من داخل Toolix ويحدّد سقف الحجم لكل صورة. يعاين النتائج ثم يحفظ النسخ أو يشاركها. يبقى الفيديو خارج هذه النسخة.
+- **معالجة كل صورة** يخفّض التطبيق الجودة أولاً، ثم يقترح تصغير الأبعاد عند الحاجة. يعرض الحجم الفعلي لكل ملف، ويميّز بوضوح الملفات التي تجاوزت السقف. يبقى الأصل دون تعديل.
+- **بعد نجاح النسخة الأولى** تُضاف وصفات محفوظة، ثم استقبال الملفات من Android Sharesheet عبر Kotlin، ثم تُدرس إضافة iOS Share Extension عبر Swift.
+- **معيار القبول** تعمل الدفعة دون إنترنت. لا تظهر صورة ضمن النتائج الناجحة إلا إذا كان حجم ملفها الفعلي أقل من السقف أو مساوياً له. تظهر الحالات غير المطابقة بوضوح، وتُفتح النسخ المصدّرة في تطبيق آخر.
+
+### 2. شارك بدون ما تفضح شي
+
+يجهّز المستخدم نسخة من لقطة شاشة أو صورة للمشاركة، ويختار المعلومات التي يريد طمسها. تعتمد الميزة على معاينة الصور وتصدير نسخ جديدة.
+
+- **النسخة الأولى** يحدّد المستخدم مناطق الطمس يدوياً، ويختار إن كان يريد إزالة بيانات الموقع، ويعاين النسخة قبل تصديرها.
+- **لاحقاً** تُستخدم تقنيات التعرّف الضوئي على النصوص (OCR) أو واجهات النظام المحلية لاقتراح مناطق مثل أرقام الهواتف ورموز QR. يراجع المستخدم الاقتراحات ويعدّلها. يُختبر دعم النص العربي قبل الإعلان عنه.
+- **معيار القبول** يصبح الطمس جزءاً من بكسلات الملف المصدّر، وتغيب بيانات الموقع عند اختيار إزالتها، ويبقى الأصل سليماً. لا تُرفع الملفات ولا يُقدَّم ضمان باكتشاف كل معلومة حساسة تلقائياً.
+
+### 3. كمّل عالكمبيوتر
+
+يقترن الجوال بكمبيوتر عبر رمز QR وينقل إليه ملفاً كبيراً عبر الشبكة المحلية. يعالج الكمبيوتر الملف ويعيد النتيجة إلى الجوال. تعتمد الميزة على استقرار معالجة الفيديو وتصديره.
+
+- **النسخة الأولى** تطبيق مرافق مستقل يدعم Windows وLinux وmacOS. يقتصر النطاق على كمبيوتر مقترن واحد في كل مرة، وملف فيديو واحد، وعملية ضغط واحدة.
+- **خيارات تقنية للدراسة** Flutter Desktop للواجهة وFFmpeg للضغط، مع إمكانية استخدام Python لإدارة طابور المعالجة إذا ظهرت الحاجة.
+- **الخصوصية والاقتران** لا سحابة ولا حساب. لا يبدأ النقل قبل موافقة المستخدم على الكمبيوتر المقترن. يُدرس الاقتران المؤقت وحماية الاتصال قبل اختيار التقنية النهائية.
+- **معيار القبول** يُختبر كل نظام من الأنظمة الثلاثة بالاقتران ونقل فيديو تجريبي وضغطه على الكمبيوتر وإعادة النتيجة وفتحها على الجوال. عند انقطاع الاتصال يظهر فشل واضح دون تلف الأصل أو حفظ نتيجة ناقصة.
 
 ## Delivery gate
 

@@ -1115,32 +1115,44 @@ abstract class AppLocalizations {
   /// No description provided for @imageRotate.
   ///
   /// In en, this message translates to:
-  /// **'Rotate image'**
+  /// **'Rotate and flip image'**
   String get imageRotate;
 
   /// No description provided for @toolRotate.
   ///
   /// In en, this message translates to:
-  /// **'Rotate'**
+  /// **'Rotate & flip'**
   String get toolRotate;
 
   /// No description provided for @rotateHint.
   ///
   /// In en, this message translates to:
-  /// **'Turn the photo clockwise'**
+  /// **'Rotate, straighten or mirror a photo'**
   String get rotateHint;
 
   /// No description provided for @rotateAction.
   ///
   /// In en, this message translates to:
-  /// **'Rotate and save'**
+  /// **'Save copy'**
   String get rotateAction;
 
   /// No description provided for @rotatingPhoto.
   ///
   /// In en, this message translates to:
-  /// **'Rotating photo…'**
+  /// **'Applying changes…'**
   String get rotatingPhoto;
+
+  /// No description provided for @flipHorizontal.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip horizontal'**
+  String get flipHorizontal;
+
+  /// No description provided for @flipVertical.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip vertical'**
+  String get flipVertical;
 
   /// No description provided for @rotationAngle.
   ///
@@ -1157,7 +1169,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetRotation.
   ///
   /// In en, this message translates to:
-  /// **'Reset rotation'**
+  /// **'Reset rotation and flips'**
   String get resetRotation;
 
   /// No description provided for @rotateHelp.
@@ -1171,6 +1183,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PNG stays PNG. Other photos are saved as JPEG. Original metadata is removed.'**
   String get rotateInfo;
+
+  /// No description provided for @imageWatermark.
+  ///
+  /// In en, this message translates to:
+  /// **'Watermark image'**
+  String get imageWatermark;
+
+  /// No description provided for @toolWatermark.
+  ///
+  /// In en, this message translates to:
+  /// **'Watermark'**
+  String get toolWatermark;
+
+  /// No description provided for @watermarkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add text or a logo to a photo'**
+  String get watermarkHint;
+
+  /// No description provided for @watermarkAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save watermarked copy'**
+  String get watermarkAction;
+
+  /// No description provided for @watermarkWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding watermark…'**
+  String get watermarkWorking;
+
+  /// No description provided for @markText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get markText;
+
+  /// No description provided for @markLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo'**
+  String get markLogo;
+
+  /// No description provided for @logoPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a logo'**
+  String get logoPick;
+
+  /// No description provided for @logoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change logo'**
+  String get logoChange;
+
+  /// No description provided for @markInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Watermark text'**
+  String get markInput;
+
+  /// No description provided for @markSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get markSize;
+
+  /// No description provided for @markOpacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Opacity'**
+  String get markOpacity;
+
+  /// No description provided for @markPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Position'**
+  String get markPosition;
+
+  /// No description provided for @markWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get markWhite;
+
+  /// No description provided for @markBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get markBlack;
+
+  /// No description provided for @markHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'PNG keeps transparency. Other photos become JPEG. Original metadata is removed.'**
+  String get markHelp;
+
+  /// No description provided for @markTopLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Top left'**
+  String get markTopLeft;
+
+  /// No description provided for @markTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Top center'**
+  String get markTop;
+
+  /// No description provided for @markTopRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Top right'**
+  String get markTopRight;
+
+  /// No description provided for @markLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle left'**
+  String get markLeft;
+
+  /// No description provided for @markCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Center'**
+  String get markCenter;
+
+  /// No description provided for @markRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle right'**
+  String get markRight;
+
+  /// No description provided for @markBottomLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom left'**
+  String get markBottomLeft;
+
+  /// No description provided for @markBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom center'**
+  String get markBottom;
+
+  /// No description provided for @markBottomRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom right'**
+  String get markBottomRight;
 }
 
 class _AppLocalizationsDelegate

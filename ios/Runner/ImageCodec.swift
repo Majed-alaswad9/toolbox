@@ -141,9 +141,13 @@ enum ImageCodec {
         data: nil, width: outputWidth, height: outputHeight, bitsPerComponent: 8, bytesPerRow: 0,
         space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: alpha.rawValue)
     else { throw Failure(code: "tooLarge") }
-    if turns != 0 || radians != 0 {
+    let flipX = args["flipX"] as? Bool ?? false
+    let flipY = args["flipY"] as? Bool ?? false
+    if turns != 0 || radians != 0 || flipX || flipY {
       // Core Graphics has an upward y-axis, so clockwise angles are negative.
       context.translateBy(x: CGFloat(outputWidth) / 2, y: CGFloat(outputHeight) / 2)
+      // Reflect in output coordinates, independently of EXIF and user rotation.
+      context.scaleBy(x: flipX ? -1 : 1, y: flipY ? -1 : 1)
       context.rotate(by: -CGFloat(turns) * .pi / 2 - CGFloat(radians))
       context.scaleBy(x: CGFloat(zoom), y: CGFloat(zoom))
       context.translateBy(x: -CGFloat(width) / 2, y: -CGFloat(height) / 2)
@@ -155,6 +159,17 @@ enum ImageCodec {
     }
     context.interpolationQuality = .high
     context.draw(thumbnail, in: bounds)
+    if let stamp = args["stamp"] as? String {
+      guard let x = args["stampLeft"] as? Int, let y = args["stampTop"] as? Int,
+        let w = args["stampWidth"] as? Int, let h = args["stampHeight"] as? Int,
+        let opacity = args["stampOpacity"] as? Int, (1...100).contains(opacity),
+        w > 0, h > 0, x >= 0, y >= 0, x <= width - w, y <= height - h,
+        let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: stamp) as CFURL, nil),
+        let overlay = CGImageSourceCreateImageAtIndex(source, 0, nil)
+      else { throw Failure(code: "unsupported") }
+      context.setAlpha(CGFloat(opacity) / 100)
+      context.draw(overlay, in: CGRect(x: x, y: height - y - h, width: w, height: h))
+    }
     guard let image = context.makeImage(),
       let output = CGImageDestinationCreateWithURL(
         target as CFURL, type.identifier as CFString, 1, nil)

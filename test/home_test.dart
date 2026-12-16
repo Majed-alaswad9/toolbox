@@ -19,6 +19,8 @@ void main() {
     expect(findTools('image  format', english.toolWords), [Tool.convert]);
     expect(findTools('images', english.toolWords), Tool.values);
     expect(findTools('قص', arabic.toolWords), [Tool.crop]);
+    expect(findTools('قلب', arabic.toolWords), [Tool.rotate]);
+    expect(findTools('flip', english.toolWords), [Tool.rotate]);
     expect(findTools('video', english.toolWords), isEmpty);
     for (final category in ToolCategory.values) {
       expect(category.tools, isNotEmpty);

@@ -6,7 +6,8 @@ enum Tool {
   compress(ToolCategory.images, '/images/compress'),
   resize(ToolCategory.images, '/images/resize'),
   convert(ToolCategory.images, '/images/convert'),
-  rotate(ToolCategory.images, '/images/rotate');
+  rotate(ToolCategory.images, '/images/rotate'),
+  watermark(ToolCategory.images, '/images/watermark');
 
   const Tool(this.category, this.path);
   final ToolCategory category;

@@ -12,16 +12,16 @@ class RotateCubit extends PhotoToolCubit<PhotoRotation> {
   @override
   PhotoRotation settingsFor(Photo source) => const PhotoRotation();
 
-  void turn() => update(
-    (_) => PhotoRotation(
-      (state.settings.quarterTurns + 1) % 4,
-      state.settings.tenths,
-    ),
-  );
+  void turn() => update((_) => state.settings.turnRight());
 
-  void adjust(int tenths) => update(
-    (_) => PhotoRotation(state.settings.quarterTurns, tenths.clamp(-450, 450)),
-  );
+  void adjust(int tenths) =>
+      update((_) => state.settings.copyWith(tenths: tenths.clamp(-450, 450)));
+
+  void flipHorizontal(bool value) =>
+      update((_) => state.settings.copyWith(flipX: value));
+
+  void flipVertical(bool value) =>
+      update((_) => state.settings.copyWith(flipY: value));
 
   void reset() => update(settingsFor);
 

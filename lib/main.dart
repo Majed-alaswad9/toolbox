@@ -10,6 +10,7 @@ import 'features/image_compression/presentation/compression_cubit.dart';
 import 'features/image_convert/presentation/convert_cubit.dart';
 import 'features/image_crop/presentation/crop_cubit.dart';
 import 'features/image_rotate/presentation/rotate_cubit.dart';
+import 'features/image_watermark/presentation/watermark_cubit.dart';
 import 'features/image_resize/presentation/resize_cubit.dart';
 import 'features/settings/presentation/settings_cubit.dart';
 
@@ -28,6 +29,7 @@ Future<void> main() async {
         convert: () => services<ConvertCubit>(),
         crop: () => services<CropCubit>(),
         rotate: () => services<RotateCubit>(),
+        watermark: () => services<WatermarkCubit>(),
         resize: () => services<ResizeCubit>(),
       ),
       galleryFiles: kDebugMode ? services<FileSelection>() : null,

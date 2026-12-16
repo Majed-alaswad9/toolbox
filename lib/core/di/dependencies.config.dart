@@ -27,6 +27,8 @@ import 'package:toolix/features/image_resize/presentation/resize_cubit.dart'
     as _i810;
 import 'package:toolix/features/image_rotate/presentation/rotate_cubit.dart'
     as _i542;
+import 'package:toolix/features/image_watermark/presentation/watermark_cubit.dart'
+    as _i813;
 import 'package:toolix/features/images/data/image_codec.dart' as _i467;
 import 'package:toolix/features/images/data/local_photos.dart' as _i1040;
 import 'package:toolix/features/images/data/photo_picker.dart' as _i754;
@@ -90,6 +92,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i542.RotateCubit>(
       () => _i542.RotateCubit(gh<_i948.PhotoRepository>()),
+    );
+    gh.factory<_i813.WatermarkCubit>(
+      () => _i813.WatermarkCubit(gh<_i948.PhotoRepository>()),
     );
     return this;
   }

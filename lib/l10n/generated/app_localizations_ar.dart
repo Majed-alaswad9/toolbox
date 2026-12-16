@@ -611,19 +611,25 @@ class AppLocalizationsAr extends AppLocalizations {
       'إطار القص. اسحب داخله لتحريكه، أو اسحب إحدى زواياه لتغيير حجمه.';
 
   @override
-  String get imageRotate => 'تدوير الصورة';
+  String get imageRotate => 'تدوير الصورة وقلبها';
 
   @override
-  String get toolRotate => 'تدوير';
+  String get toolRotate => 'تدوير وقلب';
 
   @override
-  String get rotateHint => 'تدوير الصورة باتجاه عقارب الساعة';
+  String get rotateHint => 'تدوير الصورة أو قلبها أفقياً وعمودياً';
 
   @override
-  String get rotateAction => 'تدوير وحفظ';
+  String get rotateAction => 'حفظ نسخة';
 
   @override
-  String get rotatingPhoto => 'جارٍ تدوير الصورة…';
+  String get rotatingPhoto => 'جارٍ تطبيق التعديلات…';
+
+  @override
+  String get flipHorizontal => 'قلب أفقي';
+
+  @override
+  String get flipVertical => 'قلب عمودي';
 
   @override
   String get rotationAngle => 'ضبط زاوية التدوير';
@@ -632,7 +638,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quarterTurn => 'تدوير 90° باتجاه عقارب الساعة';
 
   @override
-  String get resetRotation => 'إعادة ضبط التدوير';
+  String get resetRotation => 'إعادة ضبط التدوير والقلب';
 
   @override
   String get rotateHelp =>
@@ -641,4 +647,80 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get rotateInfo =>
       'تبقى صور PNG بصيغتها وتُحفظ الصور الأخرى بصيغة JPEG. تُزال البيانات الوصفية الأصلية.';
+
+  @override
+  String get imageWatermark => 'إضافة علامة مائية';
+
+  @override
+  String get toolWatermark => 'علامة مائية';
+
+  @override
+  String get watermarkHint => 'أضف نصاً أو شعاراً إلى الصورة';
+
+  @override
+  String get watermarkAction => 'حفظ نسخة بعلامة مائية';
+
+  @override
+  String get watermarkWorking => 'جارٍ إضافة العلامة المائية…';
+
+  @override
+  String get markText => 'نص';
+
+  @override
+  String get markLogo => 'شعار';
+
+  @override
+  String get logoPick => 'اختيار شعار';
+
+  @override
+  String get logoChange => 'تغيير الشعار';
+
+  @override
+  String get markInput => 'نص العلامة المائية';
+
+  @override
+  String get markSize => 'الحجم';
+
+  @override
+  String get markOpacity => 'العتامة';
+
+  @override
+  String get markPosition => 'الموضع';
+
+  @override
+  String get markWhite => 'أبيض';
+
+  @override
+  String get markBlack => 'أسود';
+
+  @override
+  String get markHelp =>
+      'تحتفظ صور PNG بالشفافية وتُحفظ الصور الأخرى بصيغة JPEG. تُزال البيانات الوصفية الأصلية.';
+
+  @override
+  String get markTopLeft => 'أعلى اليسار';
+
+  @override
+  String get markTop => 'أعلى الوسط';
+
+  @override
+  String get markTopRight => 'أعلى اليمين';
+
+  @override
+  String get markLeft => 'وسط اليسار';
+
+  @override
+  String get markCenter => 'الوسط';
+
+  @override
+  String get markRight => 'وسط اليمين';
+
+  @override
+  String get markBottomLeft => 'أسفل اليسار';
+
+  @override
+  String get markBottom => 'أسفل الوسط';
+
+  @override
+  String get markBottomRight => 'أسفل اليمين';
 }

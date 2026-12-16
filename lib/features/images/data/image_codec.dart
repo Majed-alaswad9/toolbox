@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:injectable/injectable.dart';
 
 import '../domain/photo.dart';
+import 'watermark_renderer.dart';
 
 typedef SourceInfo = ({PixelSize size, PhotoFormat format});
 
@@ -64,6 +65,7 @@ class ImageCodec {
     required int quality,
     PixelRect? crop,
     PhotoRotation? rotation,
+    Stamp? stamp,
   }) {
     // The decoders scale before rotating. Swapping axes undoes an odd turn.
     final decoded = rotation?.apply(size) ?? size;
@@ -71,12 +73,22 @@ class ImageCodec {
       () => _channel.invokeMethod<void>('encode', {
         'source': source,
         'target': target,
+        if (stamp != null) ...{
+          'stamp': stamp.path,
+          'stampLeft': stamp.bounds.left,
+          'stampTop': stamp.bounds.top,
+          'stampWidth': stamp.bounds.width,
+          'stampHeight': stamp.bounds.height,
+          'stampOpacity': stamp.opacity,
+        },
         'width': decoded.width,
         'height': decoded.height,
         if (rotation != null) ...{
           'quarterTurns': rotation.quarterTurns,
           'radians': rotation.radians,
           'zoom': rotation.zoom(size),
+          'flipX': rotation.flipX,
+          'flipY': rotation.flipY,
         },
         'format': format.extension,
         'quality': quality,

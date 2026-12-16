@@ -3,6 +3,8 @@ import 'dart:typed_data';
 
 import 'package:equatable/equatable.dart';
 
+import 'watermark.dart';
+
 /// Maximum output edge supported by both native encoders.
 const photoEdgeLimit = 4096;
 
@@ -112,17 +114,46 @@ extension SavedPhotoFiles on SavedPhoto {
 
 typedef ShareOrigin = ({double x, double y, double width, double height});
 
-/// A clockwise quarter-turn preset plus a signed correction in tenths of a degree.
+/// Clockwise rotation followed by reflection along the displayed axes.
 final class PhotoRotation extends Equatable {
-  const PhotoRotation([this.quarterTurns = 0, this.tenths = 0])
-    : assert(quarterTurns >= 0 && quarterTurns < 4),
-      assert(tenths >= -450 && tenths <= 450);
+  const PhotoRotation([int quarterTurns = 0, int tenths = 0])
+    : this.edit(quarterTurns: quarterTurns, tenths: tenths);
+
+  const PhotoRotation.edit({
+    this.quarterTurns = 0,
+    this.tenths = 0,
+    this.flipX = false,
+    this.flipY = false,
+  }) : assert(quarterTurns >= 0 && quarterTurns < 4),
+       assert(tenths >= -450 && tenths <= 450);
 
   final int quarterTurns;
   final int tenths;
+  final bool flipX;
+  final bool flipY;
+
+  PhotoRotation copyWith({int? tenths, bool? flipX, bool? flipY}) =>
+      PhotoRotation.edit(
+        quarterTurns: quarterTurns,
+        tenths: tenths ?? this.tenths,
+        flipX: flipX ?? this.flipX,
+        flipY: flipY ?? this.flipY,
+      );
+
+  // Turning the displayed image clockwise also turns its reflection axes.
+  PhotoRotation turnRight() => PhotoRotation.edit(
+    quarterTurns: (quarterTurns + 1) % 4,
+    tenths: tenths,
+    flipX: flipY,
+    flipY: flipX,
+  );
 
   double get radians => tenths * pi / 1800;
-  bool get unchanged => quarterTurns == 0 && tenths == 0;
+  bool get atDefault => quarterTurns == 0 && tenths == 0 && !flipX && !flipY;
+
+  // A half turn and both reflections cancel each other.
+  bool get unchanged =>
+      atDefault || (quarterTurns == 2 && tenths == 0 && flipX && flipY);
 
   PixelSize apply(PixelSize size) =>
       quarterTurns.isOdd ? PixelSize(size.height, size.width) : size;
@@ -136,7 +167,7 @@ final class PhotoRotation extends Equatable {
   }
 
   @override
-  List<Object> get props => [quarterTurns, tenths];
+  List<Object> get props => [quarterTurns, tenths, flipX, flipY];
 }
 
 /// What a tool asks for. [operation] also groups its history.
@@ -149,6 +180,7 @@ final class PhotoJob extends Equatable {
     this.mustShrink = false,
     this.crop,
     this.rotation,
+    this.watermark,
   });
   final String operation;
 
@@ -167,6 +199,7 @@ final class PhotoJob extends Equatable {
 
   /// Clockwise, after EXIF correction and cropping. [size] is the final size.
   final PhotoRotation? rotation;
+  final Watermark? watermark;
 
   @override
   List<Object?> get props => [
@@ -177,6 +210,7 @@ final class PhotoJob extends Equatable {
     mustShrink,
     crop,
     rotation,
+    watermark,
   ];
 }
 

@@ -616,19 +616,25 @@ class AppLocalizationsEn extends AppLocalizations {
       'Crop frame. Drag inside to move it, or drag a corner to resize it.';
 
   @override
-  String get imageRotate => 'Rotate image';
+  String get imageRotate => 'Rotate and flip image';
 
   @override
-  String get toolRotate => 'Rotate';
+  String get toolRotate => 'Rotate & flip';
 
   @override
-  String get rotateHint => 'Turn the photo clockwise';
+  String get rotateHint => 'Rotate, straighten or mirror a photo';
 
   @override
-  String get rotateAction => 'Rotate and save';
+  String get rotateAction => 'Save copy';
 
   @override
-  String get rotatingPhoto => 'Rotating photo…';
+  String get rotatingPhoto => 'Applying changes…';
+
+  @override
+  String get flipHorizontal => 'Flip horizontal';
+
+  @override
+  String get flipVertical => 'Flip vertical';
 
   @override
   String get rotationAngle => 'Fine rotation';
@@ -637,7 +643,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quarterTurn => 'Rotate 90° clockwise';
 
   @override
-  String get resetRotation => 'Reset rotation';
+  String get resetRotation => 'Reset rotation and flips';
 
   @override
   String get rotateHelp =>
@@ -646,4 +652,80 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rotateInfo =>
       'PNG stays PNG. Other photos are saved as JPEG. Original metadata is removed.';
+
+  @override
+  String get imageWatermark => 'Watermark image';
+
+  @override
+  String get toolWatermark => 'Watermark';
+
+  @override
+  String get watermarkHint => 'Add text or a logo to a photo';
+
+  @override
+  String get watermarkAction => 'Save watermarked copy';
+
+  @override
+  String get watermarkWorking => 'Adding watermark…';
+
+  @override
+  String get markText => 'Text';
+
+  @override
+  String get markLogo => 'Logo';
+
+  @override
+  String get logoPick => 'Choose a logo';
+
+  @override
+  String get logoChange => 'Change logo';
+
+  @override
+  String get markInput => 'Watermark text';
+
+  @override
+  String get markSize => 'Size';
+
+  @override
+  String get markOpacity => 'Opacity';
+
+  @override
+  String get markPosition => 'Position';
+
+  @override
+  String get markWhite => 'White';
+
+  @override
+  String get markBlack => 'Black';
+
+  @override
+  String get markHelp =>
+      'PNG keeps transparency. Other photos become JPEG. Original metadata is removed.';
+
+  @override
+  String get markTopLeft => 'Top left';
+
+  @override
+  String get markTop => 'Top center';
+
+  @override
+  String get markTopRight => 'Top right';
+
+  @override
+  String get markLeft => 'Middle left';
+
+  @override
+  String get markCenter => 'Center';
+
+  @override
+  String get markRight => 'Middle right';
+
+  @override
+  String get markBottomLeft => 'Bottom left';
+
+  @override
+  String get markBottom => 'Bottom center';
+
+  @override
+  String get markBottomRight => 'Bottom right';
 }

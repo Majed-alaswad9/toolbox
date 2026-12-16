@@ -1,6 +1,6 @@
 # Toolix
 
-An offline-first Flutter app for Android and iOS. It currently offers image cropping, rotation, compression, resizing and format conversion, preferences, a development gallery and local services. Other utility tools are planned.
+An offline-first Flutter app for Android and iOS. It currently offers image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, preferences, a development gallery and local services. Other utility tools are planned.
 
 ## Run locally
 
@@ -19,9 +19,17 @@ The generated localization and injection sources belong with the app. Regenerate
 
 Home lists the tool categories, a few quick tools and a search field that matches tool names in the current language. **Tools** lists every tool by category, and **Settings** holds appearance and language. Categories and tools appear only once they work.
 
-## Rotate an image
+## Watermark an image
 
-Open **Images → Rotate** and choose a JPEG, PNG or HEIC photo. Drag the ruler under the fixed marker to straighten the photo by up to 45° either way. Tap the left or right side to subtract or add 0.1°. The grid appears during a drag. The 90° button turns clockwise without losing the fine angle. Reset returns to the original view. The preview and saved copy zoom in and trim edges to avoid empty corners. A steep angle on a panorama can remove much of the picture. Tap **Rotate and save** to create a separate copy, compare it and share it. The longest side is limited to 4,096 px. PNG keeps transparency. JPEG and HEIC are saved as JPEG at quality 92. Source metadata is removed.
+Open **Images → Watermark** and choose a JPEG, PNG or supported HEIC photo. Enter one line of text (up to 80 characters) in white or black, or select **Logo** and pick another photo. A transparent PNG works best for logos. Adjust size and opacity, then choose one of nine positions in the grid. The preview updates as you edit. Save the copy to compare or share it.
+
+The longest output edge is at most 4,096 px. PNG retains transparency. JPEG and HEIC become JPEG at quality 92. A logo uses a preview up to 960 px on its longest edge, so large logos may soften. Toolix removes source metadata and keeps the original unchanged.
+
+## Rotate or flip an image
+
+Open **Images → Rotate & flip** and choose a JPEG, PNG or HEIC photo. **Flip horizontal** swaps left and right. **Flip vertical** swaps top and bottom. Tap either again to undo it. You can combine both with rotation. The selected axis follows the photo when you turn it 90°. Reset clears both flips and the angle.
+
+Drag the ruler under the fixed marker to straighten the photo by up to 45° either way. Tap the left or right side to subtract or add 0.1°. The grid appears during a drag. The 90° button turns clockwise without losing the fine angle. For fine rotation, the preview and saved copy zoom in and trim edges to avoid empty corners. A steep angle on a panorama can remove much of the picture. Tap **Save copy** to create a separate copy, compare it and share it. The longest side is limited to 4,096 px. PNG keeps transparency. JPEG and HEIC are saved as JPEG at quality 92. Source metadata is removed.
 
 ## Crop an image
 

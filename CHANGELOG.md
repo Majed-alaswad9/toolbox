@@ -2,6 +2,14 @@
 
 ## Unreleased · 2026-12-16
 
+### Rotate and flip
+
+- Added horizontal and vertical flips to the existing rotation editor. Both can be combined with fine rotation, undone independently or reset together.
+
+### Image watermarking
+
+- Added text or photo logos with a live preview, black or white text, size, opacity, nine placement options and a separate list of recent copies. Both mobile platforms composite locally after EXIF correction.
+
 ### Image rotation
 
 - Added a fine adjustment ruler with 0.1° steps, a live grid, reset, 90° turns and automatic zoom to fill the frame.

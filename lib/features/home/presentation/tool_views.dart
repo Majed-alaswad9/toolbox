@@ -11,6 +11,7 @@ extension ToolText on AppLocalizations {
   String toolTitle(Tool tool) => switch (tool) {
     Tool.crop => imageCrop,
     Tool.rotate => imageRotate,
+    Tool.watermark => imageWatermark,
     Tool.compress => imageCompression,
     Tool.resize => imageResize,
     Tool.convert => imageConvert,
@@ -20,6 +21,7 @@ extension ToolText on AppLocalizations {
   String toolName(Tool tool) => switch (tool) {
     Tool.crop => toolCrop,
     Tool.rotate => toolRotate,
+    Tool.watermark => toolWatermark,
     Tool.compress => toolCompress,
     Tool.resize => toolResize,
     Tool.convert => toolConvert,
@@ -28,6 +30,7 @@ extension ToolText on AppLocalizations {
   String toolHint(Tool tool) => switch (tool) {
     Tool.crop => cropHint,
     Tool.rotate => rotateHint,
+    Tool.watermark => watermarkHint,
     Tool.compress => compressionHint,
     Tool.resize => resizeHint,
     Tool.convert => convertShortHint,
@@ -49,6 +52,7 @@ extension ToolIcons on Tool {
   IconData get icon => switch (this) {
     Tool.crop => Icons.crop_rounded,
     Tool.rotate => Icons.rotate_right_rounded,
+    Tool.watermark => Icons.branding_watermark_outlined,
     Tool.compress => Icons.compress_rounded,
     Tool.resize => Icons.open_in_full_rounded,
     Tool.convert => Icons.sync_rounded,

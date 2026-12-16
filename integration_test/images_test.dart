@@ -14,7 +14,9 @@ import 'package:toolix/features/image_convert/domain/conversion.dart';
 import 'package:toolix/features/image_crop/domain/crop.dart';
 import 'package:toolix/features/image_resize/domain/resize.dart';
 import 'package:toolix/features/image_rotate/domain/rotation.dart';
+import 'package:toolix/features/image_watermark/domain/watermark_job.dart';
 import 'package:toolix/features/images/data/image_codec.dart';
+import 'package:toolix/features/images/domain/watermark.dart';
 import 'package:toolix/features/images/data/photo_picker.dart';
 import 'package:toolix/features/images/data/raster.dart';
 import 'package:toolix/features/images/domain/photo.dart';
@@ -376,7 +378,84 @@ void main() {
     }
   });
 
-  testWidgets('rotation saves every PNG pixel clockwise and keeps alpha', (
+  testWidgets(
+    'watermark saves Arabic text and a translucent logo in the selected corners',
+    (tester) async {
+      final services = configureDependencies();
+      addTearDown(services.reset);
+      final file = File(p.join(folder.path, 'blank'));
+      const size = PixelSize(320, 200);
+      writeRaster(
+        Raster(size, [
+          (rgba: Uint8List(320 * 200 * 4), duration: Duration.zero),
+        ]),
+        PhotoFormat.png,
+        file.path,
+      );
+      final original = await file.readAsBytes();
+      await services.unregister<PhotoPicker>();
+      services.registerSingleton<PhotoPicker>(_Picked(file.path));
+      final repo = services<PhotoRepository>();
+      final photo = (await repo.pick())!;
+      Future<ByteData> save(Watermark mark) async {
+        final copy = await repo.process(
+          photo,
+          watermarkJob(photo, mark)!,
+          cancelled: () => false,
+          saving: (_) {},
+          committing: () {},
+        );
+        addTearDown(() => File(copy.path).parent.delete(recursive: true));
+        expect((await repo.recent(watermarkOperation)).first, copy);
+        final (actual, pixels) = await _decode(File(copy.path));
+        expect(actual, size);
+        return pixels;
+      }
+
+      final text = await save(
+        const Watermark(text: 'تجربة Toolix', size: 50, opacity: 100),
+      );
+      var painted = 0;
+      for (var i = 0; i < 320 * 200; i++) {
+        if (text.getUint8(i * 4 + 3) == 0) continue;
+        expect(i % 320, greaterThanOrEqualTo(160));
+        expect(i ~/ 320, greaterThanOrEqualTo(100));
+        painted++;
+      }
+      expect(painted, greaterThan(30));
+      final logo = File(p.join(folder.path, 'logo'));
+      writeRaster(
+        Raster(const PixelSize(1, 2), [
+          (
+            rgba: Uint8List.fromList([255, 0, 0, 255, 0, 0, 255, 255]),
+            duration: Duration.zero,
+          ),
+        ]),
+        PhotoFormat.png,
+        logo.path,
+      );
+      final pixels = await save(
+        Watermark(
+          useLogo: true,
+          logo: Logo(await logo.readAsBytes(), .5),
+          position: MarkPosition.topLeft,
+          size: 50,
+          opacity: 50,
+        ),
+      );
+      int channel(int x, int y, int c) =>
+          pixels.getUint8((y * 320 + x) * 4 + c);
+      expect(channel(25, 15, 3), closeTo(128, 1));
+      expect(channel(25, 15, 0), greaterThan(110));
+      expect(channel(25, 90, 2), greaterThan(110));
+      expect(channel(25, 160, 3), 0);
+      expect(channel(160, 15, 3), 0);
+      expect(await file.readAsBytes(), original);
+      await repo.discard(photo);
+    },
+  );
+
+  testWidgets('rotate and flip preserve every PNG pixel and alpha', (
     tester,
   ) async {
     final services = configureDependencies();
@@ -388,8 +467,17 @@ void main() {
     services.registerSingleton<PhotoPicker>(_Picked(source.path));
     final repository = services<PhotoRepository>();
     final photo = (await repository.pick())!;
-    for (final turns in [1, 2, 3]) {
-      final angle = PhotoRotation(turns);
+    for (final angle in const [
+      PhotoRotation(1),
+      PhotoRotation(2),
+      PhotoRotation(3),
+      PhotoRotation.edit(flipX: true),
+      PhotoRotation.edit(flipY: true),
+      PhotoRotation.edit(flipX: true, flipY: true),
+      PhotoRotation.edit(quarterTurns: 1, flipX: true),
+      PhotoRotation.edit(quarterTurns: 3, flipY: true),
+    ]) {
+      final turns = angle.quarterTurns;
       final job = rotationJob(photo, angle);
       final copy = await repository.process(
         photo,
@@ -403,19 +491,20 @@ void main() {
       final (size, result) = await _decode(File(copy.path));
       expect(
         size,
-        angle == const PhotoRotation(2)
-            ? const PixelSize(83, 51)
-            : const PixelSize(51, 83),
+        turns.isEven ? const PixelSize(83, 51) : const PixelSize(51, 83),
       );
       for (var y = 0; y < 51; y++) {
         for (var x = 0; x < 83; x++) {
           final (dx, dy) = switch (turns) {
+            0 => (x, y),
             1 => (50 - y, x),
             2 => (82 - x, 50 - y),
             _ => (y, 82 - x),
           };
+          final outX = angle.flipX ? size.width - 1 - dx : dx;
+          final outY = angle.flipY ? size.height - 1 - dy : dy;
           expect(
-            result.getUint32((dy * size.width + dx) * 4),
+            result.getUint32((outY * size.width + outX) * 4),
             pixels.getUint32((y * 83 + x) * 4),
           );
         }
@@ -446,6 +535,8 @@ void main() {
       PhotoRotation(1, -450),
       PhotoRotation(2, 1),
       PhotoRotation(3, 450),
+      PhotoRotation.edit(quarterTurns: 1, tenths: -123, flipX: true),
+      PhotoRotation.edit(tenths: 234, flipY: true),
     ]) {
       final target = File(p.join(folder.path, 'fine-${outputs++}'));
       final output = angle.apply(size);
@@ -463,8 +554,14 @@ void main() {
       for (final x in [0, actual.width ~/ 2, actual.width - 1]) {
         for (final y in [0, actual.height ~/ 2, actual.height - 1]) {
           final offset = (y * actual.width + x) * 4;
-          final dx = (x - actual.width ~/ 2) / angle.zoom(size);
-          final dy = (y - actual.height ~/ 2) / angle.zoom(size);
+          final dx =
+              (x - actual.width ~/ 2) *
+              (angle.flipX ? -1 : 1) /
+              angle.zoom(size);
+          final dy =
+              (y - actual.height ~/ 2) *
+              (angle.flipY ? -1 : 1) /
+              angle.zoom(size);
           expect(pixels.getUint8(offset + 3), 255);
           expect(
             pixels.getUint8(offset),
@@ -477,6 +574,25 @@ void main() {
         }
       }
     }
+  });
+
+  testWidgets('vertical flip mirrors the displayed EXIF-corrected JPEG', (
+    tester,
+  ) async {
+    final source = await rotatedJpeg();
+    final target = File(p.join(folder.path, 'flipped'));
+    await codec.encode(
+      source: source.path,
+      target: target.path,
+      size: const PixelSize(60, 80),
+      rotation: const PhotoRotation.edit(flipY: true),
+      format: PhotoFormat.jpeg,
+      quality: 92,
+    );
+    final (size, rgba) = await _decode(target);
+    expect(size, const PixelSize(60, 80));
+    expect(_brightness(rgba, size, .125), lessThan(200));
+    expect(_brightness(rgba, size, .875), greaterThan(245));
   });
 
   testWidgets('rotation follows EXIF correction and scaling', (tester) async {
