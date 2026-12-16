@@ -3,6 +3,9 @@ import 'dart:typed_data';
 
 import 'package:equatable/equatable.dart';
 
+/// Maximum output edge supported by both native encoders.
+const photoEdgeLimit = 4096;
+
 /// Pixels as displayed, after any EXIF rotation.
 final class PixelSize extends Equatable {
   const PixelSize(this.width, this.height);
@@ -25,11 +28,26 @@ final class PixelSize extends Equatable {
 
 enum PhotoFormat {
   jpeg('jpg', 'image/jpeg'),
-  png('png', 'image/png');
+  png('png', 'image/png'),
+  heif('heic', 'image/heic'),
+  gif('gif', 'image/gif'),
+  webp('webp', 'image/webp'),
+  avif('avif', 'image/avif'),
+  svg('svg', 'image/svg+xml'),
+  bmp('bmp', 'image/bmp'),
+  tiff('tiff', 'image/tiff');
 
   const PhotoFormat(this.extension, this.mimeType);
   final String extension;
   final String mimeType;
+
+  /// Handled by the system codecs on both platforms.
+  bool get native => this == jpeg || this == png || this == heif;
+  bool get supportsAnimation => this == gif || this == webp || this == avif;
+
+  /// Flutter cannot show a saved copy of this format on every device.
+  bool get needsPreview =>
+      this == heif || this == avif || this == svg || this == tiff;
 }
 
 /// The picker grants access for this session only. Never persist this path.
@@ -41,6 +59,8 @@ final class Photo {
     required this.size,
     required this.format,
     required this.preview,
+    this.frames = 1,
+    this.canWriteHeic = false,
   });
   final String path;
 
@@ -49,12 +69,25 @@ final class Photo {
   final int bytes;
   final PixelSize size;
 
-  /// PNG stays PNG. Every other source is handled as JPEG.
   final PhotoFormat format;
   final Uint8List preview;
+
+  /// Animation frames, or pages of a TIFF file.
+  final int frames;
+  final bool canWriteHeic;
+  bool get animated => frames > 1 && format.supportsAnimation;
 }
 
 typedef SavedPhoto = ({String name, String path, int bytes});
+
+extension SavedPhotoFiles on SavedPhoto {
+  PhotoFormat get format => PhotoFormat.values.firstWhere(
+    (format) => name.endsWith('.${format.extension}'),
+  );
+
+  String get previewPath => format.needsPreview ? '$path.preview.png' : path;
+}
+
 typedef ShareOrigin = ({double x, double y, double width, double height});
 
 /// What a tool asks for. [operation] also groups its history.
@@ -93,7 +126,12 @@ enum PhotoFailure implements Exception {
 }
 
 abstract interface class PhotoRepository {
-  Future<Photo?> pick({bool recover = false});
+  /// [anyFormat] accepts every [PhotoFormat] instead of only native ones.
+  Future<Photo?> pick({
+    bool recover = false,
+    bool fromFiles = false,
+    bool anyFormat = false,
+  });
 
   /// Releases the picker's temporary copy. Never touches the original.
   Future<void> discard(Photo source);

@@ -7,6 +7,8 @@ import '../core/design/design.dart';
 import '../core/services/file_selection.dart';
 import '../features/image_compression/presentation/compression_cubit.dart';
 import '../features/image_compression/presentation/compression_screen.dart';
+import '../features/image_convert/presentation/convert_cubit.dart';
+import '../features/image_convert/presentation/convert_screen.dart';
 import '../features/image_resize/presentation/resize_cubit.dart';
 import '../features/image_resize/presentation/resize_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
@@ -16,6 +18,7 @@ import '../l10n/l10n.dart';
 /// Creates one Cubit per visit to a tool.
 typedef ImageTools = ({
   CompressionCubit Function() compression,
+  ConvertCubit Function() convert,
   ResizeCubit Function() resize,
 });
 
@@ -23,6 +26,7 @@ GoRouter createRouter(FileSelection? galleryFiles, ImageTools images) {
   const gallery = 'gallery';
   const compression = 'images/compress';
   const resize = 'images/resize';
+  const convert = 'images/convert';
   final enabled = kDebugMode && galleryFiles != null;
   return GoRouter(
     routes: [
@@ -31,6 +35,7 @@ GoRouter createRouter(FileSelection? galleryFiles, ImageTools images) {
         builder: (context, _) => SettingsScreen(
           openCompression: () => context.go('/$compression'),
           openResize: () => context.go('/$resize'),
+          openConvert: () => context.go('/$convert'),
           openGallery: enabled ? () => context.go('/$gallery') : null,
         ),
         routes: [
@@ -46,6 +51,13 @@ GoRouter createRouter(FileSelection? galleryFiles, ImageTools images) {
             builder: (_, _) => BlocProvider(
               create: (_) => images.resize()..initialize(),
               child: const ResizeScreen(),
+            ),
+          ),
+          GoRoute(
+            path: convert,
+            builder: (_, _) => BlocProvider(
+              create: (_) => images.convert()..initialize(),
+              child: const ConvertScreen(),
             ),
           ),
           if (enabled)

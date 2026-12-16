@@ -171,5 +171,106 @@
         "format": "decimalPattern"
       }
     }
+  },
+  "imageConvert": "Convert image",
+  "convertHint": "JPEG, PNG, HEIC, GIF, WebP, AVIF, SVG, BMP and TIFF",
+  "convertAction": "Convert and save",
+  "convertingPhoto": "Converting photo…",
+  "jpegFormat": "JPEG",
+  "pngFormat": "PNG",
+  "heifFormat": "HEIF / HEIC",
+  "inputFormat": "Original format · {format}",
+  "@inputFormat": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseFormat": "Choose the output format",
+  "keptDimensions": "Same dimensions · {size} px",
+  "@keptDimensions": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "limitedDimensions": "This large photo will be reduced to {size} px.",
+  "@limitedDimensions": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "convertJpegInfo": "JPEG quality is {quality}. Transparent areas become white.",
+  "@convertJpegInfo": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "convertPngInfo": "PNG keeps every pixel and transparency. The file may be larger.",
+  "convertHelp": "Choose a photo from your library, or open an SVG, TIFF or any other image from Files. Your original stays unchanged.",
+  "chooseImageFile": "Choose from Files",
+  "convertUnsupported": "This image can’t be read. Choose a JPEG, PNG, HEIC, GIF, WebP, AVIF, SVG, BMP or TIFF file.",
+  "gifFormat": "GIF",
+  "webpFormat": "WebP",
+  "avifFormat": "AVIF",
+  "svgFormat": "SVG",
+  "bmpFormat": "BMP",
+  "tiffFormat": "TIFF",
+  "convertHeicInfo": "HEIC quality is {quality}. Files are small, but some devices and websites can’t open them. Transparent areas become white.",
+  "@convertHeicInfo": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "convertGifInfo": "GIF is limited to 256 colors, so photos can look grainy. Soft transparent edges become hard.",
+  "convertWebpInfo": "WebP gives small files at high quality and keeps transparency.",
+  "convertAvifInfo": "AVIF gives very small files and keeps transparency. Older devices can’t open it.",
+  "convertSvgInfo": "The picture is placed inside an SVG file. It isn’t traced into shapes, so enlarging it still shows pixels.",
+  "convertBmpInfo": "BMP isn’t compressed, so the file will be large. Transparent areas become white.",
+  "convertTiffInfo": "TIFF is saved uncompressed for printing and archiving, so the file will be large. Transparency is kept.",
+  "convertMetadataInfo": "Location and other original metadata are removed.",
+  "animationKept": "All {count} frames of the animation are kept.",
+  "@animationKept": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "animationLost": "This image has {count} frames. Only the first one will be saved. Choose GIF, WebP or AVIF to keep the animation.",
+  "@animationLost": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "pagesLost": "This file has {count} pages. Only the first one will be saved.",
+  "@pagesLost": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "heicUnavailable": "This device can’t save HEIC files.",
+  "drawingDimensions": "This drawing will be saved at {size} px.",
+  "@drawingDimensions": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -1,6 +1,6 @@
 # Toolix
 
-An offline-first Flutter app for Android and iOS. It currently offers image compression and resizing, preferences, a development gallery and local services. Other utility tools are planned.
+An offline-first Flutter app for Android and iOS. It currently offers image compression, resizing and format conversion, preferences, a development gallery and local services. Other utility tools are planned.
 
 ## Run locally
 
@@ -18,14 +18,24 @@ The generated localization and injection sources belong with the app. Regenerate
 ## Compress an image
 
 1. Open **Compress image** and choose a JPEG, PNG or HEIC photo. HEIC support depends on the device.
-2. Set the JPEG quality, then tap **Compress and save**. The original stays unchanged.
-3. Compare the copy with the original, then share it or save it to your photos from the share sheet. Recent copies stay listed in the tool.
+2. Set JPEG quality from 10 to 100 (default 80), then tap **Compress and save**. The copy keeps the aspect ratio, caps the longest side at 2,560 px and turns transparency white. The original stays unchanged.
+3. Toolix keeps only smaller copies. If the file did not shrink, try a lower quality. Compare the result, then share it or save it from the share sheet. The five latest copies appear in the tool.
+
+Cancelling while the encoder is busy takes effect after the native step returns. Once Toolix starts recording the finished copy, the save completes even if you leave the screen. On iOS, the displayed input size is the size delivered by the photo picker.
 
 ## Resize an image
 
 1. Open **Resize image** and choose a photo. Its original dimensions appear under its name.
 2. Pick 25, 50 or 75%, or type a width or height. The other side follows. Enlarging is not offered.
 3. Tap **Resize and save**, then compare and share the copy. PNG photos keep their transparency.
+
+## Convert an image
+
+1. Open **Convert image**. Pick from the photo library, or tap **Choose from Files** to open SVG, TIFF, BMP or any other supported image.
+2. Choose the output format. JPEG, PNG, HEIC, GIF, WebP, AVIF, SVG, BMP and TIFF can each be converted to any of the others. HEIC output appears only on devices that can write it. The screen shows the output size and what the chosen format changes before you save.
+3. Tap **Convert and save**. Compare the formats and file sizes, share the copy or pick another photo. The five latest conversions have their own history.
+
+The original is left alone and no output carries its metadata. Animations keep their frames, timing and looping between GIF, WebP and AVIF. Other outputs save the first frame, and TIFF files save the first page. JPEG, HEIC and BMP get a white background. SVG output embeds the picture and does not trace it into shapes. SVG input is redrawn at 1,024 px or more on its longest side. Everything else over 4,096 px is scaled down proportionally, and long animations are reduced further to fit in memory. The system picker may deliver a different format than the photo library stores.
 
 ## Try the foundation
 

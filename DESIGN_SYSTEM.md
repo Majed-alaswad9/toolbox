@@ -25,6 +25,10 @@ Import `lib/core/design/design.dart`. The app uses Material 3. Raw values belong
 | Files | AppFilePicker, AppFileCard, AppFilePreview | The caller provides a real selection callback and metadata. Sizes use the localized `fileSize` extension in decimal KB and MB. An optional detail, such as dimensions, follows the size. Removal clears selection only. An optional thumbnail may replace the file glyph |
 | Processing | ProcessingProgress, ProcessingResultView, BeforeAfterPreview | Supply progress and optional cancellation, result content and actions, or two equal-sized preview widgets. Comparison clips from the reading direction and retains the preview subtrees |
 
+## Image tools
+
+`PhotoToolView` provides selection, progress, comparison and recent copies. Tools that accept any format also get a text button for the system file picker. The conversion panel always shows the possible outputs as a wrapping group of Material choice chips. Below them it states the output dimensions, what happens to animation frames or pages, and the limits of the chosen format. Changing a chip rebuilds the options while keeping the selected photo preview mounted.
+
 ## Preview checklist
 
 Run in debug mode and open the gallery. Use the tune button to test both languages and both themes. Check RTL, long labels, keyboard visibility, accessible control names and enlarged text on a device. The gallery uses a small eager column for its seven searchable groups. Filtering out a sample resets its local controls. File selection remains route-scoped. The gallery never reports a utility job as completed.

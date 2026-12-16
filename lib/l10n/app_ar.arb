@@ -171,5 +171,106 @@
         "format": "decimalPattern"
       }
     }
+  },
+  "imageConvert": "تحويل صيغة الصورة",
+  "convertHint": "JPEG وPNG وHEIC وGIF وWebP وAVIF وSVG وBMP وTIFF",
+  "convertAction": "تحويل وحفظ",
+  "convertingPhoto": "جارٍ تحويل الصورة…",
+  "jpegFormat": "JPEG",
+  "pngFormat": "PNG",
+  "heifFormat": "HEIF / HEIC",
+  "inputFormat": "الصيغة الأصلية · {format}",
+  "@inputFormat": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseFormat": "اختر صيغة النسخة",
+  "keptDimensions": "بنفس الأبعاد · {size} بكسل",
+  "@keptDimensions": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "limitedDimensions": "ستُصغّر أبعاد هذه الصورة إلى {size} بكسل.",
+  "@limitedDimensions": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "convertJpegInfo": "جودة JPEG هي {quality}. تتحوّل المناطق الشفافة إلى اللون الأبيض.",
+  "@convertJpegInfo": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "convertPngInfo": "تحافظ صيغة PNG على كل التفاصيل والشفافية، وقد يزيد حجم الملف.",
+  "convertHelp": "اختر صورة من مكتبتك، أو افتح ملف SVG أو TIFF أو أي صورة أخرى من الملفات. تبقى صورتك الأصلية دون تغيير.",
+  "chooseImageFile": "اختيار من الملفات",
+  "convertUnsupported": "تعذّرت قراءة هذه الصورة. اختر ملفًا بصيغة JPEG أو PNG أو HEIC أو GIF أو WebP أو AVIF أو SVG أو BMP أو TIFF.",
+  "gifFormat": "GIF",
+  "webpFormat": "WebP",
+  "avifFormat": "AVIF",
+  "svgFormat": "SVG",
+  "bmpFormat": "BMP",
+  "tiffFormat": "TIFF",
+  "convertHeicInfo": "جودة HEIC هي {quality}. حجم الملف صغير، لكن بعض الأجهزة والمواقع لا تفتحه. تتحوّل المناطق الشفافة إلى اللون الأبيض.",
+  "@convertHeicInfo": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "convertGifInfo": "تقتصر صيغة GIF على 256 لونًا، لذلك قد تبدو الصور الفوتوغرافية محبّبة. تصبح الحواف الشفافة الناعمة حادّة.",
+  "convertWebpInfo": "تعطي صيغة WebP ملفًا صغيرًا بجودة عالية وتحافظ على الشفافية.",
+  "convertAvifInfo": "تعطي صيغة AVIF ملفًا صغيرًا جدًا وتحافظ على الشفافية. لا تفتحها الأجهزة القديمة.",
+  "convertSvgInfo": "توضع الصورة داخل ملف SVG كما هي ولا تتحوّل إلى أشكال متجهة، لذلك تظهر البكسلات عند تكبيرها.",
+  "convertBmpInfo": "صيغة BMP غير مضغوطة، لذلك سيكون حجم الملف كبيرًا. تتحوّل المناطق الشفافة إلى اللون الأبيض.",
+  "convertTiffInfo": "تُحفظ صيغة TIFF دون ضغط للطباعة والأرشفة، لذلك سيكون حجم الملف كبيرًا. تبقى الشفافية كما هي.",
+  "convertMetadataInfo": "يُحذف الموقع وبقية البيانات الوصفية الأصلية.",
+  "animationKept": "ستبقى الحركة كاملة. عدد الإطارات: {count}.",
+  "@animationKept": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "animationLost": "هذه الصورة متحركة وعدد إطاراتها {count}. سيُحفظ الإطار الأول فقط. اختر GIF أو WebP أو AVIF للحفاظ على الحركة.",
+  "@animationLost": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "pagesLost": "عدد صفحات هذا الملف {count}. ستُحفظ الصفحة الأولى فقط.",
+  "@pagesLost": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "heicUnavailable": "لا يستطيع هذا الجهاز حفظ ملفات HEIC.",
+  "drawingDimensions": "سيُحفظ هذا الرسم بأبعاد {size} بكسل.",
+  "@drawingDimensions": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
   }
 }

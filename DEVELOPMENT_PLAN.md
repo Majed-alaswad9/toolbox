@@ -12,7 +12,7 @@ Establish the project foundation, design system, shared local services and appli
 | 2 | Global design system | Implemented |
 | 3 | Global services | Phase 0 primitives implemented |
 | 4 | Application shell | Preferences and development gallery implemented |
-| 5 | Image tools | Compression and resizing approved. Next tool not selected |
+| 5 | Image tools | Compression and resizing approved. Format conversion awaiting review |
 | 6 | Video tools | Planned |
 | 7 | Network tools | Planned |
 | 8 | PDF tools | Planned |
@@ -25,7 +25,7 @@ Establish the project foundation, design system, shared local services and appli
 
 ## Phase 1 scope
 
-Compress one photo to JPEG with adjustable quality, then compare, share and list recent copies. The second tool resizes one photo in proportion. Batch work, cropping, rotation, format conversion and other image tools are separate features that need their own approval.
+Compress one photo to JPEG with adjustable quality, then compare, share and list recent copies. The second tool resizes one photo in proportion. The third converts one image between JPEG, PNG, HEIC, GIF, WebP, AVIF, SVG, BMP and TIFF. Batch work, cropping, rotation and other image tools need separate approval.
 
 The supplied instructions define category order only. Use the detailed feature plan when available to select the next image tool. Do not infer a feature list from gallery samples.
 

@@ -1,4 +1,7 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- ImageCodec only calls HeifWriter on API 29 and later. -->
+    <uses-sdk tools:overrideLibrary="androidx.heifwriter" />
     <application
         android:label="Toolix"
         android:name="${applicationName}"

@@ -70,10 +70,17 @@ final class PhotoToolState<T> extends Equatable {
 /// The shared pick, process, save and share flow. A tool supplies its options
 /// and turns them into a [PhotoJob].
 abstract class PhotoToolCubit<T> extends Cubit<PhotoToolState<T>> {
-  PhotoToolCubit(this._repository, this.operation, T settings)
-    : super(PhotoToolState(PhotoPhase.loading, settings: settings));
+  PhotoToolCubit(
+    this._repository,
+    this.operation,
+    T settings, {
+    this.anyFormat = false,
+  }) : super(PhotoToolState(PhotoPhase.loading, settings: settings));
   final PhotoRepository _repository;
   final String operation;
+
+  /// Accepts every readable format, and files outside the photo library.
+  final bool anyFormat;
   bool _sharing = false;
 
   /// Null while the current options cannot be used.
@@ -84,9 +91,11 @@ abstract class PhotoToolCubit<T> extends Cubit<PhotoToolState<T>> {
   @protected
   T settingsFor(Photo source) => state.settings;
 
-  bool get canRun =>
-      state.phase == PhotoPhase.ready &&
-      jobFor(state.source!, state.settings) != null;
+  PhotoJob? get _readyJob => !isClosed && state.phase == PhotoPhase.ready
+      ? jobFor(state.source!, state.settings)
+      : null;
+
+  bool get canRun => _readyJob != null;
 
   @protected
   void update(T Function(Photo source) settings) {
@@ -111,7 +120,10 @@ abstract class PhotoToolCubit<T> extends Cubit<PhotoToolState<T>> {
     }
     if (isClosed) return;
     try {
-      final recovered = await _repository.pick(recover: true);
+      final recovered = await _repository.pick(
+        recover: true,
+        anyFormat: anyFormat,
+      );
       if (isClosed) return _discard(recovered);
       emit(
         PhotoToolState(
@@ -135,14 +147,17 @@ abstract class PhotoToolCubit<T> extends Cubit<PhotoToolState<T>> {
     }
   }
 
-  Future<void> pick() async {
+  Future<void> pick({bool fromFiles = false}) async {
     if (state.phase != PhotoPhase.idle && state.phase != PhotoPhase.ready) {
       return;
     }
     final previous = state;
     emit(state.transition(PhotoPhase.picking));
     try {
-      final source = await _repository.pick();
+      final source = await _repository.pick(
+        fromFiles: fromFiles,
+        anyFormat: anyFormat,
+      );
       if (isClosed) return _discard(source);
       if (source == null) return emit(previous);
       if (source.path != previous.source?.path) _discard(previous.source);
@@ -189,9 +204,9 @@ abstract class PhotoToolCubit<T> extends Cubit<PhotoToolState<T>> {
   bool get _cancelled => isClosed || state.phase == PhotoPhase.cancelling;
 
   Future<void> run() async {
-    if (!canRun) return;
+    final job = _readyJob;
+    if (job == null) return;
     final source = state.source!;
-    final job = jobFor(source, state.settings)!;
     emit(state.transition(PhotoPhase.encoding));
     try {
       final result = await _repository.process(
@@ -222,6 +237,10 @@ abstract class PhotoToolCubit<T> extends Cubit<PhotoToolState<T>> {
           ? PhotoFailure.cancelled
           : _failure(error, PhotoFailure.process);
       emit(state.transition(PhotoPhase.ready, failure: failure));
+    } finally {
+      // Closing requests cancellation immediately, but the native codec can
+      // still be reading the picker's copy until process() returns.
+      if (isClosed) await _repository.discard(source);
     }
   }
 
@@ -246,7 +265,7 @@ abstract class PhotoToolCubit<T> extends Cubit<PhotoToolState<T>> {
 
   @override
   Future<void> close() {
-    _discard(state.source);
+    if (!isClosed && !state.processing) _discard(state.source);
     return super.close();
   }
 

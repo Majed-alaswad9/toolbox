@@ -19,11 +19,14 @@ import 'package:toolix/core/services/history.dart' as _i657;
 import 'package:toolix/core/services/local_files.dart' as _i68;
 import 'package:toolix/features/image_compression/presentation/compression_cubit.dart'
     as _i468;
+import 'package:toolix/features/image_convert/presentation/convert_cubit.dart'
+    as _i839;
 import 'package:toolix/features/image_resize/presentation/resize_cubit.dart'
     as _i810;
 import 'package:toolix/features/images/data/image_codec.dart' as _i467;
 import 'package:toolix/features/images/data/local_photos.dart' as _i1040;
 import 'package:toolix/features/images/data/photo_picker.dart' as _i754;
+import 'package:toolix/features/images/data/photo_transcoder.dart' as _i1065;
 import 'package:toolix/features/images/domain/photo.dart' as _i948;
 import 'package:toolix/features/settings/data/local_preferences.dart' as _i845;
 import 'package:toolix/features/settings/domain/preferences.dart' as _i737;
@@ -53,6 +56,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i66.SettingsCubit>(
       () => _i66.SettingsCubit(gh<_i737.PreferencesRepository>()),
     );
+    gh.lazySingleton<_i1065.PhotoTranscoder>(
+      () => _i1065.PhotoTranscoder(gh<_i467.ImageCodec>()),
+    );
     gh.lazySingleton<_i68.LocalFiles>(
       () =>
           _i68.LocalFiles(gh<_i68.AppDirectories>(), gh<_i657.HistoryStore>()),
@@ -62,12 +68,15 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i68.LocalFiles>(),
         gh<_i657.HistoryStore>(),
         gh<_i68.AppDirectories>(),
-        gh<_i467.ImageCodec>(),
+        gh<_i1065.PhotoTranscoder>(),
         gh<_i754.PhotoPicker>(),
       ),
     );
     gh.factory<_i468.CompressionCubit>(
       () => _i468.CompressionCubit(gh<_i948.PhotoRepository>()),
+    );
+    gh.factory<_i839.ConvertCubit>(
+      () => _i839.ConvertCubit(gh<_i948.PhotoRepository>()),
     );
     gh.factory<_i810.ResizeCubit>(
       () => _i810.ResizeCubit(gh<_i948.PhotoRepository>()),

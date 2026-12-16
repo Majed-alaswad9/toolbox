@@ -7,6 +7,7 @@ import 'core/di/dependencies.dart';
 import 'core/services/errors.dart';
 import 'core/services/file_selection.dart';
 import 'features/image_compression/presentation/compression_cubit.dart';
+import 'features/image_convert/presentation/convert_cubit.dart';
 import 'features/image_resize/presentation/resize_cubit.dart';
 import 'features/settings/presentation/settings_cubit.dart';
 
@@ -22,6 +23,7 @@ Future<void> main() async {
       settings: settings,
       images: (
         compression: () => services<CompressionCubit>(),
+        convert: () => services<ConvertCubit>(),
         resize: () => services<ResizeCubit>(),
       ),
       galleryFiles: kDebugMode ? services<FileSelection>() : null,

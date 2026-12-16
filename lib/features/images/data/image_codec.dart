@@ -10,6 +10,21 @@ typedef SourceInfo = ({PixelSize size, PhotoFormat format});
 class ImageCodec {
   static const _channel = MethodChannel('com.ma.toolix/images');
 
+  Future<bool>? _heic;
+
+  Future<bool> canWriteHeic(String probe) => _heic ??= _probeHeic(probe);
+
+  Future<bool> _probeHeic(String path) async {
+    try {
+      return await _channel.invokeMethod<bool>('canWriteHeic', {
+            'target': path,
+          }) ??
+          false;
+    } on PlatformException {
+      return false;
+    }
+  }
+
   /// Writes a bounded preview and describes the source.
   Future<SourceInfo> preview({
     required String source,
@@ -24,11 +39,16 @@ class ImageCodec {
     if (info case {
       'width': final int width && > 0,
       'height': final int height && > 0,
-      'png': final bool png,
+      'mimeType': final String mimeType,
     }) {
       return (
         size: PixelSize(width, height),
-        format: png ? PhotoFormat.png : PhotoFormat.jpeg,
+        format: switch (mimeType) {
+          'image/png' => PhotoFormat.png,
+          'image/jpeg' => PhotoFormat.jpeg,
+          'image/heic' || 'image/heif' => PhotoFormat.heif,
+          _ => throw PhotoFailure.unsupported,
+        },
       );
     }
     throw PhotoFailure.read;
@@ -47,7 +67,7 @@ class ImageCodec {
       'target': target,
       'width': size.width,
       'height': size.height,
-      'png': format == PhotoFormat.png,
+      'format': format.extension,
       'quality': quality,
     }),
   );

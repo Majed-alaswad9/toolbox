@@ -1,8 +1,11 @@
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:injectable/injectable.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 
 typedef PickedPhoto = ({String path, String? name});
 
@@ -26,6 +29,27 @@ class PhotoPicker {
     }
     final reply = await _channel.invokeMapMethod<String, String?>('pick');
     return reply == null ? null : (path: reply['path']!, name: reply['name']);
+  }
+
+  /// Reaches formats the photo library does not hold, such as SVG and TIFF.
+  Future<PickedPhoto?> pickFile() async {
+    final file = await FilePicker.pickFile();
+    if (file == null) return null;
+    final path = file.path;
+    if (path == null) throw const FormatException();
+    if (!Platform.isIOS) return (path: path, name: file.name);
+    // The plugin's folder is outside the directory we clean. The native
+    // picker's prefix also covers a copy left behind by a killed process.
+    final copy = File(path);
+    final caches = await getTemporaryDirectory();
+    final moved = await copy.rename(
+      p.join(
+        caches.path,
+        'toolix-pick-${DateTime.now().microsecondsSinceEpoch}',
+      ),
+    );
+    await copy.parent.delete();
+    return (path: moved.path, name: file.name);
   }
 
   /// Android can end the app while its picker is open.

@@ -751,6 +751,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Photo preview'**
   String get photoPreview;
+
+  /// No description provided for @imageConvert.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert image'**
+  String get imageConvert;
+
+  /// No description provided for @convertHint.
+  ///
+  /// In en, this message translates to:
+  /// **'JPEG, PNG, HEIC, GIF, WebP, AVIF, SVG, BMP and TIFF'**
+  String get convertHint;
+
+  /// No description provided for @convertAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert and save'**
+  String get convertAction;
+
+  /// No description provided for @convertingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Converting photo…'**
+  String get convertingPhoto;
+
+  /// No description provided for @jpegFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'JPEG'**
+  String get jpegFormat;
+
+  /// No description provided for @pngFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'PNG'**
+  String get pngFormat;
+
+  /// No description provided for @heifFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'HEIF / HEIC'**
+  String get heifFormat;
+
+  /// No description provided for @inputFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Original format · {format}'**
+  String inputFormat(String format);
+
+  /// No description provided for @chooseFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the output format'**
+  String get chooseFormat;
+
+  /// No description provided for @keptDimensions.
+  ///
+  /// In en, this message translates to:
+  /// **'Same dimensions · {size} px'**
+  String keptDimensions(String size);
+
+  /// No description provided for @limitedDimensions.
+  ///
+  /// In en, this message translates to:
+  /// **'This large photo will be reduced to {size} px.'**
+  String limitedDimensions(String size);
+
+  /// No description provided for @convertJpegInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'JPEG quality is {quality}. Transparent areas become white.'**
+  String convertJpegInfo(String quality);
+
+  /// No description provided for @convertPngInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'PNG keeps every pixel and transparency. The file may be larger.'**
+  String get convertPngInfo;
+
+  /// No description provided for @convertHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo from your library, or open an SVG, TIFF or any other image from Files. Your original stays unchanged.'**
+  String get convertHelp;
+
+  /// No description provided for @chooseImageFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from Files'**
+  String get chooseImageFile;
+
+  /// No description provided for @convertUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This image can’t be read. Choose a JPEG, PNG, HEIC, GIF, WebP, AVIF, SVG, BMP or TIFF file.'**
+  String get convertUnsupported;
+
+  /// No description provided for @gifFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'GIF'**
+  String get gifFormat;
+
+  /// No description provided for @webpFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'WebP'**
+  String get webpFormat;
+
+  /// No description provided for @avifFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'AVIF'**
+  String get avifFormat;
+
+  /// No description provided for @svgFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'SVG'**
+  String get svgFormat;
+
+  /// No description provided for @bmpFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'BMP'**
+  String get bmpFormat;
+
+  /// No description provided for @tiffFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'TIFF'**
+  String get tiffFormat;
+
+  /// No description provided for @convertHeicInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'HEIC quality is {quality}. Files are small, but some devices and websites can’t open them. Transparent areas become white.'**
+  String convertHeicInfo(String quality);
+
+  /// No description provided for @convertGifInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'GIF is limited to 256 colors, so photos can look grainy. Soft transparent edges become hard.'**
+  String get convertGifInfo;
+
+  /// No description provided for @convertWebpInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'WebP gives small files at high quality and keeps transparency.'**
+  String get convertWebpInfo;
+
+  /// No description provided for @convertAvifInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'AVIF gives very small files and keeps transparency. Older devices can’t open it.'**
+  String get convertAvifInfo;
+
+  /// No description provided for @convertSvgInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'The picture is placed inside an SVG file. It isn’t traced into shapes, so enlarging it still shows pixels.'**
+  String get convertSvgInfo;
+
+  /// No description provided for @convertBmpInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'BMP isn’t compressed, so the file will be large. Transparent areas become white.'**
+  String get convertBmpInfo;
+
+  /// No description provided for @convertTiffInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'TIFF is saved uncompressed for printing and archiving, so the file will be large. Transparency is kept.'**
+  String get convertTiffInfo;
+
+  /// No description provided for @convertMetadataInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Location and other original metadata are removed.'**
+  String get convertMetadataInfo;
+
+  /// No description provided for @animationKept.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} frames of the animation are kept.'**
+  String animationKept(int count);
+
+  /// No description provided for @animationLost.
+  ///
+  /// In en, this message translates to:
+  /// **'This image has {count} frames. Only the first one will be saved. Choose GIF, WebP or AVIF to keep the animation.'**
+  String animationLost(int count);
+
+  /// No description provided for @pagesLost.
+  ///
+  /// In en, this message translates to:
+  /// **'This file has {count} pages. Only the first one will be saved.'**
+  String pagesLost(int count);
+
+  /// No description provided for @heicUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This device can’t save HEIC files.'**
+  String get heicUnavailable;
+
+  /// No description provided for @drawingDimensions.
+  ///
+  /// In en, this message translates to:
+  /// **'This drawing will be saved at {size} px.'**
+  String drawingDimensions(String size);
 }
 
 class _AppLocalizationsDelegate

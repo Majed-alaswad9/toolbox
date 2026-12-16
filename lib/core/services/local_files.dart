@@ -57,6 +57,7 @@ class LocalFiles {
     required String operation,
     required String name,
     required Stream<List<int>> chunks,
+    File? preview,
     bool Function()? isCancelled,
     void Function(int bytes)? onProgress,
     void Function()? onCommitting,
@@ -90,6 +91,10 @@ class LocalFiles {
         await sink.close();
       }
       checkCancelled();
+      if (preview != null) {
+        await preview.copy(p.join(folder.path, '$name.preview.png'));
+        checkCancelled();
+      }
       onCommitting?.call();
       // Renaming marks the output as complete, so an interrupted write is
       // always recognizable and a finished copy is never swept.

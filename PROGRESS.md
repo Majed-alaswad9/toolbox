@@ -1,5 +1,44 @@
 # Progress
 
+## 2026-12-16 · Conversion extended to nine formats, awaiting review
+
+- **Convert image** now reads and writes JPEG, PNG, HEIC, GIF, WebP, AVIF, SVG, BMP and TIFF. The user always chooses the output format. HEIC output depends on the device.
+- Added `PhotoTranscoder` and `raster.dart` in `lib/features/images/data`, and opening images from the system file picker. Compression and resizing still accept JPEG, PNG and HEIC only.
+- Added file_picker, image, flutter_svg, avif_native and HeifWriter. [DEPENDENCIES.md](DEPENDENCIES.md) records the risks of avif_native.
+
+### Nine-format validation
+
+- Formatting and analysis are clean. All 85 host tests passed. Both language catalogs have 144 messages.
+- All ten integration tests passed on each of the Android API 36.1 emulator and iPhone 17 Pro Max simulator (iOS 26.5). One test runs all 72 conversions and checks the signature, dimensions and colors of each result. It also converts 24 × 17 and 1 × 1 images. Both devices could write HEIC.
+- A noisy 12-megapixel PNG converted to every format. The slowest debug-build conversions took about 7 seconds on iOS and 8 on Android. The final Android run also passed but was about seven times slower on the same emulator, up to 55 seconds for GIF. The cause was not found, so speed needs checking on a real phone. Peak process memory was about 1,050 MB and 820 MB.
+- Pillow, libtiff and macOS opened sample GIF, WebP, AVIF, BMP and TIFF files written by the encoders.
+- By hand on Android, a release build converted an animated GIF to WebP and a three-page TIFF to AVIF from the system file picker, in English and light mode. The share sheet opened. On iOS, an SVG became a 1,024 px HEIC file in Arabic and dark mode. The file picker was then limited to one file, which was checked by hand on iOS only.
+- The debug and arm64 release APKs and the iOS simulator app compiled. The release APK is 25.5 MB.
+
+### Nine-format limits
+
+- SVG output embeds the picture. It is not traced into shapes.
+- TIFF files that use shared JPEG tables, animated PNG and compressed SVGZ files are refused with a message.
+- Color profiles are ignored in AVIF and TIFF input, and so is the rotation flag in AVIF files.
+- Cancelling takes effect after the current encoding step. A long animation can take several seconds.
+- Not verified: physical devices, Android 7 to 9 and 32-bit Android, low-memory phones, and cloud-only files.
+
+## 2026-12-16 · First version of image format conversion
+
+- Added **Convert image** at `/images/convert`. JPEG and PNG convert to each other. HEIC/HEIF photos can be saved as JPEG or PNG where the decoder supports them.
+- Added `lib/features/image_convert` using the shared picker, Cubit, view, codecs, local storage and SQLite history. No additional dependencies or permissions. The preview channel now reports the detected MIME type.
+- The tool shows the destination dimensions in advance, preserves the aspect ratio and limits the longest side to 4,096 px. JPEG uses quality 92 and white for transparency. PNG copies may be larger than their sources. Both outputs strip original metadata. Only saved copies are shared.
+- Formatting passed for all 52 Dart files, analysis found no issues and 75 host tests passed. Both language catalogs have 123 messages. Widget coverage includes Arabic, English, both themes, large text, cancellation, retry, storage failures and keeping the preview stable when switching format.
+- All eight integration tests passed on each of the Android API 36.1 emulator and iPhone 17 Pro Max simulator (iOS 26.5). Tests checked file signatures, dimensions, white compositing, history separation and an extensionless synthetic HEIC decoded to both outputs. Android debug APK and iOS simulator app builds passed.
+- The tests replace the system picker and use generated input files. Actual picker and share-sheet interactions, physical devices, older Android decoders and cloud-only inputs were not exercised for this feature. Conversion operates on the file delivered by the picker.
+
+## 2026-12-16 · Image compression follow-up
+
+- Fixed a race in `PhotoToolCubit` when leaving the tool with an active job. Closing still requests cancellation immediately. Cleanup now waits for the worker to return before releasing the temporary picker file.
+- Reproduced early cleanup during both encoding and commit with two failing regression tests. Both passed after the fix. Each case checks that the input is released exactly once.
+- Formatting and Flutter analysis passed. All 66 host tests passed, including the English and Arabic compression screens in both themes. All six integration tests passed on each of the iPhone 17 Pro Max simulator (iOS 26.5) and a clean Android API 36.1 emulator. The Android debug APK and iOS simulator app built successfully.
+- Integration tests use generated images, a substitute picker and the real native codecs, storage and SQLite. Physical devices and native picker and share-sheet interactions were not retested in this follow-up.
+
 ## 2026-12-16 · Image resizing approved
 
 The second image tool makes a smaller-dimension copy of one photo. The width and height stay in proportion.

@@ -11,10 +11,12 @@ class SettingsScreen extends StatelessWidget {
     super.key,
     required this.openCompression,
     required this.openResize,
+    required this.openConvert,
     this.openGallery,
   });
   final VoidCallback openCompression;
   final VoidCallback openResize;
+  final VoidCallback openConvert;
   final VoidCallback? openGallery;
 
   @override
@@ -41,6 +43,13 @@ class SettingsScreen extends StatelessWidget {
             title: strings.imageResize,
             hint: strings.resizeHint,
             onTap: openResize,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          _Shortcut(
+            icon: Icons.swap_horiz_rounded,
+            title: strings.imageConvert,
+            hint: strings.convertHint,
+            onTap: openConvert,
           ),
           const SizedBox(height: AppSpacing.xl),
           AppText(strings.settings, role: TextRole.title),

@@ -383,4 +383,149 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get photoPreview => 'معاينة الصورة';
+
+  @override
+  String get imageConvert => 'تحويل صيغة الصورة';
+
+  @override
+  String get convertHint => 'JPEG وPNG وHEIC وGIF وWebP وAVIF وSVG وBMP وTIFF';
+
+  @override
+  String get convertAction => 'تحويل وحفظ';
+
+  @override
+  String get convertingPhoto => 'جارٍ تحويل الصورة…';
+
+  @override
+  String get jpegFormat => 'JPEG';
+
+  @override
+  String get pngFormat => 'PNG';
+
+  @override
+  String get heifFormat => 'HEIF / HEIC';
+
+  @override
+  String inputFormat(String format) {
+    return 'الصيغة الأصلية · $format';
+  }
+
+  @override
+  String get chooseFormat => 'اختر صيغة النسخة';
+
+  @override
+  String keptDimensions(String size) {
+    return 'بنفس الأبعاد · $size بكسل';
+  }
+
+  @override
+  String limitedDimensions(String size) {
+    return 'ستُصغّر أبعاد هذه الصورة إلى $size بكسل.';
+  }
+
+  @override
+  String convertJpegInfo(String quality) {
+    return 'جودة JPEG هي $quality. تتحوّل المناطق الشفافة إلى اللون الأبيض.';
+  }
+
+  @override
+  String get convertPngInfo =>
+      'تحافظ صيغة PNG على كل التفاصيل والشفافية، وقد يزيد حجم الملف.';
+
+  @override
+  String get convertHelp =>
+      'اختر صورة من مكتبتك، أو افتح ملف SVG أو TIFF أو أي صورة أخرى من الملفات. تبقى صورتك الأصلية دون تغيير.';
+
+  @override
+  String get chooseImageFile => 'اختيار من الملفات';
+
+  @override
+  String get convertUnsupported =>
+      'تعذّرت قراءة هذه الصورة. اختر ملفًا بصيغة JPEG أو PNG أو HEIC أو GIF أو WebP أو AVIF أو SVG أو BMP أو TIFF.';
+
+  @override
+  String get gifFormat => 'GIF';
+
+  @override
+  String get webpFormat => 'WebP';
+
+  @override
+  String get avifFormat => 'AVIF';
+
+  @override
+  String get svgFormat => 'SVG';
+
+  @override
+  String get bmpFormat => 'BMP';
+
+  @override
+  String get tiffFormat => 'TIFF';
+
+  @override
+  String convertHeicInfo(String quality) {
+    return 'جودة HEIC هي $quality. حجم الملف صغير، لكن بعض الأجهزة والمواقع لا تفتحه. تتحوّل المناطق الشفافة إلى اللون الأبيض.';
+  }
+
+  @override
+  String get convertGifInfo =>
+      'تقتصر صيغة GIF على 256 لونًا، لذلك قد تبدو الصور الفوتوغرافية محبّبة. تصبح الحواف الشفافة الناعمة حادّة.';
+
+  @override
+  String get convertWebpInfo =>
+      'تعطي صيغة WebP ملفًا صغيرًا بجودة عالية وتحافظ على الشفافية.';
+
+  @override
+  String get convertAvifInfo =>
+      'تعطي صيغة AVIF ملفًا صغيرًا جدًا وتحافظ على الشفافية. لا تفتحها الأجهزة القديمة.';
+
+  @override
+  String get convertSvgInfo =>
+      'توضع الصورة داخل ملف SVG كما هي ولا تتحوّل إلى أشكال متجهة، لذلك تظهر البكسلات عند تكبيرها.';
+
+  @override
+  String get convertBmpInfo =>
+      'صيغة BMP غير مضغوطة، لذلك سيكون حجم الملف كبيرًا. تتحوّل المناطق الشفافة إلى اللون الأبيض.';
+
+  @override
+  String get convertTiffInfo =>
+      'تُحفظ صيغة TIFF دون ضغط للطباعة والأرشفة، لذلك سيكون حجم الملف كبيرًا. تبقى الشفافية كما هي.';
+
+  @override
+  String get convertMetadataInfo =>
+      'يُحذف الموقع وبقية البيانات الوصفية الأصلية.';
+
+  @override
+  String animationKept(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'ستبقى الحركة كاملة. عدد الإطارات: $countString.';
+  }
+
+  @override
+  String animationLost(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'هذه الصورة متحركة وعدد إطاراتها $countString. سيُحفظ الإطار الأول فقط. اختر GIF أو WebP أو AVIF للحفاظ على الحركة.';
+  }
+
+  @override
+  String pagesLost(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'عدد صفحات هذا الملف $countString. ستُحفظ الصفحة الأولى فقط.';
+  }
+
+  @override
+  String get heicUnavailable => 'لا يستطيع هذا الجهاز حفظ ملفات HEIC.';
+
+  @override
+  String drawingDimensions(String size) {
+    return 'سيُحفظ هذا الرسم بأبعاد $size بكسل.';
+  }
 }

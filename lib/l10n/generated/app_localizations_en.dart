@@ -387,4 +387,150 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photoPreview => 'Photo preview';
+
+  @override
+  String get imageConvert => 'Convert image';
+
+  @override
+  String get convertHint =>
+      'JPEG, PNG, HEIC, GIF, WebP, AVIF, SVG, BMP and TIFF';
+
+  @override
+  String get convertAction => 'Convert and save';
+
+  @override
+  String get convertingPhoto => 'Converting photo…';
+
+  @override
+  String get jpegFormat => 'JPEG';
+
+  @override
+  String get pngFormat => 'PNG';
+
+  @override
+  String get heifFormat => 'HEIF / HEIC';
+
+  @override
+  String inputFormat(String format) {
+    return 'Original format · $format';
+  }
+
+  @override
+  String get chooseFormat => 'Choose the output format';
+
+  @override
+  String keptDimensions(String size) {
+    return 'Same dimensions · $size px';
+  }
+
+  @override
+  String limitedDimensions(String size) {
+    return 'This large photo will be reduced to $size px.';
+  }
+
+  @override
+  String convertJpegInfo(String quality) {
+    return 'JPEG quality is $quality. Transparent areas become white.';
+  }
+
+  @override
+  String get convertPngInfo =>
+      'PNG keeps every pixel and transparency. The file may be larger.';
+
+  @override
+  String get convertHelp =>
+      'Choose a photo from your library, or open an SVG, TIFF or any other image from Files. Your original stays unchanged.';
+
+  @override
+  String get chooseImageFile => 'Choose from Files';
+
+  @override
+  String get convertUnsupported =>
+      'This image can’t be read. Choose a JPEG, PNG, HEIC, GIF, WebP, AVIF, SVG, BMP or TIFF file.';
+
+  @override
+  String get gifFormat => 'GIF';
+
+  @override
+  String get webpFormat => 'WebP';
+
+  @override
+  String get avifFormat => 'AVIF';
+
+  @override
+  String get svgFormat => 'SVG';
+
+  @override
+  String get bmpFormat => 'BMP';
+
+  @override
+  String get tiffFormat => 'TIFF';
+
+  @override
+  String convertHeicInfo(String quality) {
+    return 'HEIC quality is $quality. Files are small, but some devices and websites can’t open them. Transparent areas become white.';
+  }
+
+  @override
+  String get convertGifInfo =>
+      'GIF is limited to 256 colors, so photos can look grainy. Soft transparent edges become hard.';
+
+  @override
+  String get convertWebpInfo =>
+      'WebP gives small files at high quality and keeps transparency.';
+
+  @override
+  String get convertAvifInfo =>
+      'AVIF gives very small files and keeps transparency. Older devices can’t open it.';
+
+  @override
+  String get convertSvgInfo =>
+      'The picture is placed inside an SVG file. It isn’t traced into shapes, so enlarging it still shows pixels.';
+
+  @override
+  String get convertBmpInfo =>
+      'BMP isn’t compressed, so the file will be large. Transparent areas become white.';
+
+  @override
+  String get convertTiffInfo =>
+      'TIFF is saved uncompressed for printing and archiving, so the file will be large. Transparency is kept.';
+
+  @override
+  String get convertMetadataInfo =>
+      'Location and other original metadata are removed.';
+
+  @override
+  String animationKept(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'All $countString frames of the animation are kept.';
+  }
+
+  @override
+  String animationLost(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'This image has $countString frames. Only the first one will be saved. Choose GIF, WebP or AVIF to keep the animation.';
+  }
+
+  @override
+  String pagesLost(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'This file has $countString pages. Only the first one will be saved.';
+  }
+
+  @override
+  String get heicUnavailable => 'This device can’t save HEIC files.';
+
+  @override
+  String drawingDimensions(String size) {
+    return 'This drawing will be saved at $size px.';
+  }
 }

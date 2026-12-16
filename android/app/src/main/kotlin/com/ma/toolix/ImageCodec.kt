@@ -14,6 +14,7 @@ import android.os.StatFs
 import android.system.ErrnoException
 import android.system.OsConstants
 import android.util.Size
+import androidx.heifwriter.HeifWriter
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
@@ -26,9 +27,13 @@ import kotlin.math.roundToInt
  * Sizes always describe the photo as displayed, after EXIF rotation.
  */
 internal class ImageCodec : MethodChannel.MethodCallHandler {
-    private class Decoded(val bitmap: Bitmap, val orientation: Int, val size: Size, val png: Boolean)
+    private class Decoded(val bitmap: Bitmap, val orientation: Int, val size: Size, val mimeType: String)
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
+        if (call.method == "canWriteHeic") {
+            val path = requireNotNull(call.argument<String>("target"))
+            return result.success(Build.VERSION.SDK_INT >= 29 && probeHeic(File(path)))
+        }
         if (call.method != "preview" && call.method != "encode") return result.notImplemented()
         val target = call.argument<String>("target")
         try {
@@ -38,14 +43,19 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
                 val edge = requireNotNull(call.argument<Int>("edge"))
                 require(edge in 1..MAX_EDGE)
                 val photo = write(source, output, null, 96) { within(it, edge) }
-                result.success(mapOf("width" to photo.size.width, "height" to photo.size.height, "png" to photo.png))
+                result.success(mapOf(
+                    "width" to photo.size.width,
+                    "height" to photo.size.height,
+                    "mimeType" to photo.mimeType
+                ))
             } else {
                 val width = requireNotNull(call.argument<Int>("width"))
                 val height = requireNotNull(call.argument<Int>("height"))
                 val quality = requireNotNull(call.argument<Int>("quality"))
-                val png = requireNotNull(call.argument<Boolean>("png"))
+                val format = call.argument<String>("format")
+                require(format == "jpg" || format == "png" || format == "heic")
                 require(width in 1..MAX_EDGE && height in 1..MAX_EDGE && quality in 1..100)
-                write(source, output, png, quality) {
+                write(source, output, format, quality) {
                     require(width <= it.width && height <= it.height)
                     Size(width, height)
                 }
@@ -64,17 +74,22 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
         }
     }
 
-    /** A null [png] keeps the source's kind, so previews show transparency. */
-    private fun write(source: String, output: File, png: Boolean?, quality: Int, fit: (Size) -> Size): Decoded {
+    /** A null [extension] keeps the source's kind, so previews show transparency. */
+    private fun write(source: String, output: File, extension: String?, quality: Int, fit: (Size) -> Size): Decoded {
         var target = Size(1, 1)
         val choose = { size: Size -> fit(size).also { target = it } }
         val photo = if (Build.VERSION.SDK_INT >= 28) decode(File(source), choose) else decodeLegacy(source, choose)
         try {
-            val asPng = png ?: photo.png
+            val asPng = extension == "png" || (extension == null && photo.mimeType == "image/png")
             val image = render(photo, target, asPng)
             try {
                 // The Dart caller supplies a fresh name inside its own workspace.
                 if (!output.createNewFile()) throw IOException()
+                if (extension == "heic") {
+                    require(Build.VERSION.SDK_INT >= 29)
+                    writeHeic(image, output, quality)
+                    return photo
+                }
                 val format = if (asPng) Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG
                 output.outputStream().buffered().use {
                     if (!image.compress(format, quality, it)) throw IOException()
@@ -88,26 +103,53 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
         return photo
     }
 
+    // A listed HEVC codec alone doesn't guarantee a working HEIF writer.
+    @TargetApi(29)
+    private fun probeHeic(file: File): Boolean = runCatching {
+        if (!file.createNewFile()) return false
+        val sample = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888)
+        try {
+            writeHeic(sample, file, 92)
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeFile(file.path, bounds)
+            bounds.outWidth == 512 && bounds.outHeight == 512
+        } finally {
+            sample.recycle()
+            file.delete()
+        }
+    }.getOrDefault(false)
+
+    @TargetApi(29)
+    private fun writeHeic(image: Bitmap, file: File, quality: Int) {
+        HeifWriter.Builder(file.path, image.width, image.height, HeifWriter.INPUT_MODE_BITMAP)
+            .setQuality(quality).build().use { writer ->
+                writer.start()
+                writer.addBitmap(image)
+                writer.stop(15000)
+            }
+    }
+
     @TargetApi(28)
     private fun decode(file: File, fit: (Size) -> Size): Decoded {
         var size = Size(1, 1)
-        var png = false
+        lateinit var mimeType: String
         val bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(file)) { decoder, info, _ ->
             require(!info.isAnimated && info.mimeType in setOf("image/jpeg", "image/png", "image/heif", "image/heic"))
             decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
             size = info.size
-            png = info.mimeType == "image/png"
+            mimeType = info.mimeType
             val target = fit(size)
             decoder.setTargetSize(target.width, target.height)
         }
-        return Decoded(bitmap, ExifInterface.ORIENTATION_NORMAL, size, png)
+        return Decoded(bitmap, ExifInterface.ORIENTATION_NORMAL, size, mimeType)
     }
 
     private fun decodeLegacy(path: String, fit: (Size) -> Size): Decoded {
         val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(path, options)
-        val png = options.outMimeType == "image/png"
-        require(png || options.outMimeType == "image/jpeg")
+        val mimeType = requireNotNull(options.outMimeType)
+        val png = mimeType == "image/png"
+        require(png || mimeType == "image/jpeg")
         require(options.outWidth > 0 && options.outHeight > 0)
         val orientation = if (png) 1 else ExifInterface(path).getAttributeInt(ExifInterface.TAG_ORIENTATION, 1)
         val size = if (orientation in 5..8) Size(options.outHeight, options.outWidth)
@@ -118,7 +160,7 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
         options.inSampleSize = 1
         while (longest / (options.inSampleSize * 2) >= max(target.width, target.height)) options.inSampleSize *= 2
         options.inJustDecodeBounds = false
-        return Decoded(requireNotNull(BitmapFactory.decodeFile(path, options)), orientation, size, png)
+        return Decoded(requireNotNull(BitmapFactory.decodeFile(path, options)), orientation, size, mimeType)
     }
 
     private fun within(size: Size, edge: Int): Size {

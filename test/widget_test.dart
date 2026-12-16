@@ -6,6 +6,7 @@ import 'package:toolix/app/toolix.dart';
 import 'package:toolix/core/design/design.dart';
 import 'package:toolix/core/services/file_selection.dart';
 import 'package:toolix/features/image_compression/presentation/compression_cubit.dart';
+import 'package:toolix/features/image_convert/presentation/convert_cubit.dart';
 import 'package:toolix/features/image_resize/presentation/resize_cubit.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
 import 'package:toolix/features/settings/presentation/settings_cubit.dart';
@@ -28,6 +29,7 @@ Future<SettingsCubit> launch(
       galleryFiles: files,
       images: (
         compression: () => CompressionCubit(photos ?? TestPhotos()),
+        convert: () => ConvertCubit(photos ?? TestPhotos()),
         resize: () => ResizeCubit(photos ?? TestPhotos()),
       ),
     ),

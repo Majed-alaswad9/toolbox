@@ -13,13 +13,14 @@ import 'package:toolix/features/image_resize/domain/resize.dart';
 import 'package:toolix/features/images/data/image_codec.dart';
 import 'package:toolix/features/images/data/local_photos.dart';
 import 'package:toolix/features/images/data/photo_picker.dart';
+import 'package:toolix/features/images/data/photo_transcoder.dart';
 import 'package:toolix/features/images/domain/photo.dart';
 import 'package:toolix/features/images/presentation/photo_tool_cubit.dart';
 
 import 'fakes.dart';
 
 /// Writes a chosen number of bytes instead of calling platform code.
-class _Codec implements ImageCodec {
+class _Codec extends ImageCodec {
   int bytes = 40;
   PhotoFailure? failure;
   final encoded = <(PixelSize, PhotoFormat, int)>[];
@@ -56,6 +57,8 @@ class _Picker implements PhotoPicker {
   @override
   Future<PickedPhoto?> pick() => next();
   @override
+  Future<PickedPhoto?> pickFile() => next();
+  @override
   Future<PickedPhoto?> recover() async => null;
 }
 
@@ -91,20 +94,29 @@ void main() {
         'target': 'b',
         'width': 100,
         'height': 50,
-        'png': true,
+        'format': 'png',
         'quality': 80,
       });
       Future<SourceInfo> preview() =>
           ImageCodec().preview(source: 'a', target: 'b', edge: 960);
-      reply = {'width': 30, 'height': 40, 'png': false};
-      expect(await preview(), (
-        size: const PixelSize(30, 40),
-        format: PhotoFormat.jpeg,
-      ));
+      for (final (mime, format) in const [
+        ('image/jpeg', PhotoFormat.jpeg),
+        ('image/png', PhotoFormat.png),
+        ('image/heic', PhotoFormat.heif),
+        ('image/heif', PhotoFormat.heif),
+      ]) {
+        reply = {'width': 30, 'height': 40, 'mimeType': mime};
+        expect(await preview(), (
+          size: const PixelSize(30, 40),
+          format: format,
+        ));
+      }
+      reply = {'width': 30, 'height': 40, 'mimeType': 'image/gif'};
+      await expectLater(preview(), _fails(PhotoFailure.unsupported));
       for (final bad in [
         null,
         <String, Object>{},
-        {'width': 0, 'height': 40, 'png': false},
+        {'width': 0, 'height': 40, 'mimeType': 'image/jpeg'},
       ]) {
         reply = bad;
         await expectLater(preview(), _fails(PhotoFailure.read));
@@ -160,7 +172,13 @@ void main() {
       files = LocalFiles(paths, history);
       codec = _Codec();
       picker = _Picker();
-      repository = LocalPhotos(files, history, paths, codec, picker);
+      repository = LocalPhotos(
+        files,
+        history,
+        paths,
+        PhotoTranscoder(codec),
+        picker,
+      );
       original = await File(p.join(temporary.path, 'secret trip.png'))
           .writeAsBytes(List.filled(100, 1));
     });
@@ -246,7 +264,7 @@ void main() {
       await expectNothingSaved();
     });
 
-    test('keeps nothing after cancellation or an codec failure', () async {
+    test('keeps nothing after cancellation or a codec failure', () async {
       final photo = await prepare();
       await expectLater(
         compress(photo, cancelled: () => codec.encoded.isNotEmpty),
@@ -422,7 +440,7 @@ void main() {
       expect(cubit.state.failure, PhotoFailure.cancelled);
     });
 
-    test('closing cancels work and releases current and late photos', () async {
+    test('closing releases current and late picker copies', () async {
       await cubit.initialize();
       await cubit.pick();
       final late = Completer<Photo?>();
@@ -432,24 +450,35 @@ void main() {
       late.complete(testPhoto('late.png'));
       await pick;
       expect(repository.discarded, ['holiday.png', 'late.png']);
-
-      final second = CompressionCubit(repository);
-      repository.next = () async => testPhoto();
-      await second.initialize();
-      await second.pick();
-      final gate = Completer<void>();
-      var cancelled = false;
-      repository.work = (call) async {
-        await gate.future;
-        cancelled = call.cancelled();
-        throw PhotoFailure.cancelled;
-      };
-      final work = second.run();
-      await second.close();
-      gate.complete();
-      await work;
-      expect(cancelled, isTrue);
     });
+
+    for (final committing in [false, true]) {
+      test(
+        'closing during ${committing ? 'commit' : 'encoding'} releases the copy only after work returns',
+        () async {
+          await cubit.initialize();
+          await cubit.pick();
+          final result = Completer<SavedPhoto>();
+          late ProcessCall active;
+          repository.work = (call) {
+            active = call;
+            if (committing) call.committing();
+            return result.future;
+          };
+          final work = cubit.run();
+          await cubit.close();
+          expect(active.cancelled(), isTrue);
+          expect(repository.discarded, isEmpty);
+          if (committing) {
+            result.complete(testCopy);
+          } else {
+            result.completeError(PhotoFailure.cancelled);
+          }
+          await work;
+          expect(repository.discarded, ['holiday.png']);
+        },
+      );
+    }
 
     test('shares only known copies, once at a time', () async {
       const origin = (x: 0.0, y: 0.0, width: 1.0, height: 1.0);

@@ -50,13 +50,18 @@ final pixel = base64Decode(
 Photo testPhoto([
   String? name = 'holiday.png',
   PixelSize size = const PixelSize(4000, 3000),
+  PhotoFormat format = PhotoFormat.png,
+  int frames = 1,
+  bool canWriteHeic = true,
 ]) => Photo(
   path: '/picked/$name',
   name: name,
   bytes: 2400000,
   size: size,
-  format: PhotoFormat.png,
+  format: format,
   preview: pixel,
+  frames: frames,
+  canWriteHeic: canWriteHeic,
 );
 
 const testCopy = (
@@ -78,11 +83,20 @@ class TestPhotos implements PhotoRepository {
   Future<List<SavedPhoto>> Function() history = () async => const [];
   Future<SavedPhoto> Function(ProcessCall call) work = (_) async => testCopy;
   Future<void> Function() sharing = () async {};
+  final picks = <({bool fromFiles, bool anyFormat})>[];
   final discarded = <String>[];
   final shared = <SavedPhoto>[];
 
   @override
-  Future<Photo?> pick({bool recover = false}) => recover ? recovered() : next();
+  Future<Photo?> pick({
+    bool recover = false,
+    bool fromFiles = false,
+    bool anyFormat = false,
+  }) {
+    if (!recover) picks.add((fromFiles: fromFiles, anyFormat: anyFormat));
+    return recover ? recovered() : next();
+  }
+
   @override
   Future<void> discard(Photo source) async =>
       discarded.add(p.basename(source.path));

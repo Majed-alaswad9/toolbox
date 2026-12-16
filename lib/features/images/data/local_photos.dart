@@ -9,8 +9,8 @@ import '../../../core/services/errors.dart';
 import '../../../core/services/history.dart';
 import '../../../core/services/local_files.dart';
 import '../domain/photo.dart';
-import 'image_codec.dart';
 import 'photo_picker.dart';
+import 'photo_transcoder.dart';
 
 @LazySingleton(as: PhotoRepository)
 class LocalPhotos implements PhotoRepository {
@@ -18,21 +18,29 @@ class LocalPhotos implements PhotoRepository {
     this._files,
     this._history,
     this._paths,
-    this._codec,
+    this._transcoder,
     this._picker,
   );
   final LocalFiles _files;
   final HistoryStore _history;
   final AppDirectories _paths;
-  final ImageCodec _codec;
+  final PhotoTranscoder _transcoder;
   final PhotoPicker _picker;
 
   @override
-  Future<Photo?> pick({bool recover = false}) async {
+  Future<Photo?> pick({
+    bool recover = false,
+    bool fromFiles = false,
+    bool anyFormat = false,
+  }) async {
     PickedPhoto? picked;
     try {
-      picked = await (recover ? _picker.recover() : _picker.pick());
-      return picked == null ? null : await _prepare(picked);
+      picked = await (recover
+          ? _picker.recover()
+          : fromFiles
+          ? _picker.pickFile()
+          : _picker.pick());
+      return picked == null ? null : await _prepare(picked, anyFormat);
     } catch (error) {
       if (picked != null) await _files.discardTemporary(picked.path);
       throw _failure(error, PhotoFailure.read);
@@ -40,15 +48,15 @@ class LocalPhotos implements PhotoRepository {
   }
 
   /// Bound preview bytes independently from the original's dimensions.
-  Future<Photo> _prepare(PickedPhoto file) =>
+  Future<Photo> _prepare(PickedPhoto file, bool anyFormat) =>
       _files.withWorkspace((scratch) async {
         final bytes = await File(file.path).length();
         if (bytes == 0) throw PhotoFailure.unsupported;
         final preview = File(p.join(scratch.path, 'preview'));
-        final info = await _codec.preview(
-          source: file.path,
-          target: preview.path,
-          edge: 960,
+        final info = await _transcoder.inspect(
+          file.path,
+          preview: preview,
+          anyFormat: anyFormat,
         );
         return Photo(
           path: file.path,
@@ -56,6 +64,8 @@ class LocalPhotos implements PhotoRepository {
           bytes: bytes,
           size: info.size,
           format: info.format,
+          frames: info.frames,
+          canWriteHeic: anyFormat && await _transcoder.canWriteHeic(scratch),
           preview: (await preview.readAsBytes()).asUnmodifiableView(),
         );
       });
@@ -72,12 +82,12 @@ class LocalPhotos implements PhotoRepository {
       return await _files.withWorkspace((scratch) async {
         if (cancelled()) throw PhotoFailure.cancelled;
         final encoded = File(p.join(scratch.path, 'output'));
-        await _codec.encode(
-          source: source.path,
-          target: encoded.path,
-          size: job.size,
-          format: job.format,
-          quality: job.quality,
+        final preview = await _transcoder.encode(
+          source,
+          job,
+          scratch: scratch,
+          output: encoded,
+          cancelled: cancelled,
         );
         if (cancelled()) throw PhotoFailure.cancelled;
         final bytes = await encoded.length();
@@ -95,6 +105,7 @@ class LocalPhotos implements PhotoRepository {
           operation: job.operation,
           name: name,
           chunks: encoded.openRead(),
+          preview: preview,
           isCancelled: cancelled,
           onProgress: (written) => saving(written / bytes),
           onCommitting: committing,
@@ -108,6 +119,7 @@ class LocalPhotos implements PhotoRepository {
 
   static PhotoFailure _failure(Object error, PhotoFailure fallback) {
     if (error is PhotoFailure) return error;
+    if (error is OutOfMemoryError) return PhotoFailure.tooLarge;
     return switch (AppFailure.from(error)) {
       AppFailure.cancelled => PhotoFailure.cancelled,
       AppFailure.busy => PhotoFailure.busy,
@@ -135,11 +147,9 @@ class LocalPhotos implements PhotoRepository {
 
   @override
   Future<void> share(SavedPhoto photo, ShareOrigin origin) async {
-    final png = p.extension(photo.path) == '.${PhotoFormat.png.extension}';
-    final format = png ? PhotoFormat.png : PhotoFormat.jpeg;
     await SharePlus.instance.share(
       ShareParams(
-        files: [XFile(photo.path, mimeType: format.mimeType)],
+        files: [XFile(photo.path, mimeType: photo.format.mimeType)],
         sharePositionOrigin: Rect.fromLTWH(
           origin.x,
           origin.y,

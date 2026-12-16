@@ -2,6 +2,14 @@
 
 ## Unreleased · 2026-12-16
 
+### Image format conversion
+
+- Added conversion between JPEG, PNG, HEIC, GIF, WebP, AVIF, SVG, BMP and TIFF with a choice of output format. Preview the destination dimensions, compare file sizes and share the saved copy.
+- Animations survive conversion between GIF, WebP and AVIF. The screen says beforehand when frames, pages or transparency will be lost.
+- Added opening an image from the system file picker.
+- Added localized English and Arabic controls and a separate list of recent conversions.
+- Updated the Android and iOS preview channel to report the actual input format, including photos without a filename.
+
 ### Image resizing
 
 - Added image resizing with 25, 50 and 75% presets and linked width and height fields.
@@ -11,6 +19,7 @@
 
 ### Phase 1
 
+- Fixed early removal of temporary photo inputs when leaving a tool during encoding or saving. The worker now releases the input after it finishes.
 - Added image compression: choose a photo, set JPEG quality, follow or cancel progress, compare, share and revisit recent copies.
 - Added native JPEG encoders for Android and iOS that limit dimensions, apply rotation, flatten transparency to white and drop source metadata.
 - Added an iOS photo picker that avoids the plugin's re-encoding, so HEIC sizes and quality describe the real photo.

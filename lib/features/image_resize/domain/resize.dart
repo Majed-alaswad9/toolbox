@@ -5,7 +5,7 @@ import '../../images/domain/photo.dart';
 const resizeOperation = 'image.resize';
 
 /// Bounds the memory used while drawing the copy.
-const resizeLimit = 4096;
+const resizeLimit = photoEdgeLimit;
 const resizePresets = [25, 50, 75];
 
 enum SizeField { width, height }
@@ -54,6 +54,6 @@ ResizeTarget targetFrom(PixelSize source, SizeField field, String text) {
 PhotoJob resizeJob(Photo source, PixelSize size) => PhotoJob(
   operation: resizeOperation,
   size: size,
-  format: source.format,
+  format: source.format == PhotoFormat.png ? PhotoFormat.png : PhotoFormat.jpeg,
   quality: 92,
 );

@@ -1,6 +1,6 @@
 # Toolix engineering instructions
 
-Build Toolix as an offline-first Flutter app for Android and iOS. Read [PROGRESS.md](PROGRESS.md) and [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) before choosing work. Phase 0 is the foundation. Image compression and resizing follow it. Wait for explicit approval before each subsequent feature.
+Build Toolix as an offline-first Flutter app for Android and iOS. Read [PROGRESS.md](PROGRESS.md) and [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) before choosing work. Phase 0 is the foundation. Image compression, resizing and format conversion follow it. Wait for explicit approval before each subsequent feature.
 
 ## Workflow
 
@@ -19,3 +19,4 @@ Build Toolix as an offline-first Flutter app for Android and iOS. Read [PROGRESS
 - Reuse the Material 3 design system. Keep strings in English and Arabic ARBs. Keep raw colors, typography, spacing and radii out of feature screens. Check RTL, light, dark and system modes. Keep the gallery debug-only.
 - Process locally. Never alter original files or upload without explicit consent. Stream large files. Use isolates for CPU-intensive Dart work and prefer native hardware acceleration for media. Limit heavy work, provide progress and cancellation where supported, clean temporary files, handle unsupported formats and full storage, and persist successful outputs and history. Limit downloads to authorized files.
 - Build single-photo tools on `lib/features/images`: return a `PhotoJob` from a `PhotoToolCubit` and show it with `PhotoToolView`. Pick photos through `PhotoPicker`, not image_picker directly, because that plugin re-encodes photos on iOS. Run heavy work inside `LocalFiles.withWorkspace`. Run `flutter test integration_test` on both platforms after changing native code.
+- `PhotoFormat` lists every readable and writable format. Detect the input from its content, because picker filenames may be absent or misleading. Route decoding and encoding through `PhotoTranscoder`. Tools that only accept JPEG, PNG and HEIC leave `anyFormat` off.

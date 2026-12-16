@@ -16,17 +16,23 @@ This adapts [Flutter's architecture recommendations](https://docs.flutter.dev/ap
 
 ## Image tools
 
-`lib/features/images` holds what single-photo tools share. `image_compression` and `image_resize` add only their options and rules.
+`lib/features/images` holds what single-photo tools share. `image_compression`, `image_resize` and `image_convert` add only their options and rules.
 
 - A tool turns its options into a `PhotoJob`: operation, exact size, format, quality and whether the file must shrink. `LocalPhotos` runs any job with the picker, codec, workspace and history, so tools have no data layer of their own.
 - `PhotoToolCubit<T>` owns the pick, process, save and share phases. `T` is one tool's options. A subclass supplies `jobFor`, and can derive new options for each photo. A null job means the options cannot be used, which disables the action. One job runs at a time and every transition follows a direct user action, so a Bloc is not needed.
 - `PhotoToolView` is the shared page. A tool passes its options and outcome widgets. The page follows phase, photo and failure, while options and progress have their own selectors. Saved copies are decoded at display size.
 - **Encoding is native.** `ImageCodec` sends only paths and numbers over `com.ma.toolix/images`. Android uses ImageDecoder, or BitmapFactory below API 28, on a [background task queue](https://docs.flutter.dev/platform-integration/platform-channels#channels-and-platform-threading). iOS uses ImageIO on a serial queue. Both decode near the target size, so full-resolution pixels never cross into Dart. Sizes describe the photo after EXIF rotation. The preview call also returns the source size and kind.
 - **Native limits.** Codecs refuse to enlarge, overwrite or exceed 4,096 px. Compression stays within 2,560 px and discards a copy that is not smaller. Resizing keeps PNG as PNG.
+- **Format detection.** Tools limited to JPEG, PNG and HEIC use the MIME type the native decoder reports. Conversion first reads the file signature with `sniffFormat`, because it chooses a decoder before anything is decoded.
+- **Transcoding.** `PhotoTranscoder` is the only caller of the codecs. System codecs handle JPEG, PNG and HEIC. The Flutter engine decodes GIF, WebP and BMP, and flutter_svg draws SVG. An isolate decodes TIFF and AVIF and writes GIF, WebP, AVIF, BMP, TIFF and intermediate PNG files. Everything meets as a `Raster` of straight RGBA frames, so each format needs one reader and one writer instead of a path for every pair. See [Isolates](https://docs.flutter.dev/perf/isolates).
+- **Own encoders.** `raster.dart` writes BMP and TIFF itself. The image package writes TIFF strips described as tiles and without an alpha tag. Its GIF encoder drops transparency, so the palette reserves one entry for clear pixels.
+- **Verified stills.** Flutter cannot show HEIC, AVIF, SVG and TIFF on every device. Those copies are saved with a `.preview.png` decoded from the encoded result. A copy that cannot be decoded is not saved.
+- **Memory.** Sources above 64 million pixels are refused. An animation is scaled so all frames together stay within 40 million pixels.
+- **Conversion.** `conversionTargets` lists every writable format except the source's own. `suggestedTarget` keeps the user's last choice unless it is unavailable or would silently drop an animation. HEIC is offered only after the device has written and reopened a sample file. The `image.convert` operation separates recent conversions from other tools.
 - **Sizes.** `targetFrom` keeps the typed side exact and derives the other from the original ratio. Dimensions are shown in a left-to-right isolate, because Arabic text would otherwise put the height first.
-- **Picking.** Android uses image_picker, which copies the file. On iOS that plugin decodes and re-encodes every photo: a 2.8 MB HEIC arrived as a 3.8 MB JPEG, which made the reported savings wrong. `PhotoPicker.swift` uses PHPicker over `com.ma.toolix/photos` and copies what the system delivers. iOS can still re-encode some JPEGs first. Neither path needs library permission.
+- **Picking.** Android uses image_picker, which copies the file. On iOS that plugin decodes and re-encodes every photo: a 2.8 MB HEIC arrived as a 3.8 MB JPEG, which made the reported savings wrong. `PhotoPicker.swift` uses PHPicker over `com.ma.toolix/photos` and copies what the system delivers. iOS can still re-encode some JPEGs first. Neither path needs library permission. Conversion can also open a document through file_picker. Its iOS copy is moved into the caches directory, where the existing cleanup applies.
 - **Names.** Output names are generated, so original names stay out of history and shares.
-- **Cancellation** is checked before and after encoding and between saved chunks. It is no longer offered once the history record is being written. Leaving the screen cancels the job.
+- **Cancellation** is checked before and after encoding and between saved chunks. Leaving the screen requests cancellation immediately. A commit already in progress finishes. The active job keeps its temporary picker copy until the repository returns, then releases it in [Dart's finally block](https://dart.dev/language/error-handling#finally) on both success and failure. When idle, the Cubit releases its selection on close.
 
 ## Local I/O
 

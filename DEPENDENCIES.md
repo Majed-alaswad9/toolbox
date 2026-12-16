@@ -18,10 +18,24 @@ Toolix uses Flutter 3.47.9 and Dart 3.13.7. Versions below are the resolved pack
 | [file_selector](https://pub.dev/packages/file_selector) | 1.1.0 | BSD-3-Clause | Flutter team, native single-document selection |
 | [image_picker](https://pub.dev/packages/image_picker) | 1.2.4 | BSD-3-Clause, with Apache-2.0 parts on Android | Flutter team, Android photo picker and recovery after process loss. Not called on iOS because it re-encodes photos |
 | [share_plus](https://pub.dev/packages/share_plus) | 13.3.1 | BSD-3-Clause | Flutter Community, system share sheet for saved copies |
+| [file_picker](https://pub.dev/packages/file_picker) | 13.6.3 | MIT | Opens one image from the system file picker. file_selector returns whole files as bytes on Android, so conversion does not use it |
+| [image](https://pub.dev/packages/image) | 4.13.1 | MIT | Pure Dart TIFF decoding, PNG, GIF and WebP encoding, and scaling |
+| [flutter_svg](https://pub.dev/packages/flutter_svg) | 2.6.0 | MIT | Draws SVG input. It does not follow external links |
+| [avif_native](https://pub.dev/packages/avif_native) | 0.2.0 | MIT, with BSD-2-Clause libavif, libaom and dav1d | AVIF decoding and encoding through FFI. See the risks below |
+| [AndroidX HeifWriter](https://developer.android.com/jetpack/androidx/releases/heifwriter) | 1.2.0 | Apache-2.0 | HEIC output on Android |
 | [path_provider](https://pub.dev/packages/path_provider) | 2.1.6 | BSD-3-Clause | Flutter team, application documents and temporary directories |
 | [path](https://pub.dev/packages/path) | 1.9.1 | BSD-3-Clause | Dart team, safe path composition and relative paths |
 
 The Android SDK minimum is 24. The iOS project targets 15.0. The preferences and directory plugins document Android 24 and iOS 13 minimums. File selection supports both targets. image_picker requires Android 24 and iOS 15, share_plus Android 21 and iOS 13. No broad Android storage permission was added. iOS declares an add-only photo permission for Save Image in the share sheet. The library usage text remains because the linked image_picker code references that API. The app does not request library access. File type filters must be checked separately when a feature requests them.
+
+Format conversion adds no permission and no minimum OS change. HeifWriter declares API 29, so the manifest overrides that check and `ImageCodec` only calls it on API 29 and later. HEIC input requires a compatible decoder on Android 28+ or iOS. The small HEIC integration fixture is an original two-color image generated with Apple ImageIO and is only part of the test suite.
+
+### avif_native risks
+
+- The package is young and comes from an unverified publisher. Neither platform offers AVIF encoding on every supported device, so a bundled codec is needed. `PhotoTranscoder` and `raster.dart` are the only places that depend on it.
+- Its build hook downloads a prebuilt library from the author's GitHub releases. The package pins SHA-256 checksums and refuses a mismatch. A clean build therefore needs network access. One Android build failed on a download timeout and passed when repeated.
+- It adds about 4.5 MB uncompressed for each Android ABI.
+- Before release, add the libavif and libaom notices from the package's `LICENSES` folder to the app's LicenseRegistry, and consider building the library from source.
 
 ## Bundled font
 

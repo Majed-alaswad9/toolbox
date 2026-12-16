@@ -62,9 +62,11 @@ class PhotoToolView extends StatelessWidget {
         _ when state.source == null => _Page(
           children: [
             _ChoosePhoto(
+              anyFormat: cubit.anyFormat,
               onPick: state.phase == PhotoPhase.picking ? null : cubit.pick,
             ),
-            if (state.failure case final failure?) _Failure(failure),
+            if (state.failure case final failure?)
+              _Failure(failure, anyFormat: cubit.anyFormat),
             if (state.recent.isNotEmpty) _RecentCopies(cubit, state.recent),
           ],
         ),
@@ -74,7 +76,8 @@ class PhotoToolView extends StatelessWidget {
               source: state.source!,
               onRemove: state.phase == PhotoPhase.ready ? cubit.clear : null,
             ),
-            if (state.failure case final failure?) _Failure(failure),
+            if (state.failure case final failure?)
+              _Failure(failure, anyFormat: cubit.anyFormat),
             if (state.processing)
               _Progress(cubit: cubit, working: working)
             else ...[
@@ -109,22 +112,33 @@ class _Page extends StatelessWidget {
 }
 
 class _ChoosePhoto extends StatelessWidget {
-  const _ChoosePhoto({required this.onPick});
+  const _ChoosePhoto({required this.onPick, required this.anyFormat});
+  final bool anyFormat;
 
   /// Null while the picker is open.
-  final VoidCallback? onPick;
+  final Future<void> Function({bool fromFiles})? onPick;
 
   @override
   Widget build(BuildContext context) => AppCard(
     child: AppEmptyView(
       icon: Icons.add_photo_alternate_outlined,
-      message: context.l10n.photoHelp,
+      message: anyFormat ? context.l10n.convertHelp : context.l10n.photoHelp,
       action: onPick == null
           ? const AppLoading()
-          : AppButton(
-              context.l10n.choosePhoto,
-              icon: Icons.photo_library_outlined,
-              onPressed: onPick,
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AppButton(
+                  context.l10n.choosePhoto,
+                  icon: Icons.photo_library_outlined,
+                  onPressed: onPick,
+                ),
+                if (anyFormat)
+                  AppTextButton(
+                    context.l10n.chooseImageFile,
+                    onPressed: () => onPick!(fromFiles: true),
+                  ),
+              ],
             ),
     ),
   );
@@ -190,6 +204,11 @@ class _Actions extends StatelessWidget {
         context.l10n.changePhoto,
         onPressed: busy ? null : cubit.pick,
       ),
+      if (cubit.anyFormat)
+        AppTextButton(
+          context.l10n.chooseImageFile,
+          onPressed: busy ? null : () => cubit.pick(fromFiles: true),
+        ),
     ],
   );
 }
@@ -330,12 +349,15 @@ class _RecentCopies extends StatelessWidget {
 }
 
 class _Failure extends StatelessWidget {
-  const _Failure(this.failure);
+  const _Failure(this.failure, {required this.anyFormat});
   final PhotoFailure failure;
+  final bool anyFormat;
 
   @override
   Widget build(BuildContext context) {
-    final message = _message(context.l10n, failure);
+    final message = anyFormat && failure == PhotoFailure.unsupported
+        ? context.l10n.convertUnsupported
+        : _message(context.l10n, failure);
     // Cancelling is the user's own choice, so it is not styled as an error.
     return failure == PhotoFailure.cancelled
         ? Semantics(
@@ -408,7 +430,7 @@ const _thumbnailEdge = 144;
 
 /// Decode at display size. Saved copies can be 4,096 px wide.
 ImageProvider _savedImage(SavedPhoto copy, int edge) => ResizeImage(
-  FileImage(File(copy.path)),
+  FileImage(File(copy.previewPath)),
   width: edge,
   height: edge,
   policy: ResizeImagePolicy.fit,
