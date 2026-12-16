@@ -84,21 +84,10 @@ class AppCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final content = Padding(padding: padding, child: child);
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        borderRadius: AppRadius.card,
-        boxShadow: AppShadows.card,
-      ),
-      child: Card(
-        color: context.colors.surface,
-        child: onTap == null
-            ? content
-            : InkWell(
-                borderRadius: AppRadius.card,
-                onTap: onTap,
-                child: content,
-              ),
-      ),
+    // Outlined by the card theme, flat in both modes.
+    return Card(
+      clipBehavior: onTap == null ? Clip.none : Clip.antiAlias,
+      child: onTap == null ? content : InkWell(onTap: onTap, child: content),
     );
   }
 }

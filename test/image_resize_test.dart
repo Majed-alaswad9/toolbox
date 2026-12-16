@@ -26,7 +26,8 @@ Future<AppLocalizations> open(
     initial: Preferences(language: language, appearance: appearance),
   );
   final strings = lookupAppLocalizations(Locale(language.name));
-  await tapVisible(tester, find.text(strings.imageResize));
+  await tapVisible(tester, find.text(strings.categoryImages));
+  await tapVisible(tester, find.text(strings.toolResize));
   await tapVisible(tester, find.text(strings.choosePhoto));
   return strings;
 }

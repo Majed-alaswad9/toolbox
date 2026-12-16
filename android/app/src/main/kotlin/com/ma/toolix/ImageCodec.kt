@@ -8,6 +8,8 @@ import android.graphics.Color
 import android.graphics.ImageDecoder
 import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.Rect
+import android.graphics.RectF
 import android.media.ExifInterface
 import android.os.Build
 import android.os.StatFs
@@ -27,7 +29,21 @@ import kotlin.math.roundToInt
  * Sizes always describe the photo as displayed, after EXIF rotation.
  */
 internal class ImageCodec : MethodChannel.MethodCallHandler {
-    private class Decoded(val bitmap: Bitmap, val orientation: Int, val size: Size, val mimeType: String)
+    /**
+     * [covers] is the part of the displayed photo, in full-size pixels, that
+     * [bitmap] holds. [region] is the part to write.
+     */
+    private class Decoded(
+        val bitmap: Bitmap,
+        val orientation: Int,
+        val size: Size,
+        val mimeType: String,
+        val covers: RectF,
+        val region: RectF
+    )
+
+    /** What to write: a region of the displayed photo, scaled to a size. */
+    private class Plan(val region: Rect, val target: Size)
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         if (call.method == "canWriteHeic") {
@@ -42,7 +58,9 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
             if (call.method == "preview") {
                 val edge = requireNotNull(call.argument<Int>("edge"))
                 require(edge in 1..MAX_EDGE)
-                val photo = write(source, output, null, 96) { within(it, edge) }
+                val photo = write(source, output, null, 96) {
+                    Plan(Rect(0, 0, it.width, it.height), within(it, edge))
+                }
                 result.success(mapOf(
                     "width" to photo.size.width,
                     "height" to photo.size.height,
@@ -55,9 +73,20 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
                 val format = call.argument<String>("format")
                 require(format == "jpg" || format == "png" || format == "heic")
                 require(width in 1..MAX_EDGE && height in 1..MAX_EDGE && quality in 1..100)
+                val crop = call.argument<Int>("cropLeft")?.let {
+                    val top = requireNotNull(call.argument<Int>("cropTop"))
+                    Rect(
+                        it, top,
+                        it + requireNotNull(call.argument<Int>("cropWidth")),
+                        top + requireNotNull(call.argument<Int>("cropHeight"))
+                    )
+                }
                 write(source, output, format, quality) {
-                    require(width <= it.width && height <= it.height)
-                    Size(width, height)
+                    val region = crop ?: Rect(0, 0, it.width, it.height)
+                    require(region.left >= 0 && region.top >= 0 && !region.isEmpty)
+                    require(region.right <= it.width && region.bottom <= it.height)
+                    require(width <= region.width() && height <= region.height())
+                    Plan(region, Size(width, height))
                 }
                 result.success(null)
             }
@@ -75,9 +104,9 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
     }
 
     /** A null [extension] keeps the source's kind, so previews show transparency. */
-    private fun write(source: String, output: File, extension: String?, quality: Int, fit: (Size) -> Size): Decoded {
+    private fun write(source: String, output: File, extension: String?, quality: Int, plan: (Size) -> Plan): Decoded {
         var target = Size(1, 1)
-        val choose = { size: Size -> fit(size).also { target = it } }
+        val choose = { size: Size -> plan(size).also { target = it.target } }
         val photo = if (Build.VERSION.SDK_INT >= 28) decode(File(source), choose) else decodeLegacy(source, choose)
         try {
             val asPng = extension == "png" || (extension == null && photo.mimeType == "image/png")
@@ -129,22 +158,43 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
             }
     }
 
+    /**
+     * The decoder applies EXIF rotation, then scales, then crops, so only the
+     * kept region is ever allocated.
+     */
     @TargetApi(28)
-    private fun decode(file: File, fit: (Size) -> Size): Decoded {
+    private fun decode(file: File, plan: (Size) -> Plan): Decoded {
         var size = Size(1, 1)
         lateinit var mimeType: String
+        lateinit var region: Rect
         val bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(file)) { decoder, info, _ ->
             require(!info.isAnimated && info.mimeType in setOf("image/jpeg", "image/png", "image/heif", "image/heic"))
             decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
             size = info.size
             mimeType = info.mimeType
-            val target = fit(size)
-            decoder.setTargetSize(target.width, target.height)
+            val (crop, target) = plan(size).let { it.region to it.target }
+            region = crop
+            if (crop.width() == size.width && crop.height() == size.height) {
+                decoder.setTargetSize(target.width, target.height)
+                return@decodeBitmap
+            }
+            val scaleX = target.width.toDouble() / crop.width()
+            val scaleY = target.height.toDouble() / crop.height()
+            val full = Size(
+                max(target.width, (size.width * scaleX).roundToInt()),
+                max(target.height, (size.height * scaleY).roundToInt())
+            )
+            val left = (crop.left * scaleX).roundToInt().coerceIn(0, full.width - target.width)
+            val top = (crop.top * scaleY).roundToInt().coerceIn(0, full.height - target.height)
+            decoder.setTargetSize(full.width, full.height)
+            decoder.setCrop(Rect(left, top, left + target.width, top + target.height))
         }
-        return Decoded(bitmap, ExifInterface.ORIENTATION_NORMAL, size, mimeType)
+        // The bitmap is the region at its final size, so drawing it is exact.
+        val exact = RectF(region)
+        return Decoded(bitmap, ExifInterface.ORIENTATION_NORMAL, size, mimeType, exact, exact)
     }
 
-    private fun decodeLegacy(path: String, fit: (Size) -> Size): Decoded {
+    private fun decodeLegacy(path: String, plan: (Size) -> Plan): Decoded {
         val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(path, options)
         val mimeType = requireNotNull(options.outMimeType)
@@ -154,13 +204,20 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
         val orientation = if (png) 1 else ExifInterface(path).getAttributeInt(ExifInterface.TAG_ORIENTATION, 1)
         val size = if (orientation in 5..8) Size(options.outHeight, options.outWidth)
             else Size(options.outWidth, options.outHeight)
-        val target = fit(size)
+        val chosen = plan(size)
+        val target = chosen.target
         // Keep the sampled bitmap bounded on older phones without going below the target.
-        val longest = max(size.width, size.height)
+        val scale = max(
+            target.width.toDouble() / chosen.region.width(),
+            target.height.toDouble() / chosen.region.height()
+        )
         options.inSampleSize = 1
-        while (longest / (options.inSampleSize * 2) >= max(target.width, target.height)) options.inSampleSize *= 2
+        while (1.0 / (options.inSampleSize * 2) >= scale) options.inSampleSize *= 2
         options.inJustDecodeBounds = false
-        return Decoded(requireNotNull(BitmapFactory.decodeFile(path, options)), orientation, size, mimeType)
+        return Decoded(
+            requireNotNull(BitmapFactory.decodeFile(path, options)), orientation, size, mimeType,
+            RectF(0f, 0f, size.width.toFloat(), size.height.toFloat()), RectF(chosen.region)
+        )
     }
 
     private fun within(size: Size, edge: Int): Size {
@@ -171,9 +228,12 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
     private fun render(photo: Decoded, target: Size, keepAlpha: Boolean): Bitmap {
         val source = photo.bitmap
         val orientation = photo.orientation
-        if ((keepAlpha || !source.hasAlpha()) && orientation == 1 &&
+        val (covers, region) = photo.covers to photo.region
+        if ((keepAlpha || !source.hasAlpha()) && orientation == 1 && covers == region &&
             source.width == target.width && source.height == target.height) return source
         val swap = orientation in 5..8
+        val shownWidth = if (swap) source.height else source.width
+        val shownHeight = if (swap) source.width else source.height
         val matrix = Matrix().apply {
             setTranslate(-source.width / 2f, -source.height / 2f)
             if (orientation in listOf(2, 4, 5, 7)) postScale(-1f, 1f)
@@ -183,11 +243,12 @@ internal class ImageCodec : MethodChannel.MethodCallHandler {
                 5, 8 -> -90f
                 else -> 0f
             })
-            postScale(
-                target.width.toFloat() / (if (swap) source.height else source.width),
-                target.height.toFloat() / (if (swap) source.width else source.height)
-            )
-            postTranslate(target.width / 2f, target.height / 2f)
+            // Upright bitmap pixels, then full-size photo pixels, then the
+            // region scaled to the target.
+            postTranslate(shownWidth / 2f, shownHeight / 2f)
+            postScale(covers.width() / shownWidth, covers.height() / shownHeight)
+            postTranslate(covers.left - region.left, covers.top - region.top)
+            postScale(target.width / region.width(), target.height / region.height())
         }
         return Bitmap.createBitmap(target.width, target.height, Bitmap.Config.ARGB_8888).also {
             Canvas(it).apply {

@@ -110,18 +110,6 @@ abstract class AppLocalizations {
   /// **'Preferences'**
   String get settings;
 
-  /// No description provided for @personalize.
-  ///
-  /// In en, this message translates to:
-  /// **'Make Toolix yours'**
-  String get personalize;
-
-  /// No description provided for @settingsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Your preferences stay on this device.'**
-  String get settingsHint;
-
   /// No description provided for @appearance.
   ///
   /// In en, this message translates to:
@@ -203,7 +191,7 @@ abstract class AppLocalizations {
   /// No description provided for @home.
   ///
   /// In en, this message translates to:
-  /// **'Back to preferences'**
+  /// **'Back to home'**
   String get home;
 
   /// No description provided for @retry.
@@ -505,12 +493,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{size} MB'**
   String megabytes(double size);
-
-  /// No description provided for @imageTools.
-  ///
-  /// In en, this message translates to:
-  /// **'Image tools'**
-  String get imageTools;
 
   /// No description provided for @imageCompression.
   ///
@@ -961,6 +943,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This drawing will be saved at {size} px.'**
   String drawingDimensions(String size);
+
+  /// No description provided for @tagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you need.'**
+  String get tagline;
+
+  /// No description provided for @searchTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a tool…'**
+  String get searchTools;
+
+  /// No description provided for @categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categories;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get viewAll;
+
+  /// No description provided for @quickTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick tools'**
+  String get quickTools;
+
+  /// No description provided for @categoryImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get categoryImages;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get navTools;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
+  /// No description provided for @noToolsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No tools match “{query}”.'**
+  String noToolsFound(String query);
+
+  /// No description provided for @switchToDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to dark mode'**
+  String get switchToDark;
+
+  /// No description provided for @switchToLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to light mode'**
+  String get switchToLight;
+
+  /// No description provided for @toolCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get toolCrop;
+
+  /// No description provided for @toolCompress.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress'**
+  String get toolCompress;
+
+  /// No description provided for @toolResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize'**
+  String get toolResize;
+
+  /// No description provided for @toolConvert.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert'**
+  String get toolConvert;
+
+  /// No description provided for @convertShortHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the image format'**
+  String get convertShortHint;
+
+  /// No description provided for @imageCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop image'**
+  String get imageCrop;
+
+  /// No description provided for @cropHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep only the part you need'**
+  String get cropHint;
+
+  /// No description provided for @cropAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop and save'**
+  String get cropAction;
+
+  /// No description provided for @croppingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Cropping photo…'**
+  String get croppingPhoto;
+
+  /// No description provided for @cropShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape'**
+  String get cropShape;
+
+  /// No description provided for @aspectFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get aspectFree;
+
+  /// No description provided for @aspectOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get aspectOriginal;
+
+  /// No description provided for @cropSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop area · {size} px'**
+  String cropSize(String size);
+
+  /// No description provided for @resetCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get resetCrop;
+
+  /// No description provided for @cropInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag inside the frame to move it, or drag a corner to resize it. PNG stays PNG, and other photos are saved as JPEG. Original metadata is removed.'**
+  String get cropInfo;
+
+  /// No description provided for @cropEditorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop frame. Drag inside to move it, or drag a corner to resize it.'**
+  String get cropEditorLabel;
 }
 
 class _AppLocalizationsDelegate

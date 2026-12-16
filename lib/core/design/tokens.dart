@@ -3,14 +3,30 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 abstract final class AppColors {
-  static const seed = Color(0xff4249dc);
-  static const ink = Color(0xff181b35);
-  static const paper = Color(0xfff5f6fc);
-  static const night = Color(0xff10111c);
-  static const panel = Color(0xff1d1f2e);
+  /// The brand color. Dark mode uses [primaryNight] for legible text and icons
+  /// on black, and keeps this color for filled surfaces.
+  static const primary = Color(0xff404040);
+  static const primaryNight = Color(0xffe5e5e5);
+  static const ink = Color(0xff171717);
+  static const paper = Color(0xffffffff);
+  static const line = Color(0xffe5e5e5);
+  static const night = Color(0xff000000);
+  static const panel = Color(0xff0a0a0a);
+  static const lineNight = Color(0xff262626);
   static const mint = Color(0xff87f1ce);
   static const pine = Color(0xff00684f);
-  static const iris = Color(0xffbfc2ff);
+}
+
+/// One accent per tool category, for its icon tile on the home screen.
+abstract final class AppCategoryColors {
+  static const images = Color(0xff6366f1);
+}
+
+/// Drawn over photos, so they stay the same in light and dark mode.
+abstract final class AppEditorColors {
+  static const frame = Color(0xffffffff);
+  static const guide = Color(0x80ffffff);
+  static const shade = Color(0x99000000);
 }
 
 abstract final class AppSpacing {
@@ -18,17 +34,12 @@ abstract final class AppSpacing {
   static const gutter = EdgeInsets.all(lg);
   static const contentWidth = 680.0;
   static const iconTile = 48.0;
+  static const iconSmall = 20.0;
 }
 
 abstract final class AppRadius {
-  static const control = BorderRadius.all(Radius.circular(14));
-  static const card = BorderRadius.all(Radius.circular(22));
-}
-
-abstract final class AppShadows {
-  static const card = [
-    BoxShadow(color: Color(0x09181b35), blurRadius: 16, offset: Offset(0, 4)),
-  ];
+  static const control = BorderRadius.all(Radius.circular(12));
+  static const card = BorderRadius.all(Radius.circular(16));
 }
 
 abstract final class AppDurations {

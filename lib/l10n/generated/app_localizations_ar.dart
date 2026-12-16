@@ -16,12 +16,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settings => 'التفضيلات';
 
   @override
-  String get personalize => 'خصّص Toolix';
-
-  @override
-  String get settingsHint => 'تُحفظ تفضيلاتك على هذا الجهاز.';
-
-  @override
   String get appearance => 'المظهر';
 
   @override
@@ -61,7 +55,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get missing => 'الصفحة غير متاحة';
 
   @override
-  String get home => 'العودة إلى التفضيلات';
+  String get home => 'العودة إلى الرئيسية';
 
   @override
   String get retry => 'إعادة المحاولة';
@@ -237,9 +231,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
     return '$sizeString ميغابايت';
   }
-
-  @override
-  String get imageTools => 'أدوات الصور';
 
   @override
   String get imageCompression => 'ضغط الصورة';
@@ -528,4 +519,94 @@ class AppLocalizationsAr extends AppLocalizations {
   String drawingDimensions(String size) {
     return 'سيُحفظ هذا الرسم بأبعاد $size بكسل.';
   }
+
+  @override
+  String get tagline => 'كل ما تحتاجه.';
+
+  @override
+  String get searchTools => 'ابحث عن أداة…';
+
+  @override
+  String get categories => 'الأقسام';
+
+  @override
+  String get viewAll => 'عرض الكل';
+
+  @override
+  String get quickTools => 'أدوات سريعة';
+
+  @override
+  String get categoryImages => 'الصور';
+
+  @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navTools => 'الأدوات';
+
+  @override
+  String get navSettings => 'الإعدادات';
+
+  @override
+  String noToolsFound(String query) {
+    return 'لا توجد أدوات تطابق «$query».';
+  }
+
+  @override
+  String get switchToDark => 'التبديل إلى الوضع الداكن';
+
+  @override
+  String get switchToLight => 'التبديل إلى الوضع الفاتح';
+
+  @override
+  String get toolCrop => 'قص';
+
+  @override
+  String get toolCompress => 'ضغط';
+
+  @override
+  String get toolResize => 'الأبعاد';
+
+  @override
+  String get toolConvert => 'تحويل';
+
+  @override
+  String get convertShortHint => 'تغيير صيغة الصورة';
+
+  @override
+  String get imageCrop => 'قص الصورة';
+
+  @override
+  String get cropHint => 'احتفظ بالجزء الذي تحتاجه فقط';
+
+  @override
+  String get cropAction => 'قص وحفظ';
+
+  @override
+  String get croppingPhoto => 'جارٍ قص الصورة…';
+
+  @override
+  String get cropShape => 'الشكل';
+
+  @override
+  String get aspectFree => 'حر';
+
+  @override
+  String get aspectOriginal => 'الأصلي';
+
+  @override
+  String cropSize(String size) {
+    return 'منطقة القص · $size بكسل';
+  }
+
+  @override
+  String get resetCrop => 'إعادة الضبط';
+
+  @override
+  String get cropInfo =>
+      'اسحب داخل الإطار لتحريكه، أو اسحب إحدى زواياه لتغيير حجمه. تبقى صيغة PNG كما هي، وتُحفظ بقية الصور بصيغة JPEG. تُحذف البيانات الوصفية الأصلية.';
+
+  @override
+  String get cropEditorLabel =>
+      'إطار القص. اسحب داخله لتحريكه، أو اسحب إحدى زواياه لتغيير حجمه.';
 }

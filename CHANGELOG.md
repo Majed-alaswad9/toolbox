@@ -2,6 +2,13 @@
 
 ## Unreleased · 2026-12-16
 
+### Image cropping and new home
+
+- Added **Crop image**: free and fixed shapes, a frame moved and resized by dragging, the exact size before saving, comparison and sharing.
+- Native codecs on both platforms now cut a region of the displayed photo, after EXIF rotation.
+- Replaced the preferences home with Home, Tools and Settings tabs. Home has categories, quick tools, tool search and a light/dark button.
+- Changed the theme to a neutral palette with primary #404040, black dark mode and outlined cards.
+
 ### Image format conversion
 
 - Added conversion between JPEG, PNG, HEIC, GIF, WebP, AVIF, SVG, BMP and TIFF with a choice of output format. Preview the destination dimensions, compare file sizes and share the saved copy.

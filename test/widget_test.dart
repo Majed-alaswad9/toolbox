@@ -6,7 +6,9 @@ import 'package:toolix/app/toolix.dart';
 import 'package:toolix/core/design/design.dart';
 import 'package:toolix/core/services/file_selection.dart';
 import 'package:toolix/features/image_compression/presentation/compression_cubit.dart';
+import 'package:toolix/features/home/presentation/home_screen.dart';
 import 'package:toolix/features/image_convert/presentation/convert_cubit.dart';
+import 'package:toolix/features/image_crop/presentation/crop_cubit.dart';
 import 'package:toolix/features/image_resize/presentation/resize_cubit.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
 import 'package:toolix/features/settings/presentation/settings_cubit.dart';
@@ -30,6 +32,7 @@ Future<SettingsCubit> launch(
       images: (
         compression: () => CompressionCubit(photos ?? TestPhotos()),
         convert: () => ConvertCubit(photos ?? TestPhotos()),
+        crop: () => CropCubit(photos ?? TestPhotos()),
         resize: () => ResizeCubit(photos ?? TestPhotos()),
       ),
     ),
@@ -37,6 +40,19 @@ Future<SettingsCubit> launch(
   await tester.pumpAndSettle();
   return cubit;
 }
+
+/// Opens the settings tab in either language.
+Future<void> openSettings(WidgetTester tester) => tapVisible(
+  tester,
+  find.descendant(
+    of: find.byType(NavigationBar),
+    matching: find.byWidgetPredicate(
+      (widget) =>
+          widget is Text &&
+          (widget.data == 'Settings' || widget.data == 'الإعدادات'),
+    ),
+  ),
+);
 
 Future<void> tapVisible(WidgetTester tester, Finder target) async {
   // Lazy lists do not build rows beyond their cache extent.
@@ -63,13 +79,15 @@ void main() {
       platform.localesTestValue = const [Locale('ar', 'SY')];
       platform.platformBrightnessTestValue = Brightness.dark;
       await launch(tester);
-      final view = tester.element(find.byType(SettingsScreen));
+      final view = tester.element(find.byType(HomeScreen));
       expect(Theme.of(view).brightness, Brightness.dark);
       expect(Directionality.of(view), TextDirection.rtl);
       platform.platformBrightnessTestValue = Brightness.light;
       platform.localesTestValue = const [Locale('fr')];
       await tester.pumpAndSettle();
       expect(Theme.of(view).brightness, Brightness.light);
+      expect(find.text('Categories'), findsOneWidget);
+      await openSettings(tester);
       expect(find.text('Preferences'), findsOneWidget);
     },
   );
@@ -78,6 +96,7 @@ void main() {
     tester,
   ) async {
     await launch(tester, files: TestFiles());
+    await openSettings(tester);
     await tapVisible(tester, find.text('Component gallery'));
     await tester.enterText(
       find.descendant(
@@ -116,6 +135,7 @@ void main() {
             files: TestFiles(),
             initial: Preferences(language: language, appearance: appearance),
           );
+          await openSettings(tester);
           final title = language == AppLanguage.en
               ? 'Component gallery'
               : 'معرض المكوّنات';
@@ -145,12 +165,13 @@ void main() {
     'gallery cannot be opened without debug services, including direct routes',
     (tester) async {
       await launch(tester);
+      await openSettings(tester);
       expect(find.text('Component gallery'), findsNothing);
       GoRouter.of(tester.element(find.byType(SettingsScreen))).go('/gallery');
       await tester.pumpAndSettle();
       expect(find.text('Page unavailable'), findsOneWidget);
-      await tapVisible(tester, find.text('Back to preferences'));
-      expect(find.byType(SettingsScreen), findsOneWidget);
+      await tapVisible(tester, find.text('Back to home'));
+      expect(find.byType(HomeScreen), findsOneWidget);
     },
   );
 
@@ -158,6 +179,7 @@ void main() {
     'live appearance and locale changes preserve gallery navigation',
     (tester) async {
       final settings = await launch(tester, files: TestFiles());
+      await openSettings(tester);
       await tapVisible(tester, find.text('Dark'));
       expect(settings.state.preferences.appearance, Appearance.dark);
       await tapVisible(tester, find.text('Component gallery'));
@@ -183,6 +205,7 @@ void main() {
       final files = TestFiles()
         ..next = () async => SelectedFile(XFile('/private/notes.txt'), 42);
       await launch(tester, files: files);
+      await openSettings(tester);
       await tapVisible(tester, find.text('Component gallery'));
       final search = find.descendant(
         of: find.byType(AppSearchField),
@@ -209,6 +232,7 @@ void main() {
     'gallery dialog, sheet, snackbar and switches respond to interaction',
     (tester) async {
       await launch(tester, files: TestFiles());
+      await openSettings(tester);
       await tapVisible(tester, find.text('Component gallery'));
       await tapVisible(tester, find.text('Open dialog'));
       expect(find.byType(AlertDialog), findsOneWidget);
@@ -232,6 +256,7 @@ void main() {
     tester,
   ) async {
     await launch(tester, files: TestFiles());
+    await openSettings(tester);
     await tapVisible(tester, find.text('Component gallery'));
     final controls = find.byType(Slider);
     await tapVisible(tester, controls.first);

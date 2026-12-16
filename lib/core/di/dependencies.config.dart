@@ -21,6 +21,8 @@ import 'package:toolix/features/image_compression/presentation/compression_cubit
     as _i468;
 import 'package:toolix/features/image_convert/presentation/convert_cubit.dart'
     as _i839;
+import 'package:toolix/features/image_crop/presentation/crop_cubit.dart'
+    as _i160;
 import 'package:toolix/features/image_resize/presentation/resize_cubit.dart'
     as _i810;
 import 'package:toolix/features/images/data/image_codec.dart' as _i467;
@@ -77,6 +79,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i839.ConvertCubit>(
       () => _i839.ConvertCubit(gh<_i948.PhotoRepository>()),
+    );
+    gh.factory<_i160.CropCubit>(
+      () => _i160.CropCubit(gh<_i948.PhotoRepository>()),
     );
     gh.factory<_i810.ResizeCubit>(
       () => _i810.ResizeCubit(gh<_i948.PhotoRepository>()),

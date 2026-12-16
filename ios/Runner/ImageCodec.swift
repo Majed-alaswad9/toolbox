@@ -45,21 +45,35 @@ enum ImageCodec {
       width: max(1, Int((Double(photo.width) * scale).rounded())),
       height: max(1, Int((Double(photo.height) * scale).rounded())),
       // Keep the source's kind, so previews show transparency.
-      type: photo.mimeType == "image/png" ? .png : .jpeg, quality: 96)
+      type: photo.mimeType == "image/png" ? .png : .jpeg, quality: 96,
+      region: CGRect(x: 0, y: 0, width: photo.width, height: photo.height))
     return ["width": photo.width, "height": photo.height, "mimeType": photo.mimeType]
   }
 
   private static func encode(_ args: [String: Any]) throws -> Any? {
     let photo = try Photo(args)
+    let region = try crop(args, photo)
     guard let width = args["width"] as? Int, let height = args["height"] as? Int,
       let quality = args["quality"] as? Int, let format = args["format"] as? String,
       let type = ["jpg": UTType.jpeg, "png": .png, "heic": .heic][format],
-      (1...min(maxEdge, photo.width)).contains(width),
-      (1...min(maxEdge, photo.height)).contains(height),
+      (1...min(maxEdge, Int(region.width))).contains(width),
+      (1...min(maxEdge, Int(region.height))).contains(height),
       (1...100).contains(quality)
     else { throw Failure(code: "unsupported") }
-    try write(photo, args, width: width, height: height, type: type, quality: quality)
+    try write(
+      photo, args, width: width, height: height, type: type, quality: quality, region: region)
     return nil
+  }
+
+  /// The part of the displayed photo to keep, in its pixels.
+  private static func crop(_ args: [String: Any], _ photo: Photo) throws -> CGRect {
+    let full = CGRect(x: 0, y: 0, width: photo.width, height: photo.height)
+    guard let left = args["cropLeft"] as? Int else { return full }
+    guard let top = args["cropTop"] as? Int, let width = args["cropWidth"] as? Int,
+      let height = args["cropHeight"] as? Int, width > 0, height > 0,
+      full.contains(CGRect(x: left, y: top, width: width, height: height))
+    else { throw Failure(code: "unsupported") }
+    return CGRect(x: left, y: top, width: width, height: height)
   }
 
   private struct Photo {
@@ -87,21 +101,34 @@ enum ImageCodec {
     }
   }
 
+  /// Decodes the whole photo near the scale of [region] to [width] × [height],
+  /// so cropping a small region keeps its full detail.
   private static func write(
-    _ photo: Photo, _ args: [String: Any], width: Int, height: Int, type: UTType, quality: Int
+    _ photo: Photo, _ args: [String: Any], width: Int, height: Int, type: UTType, quality: Int,
+    region: CGRect
   ) throws {
     guard let path = args["target"] as? String else { throw Failure(code: "unsupported") }
     guard !FileManager.default.fileExists(atPath: path) else { throw Failure(code: "io") }
     let target = URL(fileURLWithPath: path)
+    let scale = max(Double(width) / region.width, Double(height) / region.height)
     let options: [CFString: Any] = [
       kCGImageSourceCreateThumbnailFromImageAlways: true,
-      kCGImageSourceThumbnailMaxPixelSize: max(width, height),
+      kCGImageSourceThumbnailMaxPixelSize: Int(
+        (Double(max(photo.width, photo.height)) * scale).rounded(.up)),
       kCGImageSourceCreateThumbnailWithTransform: true,
       kCGImageSourceShouldCacheImmediately: true,
     ]
     guard
-      let thumbnail = CGImageSourceCreateThumbnailAtIndex(photo.source, 0, options as CFDictionary)
+      let decoded = CGImageSourceCreateThumbnailAtIndex(photo.source, 0, options as CFDictionary)
     else { throw Failure(code: "unsupported") }
+    // The decoder picks its own size, so measure the scale it produced.
+    let actual = CGFloat(decoded.width) / CGFloat(photo.width)
+    let kept = CGRect(
+      x: (region.minX * actual).rounded(), y: (region.minY * actual).rounded(),
+      width: max(1, (region.width * actual).rounded()),
+      height: max(1, (region.height * actual).rounded())
+    ).intersection(CGRect(x: 0, y: 0, width: decoded.width, height: decoded.height))
+    guard let thumbnail = decoded.cropping(to: kept) else { throw Failure(code: "unsupported") }
     let alpha: CGImageAlphaInfo = type == .png ? .premultipliedLast : .noneSkipLast
     guard
       let context = CGContext(

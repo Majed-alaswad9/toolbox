@@ -26,6 +26,28 @@ final class PixelSize extends Equatable {
   List<Object?> get props => [width, height];
 }
 
+/// A region of the photo as displayed, in whole pixels.
+final class PixelRect extends Equatable {
+  const PixelRect(this.left, this.top, this.width, this.height);
+  final int left;
+  final int top;
+  final int width;
+  final int height;
+
+  PixelSize get size => PixelSize(width, height);
+
+  bool fitsIn(PixelSize bounds) =>
+      left >= 0 &&
+      top >= 0 &&
+      width >= 1 &&
+      height >= 1 &&
+      left + width <= bounds.width &&
+      top + height <= bounds.height;
+
+  @override
+  List<Object?> get props => [left, top, width, height];
+}
+
 enum PhotoFormat {
   jpeg('jpg', 'image/jpeg'),
   png('png', 'image/png'),
@@ -98,8 +120,11 @@ final class PhotoJob extends Equatable {
     required this.format,
     required this.quality,
     this.mustShrink = false,
+    this.crop,
   });
   final String operation;
+
+  /// Of the output. Scales [crop], or the whole photo when there is none.
   final PixelSize size;
   final PhotoFormat format;
 
@@ -109,8 +134,18 @@ final class PhotoJob extends Equatable {
   /// Discard a copy whose file is not smaller than the original's.
   final bool mustShrink;
 
+  /// The part of the source to keep. Null keeps all of it.
+  final PixelRect? crop;
+
   @override
-  List<Object?> get props => [operation, size, format, quality, mustShrink];
+  List<Object?> get props => [
+    operation,
+    size,
+    format,
+    quality,
+    mustShrink,
+    crop,
+  ];
 }
 
 enum PhotoFailure implements Exception {

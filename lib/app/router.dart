@@ -5,68 +5,91 @@ import 'package:go_router/go_router.dart';
 
 import '../core/design/design.dart';
 import '../core/services/file_selection.dart';
+import '../features/home/domain/catalog.dart';
+import '../features/home/presentation/home_screen.dart';
+import '../features/home/presentation/tools_screen.dart';
 import '../features/image_compression/presentation/compression_cubit.dart';
 import '../features/image_compression/presentation/compression_screen.dart';
 import '../features/image_convert/presentation/convert_cubit.dart';
 import '../features/image_convert/presentation/convert_screen.dart';
+import '../features/image_crop/presentation/crop_cubit.dart';
+import '../features/image_crop/presentation/crop_screen.dart';
 import '../features/image_resize/presentation/resize_cubit.dart';
 import '../features/image_resize/presentation/resize_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/showcase/presentation/gallery_screen.dart';
 import '../l10n/l10n.dart';
+import 'shell.dart';
 
 /// Creates one Cubit per visit to a tool.
 typedef ImageTools = ({
   CompressionCubit Function() compression,
   ConvertCubit Function() convert,
+  CropCubit Function() crop,
   ResizeCubit Function() resize,
 });
 
+/// Tabs keep their own stacks. Tools and categories open above the tabs and
+/// are pushed, so going back returns to wherever they were opened from.
 GoRouter createRouter(FileSelection? galleryFiles, ImageTools images) {
-  const gallery = 'gallery';
-  const compression = 'images/compress';
-  const resize = 'images/resize';
-  const convert = 'images/convert';
+  const gallery = '/gallery';
   final enabled = kDebugMode && galleryFiles != null;
+  GoRoute tool(Tool tool, Widget Function() page) =>
+      GoRoute(path: tool.path, builder: (_, _) => page());
   return GoRouter(
     routes: [
-      GoRoute(
-        path: '/',
-        builder: (context, _) => SettingsScreen(
-          openCompression: () => context.go('/$compression'),
-          openResize: () => context.go('/$resize'),
-          openConvert: () => context.go('/$convert'),
-          openGallery: enabled ? () => context.go('/$gallery') : null,
-        ),
-        routes: [
-          GoRoute(
-            path: compression,
-            builder: (_, _) => BlocProvider(
-              create: (_) => images.compression()..initialize(),
-              child: const CompressionScreen(),
-            ),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => AppShell(shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [GoRoute(path: '/', builder: (_, _) => const HomeScreen())],
           ),
-          GoRoute(
-            path: resize,
-            builder: (_, _) => BlocProvider(
-              create: (_) => images.resize()..initialize(),
-              child: const ResizeScreen(),
-            ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: '/tools', builder: (_, _) => const ToolsScreen()),
+            ],
           ),
-          GoRoute(
-            path: convert,
-            builder: (_, _) => BlocProvider(
-              create: (_) => images.convert()..initialize(),
-              child: const ConvertScreen(),
-            ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/settings',
+                builder: (context, _) => SettingsScreen(
+                  openGallery: enabled ? () => context.push(gallery) : null,
+                ),
+              ),
+            ],
           ),
-          if (enabled)
-            GoRoute(
-              path: gallery,
-              builder: (_, _) => GalleryScreen(files: galleryFiles),
-            ),
         ],
       ),
+      for (final category in ToolCategory.values)
+        GoRoute(
+          path: category.path,
+          builder: (_, _) => CategoryScreen(category),
+        ),
+      for (final entry in Tool.values)
+        tool(entry, switch (entry) {
+          Tool.crop => () => BlocProvider(
+            create: (_) => images.crop()..initialize(),
+            child: const CropScreen(),
+          ),
+          Tool.compress => () => BlocProvider(
+            create: (_) => images.compression()..initialize(),
+            child: const CompressionScreen(),
+          ),
+          Tool.resize => () => BlocProvider(
+            create: (_) => images.resize()..initialize(),
+            child: const ResizeScreen(),
+          ),
+          Tool.convert => () => BlocProvider(
+            create: (_) => images.convert()..initialize(),
+            child: const ConvertScreen(),
+          ),
+        }),
+      if (enabled)
+        GoRoute(
+          path: gallery,
+          builder: (_, _) => GalleryScreen(files: galleryFiles),
+        ),
     ],
     errorBuilder: (context, _) => AppScaffold(
       title: context.l10n.appName,

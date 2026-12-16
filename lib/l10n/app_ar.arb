@@ -2,8 +2,6 @@
   "@@locale": "ar",
   "appName": "Toolix",
   "settings": "التفضيلات",
-  "personalize": "خصّص Toolix",
-  "settingsHint": "تُحفظ تفضيلاتك على هذا الجهاز.",
   "appearance": "المظهر",
   "language": "اللغة",
   "system": "النظام",
@@ -17,7 +15,7 @@
   "readFailed": "تعذّر تحميل تفضيلاتك. سنستخدم إعدادات النظام.",
   "saveFailed": "تعذّر حفظ التفضيلات على هذا الجهاز.",
   "missing": "الصفحة غير متاحة",
-  "home": "العودة إلى التفضيلات",
+  "home": "العودة إلى الرئيسية",
   "retry": "إعادة المحاولة",
   "dismiss": "إغلاق",
   "clear": "مسح",
@@ -98,7 +96,6 @@
       }
     }
   },
-  "imageTools": "أدوات الصور",
   "imageCompression": "ضغط الصورة",
   "compressionHint": "إنشاء نسخة JPEG بحجم أصغر",
   "imageResize": "تغيير أبعاد الصورة",
@@ -272,5 +269,47 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tagline": "كل ما تحتاجه.",
+  "searchTools": "ابحث عن أداة…",
+  "categories": "الأقسام",
+  "viewAll": "عرض الكل",
+  "quickTools": "أدوات سريعة",
+  "categoryImages": "الصور",
+  "navHome": "الرئيسية",
+  "navTools": "الأدوات",
+  "navSettings": "الإعدادات",
+  "noToolsFound": "لا توجد أدوات تطابق «{query}».",
+  "@noToolsFound": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "switchToDark": "التبديل إلى الوضع الداكن",
+  "switchToLight": "التبديل إلى الوضع الفاتح",
+  "toolCrop": "قص",
+  "toolCompress": "ضغط",
+  "toolResize": "الأبعاد",
+  "toolConvert": "تحويل",
+  "convertShortHint": "تغيير صيغة الصورة",
+  "imageCrop": "قص الصورة",
+  "cropHint": "احتفظ بالجزء الذي تحتاجه فقط",
+  "cropAction": "قص وحفظ",
+  "croppingPhoto": "جارٍ قص الصورة…",
+  "cropShape": "الشكل",
+  "aspectFree": "حر",
+  "aspectOriginal": "الأصلي",
+  "cropSize": "منطقة القص · {size} بكسل",
+  "@cropSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "resetCrop": "إعادة الضبط",
+  "cropInfo": "اسحب داخل الإطار لتحريكه، أو اسحب إحدى زواياه لتغيير حجمه. تبقى صيغة PNG كما هي، وتُحفظ بقية الصور بصيغة JPEG. تُحذف البيانات الوصفية الأصلية.",
+  "cropEditorLabel": "إطار القص. اسحب داخله لتحريكه، أو اسحب إحدى زواياه لتغيير حجمه."
 }

@@ -9,11 +9,16 @@ abstract final class AppTheme {
   static ThemeData _build(Brightness brightness) {
     final night = brightness == Brightness.dark;
     final colors = ColorScheme.fromSeed(
-      seedColor: AppColors.seed,
+      seedColor: AppColors.primary,
       brightness: brightness,
-      primary: night ? AppColors.iris : AppColors.seed,
-      surface: night ? AppColors.panel : Colors.white,
+      dynamicSchemeVariant: DynamicSchemeVariant.monochrome,
+      primary: night ? AppColors.primaryNight : AppColors.primary,
+      onPrimary: night ? AppColors.ink : Colors.white,
+      primaryContainer: night ? AppColors.primary : null,
+      onPrimaryContainer: night ? AppColors.primaryNight : null,
+      surface: night ? AppColors.panel : AppColors.paper,
       onSurface: night ? null : AppColors.ink,
+      outlineVariant: night ? AppColors.lineNight : AppColors.line,
     );
     final base = ThemeData(
       useMaterial3: true,
@@ -33,16 +38,46 @@ abstract final class AppTheme {
           accent: colors.tertiary,
         ),
       ],
+      dividerTheme: DividerThemeData(color: colors.outlineVariant, space: 1),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: canvas,
+        surfaceTintColor: Colors.transparent,
+        indicatorColor: Colors.transparent,
+        height: 64,
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => type.labelMedium?.copyWith(
+            color: states.contains(WidgetState.selected)
+                ? colors.primary
+                : colors.onSurfaceVariant,
+            fontWeight: states.contains(WidgetState.selected)
+                ? FontWeight.w700
+                : null,
+          ),
+        ),
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            size: AppSpacing.iconSmall + 2,
+            color: states.contains(WidgetState.selected)
+                ? colors.primary
+                : colors.onSurfaceVariant,
+          ),
+        ),
+      ),
       appBarTheme: AppBarThemeData(
         centerTitle: false,
         backgroundColor: canvas,
         scrolledUnderElevation: 0,
         titleSpacing: AppSpacing.lg,
       ),
-      cardTheme: const CardThemeData(
+      cardTheme: CardThemeData(
         margin: EdgeInsets.zero,
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: AppRadius.card),
+        color: colors.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: AppRadius.card,
+          side: BorderSide(color: colors.outlineVariant),
+        ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(

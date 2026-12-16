@@ -1,0 +1,209 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/design/design.dart';
+import '../../../l10n/generated/app_localizations.dart';
+import '../../../l10n/l10n.dart';
+import '../domain/catalog.dart';
+
+extension ToolText on AppLocalizations {
+  /// The long name, used in lists and on the tool's own page.
+  String toolTitle(Tool tool) => switch (tool) {
+    Tool.crop => imageCrop,
+    Tool.compress => imageCompression,
+    Tool.resize => imageResize,
+    Tool.convert => imageConvert,
+  };
+
+  /// The short name, used in grids.
+  String toolName(Tool tool) => switch (tool) {
+    Tool.crop => toolCrop,
+    Tool.compress => toolCompress,
+    Tool.resize => toolResize,
+    Tool.convert => toolConvert,
+  };
+
+  String toolHint(Tool tool) => switch (tool) {
+    Tool.crop => cropHint,
+    Tool.compress => compressionHint,
+    Tool.resize => resizeHint,
+    Tool.convert => convertShortHint,
+  };
+
+  String categoryName(ToolCategory category) => switch (category) {
+    ToolCategory.images => categoryImages,
+  };
+
+  List<String> toolWords(Tool tool) => [
+    toolTitle(tool),
+    toolName(tool),
+    toolHint(tool),
+    categoryName(tool.category),
+  ];
+}
+
+extension ToolIcons on Tool {
+  IconData get icon => switch (this) {
+    Tool.crop => Icons.crop_rounded,
+    Tool.compress => Icons.compress_rounded,
+    Tool.resize => Icons.open_in_full_rounded,
+    Tool.convert => Icons.sync_rounded,
+  };
+}
+
+extension CategoryLooks on ToolCategory {
+  IconData get icon => switch (this) {
+    ToolCategory.images => Icons.image_outlined,
+  };
+
+  Color get color => switch (this) {
+    ToolCategory.images => AppCategoryColors.images,
+  };
+}
+
+/// Lays out [children] in rows of [columns] tiles of equal width and height.
+class TileGrid extends StatelessWidget {
+  const TileGrid({
+    super.key,
+    required this.children,
+    this.columns = 3,
+    this.spacing = AppSpacing.sm,
+  });
+  final List<Widget> children;
+  final int columns;
+  final double spacing;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    spacing: spacing,
+    children: [
+      for (var start = 0; start < children.length; start += columns)
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: spacing,
+            children: [
+              for (var i = start; i < start + columns; i++)
+                Expanded(
+                  child: i < children.length
+                      ? children[i]
+                      : const SizedBox.shrink(),
+                ),
+            ],
+          ),
+        ),
+    ],
+  );
+}
+
+class CategoryTile extends StatelessWidget {
+  const CategoryTile(this.category, {super.key});
+  final ToolCategory category;
+
+  @override
+  Widget build(BuildContext context) => AppCard(
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.sm,
+      vertical: AppSpacing.md,
+    ),
+    onTap: () => context.push(category.path),
+    child: Column(
+      spacing: AppSpacing.sm,
+      children: [
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: category.color.withValues(alpha: .14),
+            borderRadius: AppRadius.control,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.sm + 2),
+            child: Icon(
+              category.icon,
+              color: category.color,
+              size: AppSpacing.iconSmall,
+            ),
+          ),
+        ),
+        AppText(
+          context.l10n.categoryName(category),
+          role: TextRole.body,
+          align: TextAlign.center,
+        ),
+      ],
+    ),
+  );
+}
+
+/// Every tool of one category, in a single outlined card.
+class ToolGrid extends StatelessWidget {
+  const ToolGrid(this.category, {super.key});
+  final ToolCategory category;
+
+  @override
+  Widget build(BuildContext context) => AppCard(
+    padding: const EdgeInsets.all(AppSpacing.sm),
+    child: TileGrid(
+      spacing: AppSpacing.xs,
+      children: [
+        for (final tool in category.tools)
+          InkWell(
+            borderRadius: AppRadius.control,
+            onTap: () => context.push(tool.path),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.xs,
+                vertical: AppSpacing.md,
+              ),
+              child: Column(
+                spacing: AppSpacing.sm,
+                children: [
+                  Icon(tool.icon, color: context.colors.primary),
+                  AppText(context.l10n.toolName(tool), align: TextAlign.center),
+                ],
+              ),
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
+/// One tool as a row with its description, as in quick tools and search.
+class ToolRow extends StatelessWidget {
+  const ToolRow(this.tool, {super.key});
+  final Tool tool;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = context.l10n;
+    return InkWell(
+      borderRadius: AppRadius.control,
+      onTap: () => context.push(tool.path),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+        child: Row(
+          spacing: AppSpacing.md,
+          children: [
+            SizedBox.square(
+              dimension: AppSpacing.xxl,
+              child: Icon(tool.icon, size: AppSpacing.iconSmall),
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppText(strings.toolTitle(tool), role: TextRole.label),
+                  AppText(strings.toolHint(tool), role: TextRole.hint),
+                ],
+              ),
+            ),
+            Icon(
+              Icons.chevron_right_rounded,
+              color: context.colors.onSurfaceVariant,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

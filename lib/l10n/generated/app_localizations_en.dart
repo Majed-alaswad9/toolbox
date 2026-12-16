@@ -16,12 +16,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Preferences';
 
   @override
-  String get personalize => 'Make Toolix yours';
-
-  @override
-  String get settingsHint => 'Your preferences stay on this device.';
-
-  @override
   String get appearance => 'Appearance';
 
   @override
@@ -62,7 +56,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get missing => 'Page unavailable';
 
   @override
-  String get home => 'Back to preferences';
+  String get home => 'Back to home';
 
   @override
   String get retry => 'Try again';
@@ -240,9 +234,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return '$sizeString MB';
   }
-
-  @override
-  String get imageTools => 'Image tools';
 
   @override
   String get imageCompression => 'Compress image';
@@ -533,4 +524,94 @@ class AppLocalizationsEn extends AppLocalizations {
   String drawingDimensions(String size) {
     return 'This drawing will be saved at $size px.';
   }
+
+  @override
+  String get tagline => 'Everything you need.';
+
+  @override
+  String get searchTools => 'Search for a tool…';
+
+  @override
+  String get categories => 'Categories';
+
+  @override
+  String get viewAll => 'View all';
+
+  @override
+  String get quickTools => 'Quick tools';
+
+  @override
+  String get categoryImages => 'Images';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navTools => 'Tools';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String noToolsFound(String query) {
+    return 'No tools match “$query”.';
+  }
+
+  @override
+  String get switchToDark => 'Switch to dark mode';
+
+  @override
+  String get switchToLight => 'Switch to light mode';
+
+  @override
+  String get toolCrop => 'Crop';
+
+  @override
+  String get toolCompress => 'Compress';
+
+  @override
+  String get toolResize => 'Resize';
+
+  @override
+  String get toolConvert => 'Convert';
+
+  @override
+  String get convertShortHint => 'Change the image format';
+
+  @override
+  String get imageCrop => 'Crop image';
+
+  @override
+  String get cropHint => 'Keep only the part you need';
+
+  @override
+  String get cropAction => 'Crop and save';
+
+  @override
+  String get croppingPhoto => 'Cropping photo…';
+
+  @override
+  String get cropShape => 'Shape';
+
+  @override
+  String get aspectFree => 'Free';
+
+  @override
+  String get aspectOriginal => 'Original';
+
+  @override
+  String cropSize(String size) {
+    return 'Crop area · $size px';
+  }
+
+  @override
+  String get resetCrop => 'Reset';
+
+  @override
+  String get cropInfo =>
+      'Drag inside the frame to move it, or drag a corner to resize it. PNG stays PNG, and other photos are saved as JPEG. Original metadata is removed.';
+
+  @override
+  String get cropEditorLabel =>
+      'Crop frame. Drag inside to move it, or drag a corner to resize it.';
 }

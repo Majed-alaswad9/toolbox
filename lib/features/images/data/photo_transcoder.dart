@@ -61,6 +61,10 @@ class PhotoTranscoder {
     required File output,
     required bool Function() cancelled,
   }) async {
+    // Only the system codecs can crop.
+    if (job.crop != null && !source.format.native) {
+      throw PhotoFailure.unsupported;
+    }
     var written = output;
     if (job.format == PhotoFormat.svg) {
       // Embedding a photo as PNG would multiply its size for no visible gain.
@@ -82,6 +86,7 @@ class PhotoTranscoder {
         scratch,
         cancelled,
         animated: source.animated && job.format.supportsAnimation,
+        crop: job.crop,
       );
       await _write(raster, job.format, output.path);
     }
@@ -120,6 +125,7 @@ class PhotoTranscoder {
       size: job.size,
       format: format,
       quality: job.quality,
+      crop: job.crop,
     );
   }
 
@@ -129,6 +135,7 @@ class PhotoTranscoder {
     Directory scratch,
     bool Function() cancelled, {
     bool animated = false,
+    PixelRect? crop,
   }) async {
     var (path, format) = (source.path, source.format);
     if (format.native) {
@@ -140,6 +147,7 @@ class PhotoTranscoder {
         size: size,
         format: PhotoFormat.png,
         quality: 100,
+        crop: crop,
       );
       format = PhotoFormat.png;
     }

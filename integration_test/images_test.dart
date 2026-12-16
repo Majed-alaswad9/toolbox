@@ -11,6 +11,7 @@ import 'package:toolix/core/di/dependencies.dart';
 import 'package:toolix/core/services/local_files.dart';
 import 'package:toolix/features/image_compression/domain/compression.dart';
 import 'package:toolix/features/image_convert/domain/conversion.dart';
+import 'package:toolix/features/image_crop/domain/crop.dart';
 import 'package:toolix/features/image_resize/domain/resize.dart';
 import 'package:toolix/features/images/data/image_codec.dart';
 import 'package:toolix/features/images/data/photo_picker.dart';
@@ -44,6 +45,16 @@ Future<Uint8List> _png(int width, int height) async {
   descriptor.dispose();
   buffer.dispose();
   return bytes!.buffer.asUint8List();
+}
+
+/// The mean red value across one row, at [at] of the height.
+double _brightness(ByteData rgba, PixelSize size, double at) {
+  final row = ((size.height - 1) * at).round();
+  var sum = 0;
+  for (var x = 0; x < size.width; x++) {
+    sum += rgba.getUint8((row * size.width + x) * 4);
+  }
+  return sum / size.width;
 }
 
 Future<(PixelSize, ByteData)> _decode(File file) async {
@@ -94,6 +105,29 @@ void main() {
       quality: quality,
     );
     return target;
+  }
+
+  /// An 80 × 60 JPEG stored with orientation 6, so it shows as 60 × 80 with
+  /// its white left half on top. Its EXIF description is "secret".
+  Future<File> rotatedJpeg() async {
+    final plain = await encode(await png(80, 60), const PixelSize(80, 60));
+    // Description "secret" and orientation 6 (rotate 90 degrees clockwise).
+    final exif = <int>[
+      ...'Exif'.codeUnits, 0, 0, //
+      ...'MM'.codeUnits, 0, 42, 0, 0, 0, 8, 0, 2, //
+      1, 0x0e, 0, 2, 0, 0, 0, 7, 0, 0, 0, 38, //
+      1, 0x12, 0, 3, 0, 0, 0, 1, 0, 6, 0, 0, //
+      0, 0, 0, 0, ...'secret'.codeUnits, 0,
+    ];
+    final jpeg = await plain.readAsBytes();
+    final tagged = File(p.join(folder.path, 'tagged.jpg'));
+    await tagged.writeAsBytes([
+      ...jpeg.take(2),
+      0xff, 0xe1, 0, exif.length + 2, //
+      ...exif,
+      ...jpeg.skip(2),
+    ]);
+    return tagged;
   }
 
   testWidgets('JPEG output is exact, white-backed and quality dependent', (
@@ -187,23 +221,7 @@ void main() {
   testWidgets('EXIF rotation is applied and source metadata is dropped', (
     tester,
   ) async {
-    final plain = await encode(await png(80, 60), const PixelSize(80, 60));
-    // Description "secret" and orientation 6 (rotate 90 degrees clockwise).
-    final exif = <int>[
-      ...'Exif'.codeUnits, 0, 0, //
-      ...'MM'.codeUnits, 0, 42, 0, 0, 0, 8, 0, 2, //
-      1, 0x0e, 0, 2, 0, 0, 0, 7, 0, 0, 0, 38, //
-      1, 0x12, 0, 3, 0, 0, 0, 1, 0, 6, 0, 0, //
-      0, 0, 0, 0, ...'secret'.codeUnits, 0,
-    ];
-    final jpeg = await plain.readAsBytes();
-    final tagged = File(p.join(folder.path, 'tagged.jpg'));
-    await tagged.writeAsBytes([
-      ...jpeg.take(2),
-      0xff, 0xe1, 0, exif.length + 2, //
-      ...exif,
-      ...jpeg.skip(2),
-    ]);
+    final tagged = await rotatedJpeg();
     final info = await codec.preview(
       source: tagged.path,
       target: p.join(folder.path, 'preview'),
@@ -219,18 +237,175 @@ void main() {
       final (actual, rgba) = await _decode(output);
       expect(actual, size);
       // The white left half of the stored pixels becomes the top half.
-      double brightness(double at) {
-        final row = (size.height * at).round();
-        var sum = 0;
-        for (var x = 0; x < size.width; x++) {
-          sum += rgba.getUint8((row * size.width + x) * 4);
-        }
-        return sum / size.width;
-      }
-
-      expect(brightness(.125), greaterThan(245));
-      expect(brightness(.875), lessThan(200));
+      expect(_brightness(rgba, size, .125), greaterThan(245));
+      expect(_brightness(rgba, size, .875), lessThan(200));
     }
+  });
+
+  testWidgets('crop keeps exactly the chosen region, rotated or scaled', (
+    tester,
+  ) async {
+    // Red, green, blue and white quadrants of 200 × 150.
+    const size = PixelSize(400, 300);
+    final rgba = Uint8List(size.width * size.height * 4);
+    for (var i = 0; i < rgba.length; i += 4) {
+      final x = i ~/ 4 % size.width, y = i ~/ 4 ~/ size.width;
+      rgba.setAll(i, switch ((x < 200, y < 150)) {
+        (true, true) => const [255, 0, 0, 255],
+        (false, true) => const [0, 255, 0, 255],
+        (true, false) => const [0, 0, 255, 255],
+        (false, false) => const [255, 255, 255, 255],
+      });
+    }
+    final source = File(p.join(folder.path, 'quadrants'));
+    writeRaster(
+      Raster(size, [(rgba: rgba, duration: Duration.zero)]),
+      PhotoFormat.png,
+      source.path,
+    );
+    Future<(PixelSize, ByteData)> crop(
+      File from,
+      PixelRect region,
+      PixelSize output, {
+      PhotoFormat format = PhotoFormat.png,
+    }) async {
+      final target = File(p.join(folder.path, 'crop-${outputs++}'));
+      await codec.encode(
+        source: from.path,
+        target: target.path,
+        size: output,
+        format: format,
+        quality: 95,
+        crop: region,
+      );
+      return _decode(target);
+    }
+
+    List<int> at(ByteData rgba, PixelSize size, int x, int y) => [
+      for (var c = 0; c < 3; c++) rgba.getUint8((y * size.width + x) * 4 + c),
+    ];
+    Matcher near(List<int> color) =>
+        equals([for (final channel in color) closeTo(channel, 12)]);
+    for (final (region, output, format, color) in const [
+      (
+        PixelRect(200, 0, 200, 150),
+        PixelSize(200, 150),
+        PhotoFormat.png,
+        [0, 255, 0],
+      ),
+      (
+        PixelRect(0, 150, 200, 150),
+        PixelSize(100, 75),
+        PhotoFormat.jpeg,
+        [0, 0, 255],
+      ),
+      (
+        PixelRect(399, 299, 1, 1),
+        PixelSize(1, 1),
+        PhotoFormat.png,
+        [255, 255, 255],
+      ),
+      (
+        PixelRect(10, 10, 37, 23),
+        PixelSize(37, 23),
+        PhotoFormat.png,
+        [255, 0, 0],
+      ),
+    ]) {
+      final (actual, pixels) = await crop(
+        source,
+        region,
+        output,
+        format: format,
+      );
+      final reason = '$region to $output';
+      expect(actual, output, reason: reason);
+      // Every corner of the copy comes from the one quadrant. Scaling filters
+      // across the region's border, so a scaled copy's outer pixel can blend
+      // with its neighbor.
+      final inset = output == region.size ? 0 : 2;
+      for (final (x, y) in [
+        (inset, inset),
+        (output.width - 1 - inset, inset),
+        (inset, output.height - 1 - inset),
+        (output.width - 1 - inset, output.height - 1 - inset),
+      ]) {
+        expect(at(pixels, output, x, y), near(color), reason: '$reason $x,$y');
+      }
+    }
+    // Straddling the middle keeps all four colors in place.
+    final (_, middle) = await crop(
+      source,
+      const PixelRect(100, 75, 200, 150),
+      const PixelSize(200, 150),
+    );
+    const mid = PixelSize(200, 150);
+    expect(at(middle, mid, 5, 5), near(const [255, 0, 0]));
+    expect(at(middle, mid, 194, 5), near(const [0, 255, 0]));
+    expect(at(middle, mid, 5, 144), near(const [0, 0, 255]));
+    expect(at(middle, mid, 194, 144), near(const [255, 255, 255]));
+
+    // Regions are in displayed pixels, after EXIF rotation.
+    final tagged = await rotatedJpeg();
+    final (_, top) = await crop(
+      tagged,
+      const PixelRect(0, 0, 60, 40),
+      const PixelSize(60, 40),
+      format: PhotoFormat.jpeg,
+    );
+    expect(_brightness(top, const PixelSize(60, 40), .5), greaterThan(245));
+    final (_, bottom) = await crop(
+      tagged,
+      const PixelRect(0, 40, 60, 40),
+      const PixelSize(30, 20),
+      format: PhotoFormat.jpeg,
+    );
+    expect(_brightness(bottom, const PixelSize(30, 20), .5), lessThan(200));
+
+    for (final (region, output) in const [
+      (PixelRect(300, 0, 101, 10), PixelSize(10, 10)),
+      (PixelRect(-1, 0, 10, 10), PixelSize(10, 10)),
+      (PixelRect(0, 0, 10, 10), PixelSize(11, 10)),
+    ]) {
+      await expectLater(
+        crop(source, region, output),
+        throwsA(PhotoFailure.unsupported),
+        reason: '$region to $output',
+      );
+    }
+  });
+
+  testWidgets('a crop job saves through the real services', (tester) async {
+    final services = configureDependencies();
+    addTearDown(services.reset);
+    final temporary = await services<AppDirectories>().temporary();
+    final source = File(p.join(temporary.path, 'crop-source.png'));
+    await source.writeAsBytes(await _png(640, 480));
+    await services.unregister<PhotoPicker>();
+    services.registerSingleton<PhotoPicker>(_Picked(source.path));
+    final repository = services<PhotoRepository>();
+    final photo = (await repository.pick())!;
+    final frame = dragFrame(
+      fittedFrame(photo.size, 1),
+      CropHandle.bottomRight,
+      const Offset(-180, -180),
+      photo: photo.size,
+      ratio: 1,
+    );
+    final job = cropJob(photo, CropSettings(CropAspect.square, frame));
+    expect(job.crop, const PixelRect(80, 0, 300, 300));
+    final copy = await repository.process(
+      photo,
+      job,
+      cancelled: () => false,
+      saving: (_) {},
+      committing: () {},
+    );
+    addTearDown(() => File(copy.path).parent.delete(recursive: true));
+    expect(copy.name, endsWith('.png'));
+    expect((await _decode(File(copy.path))).$1, const PixelSize(300, 300));
+    expect((await repository.recent(cropOperation)).first, copy);
+    await repository.discard(photo);
   });
 
   testWidgets(

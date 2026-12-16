@@ -1,0 +1,103 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:toolix/features/home/domain/catalog.dart';
+import 'package:toolix/features/home/presentation/home_screen.dart';
+import 'package:toolix/features/home/presentation/tool_views.dart';
+import 'package:toolix/features/home/presentation/tools_screen.dart';
+import 'package:toolix/features/image_crop/presentation/crop_screen.dart';
+import 'package:toolix/features/settings/domain/preferences.dart';
+import 'package:toolix/l10n/generated/app_localizations.dart';
+
+import 'widget_test.dart' show launch, tapVisible;
+
+void main() {
+  test('search matches every word of the localized names', () {
+    final english = lookupAppLocalizations(const Locale('en'));
+    final arabic = lookupAppLocalizations(const Locale('ar'));
+    expect(findTools('  ', english.toolWords), isEmpty);
+    expect(findTools('RESIZ', english.toolWords), [Tool.resize]);
+    expect(findTools('image  format', english.toolWords), [Tool.convert]);
+    expect(findTools('images', english.toolWords), Tool.values);
+    expect(findTools('قص', arabic.toolWords), [Tool.crop]);
+    expect(findTools('video', english.toolWords), isEmpty);
+    for (final category in ToolCategory.values) {
+      expect(category.tools, isNotEmpty);
+    }
+    expect(quickTools.toSet().length, quickTools.length);
+  });
+
+  for (final language in [AppLanguage.en, AppLanguage.ar]) {
+    for (final appearance in [Appearance.light, Appearance.dark]) {
+      testWidgets(
+        'home, tools and categories in ${language.name} / ${appearance.name}',
+        (tester) async {
+          await tester.binding.setSurfaceSize(const Size(360, 780));
+          addTearDown(() => tester.binding.setSurfaceSize(null));
+          final settings = await launch(
+            tester,
+            initial: Preferences(language: language, appearance: appearance),
+          );
+          final strings = lookupAppLocalizations(Locale(language.name));
+          expect(find.text(strings.categoryImages), findsOneWidget);
+          for (final tool in quickTools) {
+            expect(find.text(strings.toolTitle(tool)), findsOneWidget);
+          }
+          // Only built tools are offered.
+          expect(find.byType(CategoryTile), findsNWidgets(1));
+
+          await tapVisible(tester, find.text(strings.viewAll));
+          expect(find.byType(ToolsScreen), findsOneWidget);
+          for (final tool in Tool.values) {
+            expect(find.text(strings.toolName(tool)), findsOneWidget);
+          }
+          await tapVisible(tester, find.text(strings.navHome));
+
+          await tapVisible(tester, find.text(strings.categoryImages));
+          expect(find.byType(CategoryScreen), findsOneWidget);
+          await tapVisible(tester, find.text(strings.toolCrop));
+          expect(find.byType(CropScreen), findsOneWidget);
+          // System back, because the back tooltip is translated.
+          await tester.binding.handlePopRoute();
+          await tester.pumpAndSettle();
+          await tester.binding.handlePopRoute();
+          await tester.pumpAndSettle();
+          expect(find.byType(HomeScreen), findsOneWidget);
+
+          final dark = appearance == Appearance.dark;
+          await tapVisible(
+            tester,
+            find.byTooltip(dark ? strings.switchToLight : strings.switchToDark),
+          );
+          expect(
+            settings.state.preferences.appearance,
+            dark ? Appearance.light : Appearance.dark,
+          );
+          expect(tester.takeException(), isNull);
+        },
+      );
+    }
+  }
+
+  testWidgets('search lists matching tools or says there are none', (
+    tester,
+  ) async {
+    await launch(tester);
+    final field = find.descendant(
+      of: find.byType(HomeScreen),
+      matching: find.byType(TextField),
+    );
+    await tester.enterText(field, 'resize');
+    await tester.pumpAndSettle();
+    expect(find.text('Resize image'), findsOneWidget);
+    expect(find.text('Categories'), findsNothing);
+    await tapVisible(tester, find.text('Resize image'));
+    expect(find.text('Resize and save'), findsNothing);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.enterText(field, 'speed test');
+    await tester.pumpAndSettle();
+    expect(find.text('No tools match “speed test”.'), findsOneWidget);
+    await tapVisible(tester, find.byTooltip('Clear'));
+    expect(find.text('Categories'), findsOneWidget);
+  });
+}

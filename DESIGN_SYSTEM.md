@@ -4,20 +4,21 @@ Import `lib/core/design/design.dart`. The app uses Material 3. Raw values belong
 
 | Token | Use |
 | --- | --- |
-| AppColors | Indigo seed, paper and night backgrounds, panel surfaces, mint and pine success tones |
+| AppColors | Primary #404040 with a monochrome scheme. Dark mode uses #E5E5E5 for primary text and icons, because #404040 is unreadable on black, and keeps #404040 for filled surfaces such as the logo tile. White and black backgrounds, outline lines, mint and pine success tones |
+| AppCategoryColors | One accent per tool category, for its icon tile |
+| AppEditorColors | Frame, guides and shade drawn over photos, the same in both modes |
 | AppTheme | Cached light and dark ThemeData, component defaults and semantic ColorScheme roles |
 | AppThemeExtension | Interpolated success and accent colors accessed through context.palette |
 | AppTypography | Bundled Tajawal for Arabic and Latin in weights 400, 500, 700 and 800. Material text scales without letter spacing, stronger headings and readable body line height. Other weights are not bundled, so add the file to `pubspec.yaml` before using one |
 | AppSpacing | 4, 8, 12, 16, 24 and 32 logical pixels. Standard gutter 16, maximum content width 680 |
-| AppRadius | Controls 14 and cards 22 |
-| AppShadows | Subtle card shadow |
+| AppRadius | Controls 12 and cards 16 |
 | AppDurations | Theme transition 220 ms and message duration 3 s |
 
 ## Components
 
 | Group | Public components | Contract |
 | --- | --- | --- |
-| Structure | AppScaffold, AppBar, AppCard, AppText, AppGlyph | Safe, width-constrained layout. Material AppBar is themed and re-exported. Use text roles and directional alignment |
+| Structure | AppScaffold, AppBar, AppCard, AppText, AppGlyph | Cards are flat and outlined in both modes. Safe, width-constrained layout. Material AppBar is themed and re-exported. Use text roles and directional alignment |
 | Actions | AppButton, AppIconButton, AppTextButton | Nullable callbacks disable actions. Supply localized icon tooltips |
 | Forms | AppTextField, AppNumberField, AppSearchField, AppDropdown, AppSlider, AppCheckbox, AppSwitch | Controlled values. The caller owns supplied controllers. AppNumberField converts Arabic and Persian digits, and selects its number on focus so typing replaces it. Dropdown choices map stable values to translated labels. Slider values run from 0 to 1, with optional divisions and a spoken value formatter |
 | Overlays | AppDialog, AppBottomSheet, AppSnackbar | Use the shared show methods. Sheets respect keyboard insets and safe areas |
@@ -25,9 +26,15 @@ Import `lib/core/design/design.dart`. The app uses Material 3. Raw values belong
 | Files | AppFilePicker, AppFileCard, AppFilePreview | The caller provides a real selection callback and metadata. Sizes use the localized `fileSize` extension in decimal KB and MB. An optional detail, such as dimensions, follows the size. Removal clears selection only. An optional thumbnail may replace the file glyph |
 | Processing | ProcessingProgress, ProcessingResultView, BeforeAfterPreview | Supply progress and optional cancellation, result content and actions, or two equal-sized preview widgets. Comparison clips from the reading direction and retains the preview subtrees |
 
+## Navigation and home
+
+A bottom NavigationBar switches between Home, Tools and Settings. Its selected item uses the primary color without an indicator pill. Home has a header with the logo tile, tagline and a light/dark button, then the search field, a three-column grid of category tiles and a list of quick tools. `TileGrid` lays tiles in rows of equal width and height, so long or enlarged labels stay aligned. The Tools tab and category pages show each category's tools in one outlined card, as `ToolGrid`.
+
 ## Image tools
 
 `PhotoToolView` provides selection, progress, comparison and recent copies. Tools that accept any format also get a text button for the system file picker. The conversion panel always shows the possible outputs as a wrapping group of Material choice chips. Below them it states the output dimensions, what happens to animation frames or pages, and the limits of the chosen format. Changing a chip rebuilds the options while keeping the selected photo preview mounted.
+
+The crop tool replaces the preview with `CropEditor`: the photo with a shaded outside, a thirds grid, corner marks and, for a free frame, edge marks. Touch targets reach 24 px around the frame. The size label and Reset wrap onto two lines when text is large.
 
 ## Preview checklist
 

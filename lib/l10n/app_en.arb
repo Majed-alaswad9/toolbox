@@ -2,8 +2,6 @@
   "@@locale": "en",
   "appName": "Toolix",
   "settings": "Preferences",
-  "personalize": "Make Toolix yours",
-  "settingsHint": "Your preferences stay on this device.",
   "appearance": "Appearance",
   "language": "Language",
   "system": "System",
@@ -17,7 +15,7 @@
   "readFailed": "Couldn’t load your preferences. Using system defaults.",
   "saveFailed": "Couldn’t save preferences on this device.",
   "missing": "Page unavailable",
-  "home": "Back to preferences",
+  "home": "Back to home",
   "retry": "Try again",
   "dismiss": "Dismiss",
   "clear": "Clear",
@@ -98,7 +96,6 @@
       }
     }
   },
-  "imageTools": "Image tools",
   "imageCompression": "Compress image",
   "compressionHint": "Make a smaller JPEG copy",
   "imageResize": "Resize image",
@@ -272,5 +269,47 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tagline": "Everything you need.",
+  "searchTools": "Search for a tool…",
+  "categories": "Categories",
+  "viewAll": "View all",
+  "quickTools": "Quick tools",
+  "categoryImages": "Images",
+  "navHome": "Home",
+  "navTools": "Tools",
+  "navSettings": "Settings",
+  "noToolsFound": "No tools match “{query}”.",
+  "@noToolsFound": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "switchToDark": "Switch to dark mode",
+  "switchToLight": "Switch to light mode",
+  "toolCrop": "Crop",
+  "toolCompress": "Compress",
+  "toolResize": "Resize",
+  "toolConvert": "Convert",
+  "convertShortHint": "Change the image format",
+  "imageCrop": "Crop image",
+  "cropHint": "Keep only the part you need",
+  "cropAction": "Crop and save",
+  "croppingPhoto": "Cropping photo…",
+  "cropShape": "Shape",
+  "aspectFree": "Free",
+  "aspectOriginal": "Original",
+  "cropSize": "Crop area · {size} px",
+  "@cropSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "resetCrop": "Reset",
+  "cropInfo": "Drag inside the frame to move it, or drag a corner to resize it. PNG stays PNG, and other photos are saved as JPEG. Original metadata is removed.",
+  "cropEditorLabel": "Crop frame. Drag inside to move it, or drag a corner to resize it."
 }

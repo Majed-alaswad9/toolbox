@@ -7,141 +7,43 @@ import '../domain/preferences.dart';
 import 'settings_cubit.dart';
 
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({
-    super.key,
-    required this.openCompression,
-    required this.openResize,
-    required this.openConvert,
-    this.openGallery,
-  });
-  final VoidCallback openCompression;
-  final VoidCallback openResize;
-  final VoidCallback openConvert;
+  const SettingsScreen({super.key, this.openGallery});
   final VoidCallback? openGallery;
 
   @override
   Widget build(BuildContext context) {
     final strings = context.l10n;
     return AppScaffold(
-      title: strings.appName,
+      title: strings.settings,
       body: ListView(
         padding: AppSpacing.gutter,
         children: [
-          const _Welcome(),
-          const SizedBox(height: AppSpacing.xl),
-          AppText(strings.imageTools, role: TextRole.title),
-          const SizedBox(height: AppSpacing.md),
-          _Shortcut(
-            icon: Icons.compress_rounded,
-            title: strings.imageCompression,
-            hint: strings.compressionHint,
-            onTap: openCompression,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          _Shortcut(
-            icon: Icons.photo_size_select_large_rounded,
-            title: strings.imageResize,
-            hint: strings.resizeHint,
-            onTap: openResize,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          _Shortcut(
-            icon: Icons.swap_horiz_rounded,
-            title: strings.imageConvert,
-            hint: strings.convertHint,
-            onTap: openConvert,
-          ),
-          const SizedBox(height: AppSpacing.xl),
-          AppText(strings.settings, role: TextRole.title),
-          const SizedBox(height: AppSpacing.md),
           const PreferencesPanel(),
           if (openGallery != null) ...[
             const SizedBox(height: AppSpacing.xl),
             AppText(strings.development, role: TextRole.title),
             const SizedBox(height: AppSpacing.md),
-            _Shortcut(
-              icon: Icons.dashboard_customize_outlined,
-              title: strings.showcase,
-              hint: strings.showcaseHint,
+            AppCard(
               onTap: openGallery,
+              child: Row(
+                spacing: AppSpacing.md,
+                children: [
+                  const AppGlyph(Icons.dashboard_customize_outlined),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AppText(strings.showcase, role: TextRole.title),
+                        AppText(strings.showcaseHint, role: TextRole.hint),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right_rounded),
+                ],
+              ),
             ),
           ],
         ],
-      ),
-    );
-  }
-}
-
-class _Shortcut extends StatelessWidget {
-  const _Shortcut({
-    required this.icon,
-    required this.title,
-    required this.hint,
-    required this.onTap,
-  });
-  final IconData icon;
-  final String title;
-  final String hint;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) => AppCard(
-    onTap: onTap,
-    child: Row(
-      spacing: AppSpacing.md,
-      children: [
-        AppGlyph(icon),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppText(title, role: TextRole.title),
-              AppText(hint, role: TextRole.hint),
-            ],
-          ),
-        ),
-        const Icon(Icons.arrow_forward_ios_rounded, size: AppSpacing.lg),
-      ],
-    ),
-  );
-}
-
-class _Welcome extends StatelessWidget {
-  const _Welcome();
-  @override
-  Widget build(BuildContext context) {
-    final scheme = context.colors;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: AppRadius.card,
-        gradient: LinearGradient(
-          begin: AlignmentDirectional.topStart,
-          end: AlignmentDirectional.bottomEnd,
-          colors: [scheme.primaryContainer, scheme.tertiaryContainer],
-        ),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.xl),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: AppSpacing.sm,
-          children: [
-            Icon(
-              Icons.handyman_rounded,
-              color: scheme.onPrimaryContainer,
-              size: AppSpacing.xxl,
-            ),
-            AppText(
-              context.l10n.personalize,
-              role: TextRole.headline,
-              color: scheme.onPrimaryContainer,
-            ),
-            AppText(
-              context.l10n.settingsHint,
-              color: scheme.onPrimaryContainer,
-            ),
-          ],
-        ),
       ),
     );
   }

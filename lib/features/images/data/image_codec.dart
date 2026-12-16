@@ -54,13 +54,15 @@ class ImageCodec {
     throw PhotoFailure.read;
   });
 
-  /// Fails when [size] exceeds the source or 4,096 px, or [target] exists.
+  /// Fails when [size] exceeds [crop], the source or 4,096 px, or when
+  /// [target] exists. [crop] is in displayed pixels.
   Future<void> encode({
     required String source,
     required String target,
     required PixelSize size,
     required PhotoFormat format,
     required int quality,
+    PixelRect? crop,
   }) => _guard(
     () => _channel.invokeMethod<void>('encode', {
       'source': source,
@@ -69,6 +71,12 @@ class ImageCodec {
       'height': size.height,
       'format': format.extension,
       'quality': quality,
+      if (crop != null) ...{
+        'cropLeft': crop.left,
+        'cropTop': crop.top,
+        'cropWidth': crop.width,
+        'cropHeight': crop.height,
+      },
     }),
   );
 

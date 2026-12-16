@@ -24,6 +24,7 @@ class _Codec extends ImageCodec {
   int bytes = 40;
   PhotoFailure? failure;
   final encoded = <(PixelSize, PhotoFormat, int)>[];
+  final cropped = <PixelRect?>[];
   Future<void> _write(String target) async {
     if (failure != null) throw failure!;
     await File(target).writeAsBytes(List.filled(bytes, 7));
@@ -46,8 +47,10 @@ class _Codec extends ImageCodec {
     required PixelSize size,
     required PhotoFormat format,
     required int quality,
+    PixelRect? crop,
   }) {
     encoded.add((size, format, quality));
+    cropped.add(crop);
     return _write(target);
   }
 }

@@ -1,0 +1,38 @@
+/// Only tools that exist are listed. A category appears with its first tool.
+enum ToolCategory { images }
+
+enum Tool {
+  crop(ToolCategory.images, '/images/crop'),
+  compress(ToolCategory.images, '/images/compress'),
+  resize(ToolCategory.images, '/images/resize'),
+  convert(ToolCategory.images, '/images/convert');
+
+  const Tool(this.category, this.path);
+  final ToolCategory category;
+  final String path;
+}
+
+extension ToolCategories on ToolCategory {
+  String get path => '/categories/$name';
+  List<Tool> get tools => [
+    for (final tool in Tool.values)
+      if (tool.category == this) tool,
+  ];
+}
+
+const quickTools = [Tool.compress, Tool.crop, Tool.convert];
+
+/// Tools whose localized [words] contain every word of [query], in catalog
+/// order. Case and surrounding spaces are ignored.
+List<Tool> findTools(String query, List<String> Function(Tool tool) words) {
+  final terms = query.toLowerCase().split(RegExp(r'\s+'))
+    ..removeWhere((term) => term.isEmpty);
+  if (terms.isEmpty) return const [];
+  return [
+    for (final tool in Tool.values)
+      if (terms.every(
+        (term) => words(tool).any((word) => word.toLowerCase().contains(term)),
+      ))
+        tool,
+  ];
+}

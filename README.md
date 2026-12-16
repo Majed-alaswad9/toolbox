@@ -1,6 +1,6 @@
 # Toolix
 
-An offline-first Flutter app for Android and iOS. It currently offers image compression, resizing and format conversion, preferences, a development gallery and local services. Other utility tools are planned.
+An offline-first Flutter app for Android and iOS. It currently offers image cropping, compression, resizing and format conversion, preferences, a development gallery and local services. Other utility tools are planned.
 
 ## Run locally
 
@@ -14,6 +14,16 @@ flutter run
 ```
 
 The generated localization and injection sources belong with the app. Regenerate after changing ARB files or registration annotations. Use the versions in `pubspec.lock`. An already populated package cache also supports `flutter pub get --offline`.
+
+## Find a tool
+
+Home lists the tool categories, a few quick tools and a search field that matches tool names in the current language. **Tools** lists every tool by category, and **Settings** holds appearance and language. Categories and tools appear only once they work.
+
+## Crop an image
+
+1. Open **Crop image** and choose a JPEG, PNG or HEIC photo.
+2. Pick a shape: free, the photo's own shape, 1:1, 4:3, 3:4, 16:9 or 9:16. Drag inside the frame to move it, or drag a corner to resize it. A free frame can also be resized from its edges. The size of the area appears under the shapes.
+3. Tap **Crop and save**, then compare and share the copy. The copy keeps every pixel of the area. Areas over 4,096 px on the longest side are scaled down. PNG stays PNG, other photos are saved as JPEG at quality 92, and original metadata is removed.
 
 ## Compress an image
 
@@ -39,8 +49,8 @@ The original is left alone and no output carries its metadata. Animations keep t
 
 ## Try the foundation
 
-1. Open Toolix. Change appearance and language, then restart to check persistence. System mode follows the device. Unsupported locales fall back to English.
-2. In debug mode, tap **Component gallery** under **Development**. The tune button opens the same preferences controls without losing the route. Changes here also persist.
+1. Open Toolix. In **Settings**, change appearance and language, then restart to check persistence. The button at the top of Home switches between light and dark. System mode follows the device. Unsupported locales fall back to English.
+2. In debug mode, open **Settings** and tap **Component gallery** under **Development**. The tune button opens the same preferences controls without losing the route. Changes here also persist.
 3. Search by localized section heading. Try the overlays and form controls, switch between empty, loading and error states, or select a file to see its name and size.
 4. Drag the two sliders to inspect progress and compare the two color treatments. These are UI samples. They produce no output files or history records.
 

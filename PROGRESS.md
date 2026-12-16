@@ -1,6 +1,29 @@
 # Progress
 
-## 2026-12-16 · Conversion extended to nine formats, awaiting review
+## 2026-12-16 · Image cropping and new home, awaiting review
+
+- Added **Crop image** at `/images/crop`, in `lib/features/image_crop`. The user picks free, original, 1:1, 4:3, 3:4, 16:9 or 9:16, then drags the frame. The size of the area shows before saving. PNG stays PNG and other photos become JPEG at quality 92.
+- `PhotoJob` gained an optional crop region. Both native codecs cut it from the displayed photo, after EXIF rotation. Android API 28+ allocates only the region.
+- Rebuilt the home screen from the owner's design: Home, Tools and Settings tabs, categories, quick tools, tool search and a light/dark button. The primary color is #404040, with outlined cards and a black dark mode. Only working categories and tools are listed, as the owner chose. **My Files** was deferred.
+- No new dependency or permission.
+
+### Cropping validation
+
+- Formatting and analysis are clean. All 104 host tests passed. Both language catalogs have 169 messages. New tests cover the frame geometry, the Cubit, real drags in both languages and themes, large text, Reset, storage failure, page scrolling beside the frame, search, tabs and categories.
+- All 12 integration tests passed on the iPhone 17 Pro Max simulator (iOS 26.5). The crop test checks exact quadrants, an off-center 37 × 23 region, a 1 × 1 corner, a scaled region, an EXIF-rotated JPEG and invalid regions.
+- By hand on iOS, a 3000 × 2002 photo was cropped to a 1553 × 1553 square by dragging a corner and moving the frame. The saved file matched the frame. Home, Tools and Settings were checked in English light, English dark and Arabic dark.
+- The Android debug APK compiled. The Android crop path was **not run**: the emulator was set aside at the owner's request and the phone was not connected. Run `flutter test integration_test -d <phone>` before approving.
+
+### Cropping limits
+
+- One photo at a time. JPEG, PNG and HEIC from the photo library. Cropping does not rotate or flip.
+- The frame cannot be smaller than one twentieth of the photo's shorter side.
+- An area over 4,096 px is scaled down. Scaling happens before the cut, so the outer pixel of such a copy can blend slightly with its neighbor.
+- iOS and Android before API 28 decode the whole photo at the output scale, so cropping a small part of a very large photo needs more memory there.
+
+## 2026-12-16 · Conversion extended to nine formats, approved
+
+The owner tested it on an Android phone and approved it.
 
 - **Convert image** now reads and writes JPEG, PNG, HEIC, GIF, WebP, AVIF, SVG, BMP and TIFF. The user always chooses the output format. HEIC output depends on the device.
 - Added `PhotoTranscoder` and `raster.dart` in `lib/features/images/data`, and opening images from the system file picker. Compression and resizing still accept JPEG, PNG and HEIC only.

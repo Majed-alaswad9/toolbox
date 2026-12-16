@@ -24,6 +24,7 @@ class PhotoToolView extends StatelessWidget {
     required this.working,
     required this.options,
     required this.outcome,
+    this.editor,
   });
   final PhotoTool cubit;
   final String title;
@@ -34,6 +35,10 @@ class PhotoToolView extends StatelessWidget {
   final String working;
   final Widget Function(bool enabled) options;
   final Widget Function(Photo source, SavedPhoto copy) outcome;
+
+  /// Replaces the selected photo's preview, for tools that work on it
+  /// directly. [enabled] is false while the photo is processed.
+  final Widget Function(Photo source, bool enabled)? editor;
 
   @override
   Widget build(BuildContext context) => AppScaffold(
@@ -75,6 +80,10 @@ class PhotoToolView extends StatelessWidget {
             _SelectedPhoto(
               source: state.source!,
               onRemove: state.phase == PhotoPhase.ready ? cubit.clear : null,
+              editor: editor?.call(
+                state.source!,
+                state.phase == PhotoPhase.ready,
+              ),
             ),
             if (state.failure case final failure?)
               _Failure(failure, anyFormat: cubit.anyFormat),
@@ -145,25 +154,31 @@ class _ChoosePhoto extends StatelessWidget {
 }
 
 class _SelectedPhoto extends StatelessWidget {
-  const _SelectedPhoto({required this.source, required this.onRemove});
+  const _SelectedPhoto({
+    required this.source,
+    required this.onRemove,
+    this.editor,
+  });
   final Photo source;
   final VoidCallback? onRemove;
+  final Widget? editor;
 
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     spacing: AppSpacing.md,
     children: [
-      ClipRRect(
-        borderRadius: AppRadius.card,
-        child: AspectRatio(
-          aspectRatio: _previewRatio,
-          child: ColoredBox(
-            color: context.colors.surfaceContainerHighest,
-            child: _PhotoImage(MemoryImage(source.preview)),
+      editor ??
+          ClipRRect(
+            borderRadius: AppRadius.card,
+            child: AspectRatio(
+              aspectRatio: _previewRatio,
+              child: ColoredBox(
+                color: context.colors.surfaceContainerHighest,
+                child: _PhotoImage(MemoryImage(source.preview)),
+              ),
+            ),
           ),
-        ),
-      ),
       AppFileCard(
         preview: AppFilePreview(
           name: source.name ?? context.l10n.selectedPhoto,
