@@ -1,6 +1,6 @@
 # Toolix
 
-An offline-first Flutter app for Android and iOS. It currently offers images to PDF, PDF pages to images, a connection monitor, DNS lookup, network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
+An offline-first Flutter app for Android and iOS. It currently offers images to PDF, PDF pages to images, PDF merging, a connection monitor, DNS lookup, network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
 
 ## Run locally
 
@@ -64,6 +64,12 @@ Open **PDF → PDF to images** and choose a PDF from Files. Every page appears a
 | Resolution | Screen 72 DPI, Standard 150 DPI (the default) or High 300 DPI |
 
 The hint under the options gives the first selected page's size in pixels. A Letter page at 150 DPI is 1275 × 1650. The long edge is capped at 4,096 px. Pages are drawn upright at their crop box on white paper. Each image is kept in the app as soon as it is saved, so if a page fails or you cancel, the earlier images stay. Share them all at once or one by one from the recent list. Password-protected PDFs are refused with a message. The PDF itself is never changed, and the picker's copy is deleted when you leave the tool.
+
+## Merge PDFs
+
+Open **PDF → Merge PDF** and choose up to 20 PDFs from Files, each up to 100 MB. Drag a file's handle, or hold the file, to change the order, and remove any you don't want. **Merge PDFs** needs at least two files and copies every page of each one, in order, into a new PDF.
+
+Pages are copied as they are, so text stays sharp and selectable and nothing is re-compressed. The new PDF has one bookmark per file, named after the file. The files' own bookmarks, form-field data and links to named places are not carried over, though the pages look the same. Password-protected or damaged PDFs are refused when you add them, with a message. The merged PDF is kept in the app and can be shared, and the last five are listed. The originals are never changed, and the picker's copies are deleted when you leave the tool.
 
 ## Monitor the connection
 

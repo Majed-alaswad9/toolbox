@@ -9,8 +9,10 @@ import 'package:path/path.dart' as p;
 import 'package:toolix/core/di/dependencies.dart';
 import 'package:toolix/core/services/local_files.dart';
 import 'package:toolix/features/images/domain/photo.dart';
+import 'package:toolix/features/pdf/data/local_pdf_merge.dart';
 import 'package:toolix/features/pdf/data/local_pdf_pages.dart';
 import 'package:toolix/features/pdf/data/pdf_writer.dart';
+import 'package:toolix/features/pdf/domain/pdf_merge.dart';
 import 'package:toolix/features/pdf/domain/pdf_pages.dart';
 
 /// A PDF with vector pages that exercise rotation and crop boxes:
@@ -165,5 +167,51 @@ void main() {
       pdfs.pick(),
       throwsA(anyOf(PdfPagesFailure.unsupported, PdfPagesFailure.empty)),
     );
+  });
+
+  testWidgets('merged PDFs open in the platform renderer', (tester) async {
+    final services = configureDependencies();
+    addTearDown(services.reset);
+    final temporary = await services<AppDirectories>().temporary();
+    final sandbox = await temporary.createTemp('pdf-merge-test-');
+    addTearDown(() => sandbox.delete(recursive: true));
+    final picks = [
+      for (final name in ['first.pdf', 'second.pdf'])
+        (
+          name: name,
+          path: (File(
+            p.join(sandbox.path, name),
+          )..writeAsBytesSync(_vectorPdf())).path,
+        ),
+    ];
+    final merger = services<PdfMergeRepository>() as LocalPdfMerge
+      ..choose = () async => picks;
+    final selection = await merger.pickMany(limit: pdfMergeLimit);
+    expect(selection.files.map((file) => file.pages), [3, 3]);
+
+    final progress = <double>[];
+    final merged = await merger.merge(
+      selection.files,
+      cancelled: () => false,
+      progress: progress.add,
+      committing: () {},
+    );
+    addTearDown(() => File(merged.pdf.path).parent.delete(recursive: true));
+    expect(merged.pages, 6);
+    expect(progress.take(2), [1 / 3, 2 / 3]);
+    expect(progress.last, 1);
+    expect((await merger.recent()).first, merged.pdf);
+
+    final pages = services<PdfPagesRepository>() as LocalPdfPages
+      ..choose = () async => (name: merged.pdf.name, path: merged.pdf.path);
+    final opened = (await pages.pick())!;
+    const page = (width: 100.0, height: 200.0);
+    const square = (width: 100.0, height: 100.0);
+    expect(opened.pages, [page, page, square, page, page, square]);
+    await pages.discard(opened);
+    for (final file in selection.files) {
+      await merger.discard(file);
+    }
+    expect(File(merged.pdf.path).existsSync(), isTrue);
   });
 }

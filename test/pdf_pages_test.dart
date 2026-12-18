@@ -529,7 +529,7 @@ void main() {
 
   group('page', () {
     test('the tool is listed under PDF', () {
-      expect(ToolCategory.pdf.tools, [Tool.imagesToPdf, Tool.pdfToImages]);
+      expect(ToolCategory.pdf.tools, contains(Tool.pdfToImages));
       expect(Tool.pdfToImages.path, '/pdf/pages');
     });
 

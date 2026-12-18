@@ -1255,5 +1255,68 @@
   },
   "pdfPageFallback": "Page preview unavailable",
   "pdfTooLarge": "This page is too large for the available memory. Choose a lower resolution.",
-  "pdfCancelled": "Cancelled. Images saved before cancelling are kept."
+  "pdfCancelled": "Cancelled. Images saved before cancelling are kept.",
+  "mergePdf": "Merge PDFs",
+  "toolMergePdf": "Merge PDF",
+  "mergePdfHint": "Combine several PDFs into one",
+  "mergePdfHelp": "Choose up to {limit} PDFs from Files and put them in order. Every page is copied as it is, so text stays sharp and selectable. The originals stay unchanged.",
+  "@mergePdfHelp": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "mergePdfWords": "merge combine join pdfs documents files append bookmark",
+  "pdfChooseFiles": "Choose PDFs",
+  "pdfAddFiles": "Add PDFs",
+  "pdfFiles": "{count, plural, =1{1 file} other{{count} files}}",
+  "@pdfFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfMergeOrder": "Drag to change the order. Each file gets a bookmark in the merged PDF.",
+  "pdfMergeNeedsTwo": "Add at least two PDFs to merge.",
+  "pdfMergeFull": "You’ve added the most PDFs for one merge ({limit}).",
+  "@pdfMergeFull": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfMergeLimited": "Only the first {limit} PDFs were added.",
+  "@pdfMergeLimited": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "removePdf": "Remove this PDF",
+  "pdfMerge": "Merge PDFs",
+  "pdfMerging": "Merging…",
+  "pdfMergeNew": "New merge",
+  "pdfMergeFileFailed": "File {number} couldn’t be merged.",
+  "@pdfMergeFileFailed": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfMergeLocked": "Encrypted PDFs can’t be merged. Save an unprotected copy in another app, then try again.",
+  "pdfMergeTooBig": "PDFs larger than {size} can’t be merged.",
+  "@pdfMergeTooBig": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfMergeTooLarge": "These PDFs need more memory than is available. Try fewer or smaller files.",
+  "pdfMergeFailed": "The PDFs couldn’t be merged."
 }

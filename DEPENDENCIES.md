@@ -29,6 +29,10 @@ Images to PDF adds no package or permission. Its PDF writer and JPEG header read
 
 PDF to images adds no package or permission. Pages are drawn by the system: Android's [PdfRenderer](https://developer.android.com/reference/android/graphics/pdf/PdfRenderer) (API 21+) and Core Graphics' `CGPDFDocument` on iOS, through the new `com.ma.toolix/pdf` channel. Packages such as pdfx and printing wrap the same engines, so a package was not needed. The existing file_picker chooses the PDF with a `pdf` filter. Images are saved with the existing sqflite history and shared with share_plus. Android's `PdfRenderer` cannot open password-protected files before Android 15, so both platforms refuse them the same way. Nothing leaves the device unless the user shares it.
 
+## Merge PDF
+
+Merge PDF adds no package, permission or native code. Its PDF reader and merger are Dart code in `lib/features/pdf/data`, so both platforms merge the same way and run in a background isolate. Packages that load whole documents into an object model, such as [syncfusion_flutter_pdf](https://pub.dev/packages/syncfusion_flutter_pdf), need a commercial license for many teams, and PDFKit and Android's PDF APIs would give each platform different results. The existing file_picker chooses several PDFs with a `pdf` filter, the existing sqflite keeps history and share_plus shares the result. Nothing leaves the device unless the user shares it.
+
 ## Connection monitor
 
 Connection monitor adds no package or permission. It uses `dart:io` `HttpClient` against `https://speed.cloudflare.com/cdn-cgi/trace`, the existing sqflite for summaries and the existing network channel for connection changes. Cloudflare sees the device's IP address and the time of each check while monitoring runs. A measured check is about 970 bytes plus packet headers, about 2.1 MB an hour at one every 2 seconds.

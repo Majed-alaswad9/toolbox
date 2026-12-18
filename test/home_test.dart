@@ -26,7 +26,15 @@ void main() {
       Tool.pdfToImages,
     ]);
     // Word order is not compared, so both directions match.
-    expect(findTools('pdf to png', english.toolWords), ToolCategory.pdf.tools);
+    expect(findTools('pdf to png', english.toolWords), [
+      Tool.imagesToPdf,
+      Tool.pdfToImages,
+    ]);
+    expect(
+      findTools('combine pdf', english.toolWords),
+      contains(Tool.mergePdf),
+    );
+    expect(findTools('دمج pdf', arabic.toolWords), [Tool.mergePdf]);
     expect(findTools('extract page', english.toolWords), [Tool.pdfToImages]);
     expect(findTools('استخراج صفحات', arabic.toolWords), [Tool.pdfToImages]);
     expect(findTools('pdf', english.toolWords), ToolCategory.pdf.tools);
@@ -39,7 +47,10 @@ void main() {
     expect(findTools('متحركة', arabic.toolWords), [Tool.videoGif]);
     expect(findTools('wav', english.toolWords), [Tool.videoAudio]);
     expect(findTools('join clips', english.toolWords), [Tool.videoMerge]);
-    expect(findTools('دمج', arabic.toolWords), [Tool.videoMerge]);
+    expect(findTools('دمج', arabic.toolWords), [
+      Tool.videoMerge,
+      Tool.mergePdf,
+    ]);
     expect(findTools('fps', english.toolWords), [Tool.videoDetails]);
     expect(findTools('معدل الإطارات', arabic.toolWords), [Tool.videoDetails]);
     expect(findTools('استخراج الصوت', arabic.toolWords), [Tool.videoAudio]);

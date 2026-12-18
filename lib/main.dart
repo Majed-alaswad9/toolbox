@@ -22,6 +22,7 @@ import 'features/network/presentation/dns_cubit.dart';
 import 'features/network/presentation/monitor_cubit.dart';
 import 'features/network/presentation/network_info_cubit.dart';
 import 'features/network/presentation/speed_cubit.dart';
+import 'features/pdf/presentation/merge_pdf_cubit.dart';
 import 'features/pdf/presentation/pdf_to_images_cubit.dart';
 import 'features/pdf/presentation/images_to_pdf_cubit.dart';
 import 'features/settings/presentation/settings_cubit.dart';
@@ -67,6 +68,7 @@ Future<void> main() async {
         monitor: () => services<MonitorCubit>(),
         pdf: () => services<ImagesToPdfCubit>(),
         pdfPages: () => services<PdfToImagesCubit>(),
+        pdfMerge: () => services<MergePdfCubit>(),
       ),
       galleryFiles: kDebugMode ? services<FileSelection>() : null,
       onDispose: () => services.reset(),

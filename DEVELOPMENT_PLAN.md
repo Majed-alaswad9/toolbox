@@ -15,7 +15,7 @@ Establish the project foundation, design system, shared local services and appli
 | 5 | Image tools | Compression, resizing, conversion, rotation/flip and watermarking approved. Cropping, background removal, metadata removal and batches awaiting review |
 | 6 | Video tools | Compression, resizing, conversion and GIF implemented. Video to audio, Merge videos and Video info awaiting review. Other video tools require approval |
 | 7 | Network tools | Internet speed test, network info, DNS lookup and connection monitor awaiting review. Other network tools require approval |
-| 8 | PDF tools | Images to PDF and PDF to images awaiting review. Other PDF tools require approval |
+| 8 | PDF tools | Images to PDF, PDF to images and Merge PDF awaiting review. Other PDF tools require approval |
 | 9 | Audio tools | Planned |
 | 10 | File tools and authorized downloader | Planned |
 | 11 | Utility tools | Planned |

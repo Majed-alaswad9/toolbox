@@ -13,6 +13,7 @@ import 'package:toolix/features/network/domain/monitor.dart';
 import 'package:toolix/features/network/domain/network_info.dart';
 import 'package:toolix/features/network/domain/speed_test.dart';
 import 'package:toolix/features/pdf/domain/pdf.dart';
+import 'package:toolix/features/pdf/domain/pdf_merge.dart';
 import 'package:toolix/features/pdf/domain/pdf_pages.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
 
@@ -493,4 +494,72 @@ class TestPdfPages implements PdfPagesRepository {
     calls.add(call);
     return work(call);
   }
+}
+
+PdfDocumentFile testPdfDocument(int index, {int pages = 2}) => PdfDocumentFile(
+  path: '/tmp/flutter_file_picker/$index/doc$index.pdf',
+  name: 'doc$index.pdf',
+  bytes: 100000 * index,
+  pages: pages,
+);
+
+PdfFileSelection pdfSelection(
+  List<PdfDocumentFile> files, {
+  int failed = 0,
+  PdfMergeFailure? failure,
+  bool limited = false,
+}) => (files: files, failed: failed, failure: failure, limited: limited);
+
+typedef PdfMergeCall = ({
+  List<PdfDocumentFile> files,
+  bool Function() cancelled,
+  void Function(double fraction) progress,
+  void Function() committing,
+});
+
+class TestPdfMerge implements PdfMergeRepository {
+  Future<PdfFileSelection> Function(int limit) picked = (_) async =>
+      pdfSelection(const []);
+  Future<({SavedPdf pdf, int pages})> Function(PdfMergeCall call) work =
+      (call) async => (
+        pdf: testPdf,
+        pages: call.files.fold(0, (sum, file) => sum + file.pages),
+      );
+  Future<List<SavedPdf>> Function() history = () async => const [];
+  final calls = <PdfMergeCall>[];
+  final limits = <int>[];
+  final discarded = <PdfDocumentFile>[];
+  final shared = <SavedPdf>[];
+
+  @override
+  Future<PdfFileSelection> pickMany({required int limit}) {
+    limits.add(limit);
+    return picked(limit);
+  }
+
+  @override
+  Future<void> discard(PdfDocumentFile file) async => discarded.add(file);
+
+  @override
+  Future<({SavedPdf pdf, int pages})> merge(
+    List<PdfDocumentFile> files, {
+    required bool Function() cancelled,
+    required void Function(double fraction) progress,
+    required void Function() committing,
+  }) {
+    final call = (
+      files: files,
+      cancelled: cancelled,
+      progress: progress,
+      committing: committing,
+    );
+    calls.add(call);
+    return work(call);
+  }
+
+  @override
+  Future<List<SavedPdf>> recent() => history();
+
+  @override
+  Future<void> share(SavedPdf pdf, ShareOrigin origin) async => shared.add(pdf);
 }

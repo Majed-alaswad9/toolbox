@@ -2,6 +2,10 @@
 
 ## Unreleased · 2026-12-19
 
+### Merge PDF
+
+- Added **Merge PDF**: choose up to 20 PDFs from Files, drag them into order and merge every page into one PDF with a bookmark per file. Pages are copied unchanged. Password-protected and damaged PDFs are refused with a message. The merged PDF is saved in the app and can be shared.
+
 ### PDF to images
 
 - Added **PDF to images**: choose a PDF from Files, pick pages from a thumbnail grid (up to 50 at a time) and save each as a JPEG or PNG at 72, 150 or 300 DPI. Images are kept in the app and can be shared together. Password-protected PDFs are refused with a message.

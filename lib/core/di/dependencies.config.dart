@@ -57,13 +57,16 @@ import 'package:toolix/features/network/presentation/monitor_cubit.dart'
 import 'package:toolix/features/network/presentation/network_info_cubit.dart'
     as _i61;
 import 'package:toolix/features/network/presentation/speed_cubit.dart' as _i247;
+import 'package:toolix/features/pdf/data/local_pdf_merge.dart' as _i801;
 import 'package:toolix/features/pdf/data/local_pdf_pages.dart' as _i198;
 import 'package:toolix/features/pdf/data/local_pdfs.dart' as _i11;
 import 'package:toolix/features/pdf/data/pdf_renderer.dart' as _i679;
 import 'package:toolix/features/pdf/domain/pdf.dart' as _i677;
+import 'package:toolix/features/pdf/domain/pdf_merge.dart' as _i788;
 import 'package:toolix/features/pdf/domain/pdf_pages.dart' as _i720;
 import 'package:toolix/features/pdf/presentation/images_to_pdf_cubit.dart'
     as _i90;
+import 'package:toolix/features/pdf/presentation/merge_pdf_cubit.dart' as _i580;
 import 'package:toolix/features/pdf/presentation/pdf_to_images_cubit.dart'
     as _i89;
 import 'package:toolix/features/settings/data/local_preferences.dart' as _i845;
@@ -179,6 +182,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i677.PdfRepository>(),
       ),
     );
+    gh.lazySingleton<_i788.PdfMergeRepository>(
+      () => _i801.LocalPdfMerge(
+        gh<_i68.LocalFiles>(),
+        gh<_i657.HistoryStore>(),
+        gh<_i68.AppDirectories>(),
+      ),
+    );
     gh.factory<_i885.BackgroundCubit>(
       () => _i885.BackgroundCubit(gh<_i948.PhotoRepository>()),
     );
@@ -211,6 +221,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i68.LocalFiles>(),
         gh<_i679.PdfPageRenderer>(),
       ),
+    );
+    gh.factory<_i580.MergePdfCubit>(
+      () => _i580.MergePdfCubit(gh<_i788.PdfMergeRepository>()),
     );
     gh.factory<_i907.MetadataCubit>(
       () => _i907.MetadataCubit(gh<_i948.PhotoRepository>()),

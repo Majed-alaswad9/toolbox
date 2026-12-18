@@ -2209,4 +2209,92 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get pdfCancelled =>
       'أُلغيت العملية. احتُفظ بالصور المحفوظة قبل الإلغاء.';
+
+  @override
+  String get mergePdf => 'دمج ملفات PDF';
+
+  @override
+  String get toolMergePdf => 'دمج PDF';
+
+  @override
+  String get mergePdfHint => 'ادمج عدة ملفات PDF في ملف واحد';
+
+  @override
+  String mergePdfHelp(int limit) {
+    return 'اختر حتى $limit ملف PDF من الملفات ورتّبها. تُنسخ كل صفحة كما هي، فيبقى النص واضحًا وقابلًا للتحديد. تبقى الملفات الأصلية دون تغيير.';
+  }
+
+  @override
+  String get mergePdfWords =>
+      'merge pdf combine دمج جمع ضم ملفات ملف وثائق بي دي اف إشارات';
+
+  @override
+  String get pdfChooseFiles => 'اختيار ملفات PDF';
+
+  @override
+  String get pdfAddFiles => 'إضافة ملفات PDF';
+
+  @override
+  String pdfFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ملف',
+      many: '$count ملفًا',
+      few: '$count ملفات',
+      two: 'ملفان',
+      one: 'ملف واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pdfMergeOrder =>
+      'اسحب لتغيير الترتيب. يحصل كل ملف على إشارة مرجعية في الملف المدمج.';
+
+  @override
+  String get pdfMergeNeedsTwo => 'أضف ملفَّي PDF على الأقل للدمج.';
+
+  @override
+  String pdfMergeFull(int limit) {
+    return 'أضفت أقصى عدد من الملفات لعملية دمج واحدة ($limit).';
+  }
+
+  @override
+  String pdfMergeLimited(int limit) {
+    return 'أُضيف أول $limit ملفًا فقط.';
+  }
+
+  @override
+  String get removePdf => 'إزالة هذا الملف';
+
+  @override
+  String get pdfMerge => 'دمج الملفات';
+
+  @override
+  String get pdfMerging => 'جارٍ الدمج…';
+
+  @override
+  String get pdfMergeNew => 'دمج جديد';
+
+  @override
+  String pdfMergeFileFailed(int number) {
+    return 'تعذّر دمج الملف $number.';
+  }
+
+  @override
+  String get pdfMergeLocked =>
+      'لا يمكن دمج ملفات PDF المشفّرة. احفظ نسخة غير محمية في تطبيق آخر ثم حاول مرة أخرى.';
+
+  @override
+  String pdfMergeTooBig(String size) {
+    return 'لا يمكن دمج ملفات PDF الأكبر من $size.';
+  }
+
+  @override
+  String get pdfMergeTooLarge =>
+      'تحتاج هذه الملفات إلى ذاكرة أكثر من المتاحة. جرّب ملفات أقل أو أصغر.';
+
+  @override
+  String get pdfMergeFailed => 'تعذّر دمج الملفات.';
 }

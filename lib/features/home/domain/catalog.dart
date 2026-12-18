@@ -22,7 +22,8 @@ enum Tool {
   dnsLookup(ToolCategory.network, '/network/dns'),
   connectionMonitor(ToolCategory.network, '/network/monitor'),
   imagesToPdf(ToolCategory.pdf, '/pdf/images'),
-  pdfToImages(ToolCategory.pdf, '/pdf/pages');
+  pdfToImages(ToolCategory.pdf, '/pdf/pages'),
+  mergePdf(ToolCategory.pdf, '/pdf/merge');
 
   const Tool(this.category, this.path);
   final ToolCategory category;

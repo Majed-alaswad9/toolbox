@@ -136,33 +136,40 @@ class LocalPdfs implements PdfRepository {
   }
 
   @override
-  Future<List<SavedPdf>> recent() async {
-    final entries = await _history.recent(
-      limit: 5,
-      operation: imagesToPdfOperation,
-    );
-    final root = await _paths.documents();
-    final pdfs = <SavedPdf>[];
-    for (final entry in entries) {
-      final path = p.normalize(p.join(root.path, entry.output));
-      if (!p.isWithin(root.path, path) || !await File(path).exists()) continue;
-      pdfs.add((name: p.basename(path), path: path, bytes: entry.bytes));
-    }
-    return List.unmodifiable(pdfs);
-  }
+  Future<List<SavedPdf>> recent() =>
+      recentPdfs(_history, _paths, imagesToPdfOperation);
 
   @override
-  Future<void> share(SavedPdf pdf, ShareOrigin origin) async {
-    await SharePlus.instance.share(
-      ShareParams(
-        files: [XFile(pdf.path, mimeType: 'application/pdf')],
-        sharePositionOrigin: Rect.fromLTWH(
-          origin.x,
-          origin.y,
-          origin.width,
-          origin.height,
-        ),
-      ),
-    );
+  Future<void> share(SavedPdf pdf, ShareOrigin origin) => sharePdf(pdf, origin);
+}
+
+/// The last five saved PDFs of [operation] that still exist.
+Future<List<SavedPdf>> recentPdfs(
+  HistoryStore history,
+  AppDirectories paths,
+  String operation,
+) async {
+  final entries = await history.recent(limit: 5, operation: operation);
+  final root = await paths.documents();
+  final pdfs = <SavedPdf>[];
+  for (final entry in entries) {
+    final path = p.normalize(p.join(root.path, entry.output));
+    if (!p.isWithin(root.path, path) || !await File(path).exists()) continue;
+    pdfs.add((name: p.basename(path), path: path, bytes: entry.bytes));
   }
+  return List.unmodifiable(pdfs);
+}
+
+Future<void> sharePdf(SavedPdf pdf, ShareOrigin origin) async {
+  await SharePlus.instance.share(
+    ShareParams(
+      files: [XFile(pdf.path, mimeType: 'application/pdf')],
+      sharePositionOrigin: Rect.fromLTWH(
+        origin.x,
+        origin.y,
+        origin.width,
+        origin.height,
+      ),
+    ),
+  );
 }

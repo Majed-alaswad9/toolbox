@@ -19,6 +19,7 @@ import 'package:toolix/features/network/presentation/monitor_cubit.dart';
 import 'package:toolix/features/network/presentation/network_info_cubit.dart';
 import 'package:toolix/features/network/presentation/speed_cubit.dart';
 import 'package:toolix/features/pdf/presentation/images_to_pdf_cubit.dart';
+import 'package:toolix/features/pdf/presentation/merge_pdf_cubit.dart';
 import 'package:toolix/features/pdf/presentation/pdf_to_images_cubit.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
 import 'package:toolix/features/settings/presentation/settings_cubit.dart';
@@ -47,6 +48,7 @@ Future<SettingsCubit> launch(
   MemoryMonitorHistory? monitorHistory,
   TestPdfs? pdfs,
   TestPdfPages? pdfPages,
+  TestPdfMerge? pdfMerge,
 }) async {
   final cubit = SettingsCubit(MemoryPreferences(initial));
   await cubit.restore();
@@ -85,6 +87,7 @@ Future<SettingsCubit> launch(
           pdfPages ?? TestPdfPages(),
           photos ?? TestPhotos(),
         ),
+        pdfMerge: () => MergePdfCubit(pdfMerge ?? TestPdfMerge()),
       ),
     ),
   );

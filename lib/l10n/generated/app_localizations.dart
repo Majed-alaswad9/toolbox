@@ -3619,6 +3619,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancelled. Images saved before cancelling are kept.'**
   String get pdfCancelled;
+
+  /// No description provided for @mergePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge PDFs'**
+  String get mergePdf;
+
+  /// No description provided for @toolMergePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge PDF'**
+  String get toolMergePdf;
+
+  /// No description provided for @mergePdfHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Combine several PDFs into one'**
+  String get mergePdfHint;
+
+  /// No description provided for @mergePdfHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose up to {limit} PDFs from Files and put them in order. Every page is copied as it is, so text stays sharp and selectable. The originals stay unchanged.'**
+  String mergePdfHelp(int limit);
+
+  /// No description provided for @mergePdfWords.
+  ///
+  /// In en, this message translates to:
+  /// **'merge combine join pdfs documents files append bookmark'**
+  String get mergePdfWords;
+
+  /// No description provided for @pdfChooseFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose PDFs'**
+  String get pdfChooseFiles;
+
+  /// No description provided for @pdfAddFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Add PDFs'**
+  String get pdfAddFiles;
+
+  /// No description provided for @pdfFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file} other{{count} files}}'**
+  String pdfFiles(int count);
+
+  /// No description provided for @pdfMergeOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to change the order. Each file gets a bookmark in the merged PDF.'**
+  String get pdfMergeOrder;
+
+  /// No description provided for @pdfMergeNeedsTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least two PDFs to merge.'**
+  String get pdfMergeNeedsTwo;
+
+  /// No description provided for @pdfMergeFull.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve added the most PDFs for one merge ({limit}).'**
+  String pdfMergeFull(int limit);
+
+  /// No description provided for @pdfMergeLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first {limit} PDFs were added.'**
+  String pdfMergeLimited(int limit);
+
+  /// No description provided for @removePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this PDF'**
+  String get removePdf;
+
+  /// No description provided for @pdfMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge PDFs'**
+  String get pdfMerge;
+
+  /// No description provided for @pdfMerging.
+  ///
+  /// In en, this message translates to:
+  /// **'Merging…'**
+  String get pdfMerging;
+
+  /// No description provided for @pdfMergeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New merge'**
+  String get pdfMergeNew;
+
+  /// No description provided for @pdfMergeFileFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'File {number} couldn’t be merged.'**
+  String pdfMergeFileFailed(int number);
+
+  /// No description provided for @pdfMergeLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted PDFs can’t be merged. Save an unprotected copy in another app, then try again.'**
+  String get pdfMergeLocked;
+
+  /// No description provided for @pdfMergeTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'PDFs larger than {size} can’t be merged.'**
+  String pdfMergeTooBig(String size);
+
+  /// No description provided for @pdfMergeTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'These PDFs need more memory than is available. Try fewer or smaller files.'**
+  String get pdfMergeTooLarge;
+
+  /// No description provided for @pdfMergeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The PDFs couldn’t be merged.'**
+  String get pdfMergeFailed;
 }
 
 class _AppLocalizationsDelegate

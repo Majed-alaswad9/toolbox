@@ -22,6 +22,7 @@ extension ToolText on AppLocalizations {
     Tool.connectionMonitor => connectionMonitor,
     Tool.imagesToPdf => imagesToPdf,
     Tool.pdfToImages => pdfToImages,
+    Tool.mergePdf => mergePdf,
     Tool.crop => imageCrop,
     Tool.rotate => imageRotate,
     Tool.watermark => imageWatermark,
@@ -47,6 +48,7 @@ extension ToolText on AppLocalizations {
     Tool.connectionMonitor => toolMonitor,
     Tool.imagesToPdf => toolImagesToPdf,
     Tool.pdfToImages => toolPdfToImages,
+    Tool.mergePdf => toolMergePdf,
     Tool.crop => toolCrop,
     Tool.rotate => toolRotate,
     Tool.watermark => toolWatermark,
@@ -71,6 +73,7 @@ extension ToolText on AppLocalizations {
     Tool.connectionMonitor => monitorHint,
     Tool.imagesToPdf => imagesToPdfHint,
     Tool.pdfToImages => pdfToImagesHint,
+    Tool.mergePdf => mergePdfHint,
     Tool.crop => cropHint,
     Tool.rotate => rotateHint,
     Tool.watermark => watermarkHint,
@@ -108,6 +111,7 @@ extension ToolText on AppLocalizations {
     if (tool == Tool.connectionMonitor) monitorWords,
     if (tool == Tool.imagesToPdf) pdfWords,
     if (tool == Tool.pdfToImages) pdfToImagesWords,
+    if (tool == Tool.mergePdf) mergePdfWords,
   ];
 }
 
@@ -126,6 +130,7 @@ extension ToolIcons on Tool {
     Tool.connectionMonitor => Icons.monitor_heart_outlined,
     Tool.imagesToPdf => Icons.picture_as_pdf_outlined,
     Tool.pdfToImages => Icons.collections_outlined,
+    Tool.mergePdf => Icons.merge_type_rounded,
     Tool.crop => Icons.crop_rounded,
     Tool.rotate => Icons.rotate_right_rounded,
     Tool.watermark => Icons.branding_watermark_outlined,

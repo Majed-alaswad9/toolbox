@@ -2189,4 +2189,89 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pdfCancelled =>
       'Cancelled. Images saved before cancelling are kept.';
+
+  @override
+  String get mergePdf => 'Merge PDFs';
+
+  @override
+  String get toolMergePdf => 'Merge PDF';
+
+  @override
+  String get mergePdfHint => 'Combine several PDFs into one';
+
+  @override
+  String mergePdfHelp(int limit) {
+    return 'Choose up to $limit PDFs from Files and put them in order. Every page is copied as it is, so text stays sharp and selectable. The originals stay unchanged.';
+  }
+
+  @override
+  String get mergePdfWords =>
+      'merge combine join pdfs documents files append bookmark';
+
+  @override
+  String get pdfChooseFiles => 'Choose PDFs';
+
+  @override
+  String get pdfAddFiles => 'Add PDFs';
+
+  @override
+  String pdfFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files',
+      one: '1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pdfMergeOrder =>
+      'Drag to change the order. Each file gets a bookmark in the merged PDF.';
+
+  @override
+  String get pdfMergeNeedsTwo => 'Add at least two PDFs to merge.';
+
+  @override
+  String pdfMergeFull(int limit) {
+    return 'You’ve added the most PDFs for one merge ($limit).';
+  }
+
+  @override
+  String pdfMergeLimited(int limit) {
+    return 'Only the first $limit PDFs were added.';
+  }
+
+  @override
+  String get removePdf => 'Remove this PDF';
+
+  @override
+  String get pdfMerge => 'Merge PDFs';
+
+  @override
+  String get pdfMerging => 'Merging…';
+
+  @override
+  String get pdfMergeNew => 'New merge';
+
+  @override
+  String pdfMergeFileFailed(int number) {
+    return 'File $number couldn’t be merged.';
+  }
+
+  @override
+  String get pdfMergeLocked =>
+      'Encrypted PDFs can’t be merged. Save an unprotected copy in another app, then try again.';
+
+  @override
+  String pdfMergeTooBig(String size) {
+    return 'PDFs larger than $size can’t be merged.';
+  }
+
+  @override
+  String get pdfMergeTooLarge =>
+      'These PDFs need more memory than is available. Try fewer or smaller files.';
+
+  @override
+  String get pdfMergeFailed => 'The PDFs couldn’t be merged.';
 }
