@@ -44,11 +44,16 @@ class VideoCubit extends Cubit<VideoState> {
     try {
       source = await _videos.pick(fromFiles: fromFiles);
       VideoJob job = VideoQuality.balanced;
-      if (tool == VideoTool.convert && source != null && !isClosed) {
-        job = await _videos.conversion(source.path);
-      } else if (tool == VideoTool.resize && source != null && !isClosed) {
-        final size = await _videos.inspect(source.path);
-        job = VideoResize.initial(size);
+      if (source != null && !isClosed) {
+        job = switch (tool) {
+          VideoTool.convert => await _videos.conversion(source.path),
+          VideoTool.resize => VideoResize.initial(
+            await _videos.inspect(source.path),
+          ),
+          VideoTool.gif => await _videos.gif(source.path),
+          VideoTool.audio => await _videos.audio(source.path),
+          VideoTool.compress => job,
+        };
       }
       if (isClosed) {
         if (source != null) await _videos.discard(source);

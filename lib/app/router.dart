@@ -28,6 +28,10 @@ import '../features/settings/presentation/settings_screen.dart';
 import '../features/showcase/presentation/gallery_screen.dart';
 import '../l10n/l10n.dart';
 import '../features/videos/domain/video.dart';
+import '../features/videos/presentation/details_cubit.dart';
+import '../features/videos/presentation/details_screen.dart';
+import '../features/videos/presentation/merge_cubit.dart';
+import '../features/videos/presentation/merge_screen.dart';
 import '../features/videos/presentation/video_cubit.dart';
 import '../features/videos/presentation/video_screen.dart';
 import 'shell.dart';
@@ -35,6 +39,8 @@ import 'shell.dart';
 /// Creates one Cubit per visit to a tool.
 typedef ToolFactories = ({
   VideoCubit Function() video,
+  VideoMergeCubit Function() merge,
+  VideoDetailsCubit Function() details,
   CompressionCubit Function() compression,
   ConvertCubit Function() convert,
   RotateCubit Function() rotate,
@@ -89,13 +95,25 @@ GoRouter createRouter(FileSelection? galleryFiles, ToolFactories tools) {
         tool(entry, switch (entry) {
           Tool.videoConvert ||
           Tool.videoResize ||
+          Tool.videoGif ||
+          Tool.videoAudio ||
           Tool.videoCompress => () => BlocProvider(
             create: (_) => tools.video(),
             child: VideoScreen(switch (entry) {
               Tool.videoConvert => VideoTool.convert,
               Tool.videoResize => VideoTool.resize,
+              Tool.videoGif => VideoTool.gif,
+              Tool.videoAudio => VideoTool.audio,
               _ => VideoTool.compress,
             }),
+          ),
+          Tool.videoDetails => () => BlocProvider(
+            create: (_) => tools.details(),
+            child: const DetailsScreen(),
+          ),
+          Tool.videoMerge => () => BlocProvider(
+            create: (_) => tools.merge(),
+            child: const MergeScreen(),
           ),
           Tool.rotate => () => BlocProvider(
             create: (_) => tools.rotate()..initialize(),

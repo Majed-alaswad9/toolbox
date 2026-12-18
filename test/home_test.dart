@@ -25,6 +25,15 @@ void main() {
     expect(findTools('قلب', arabic.toolWords), [Tool.rotate]);
     expect(findTools('flip', english.toolWords), [Tool.rotate]);
     expect(findTools('video', english.toolWords), ToolCategory.video.tools);
+    expect(findTools('gif', english.toolWords), contains(Tool.videoGif));
+    expect(findTools('animated gif', english.toolWords), [Tool.videoGif]);
+    expect(findTools('متحركة', arabic.toolWords), [Tool.videoGif]);
+    expect(findTools('wav', english.toolWords), [Tool.videoAudio]);
+    expect(findTools('join clips', english.toolWords), [Tool.videoMerge]);
+    expect(findTools('دمج', arabic.toolWords), [Tool.videoMerge]);
+    expect(findTools('fps', english.toolWords), [Tool.videoDetails]);
+    expect(findTools('معدل الإطارات', arabic.toolWords), [Tool.videoDetails]);
+    expect(findTools('استخراج الصوت', arabic.toolWords), [Tool.videoAudio]);
     for (final category in ToolCategory.values) {
       expect(category.tools, isNotEmpty);
     }

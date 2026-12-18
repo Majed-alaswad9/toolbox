@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
@@ -62,6 +64,37 @@ class AppFilePreview extends StatelessWidget {
         ),
       ),
     ],
+  );
+}
+
+/// A saved picture at its own proportions, no taller than
+/// [AppSpacing.preview]. Animated GIF and WebP files play.
+class AppPicturePreview extends StatelessWidget {
+  const AppPicturePreview({
+    super.key,
+    required this.file,
+    required this.aspectRatio,
+  });
+  final File file;
+  final double aspectRatio;
+  @override
+  Widget build(BuildContext context) => Center(
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxHeight: AppSpacing.preview),
+      child: AspectRatio(
+        aspectRatio: aspectRatio,
+        child: ClipRRect(
+          borderRadius: AppRadius.control,
+          child: Image.file(
+            file,
+            fit: BoxFit.cover,
+            excludeFromSemantics: true,
+            errorBuilder: (context, _, _) =>
+                ColoredBox(color: context.colors.surfaceContainerHighest),
+          ),
+        ),
+      ),
+    ),
   );
 }
 

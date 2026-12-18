@@ -10,6 +10,287 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get videoDetails => 'معلومات الفيديو';
+
+  @override
+  String get videoDetailsHint => 'المدة والترميز ومعدل الإطارات والدقة';
+
+  @override
+  String get videoDetailsHelp =>
+      'اختر فيديو من المعرض أو الملفات لعرض مدته وترميزه ومعدل إطاراته ودقته. لا يُغيَّر أو يُحفظ شيء.';
+
+  @override
+  String get detailsPicture => 'الصورة';
+
+  @override
+  String get detailsDuration => 'المدة';
+
+  @override
+  String get detailsResolution => 'الدقة';
+
+  @override
+  String get detailsFrameRate => 'معدل الإطارات';
+
+  @override
+  String detailsFps(double rate) {
+    final intl.NumberFormat rateNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String rateString = rateNumberFormat.format(rate);
+
+    return '$rateString إطار/ث';
+  }
+
+  @override
+  String get detailsCodec => 'الترميز';
+
+  @override
+  String get detailsBitrate => 'متوسط معدل البت';
+
+  @override
+  String detailsMbps(double rate) {
+    final intl.NumberFormat rateNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String rateString = rateNumberFormat.format(rate);
+
+    return '$rateString ميغابت/ث';
+  }
+
+  @override
+  String detailsKbps(int rate) {
+    return '$rate كيلوبت/ث';
+  }
+
+  @override
+  String get detailsFormat => 'الصيغة';
+
+  @override
+  String get detailsSound => 'الصوت';
+
+  @override
+  String get detailsNoSound => 'لا يحتوي هذا الفيديو على صوت.';
+
+  @override
+  String get detailsSampleRate => 'معدل العينات';
+
+  @override
+  String detailsKhz(double rate) {
+    final intl.NumberFormat rateNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String rateString = rateNumberFormat.format(rate);
+
+    return '$rateString كيلوهرتز';
+  }
+
+  @override
+  String get detailsChannels => 'القنوات';
+
+  @override
+  String detailsChannelCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قناة',
+      few: '$count قنوات',
+      two: 'ستيريو',
+      one: 'أحادي',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get detailsNotReported => 'غير متوفر';
+
+  @override
+  String get detailsLocal =>
+      'قُرئت هذه المعلومات على جهازك، ولم يُغيَّر أو يُحفظ شيء. يمكنك تحديد أي قيمة ونسخها.';
+
+  @override
+  String get detailsAnother => 'اختيار فيديو آخر';
+
+  @override
+  String get videoMerge => 'دمج الفيديوهات';
+
+  @override
+  String get videoMergeHint => 'اجمع عدة فيديوهات بالترتيب الذي تختاره';
+
+  @override
+  String get videoMergeHelp =>
+      'اختر فيديوهين أو أكثر من المعرض أو الملفات لدمجها في فيديو واحد. تبقى الملفات الأصلية دون تغيير.';
+
+  @override
+  String get mergeAdd => 'إضافة فيديوهات';
+
+  @override
+  String get mergeOrder =>
+      'تُعرض الفيديوهات من الأعلى إلى الأسفل. اضغط مطولًا على فيديو أو اسحب مقبضه لنقله.';
+
+  @override
+  String mergeSummary(int count, String length) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فيديو · $length',
+      few: '$count فيديوهات · $length',
+      two: 'فيديوهان · $length',
+      one: 'فيديو واحد · $length',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mergeFrame(String size) {
+    return 'أبعاد الفيديو المدمج $size مثل الفيديو الأول، وتُوضع الفيديوهات الأخرى داخله على خلفية سوداء.';
+  }
+
+  @override
+  String get mergeSilent => 'تُعرض الفيديوهات التي لا صوت فيها بلا صوت.';
+
+  @override
+  String get mergeNeedMore => 'أضف فيديو آخر على الأقل للدمج.';
+
+  @override
+  String mergeLimited(int limit) {
+    return 'يمكن دمج $limit فيديوهات فقط في المرة الواحدة.';
+  }
+
+  @override
+  String get mergeAction => 'دمج الفيديوهات';
+
+  @override
+  String get merging => 'جارٍ دمج الفيديوهات…';
+
+  @override
+  String get mergeFailed =>
+      'تعذّر دمج هذه الفيديوهات. جرّب عددًا أقل أو فيديوهات أخرى.';
+
+  @override
+  String get removeVideo => 'إزالة الفيديو';
+
+  @override
+  String videoPosition(int index) {
+    return 'الفيديو $index';
+  }
+
+  @override
+  String get videoAudio => 'استخراج الصوت من الفيديو';
+
+  @override
+  String get videoAudioHint => 'حفظ صوت الفيديو بصيغة M4A أو WAV';
+
+  @override
+  String get videoAudioHelp =>
+      'اختر فيديو من المعرض أو الملفات لحفظ صوته. يبقى الملف الأصلي دون تغيير.';
+
+  @override
+  String get videoNoAudio =>
+      'لا يحتوي هذا الفيديو على صوت لحفظه. اختر فيديو آخر.';
+
+  @override
+  String get audioFormat => 'صيغة الصوت';
+
+  @override
+  String get audioCopyInfo =>
+      'تحتفظ M4A بصوت AAC الأصلي دون إعادة ترميز، فلا تتغيّر الجودة.';
+
+  @override
+  String get audioEncodeInfo =>
+      'تُرمّز M4A الصوت بصيغة AAC، وقد تنخفض الجودة قليلًا.';
+
+  @override
+  String audioWavInfo(String size) {
+    return 'WAV صوت غير مضغوط بدقة 16 بت لتطبيقات التحرير. الحجم نحو $size.';
+  }
+
+  @override
+  String get audioInfo =>
+      'يُحفظ أول مسار صوتي فقط دون الصورة. أبقِ هذه الشاشة مفتوحة حتى انتهاء الحفظ.';
+
+  @override
+  String get audioAction => 'استخراج الصوت';
+
+  @override
+  String get audioExtracting => 'جارٍ استخراج الصوت…';
+
+  @override
+  String get audioFailed =>
+      'تعذّر حفظ صوت هذا الفيديو. جرّب الصيغة الأخرى أو فيديو آخر.';
+
+  @override
+  String get videoGif => 'تحويل الفيديو إلى GIF';
+
+  @override
+  String get videoGifHint => 'صورة GIF متحركة من جزء من الفيديو';
+
+  @override
+  String get videoGifHelp =>
+      'اختر فيديو لإنشاء صورة GIF على جهازك. يبقى الملف الأصلي دون تغيير.';
+
+  @override
+  String get gifClip => 'الجزء المحدد من الفيديو';
+
+  @override
+  String gifRange(String start, String end) {
+    return 'من $start إلى $end';
+  }
+
+  @override
+  String gifStart(String time) {
+    return 'البداية: $time';
+  }
+
+  @override
+  String gifLength(String seconds) {
+    return 'المدة: $seconds ث';
+  }
+
+  @override
+  String get gifRate => 'معدل الإطارات';
+
+  @override
+  String gifRateValue(int rate) {
+    return '$rate إطار/ث';
+  }
+
+  @override
+  String get gifSize => 'الضلع الأطول';
+
+  @override
+  String gifFrames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'نحو $count إطار',
+      many: 'نحو $count إطارًا',
+      few: 'نحو $count إطارات',
+      two: 'نحو إطارين',
+      one: 'نحو إطار واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gifInfo =>
+      'بلا صوت. يحتوي كل إطار على 256 لونًا كحد أقصى، لذا قد يكون حجم GIF أكبر من الفيديو. المدة حتى 10 ثوانٍ. أبقِ هذه الشاشة مفتوحة حتى انتهاء الحفظ.';
+
+  @override
+  String get gifAction => 'إنشاء GIF';
+
+  @override
+  String get gifReading => 'جارٍ قراءة إطارات الفيديو…';
+
+  @override
+  String get gifMaking => 'جارٍ إنشاء GIF…';
+
+  @override
+  String get gifFailed =>
+      'تعذّر إنشاء GIF من هذا الفيديو. جرّب جزءًا أقصر أو حجمًا أصغر أو فيديو آخر.';
+
+  @override
   String get videoConvert => 'تحويل صيغة الفيديو';
 
   @override

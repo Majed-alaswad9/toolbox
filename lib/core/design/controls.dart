@@ -217,11 +217,15 @@ class AppSlider extends StatelessWidget {
     required this.label,
     required this.value,
     required this.onChanged,
+    this.min = 0,
+    this.max = 1,
     this.divisions,
     this.semanticFormatterCallback,
   });
   final String label;
   final double value;
+  final double min;
+  final double max;
   final int? divisions;
   final SemanticFormatterCallback? semanticFormatterCallback;
   final ValueChanged<double>? onChanged;
@@ -230,6 +234,8 @@ class AppSlider extends StatelessWidget {
     label: label,
     child: Slider(
       value: value,
+      min: min,
+      max: max,
       onChanged: onChanged,
       divisions: divisions,
       semanticFormatterCallback: semanticFormatterCallback,

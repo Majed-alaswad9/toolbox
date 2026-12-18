@@ -1,4 +1,187 @@
 {
+  "@@locale": "en",
+  "videoDetails": "Video info",
+  "videoDetailsHint": "Duration, codec, frame rate and resolution",
+  "videoDetailsHelp": "Choose a video from your library or Files to see its duration, codec, frame rate and resolution. Nothing is changed or saved.",
+  "detailsPicture": "Picture",
+  "detailsDuration": "Duration",
+  "detailsResolution": "Resolution",
+  "detailsFrameRate": "Frame rate",
+  "detailsFps": "{rate} fps",
+  "@detailsFps": {
+    "placeholders": {
+      "rate": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "detailsCodec": "Codec",
+  "detailsBitrate": "Average bitrate",
+  "detailsMbps": "{rate} Mbps",
+  "@detailsMbps": {
+    "placeholders": {
+      "rate": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "detailsKbps": "{rate} kbps",
+  "@detailsKbps": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "detailsFormat": "Format",
+  "detailsSound": "Sound",
+  "detailsNoSound": "This video has no sound.",
+  "detailsSampleRate": "Sample rate",
+  "detailsKhz": "{rate} kHz",
+  "@detailsKhz": {
+    "placeholders": {
+      "rate": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "detailsChannels": "Channels",
+  "detailsChannelCount": "{count, plural, =1{Mono} =2{Stereo} other{{count} channels}}",
+  "@detailsChannelCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailsNotReported": "Not reported",
+  "detailsLocal": "Read on this device. Nothing was changed or saved. You can select and copy any value.",
+  "detailsAnother": "Choose another video",
+  "videoMerge": "Merge videos",
+  "videoMergeHint": "Join videos in the order you choose",
+  "videoMergeHelp": "Choose two or more videos from your library or Files to join them into one. Your originals stay unchanged.",
+  "mergeAdd": "Add videos",
+  "mergeOrder": "Videos play from top to bottom. Hold a video or drag its handle to move it.",
+  "mergeSummary": "{count, plural, =1{1 video · {length}} other{{count} videos · {length}}}",
+  "@mergeSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "mergeFrame": "The merged video is {size}, like the first video. Others are fitted inside it on black.",
+  "@mergeFrame": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "mergeSilent": "Videos without sound play silently.",
+  "mergeNeedMore": "Add at least one more video to merge.",
+  "mergeLimited": "Only {limit} videos can be merged at once.",
+  "@mergeLimited": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "mergeAction": "Merge videos",
+  "merging": "Merging videos…",
+  "mergeFailed": "These videos couldn’t be merged. Try fewer or other videos.",
+  "removeVideo": "Remove video",
+  "videoPosition": "Video {index}",
+  "@videoPosition": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "videoAudio": "Video to audio",
+  "videoAudioHint": "Save the sound of a video as M4A or WAV",
+  "videoAudioHelp": "Choose a video from your library or Files to save its sound. Your original stays unchanged.",
+  "videoNoAudio": "This video has no sound to save. Choose another video.",
+  "audioFormat": "Audio format",
+  "audioCopyInfo": "M4A keeps the original AAC sound without re-encoding, so quality is unchanged.",
+  "audioEncodeInfo": "M4A encodes the sound as AAC. Quality can drop slightly.",
+  "audioWavInfo": "WAV is uncompressed 16-bit sound for editing apps. About {size}.",
+  "@audioWavInfo": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "audioInfo": "Only the first sound track is saved, without the picture. Keep this screen open until saving finishes.",
+  "audioAction": "Extract audio",
+  "audioExtracting": "Extracting audio…",
+  "audioFailed": "Couldn’t save the sound of this video. Try the other format or another video.",
+  "videoGif": "Video to GIF",
+  "videoGifHint": "Turn part of a video into an animated GIF",
+  "videoGifHelp": "Choose a video to make a GIF on this device. Your original stays unchanged.",
+  "gifClip": "Part of the video",
+  "gifRange": "{start} to {end}",
+  "@gifRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "gifStart": "Start: {time}",
+  "@gifStart": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "gifLength": "Length: {seconds} s",
+  "@gifLength": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "gifRate": "Frame rate",
+  "gifRateValue": "{rate} fps",
+  "@gifRateValue": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "gifSize": "Longest side",
+  "gifFrames": "{count, plural, =1{About 1 frame} other{About {count} frames}}",
+  "@gifFrames": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gifInfo": "No sound. Each frame has up to 256 colors, so a GIF can be larger than its video. Up to 10 seconds. Keep this screen open until saving finishes.",
+  "gifAction": "Create GIF",
+  "gifReading": "Reading video frames…",
+  "gifMaking": "Creating GIF…",
+  "gifFailed": "Couldn’t create a GIF from this video. Try a shorter part, a smaller size or another video.",
   "videoConvert": "Convert video",
   "videoConvertHint": "Save a video in another format",
   "videoConvertHelp": "Choose a video from your library or Files to see available formats. Your original stays unchanged.",
@@ -26,7 +209,6 @@
   "videoEncoding": "Compressing video…",
   "videoFailed": "This device couldn’t compress the video. Try another video or quality setting.",
   "videoNotSmaller": "No copy saved. Try a lower quality or another video to reduce the size.",
-  "@@locale": "en",
   "appName": "Toolix",
   "settings": "Preferences",
   "appearance": "Appearance",

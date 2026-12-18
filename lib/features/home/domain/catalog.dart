@@ -12,7 +12,11 @@ enum Tool {
   metadata(ToolCategory.images, '/images/metadata'),
   videoCompress(ToolCategory.video, '/video/compress'),
   videoResize(ToolCategory.video, '/video/resize'),
-  videoConvert(ToolCategory.video, '/video/convert');
+  videoConvert(ToolCategory.video, '/video/convert'),
+  videoGif(ToolCategory.video, '/video/gif'),
+  videoAudio(ToolCategory.video, '/video/audio'),
+  videoMerge(ToolCategory.video, '/video/merge'),
+  videoDetails(ToolCategory.video, '/video/info');
 
   const Tool(this.category, this.path);
   final ToolCategory category;

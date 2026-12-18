@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -5,8 +7,11 @@ import '../../../core/design/design.dart';
 import '../../../core/services/errors.dart';
 import '../../../l10n/l10n.dart';
 import '../domain/video.dart';
-import 'video_cubit.dart';
+import 'audio_options.dart';
+import 'gif_options.dart';
 import 'resize_options.dart';
+import 'time_text.dart';
+import 'video_cubit.dart';
 
 class VideoScreen extends StatelessWidget {
   const VideoScreen(this.tool, {super.key});
@@ -17,6 +22,8 @@ class VideoScreen extends StatelessWidget {
       VideoTool.resize => context.l10n.videoResize,
       VideoTool.compress => context.l10n.videoCompression,
       VideoTool.convert => context.l10n.videoConvert,
+      VideoTool.gif => context.l10n.videoGif,
+      VideoTool.audio => context.l10n.videoAudio,
     },
     body: BlocBuilder<VideoCubit, VideoState>(
       buildWhen: (a, b) =>
@@ -48,6 +55,11 @@ class VideoScreen extends StatelessWidget {
                           ?job.input?.label,
                           dimensions(job.size),
                         ].join(' · '),
+                        VideoGif() => [
+                          dimensions(job.source),
+                          clock(job.duration),
+                        ].join(' · '),
+                        VideoAudio() => clock(job.track.duration),
                         VideoQuality() => null,
                       },
                       thumbnail: const AppGlyph(Icons.video_file_outlined),
@@ -55,16 +67,34 @@ class VideoScreen extends StatelessWidget {
                     onRemove: state.busy ? null : cubit.remove,
                   ),
                   if (state.copy case final copy?)
-                    _Result(copy, switch (job) {
-                      VideoResize() => dimensions(job.target),
-                      VideoConversion() => [
-                        job.output.label,
-                        dimensions(job.size),
-                      ].join(' · '),
-                      VideoQuality() => s.savedBytes(
-                        s.fileSize(source.bytes - copy.bytes),
-                      ),
-                    }, state.busy)
+                    _Result(
+                      copy,
+                      busy: state.busy,
+                      icon: job is VideoAudio
+                          ? Icons.audio_file_outlined
+                          : Icons.movie_outlined,
+                      picture: job is VideoGif
+                          ? job.target.width / job.target.height
+                          : null,
+                      switch (job) {
+                        VideoResize() => dimensions(job.target),
+                        VideoConversion() => [
+                          job.output.label,
+                          dimensions(job.size),
+                        ].join(' · '),
+                        VideoGif() => [
+                          'GIF',
+                          dimensions(job.target),
+                        ].join(' · '),
+                        VideoAudio() => [
+                          job.format.label,
+                          clock(job.track.duration),
+                        ].join(' · '),
+                        VideoQuality() => s.savedBytes(
+                          s.fileSize(source.bytes - copy.bytes),
+                        ),
+                      },
+                    )
                   else if (state.busy)
                     const _Progress()
                   else
@@ -73,6 +103,8 @@ class VideoScreen extends StatelessWidget {
                       builder: (_, selection) => switch (selection) {
                         VideoResize() => ResizeOptions(selection),
                         VideoConversion() => _ConversionOptions(selection),
+                        VideoGif() => GifOptions(selection),
+                        VideoAudio() => AudioOptions(selection),
                         VideoQuality() => _Options(selection),
                       },
                     ),
@@ -84,6 +116,8 @@ class VideoScreen extends StatelessWidget {
                       VideoTool.compress => s.videoHelp,
                       VideoTool.resize => s.videoResizeHelp,
                       VideoTool.convert => s.videoConvertHelp,
+                      VideoTool.gif => s.videoGifHelp,
+                      VideoTool.audio => s.videoAudioHelp,
                     },
                     icon: Icons.video_library_outlined,
                     action: Column(
@@ -94,7 +128,8 @@ class VideoScreen extends StatelessWidget {
                           onPressed: () => cubit.pick(tool: tool),
                           icon: Icons.add_rounded,
                         ),
-                        if (tool == VideoTool.convert)
+                        if (tool == VideoTool.convert ||
+                            tool == VideoTool.audio)
                           AppTextButton(
                             s.chooseImageFile,
                             onPressed: () =>
@@ -118,7 +153,12 @@ class VideoScreen extends StatelessWidget {
                           VideoTool.resize => s.videoResizeFailed,
                           VideoTool.compress => s.videoFailed,
                           VideoTool.convert => s.videoConvertError,
+                          VideoTool.gif => s.gifFailed,
+                          VideoTool.audio => s.audioFailed,
                         },
+                        VideoFailure.gif => s.gifFailed,
+                        VideoFailure.audio => s.audioFailed,
+                        VideoFailure.noAudio => s.videoNoAudio,
                         VideoFailure.convert => s.videoConvertError,
                         VideoFailure.noFormats => s.videoNoFormats,
                         VideoFailure.resize => s.videoResizeFailed,
@@ -196,6 +236,8 @@ class _Progress extends StatelessWidget {
           VideoResize() => s.videoResizing,
           VideoQuality() => s.videoEncoding,
           VideoConversion() => s.videoConverting,
+          VideoGif() => (state.progress ?? 0) < 50 ? s.gifReading : s.gifMaking,
+          VideoAudio() => s.audioExtracting,
         },
       },
       value: state.progress == null ? null : state.progress! / 100,
@@ -207,10 +249,20 @@ class _Progress extends StatelessWidget {
 }
 
 class _Result extends StatelessWidget {
-  const _Result(this.copy, this.detail, this.busy);
+  const _Result(
+    this.copy,
+    this.detail, {
+    required this.busy,
+    required this.icon,
+    this.picture,
+  });
   final VideoFile copy;
   final String detail;
   final bool busy;
+  final IconData icon;
+
+  /// Aspect ratio of a saved picture to show, such as a GIF.
+  final double? picture;
   @override
   Widget build(BuildContext context) {
     final s = context.l10n;
@@ -230,11 +282,19 @@ class _Result extends StatelessWidget {
                 },
         ),
       ),
-      child: AppFilePreview(
-        name: copy.name,
-        bytes: copy.bytes,
-        detail: detail,
-        thumbnail: const AppGlyph(Icons.movie_outlined),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.md,
+        children: [
+          if (picture case final ratio?)
+            AppPicturePreview(file: File(copy.path), aspectRatio: ratio),
+          AppFilePreview(
+            name: copy.name,
+            bytes: copy.bytes,
+            detail: detail,
+            thumbnail: AppGlyph(icon),
+          ),
+        ],
       ),
     );
   }

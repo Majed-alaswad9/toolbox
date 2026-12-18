@@ -2,9 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:toolix/core/design/files.dart';
 import 'package:toolix/core/services/errors.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
+import 'package:toolix/features/videos/domain/details.dart';
+import 'package:toolix/features/videos/domain/merge.dart';
 import 'package:toolix/features/videos/domain/video.dart';
+import 'package:toolix/features/videos/presentation/time_text.dart';
 import 'package:toolix/features/videos/presentation/video_cubit.dart';
 import 'package:toolix/l10n/generated/app_localizations.dart';
 
@@ -49,6 +53,44 @@ class _Videos implements VideoRepository {
   );
   @override
   Future<VideoSize> inspect(String path) async => (width: 1920, height: 1080);
+
+  bool silent = false;
+
+  @override
+  Future<({List<VideoFile> files, int failed})> pickMany({
+    bool fromFiles = false,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<MergeClip> clip(VideoFile file) => throw UnimplementedError();
+
+  @override
+  Future<VideoDetails> details(VideoFile file) => throw UnimplementedError();
+
+  @override
+  Future<VideoFile> merge(
+    VideoMerge job, {
+    required bool Function() cancelled,
+    required void Function(double?) progress,
+    required void Function() committing,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<VideoAudio> audio(String path) async {
+    if (silent) throw VideoFailure.noAudio;
+    return const VideoAudio((
+      duration: Duration(minutes: 3, seconds: 20),
+      aac: true,
+      sampleRate: 48000,
+      channels: 2,
+    ));
+  }
+
+  @override
+  Future<VideoGif> gif(String path) async => VideoGif.initial((
+    width: 1920,
+    height: 1080,
+  ), const Duration(seconds: 30));
 
   @override
   Future<VideoFile> process(
@@ -269,4 +311,150 @@ void main() {
       },
     );
   }
+
+  for (final language in [AppLanguage.ar, AppLanguage.en]) {
+    testWidgets('GIF range, rate, size and result in ${language.name}', (
+      tester,
+    ) async {
+      final videos = _Videos();
+      await tester.binding.setSurfaceSize(const Size(360, 780));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await launch(
+        tester,
+        videos: videos,
+        initial: Preferences(
+          language: language,
+          appearance: language == AppLanguage.en
+              ? Appearance.dark
+              : Appearance.light,
+        ),
+      );
+      final s = lookupAppLocalizations(Locale(language.name));
+      await tapVisible(tester, find.text(s.categoryVideo));
+      await tapVisible(tester, find.text(s.videoGif));
+      expect(find.text(s.videoGifHelp), findsOneWidget);
+      await tapVisible(tester, find.text(s.videoPick));
+      expect(find.text(s.gifRange('0:00.0', '0:05.0')), findsOneWidget);
+      expect(
+        find.text('${s.resizeTo(s.dimensions(480, 270))} · ${s.gifFrames(50)}'),
+        findsOneWidget,
+      );
+      for (final edge in [240, 320, 480, 640]) {
+        expect(find.text(s.pixels(edge)), findsOneWidget);
+      }
+
+      // Drag towards the start of each slider, which is right in Arabic.
+      final back = language == AppLanguage.ar ? 1000.0 : -1000.0;
+      final sliders = find.byType(Slider);
+      await tester.drag(sliders.at(1), Offset(back, 0));
+      await tester.pumpAndSettle();
+      expect(find.text(s.gifLength('0.5')), findsOneWidget);
+      await tester.drag(sliders.at(0), Offset(-back, 0));
+      await tester.pumpAndSettle();
+      expect(find.text(s.gifRange('0:29.5', '0:30.0')), findsOneWidget);
+
+      await tapVisible(tester, find.text(s.gifRateValue(20)));
+      await tapVisible(tester, find.text(s.pixels(320)));
+      expect(
+        find.text('${s.resizeTo(s.dimensions(320, 180))} · ${s.gifFrames(10)}'),
+        findsOneWidget,
+      );
+      await tapVisible(tester, find.text(s.gifAction));
+      expect(find.text(s.gifMaking), findsOneWidget);
+      final job = videos.selected! as VideoGif;
+      expect(job.start, const Duration(milliseconds: 29500));
+      expect(job.length, const Duration(milliseconds: 500));
+      expect((job.rate, job.target), (20, (width: 320, height: 180)));
+      videos.done.complete();
+      await tester.pumpAndSettle();
+      expect(find.text(s.savedInApp), findsOneWidget);
+      expect(
+        find.textContaining('GIF · ${s.dimensions(320, 180)}'),
+        findsOneWidget,
+      );
+      await tapVisible(tester, find.text(s.shareCopy));
+      expect(videos.shared, isTrue);
+    });
+  }
+
+  test('GIF clock shows tenths, minutes and hours', () {
+    expect(clock(Duration.zero), '0:00.0');
+    expect(
+      clock(const Duration(minutes: 1, seconds: 5, milliseconds: 349)),
+      '1:05.3',
+    );
+    expect(
+      clock(const Duration(hours: 1, minutes: 2, seconds: 3)),
+      '1:02:03.0',
+    );
+  });
+
+  test('WAV is offered only below the RIFF size limit', () {
+    const track = (
+      duration: Duration(minutes: 3),
+      aac: false,
+      sampleRate: 44100,
+      channels: 2,
+    );
+    const job = VideoAudio(track);
+    expect(job.wavBytes, 44 + 180 * 44100 * 4);
+    expect(job.formats, AudioFormat.values);
+    expect(job.choose(AudioFormat.wav).format, AudioFormat.wav);
+    const long = VideoAudio((
+      duration: Duration(hours: 6),
+      aac: true,
+      sampleRate: 48000,
+      channels: 2,
+    ));
+    expect(long.formats, [AudioFormat.m4a]);
+    expect(() => long.choose(AudioFormat.wav), throwsA(VideoFailure.audio));
+  });
+
+  for (final language in [AppLanguage.ar, AppLanguage.en]) {
+    testWidgets('extract audio as WAV from Files in ${language.name}', (
+      tester,
+    ) async {
+      final videos = _Videos();
+      await tester.binding.setSurfaceSize(const Size(360, 780));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await launch(
+        tester,
+        videos: videos,
+        initial: Preferences(
+          language: language,
+          appearance: language == AppLanguage.ar
+              ? Appearance.dark
+              : Appearance.light,
+        ),
+      );
+      final s = lookupAppLocalizations(Locale(language.name));
+      await tapVisible(tester, find.text(s.categoryVideo));
+      await tapVisible(tester, find.text(s.videoAudio));
+      await tapVisible(tester, find.text(s.chooseImageFile));
+      expect(videos.fromFiles, isTrue);
+      expect(find.textContaining('3:20.0'), findsOneWidget);
+      expect(find.text(s.audioCopyInfo), findsOneWidget);
+      await tapVisible(tester, find.text('WAV'));
+      expect(find.text(s.audioWavInfo(s.fileSize(38400044))), findsOneWidget);
+      await tapVisible(tester, find.text(s.audioAction));
+      expect(find.text(s.audioExtracting), findsOneWidget);
+      expect((videos.selected! as VideoAudio).format, AudioFormat.wav);
+      videos.done.complete();
+      await tester.pumpAndSettle();
+      expect(find.text(s.savedInApp), findsOneWidget);
+      expect(find.textContaining('WAV · 3:20.0'), findsOneWidget);
+      await tapVisible(tester, find.text(s.shareCopy));
+      expect(videos.shared, isTrue);
+    });
+  }
+
+  test('a video without sound is refused at selection', () async {
+    final videos = _Videos()..silent = true;
+    final cubit = VideoCubit(videos);
+    await cubit.pick(tool: VideoTool.audio);
+    expect(cubit.state.failure, VideoFailure.noAudio);
+    expect(cubit.state.source, isNull);
+    expect(videos.discarded, 1);
+    await cubit.close();
+  });
 }

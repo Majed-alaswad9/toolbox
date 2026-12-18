@@ -98,6 +98,396 @@ abstract class AppLocalizations {
     Locale('ar'),
   ];
 
+  /// No description provided for @videoDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Video info'**
+  String get videoDetails;
+
+  /// No description provided for @videoDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration, codec, frame rate and resolution'**
+  String get videoDetailsHint;
+
+  /// No description provided for @videoDetailsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a video from your library or Files to see its duration, codec, frame rate and resolution. Nothing is changed or saved.'**
+  String get videoDetailsHelp;
+
+  /// No description provided for @detailsPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture'**
+  String get detailsPicture;
+
+  /// No description provided for @detailsDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get detailsDuration;
+
+  /// No description provided for @detailsResolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolution'**
+  String get detailsResolution;
+
+  /// No description provided for @detailsFrameRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame rate'**
+  String get detailsFrameRate;
+
+  /// No description provided for @detailsFps.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} fps'**
+  String detailsFps(double rate);
+
+  /// No description provided for @detailsCodec.
+  ///
+  /// In en, this message translates to:
+  /// **'Codec'**
+  String get detailsCodec;
+
+  /// No description provided for @detailsBitrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Average bitrate'**
+  String get detailsBitrate;
+
+  /// No description provided for @detailsMbps.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} Mbps'**
+  String detailsMbps(double rate);
+
+  /// No description provided for @detailsKbps.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} kbps'**
+  String detailsKbps(int rate);
+
+  /// No description provided for @detailsFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get detailsFormat;
+
+  /// No description provided for @detailsSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get detailsSound;
+
+  /// No description provided for @detailsNoSound.
+  ///
+  /// In en, this message translates to:
+  /// **'This video has no sound.'**
+  String get detailsNoSound;
+
+  /// No description provided for @detailsSampleRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample rate'**
+  String get detailsSampleRate;
+
+  /// No description provided for @detailsKhz.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} kHz'**
+  String detailsKhz(double rate);
+
+  /// No description provided for @detailsChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'Channels'**
+  String get detailsChannels;
+
+  /// No description provided for @detailsChannelCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Mono} =2{Stereo} other{{count} channels}}'**
+  String detailsChannelCount(int count);
+
+  /// No description provided for @detailsNotReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Not reported'**
+  String get detailsNotReported;
+
+  /// No description provided for @detailsLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Read on this device. Nothing was changed or saved. You can select and copy any value.'**
+  String get detailsLocal;
+
+  /// No description provided for @detailsAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another video'**
+  String get detailsAnother;
+
+  /// No description provided for @videoMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge videos'**
+  String get videoMerge;
+
+  /// No description provided for @videoMergeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Join videos in the order you choose'**
+  String get videoMergeHint;
+
+  /// No description provided for @videoMergeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two or more videos from your library or Files to join them into one. Your originals stay unchanged.'**
+  String get videoMergeHelp;
+
+  /// No description provided for @mergeAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add videos'**
+  String get mergeAdd;
+
+  /// No description provided for @mergeOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos play from top to bottom. Hold a video or drag its handle to move it.'**
+  String get mergeOrder;
+
+  /// No description provided for @mergeSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 video · {length}} other{{count} videos · {length}}}'**
+  String mergeSummary(int count, String length);
+
+  /// No description provided for @mergeFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'The merged video is {size}, like the first video. Others are fitted inside it on black.'**
+  String mergeFrame(String size);
+
+  /// No description provided for @mergeSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos without sound play silently.'**
+  String get mergeSilent;
+
+  /// No description provided for @mergeNeedMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one more video to merge.'**
+  String get mergeNeedMore;
+
+  /// No description provided for @mergeLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {limit} videos can be merged at once.'**
+  String mergeLimited(int limit);
+
+  /// No description provided for @mergeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge videos'**
+  String get mergeAction;
+
+  /// No description provided for @merging.
+  ///
+  /// In en, this message translates to:
+  /// **'Merging videos…'**
+  String get merging;
+
+  /// No description provided for @mergeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'These videos couldn’t be merged. Try fewer or other videos.'**
+  String get mergeFailed;
+
+  /// No description provided for @removeVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove video'**
+  String get removeVideo;
+
+  /// No description provided for @videoPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Video {index}'**
+  String videoPosition(int index);
+
+  /// No description provided for @videoAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Video to audio'**
+  String get videoAudio;
+
+  /// No description provided for @videoAudioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the sound of a video as M4A or WAV'**
+  String get videoAudioHint;
+
+  /// No description provided for @videoAudioHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a video from your library or Files to save its sound. Your original stays unchanged.'**
+  String get videoAudioHelp;
+
+  /// No description provided for @videoNoAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'This video has no sound to save. Choose another video.'**
+  String get videoNoAudio;
+
+  /// No description provided for @audioFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio format'**
+  String get audioFormat;
+
+  /// No description provided for @audioCopyInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'M4A keeps the original AAC sound without re-encoding, so quality is unchanged.'**
+  String get audioCopyInfo;
+
+  /// No description provided for @audioEncodeInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'M4A encodes the sound as AAC. Quality can drop slightly.'**
+  String get audioEncodeInfo;
+
+  /// No description provided for @audioWavInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'WAV is uncompressed 16-bit sound for editing apps. About {size}.'**
+  String audioWavInfo(String size);
+
+  /// No description provided for @audioInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first sound track is saved, without the picture. Keep this screen open until saving finishes.'**
+  String get audioInfo;
+
+  /// No description provided for @audioAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract audio'**
+  String get audioAction;
+
+  /// No description provided for @audioExtracting.
+  ///
+  /// In en, this message translates to:
+  /// **'Extracting audio…'**
+  String get audioExtracting;
+
+  /// No description provided for @audioFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save the sound of this video. Try the other format or another video.'**
+  String get audioFailed;
+
+  /// No description provided for @videoGif.
+  ///
+  /// In en, this message translates to:
+  /// **'Video to GIF'**
+  String get videoGif;
+
+  /// No description provided for @videoGifHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn part of a video into an animated GIF'**
+  String get videoGifHint;
+
+  /// No description provided for @videoGifHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a video to make a GIF on this device. Your original stays unchanged.'**
+  String get videoGifHelp;
+
+  /// No description provided for @gifClip.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of the video'**
+  String get gifClip;
+
+  /// No description provided for @gifRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String gifRange(String start, String end);
+
+  /// No description provided for @gifStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start: {time}'**
+  String gifStart(String time);
+
+  /// No description provided for @gifLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length: {seconds} s'**
+  String gifLength(String seconds);
+
+  /// No description provided for @gifRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame rate'**
+  String get gifRate;
+
+  /// No description provided for @gifRateValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} fps'**
+  String gifRateValue(int rate);
+
+  /// No description provided for @gifSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest side'**
+  String get gifSize;
+
+  /// No description provided for @gifFrames.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{About 1 frame} other{About {count} frames}}'**
+  String gifFrames(int count);
+
+  /// No description provided for @gifInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'No sound. Each frame has up to 256 colors, so a GIF can be larger than its video. Up to 10 seconds. Keep this screen open until saving finishes.'**
+  String get gifInfo;
+
+  /// No description provided for @gifAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create GIF'**
+  String get gifAction;
+
+  /// No description provided for @gifReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading video frames…'**
+  String get gifReading;
+
+  /// No description provided for @gifMaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating GIF…'**
+  String get gifMaking;
+
+  /// No description provided for @gifFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t create a GIF from this video. Try a shorter part, a smaller size or another video.'**
+  String get gifFailed;
+
   /// No description provided for @videoConvert.
   ///
   /// In en, this message translates to:

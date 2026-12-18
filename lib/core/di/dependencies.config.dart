@@ -44,6 +44,9 @@ import 'package:toolix/features/settings/presentation/settings_cubit.dart'
     as _i66;
 import 'package:toolix/features/videos/data/local_videos.dart' as _i897;
 import 'package:toolix/features/videos/domain/video.dart' as _i140;
+import 'package:toolix/features/videos/presentation/details_cubit.dart'
+    as _i374;
+import 'package:toolix/features/videos/presentation/merge_cubit.dart' as _i41;
 import 'package:toolix/features/videos/presentation/video_cubit.dart' as _i245;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -87,6 +90,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1065.PhotoTranscoder>(),
         gh<_i754.PhotoPicker>(),
       ),
+    );
+    gh.factory<_i374.VideoDetailsCubit>(
+      () => _i374.VideoDetailsCubit(gh<_i140.VideoRepository>()),
+    );
+    gh.factory<_i41.VideoMergeCubit>(
+      () => _i41.VideoMergeCubit(gh<_i140.VideoRepository>()),
     );
     gh.factory<_i245.VideoCubit>(
       () => _i245.VideoCubit(gh<_i140.VideoRepository>()),

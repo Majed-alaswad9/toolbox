@@ -1,6 +1,6 @@
 # Toolix
 
-An offline-first Flutter app for Android and iOS. It currently offers video compression, resizing and conversion, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
+An offline-first Flutter app for Android and iOS. It currently offers video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
 
 ## Run locally
 
@@ -18,6 +18,33 @@ The generated localization and injection sources belong with the app. Regenerate
 ## Find a tool
 
 Home lists the tool categories, a few quick tools and a search field that matches tool names in the current language. **Tools** lists every tool by category, and **Settings** holds appearance and language. Categories and tools appear only once they work.
+
+## See a video's details
+
+Open **Video → Video info** and choose a video from the library or Files. Toolix shows the file's format and size, then the duration, display resolution (with a name such as 1080p or 4K), average frame rate, picture codec, HDR, and average bitrate. It also shows the sound codec, sample rate and channels, or says the video has no sound. Values can be selected and copied. The details are read on the device. The private copy the picker makes is deleted right after reading, and nothing is saved to history.
+
+## Merge videos
+
+Open **Video → Merge videos** and add two to ten videos from the library or Files. They play from top to bottom: hold a video or drag its handle to change the order, and remove any you don't want. Use **Merge videos** to save one MP4. The originals stay unchanged.
+
+The merged video takes the first video's orientation and proportions, with the short side capped at 1080 pixels. Videos with other proportions or orientations are fitted inside it on black. The copy keeps sound when any video has it, and videos without sound play silently. Before saving, Toolix checks the dimensions, the total length and the sound.
+
+## Save the sound of a video
+
+Open **Video → Video to audio** and choose a video from the library or Files. Pick **M4A** or **WAV** and use **Extract audio**. Videos without sound are refused when chosen. The original stays unchanged.
+
+| Format | What you get |
+| --- | --- |
+| M4A | AAC sound. When the video already has AAC sound, as most phone videos do, it is copied without re-encoding. Other sound is encoded as AAC. |
+| WAV | Uncompressed 16-bit sound at the original sample rate and channels, for editing apps. The panel shows the expected size. Not offered when the file would pass the format's 4 GB limit. |
+
+Only the first sound track is saved. Before saving, Toolix checks that the copy has sound, no picture and the same length. MP3 is not offered because neither Android nor iOS includes an MP3 encoder.
+
+## Make a GIF from a video
+
+Open **Video → Video to GIF** and choose a video. Pick the part to keep with **Start** and **Length** (0.5 to 10 seconds), a frame rate of 5, 10, 15 or 20 fps and the longest side: 240, 320, 480 or 640 pixels, never larger than the video. The panel shows the GIF dimensions and the expected frame count. Use **Create GIF**, keep the screen open until the copy is saved, then watch the result play and use **Share copy**.
+
+GIFs have no sound and up to 256 colors per frame, so gradients can band and the file can be larger than the video. The GIF loops forever. The original stays unchanged and nothing is uploaded.
 
 ## Convert video
 

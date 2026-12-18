@@ -2,6 +2,24 @@
 
 ## Unreleased · 2026-12-18
 
+### Video info
+
+- Added **Video info**: see a video's format, size, duration, resolution, frame rate, codec, HDR, average bitrate and sound details. The details are read on the device, can be selected and copied, and nothing is saved.
+
+### Merge videos
+
+- Added **Merge videos**: join 2 to 10 videos from the library or Files into one MP4 in an order set by dragging. The first video sets the frame, others are fitted on black, and videos without sound play silently. The copy's dimensions, length and sound are checked before it is recorded and shared.
+
+### Video to audio
+
+- On Android, M4A files are written with MediaMuxer. Media3's in-app muxer had added about 400 KB of reserved space to every sound file.
+
+- Added **Video to audio**: save the first sound track of a video from the library or Files as M4A or 16-bit WAV. AAC sound is copied into M4A without re-encoding. The copy is checked for sound, no picture and length before it is recorded and shared.
+
+### Video to GIF
+
+- Added **Video to GIF**: choose a start and a length of up to 10 seconds, 5 to 20 fps and a longest side of 240 to 640 pixels. Frames are read on the device and encoded locally. The looping GIF is checked, recorded in history, previewed and shared as `image/gif`.
+
 ### Video conversion
 
 - Added local conversion from the library or Files. Export choices are MP4 and supported WebM on Android, and MP4, MOV and M4V on iOS. The original container is excluded. Copies are checked for container, dimensions and audio before saving and sharing.

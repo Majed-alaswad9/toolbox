@@ -19,6 +19,8 @@ import 'package:toolix/features/settings/presentation/settings_cubit.dart';
 import 'package:toolix/features/settings/presentation/settings_screen.dart';
 import 'package:toolix/features/showcase/presentation/gallery_screen.dart';
 
+import 'package:toolix/features/videos/presentation/details_cubit.dart';
+import 'package:toolix/features/videos/presentation/merge_cubit.dart';
 import 'package:toolix/features/videos/presentation/video_cubit.dart';
 import 'package:toolix/features/videos/domain/video.dart';
 
@@ -39,6 +41,8 @@ Future<SettingsCubit> launch(
       galleryFiles: files,
       tools: (
         video: () => VideoCubit(videos!),
+        merge: () => VideoMergeCubit(videos!),
+        details: () => VideoDetailsCubit(videos!),
         compression: () => CompressionCubit(photos ?? TestPhotos()),
         convert: () => ConvertCubit(photos ?? TestPhotos()),
         crop: () => CropCubit(photos ?? TestPhotos()),

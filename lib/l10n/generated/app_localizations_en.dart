@@ -10,6 +10,281 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get videoDetails => 'Video info';
+
+  @override
+  String get videoDetailsHint => 'Duration, codec, frame rate and resolution';
+
+  @override
+  String get videoDetailsHelp =>
+      'Choose a video from your library or Files to see its duration, codec, frame rate and resolution. Nothing is changed or saved.';
+
+  @override
+  String get detailsPicture => 'Picture';
+
+  @override
+  String get detailsDuration => 'Duration';
+
+  @override
+  String get detailsResolution => 'Resolution';
+
+  @override
+  String get detailsFrameRate => 'Frame rate';
+
+  @override
+  String detailsFps(double rate) {
+    final intl.NumberFormat rateNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String rateString = rateNumberFormat.format(rate);
+
+    return '$rateString fps';
+  }
+
+  @override
+  String get detailsCodec => 'Codec';
+
+  @override
+  String get detailsBitrate => 'Average bitrate';
+
+  @override
+  String detailsMbps(double rate) {
+    final intl.NumberFormat rateNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String rateString = rateNumberFormat.format(rate);
+
+    return '$rateString Mbps';
+  }
+
+  @override
+  String detailsKbps(int rate) {
+    return '$rate kbps';
+  }
+
+  @override
+  String get detailsFormat => 'Format';
+
+  @override
+  String get detailsSound => 'Sound';
+
+  @override
+  String get detailsNoSound => 'This video has no sound.';
+
+  @override
+  String get detailsSampleRate => 'Sample rate';
+
+  @override
+  String detailsKhz(double rate) {
+    final intl.NumberFormat rateNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String rateString = rateNumberFormat.format(rate);
+
+    return '$rateString kHz';
+  }
+
+  @override
+  String get detailsChannels => 'Channels';
+
+  @override
+  String detailsChannelCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count channels',
+      two: 'Stereo',
+      one: 'Mono',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get detailsNotReported => 'Not reported';
+
+  @override
+  String get detailsLocal =>
+      'Read on this device. Nothing was changed or saved. You can select and copy any value.';
+
+  @override
+  String get detailsAnother => 'Choose another video';
+
+  @override
+  String get videoMerge => 'Merge videos';
+
+  @override
+  String get videoMergeHint => 'Join videos in the order you choose';
+
+  @override
+  String get videoMergeHelp =>
+      'Choose two or more videos from your library or Files to join them into one. Your originals stay unchanged.';
+
+  @override
+  String get mergeAdd => 'Add videos';
+
+  @override
+  String get mergeOrder =>
+      'Videos play from top to bottom. Hold a video or drag its handle to move it.';
+
+  @override
+  String mergeSummary(int count, String length) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count videos · $length',
+      one: '1 video · $length',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mergeFrame(String size) {
+    return 'The merged video is $size, like the first video. Others are fitted inside it on black.';
+  }
+
+  @override
+  String get mergeSilent => 'Videos without sound play silently.';
+
+  @override
+  String get mergeNeedMore => 'Add at least one more video to merge.';
+
+  @override
+  String mergeLimited(int limit) {
+    return 'Only $limit videos can be merged at once.';
+  }
+
+  @override
+  String get mergeAction => 'Merge videos';
+
+  @override
+  String get merging => 'Merging videos…';
+
+  @override
+  String get mergeFailed =>
+      'These videos couldn’t be merged. Try fewer or other videos.';
+
+  @override
+  String get removeVideo => 'Remove video';
+
+  @override
+  String videoPosition(int index) {
+    return 'Video $index';
+  }
+
+  @override
+  String get videoAudio => 'Video to audio';
+
+  @override
+  String get videoAudioHint => 'Save the sound of a video as M4A or WAV';
+
+  @override
+  String get videoAudioHelp =>
+      'Choose a video from your library or Files to save its sound. Your original stays unchanged.';
+
+  @override
+  String get videoNoAudio =>
+      'This video has no sound to save. Choose another video.';
+
+  @override
+  String get audioFormat => 'Audio format';
+
+  @override
+  String get audioCopyInfo =>
+      'M4A keeps the original AAC sound without re-encoding, so quality is unchanged.';
+
+  @override
+  String get audioEncodeInfo =>
+      'M4A encodes the sound as AAC. Quality can drop slightly.';
+
+  @override
+  String audioWavInfo(String size) {
+    return 'WAV is uncompressed 16-bit sound for editing apps. About $size.';
+  }
+
+  @override
+  String get audioInfo =>
+      'Only the first sound track is saved, without the picture. Keep this screen open until saving finishes.';
+
+  @override
+  String get audioAction => 'Extract audio';
+
+  @override
+  String get audioExtracting => 'Extracting audio…';
+
+  @override
+  String get audioFailed =>
+      'Couldn’t save the sound of this video. Try the other format or another video.';
+
+  @override
+  String get videoGif => 'Video to GIF';
+
+  @override
+  String get videoGifHint => 'Turn part of a video into an animated GIF';
+
+  @override
+  String get videoGifHelp =>
+      'Choose a video to make a GIF on this device. Your original stays unchanged.';
+
+  @override
+  String get gifClip => 'Part of the video';
+
+  @override
+  String gifRange(String start, String end) {
+    return '$start to $end';
+  }
+
+  @override
+  String gifStart(String time) {
+    return 'Start: $time';
+  }
+
+  @override
+  String gifLength(String seconds) {
+    return 'Length: $seconds s';
+  }
+
+  @override
+  String get gifRate => 'Frame rate';
+
+  @override
+  String gifRateValue(int rate) {
+    return '$rate fps';
+  }
+
+  @override
+  String get gifSize => 'Longest side';
+
+  @override
+  String gifFrames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'About $count frames',
+      one: 'About 1 frame',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gifInfo =>
+      'No sound. Each frame has up to 256 colors, so a GIF can be larger than its video. Up to 10 seconds. Keep this screen open until saving finishes.';
+
+  @override
+  String get gifAction => 'Create GIF';
+
+  @override
+  String get gifReading => 'Reading video frames…';
+
+  @override
+  String get gifMaking => 'Creating GIF…';
+
+  @override
+  String get gifFailed =>
+      'Couldn’t create a GIF from this video. Try a shorter part, a smaller size or another video.';
+
+  @override
   String get videoConvert => 'Convert video';
 
   @override

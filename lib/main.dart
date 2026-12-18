@@ -3,6 +3,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 
 import 'app/toolix.dart';
+import 'features/videos/presentation/details_cubit.dart';
+import 'features/videos/presentation/merge_cubit.dart';
 import 'features/videos/presentation/video_cubit.dart';
 import 'core/design/design.dart';
 import 'core/di/dependencies.dart';
@@ -40,6 +42,8 @@ Future<void> main() async {
       settings: settings,
       tools: (
         video: () => services<VideoCubit>(),
+        merge: () => services<VideoMergeCubit>(),
+        details: () => services<VideoDetailsCubit>(),
         compression: () => services<CompressionCubit>(),
         convert: () => services<ConvertCubit>(),
         crop: () => services<CropCubit>(),

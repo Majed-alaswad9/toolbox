@@ -38,6 +38,9 @@ abstract final class AppSpacing {
   static const contentWidth = 680.0;
   static const iconTile = 48.0;
   static const iconSmall = 20.0;
+
+  /// Tallest a picture preview may be, so portrait results stay on screen.
+  static const preview = 320.0;
 }
 
 abstract final class AppRadius {
