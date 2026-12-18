@@ -2881,6 +2881,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Everything here is read on this device and nothing is saved. The public IP is looked up only when you tap.'**
   String get netPrivacy;
+
+  /// No description provided for @dnsLookup.
+  ///
+  /// In en, this message translates to:
+  /// **'DNS lookup'**
+  String get dnsLookup;
+
+  /// No description provided for @toolDns.
+  ///
+  /// In en, this message translates to:
+  /// **'DNS lookup'**
+  String get toolDns;
+
+  /// No description provided for @dnsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A, AAAA, MX, TXT and other records'**
+  String get dnsHint;
+
+  /// No description provided for @dnsWords.
+  ///
+  /// In en, this message translates to:
+  /// **'dns lookup nslookup dig domain name records a aaaa mx mail txt spf ns nameserver soa cname alias caa srv ptr reverse resolver doh'**
+  String get dnsWords;
+
+  /// No description provided for @dnsField.
+  ///
+  /// In en, this message translates to:
+  /// **'Domain or IP address'**
+  String get dnsField;
+
+  /// No description provided for @dnsType.
+  ///
+  /// In en, this message translates to:
+  /// **'Record type'**
+  String get dnsType;
+
+  /// No description provided for @dnsResolver.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolver'**
+  String get dnsResolver;
+
+  /// No description provided for @dnsLookUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up'**
+  String get dnsLookUp;
+
+  /// No description provided for @dnsLooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking up…'**
+  String get dnsLooking;
+
+  /// No description provided for @dnsIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a domain to see its records. An IP address is looked up in reverse.'**
+  String get dnsIdle;
+
+  /// No description provided for @dnsEmptyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a domain such as example.com, or an IP address.'**
+  String get dnsEmptyName;
+
+  /// No description provided for @dnsInvalidName.
+  ///
+  /// In en, this message translates to:
+  /// **'That isn\'t a valid domain name.'**
+  String get dnsInvalidName;
+
+  /// No description provided for @dnsLongName.
+  ///
+  /// In en, this message translates to:
+  /// **'That name is too long for DNS.'**
+  String get dnsLongName;
+
+  /// No description provided for @dnsRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 record} other{{count} records}}'**
+  String dnsRecords(int count);
+
+  /// No description provided for @dnsDnssec.
+  ///
+  /// In en, this message translates to:
+  /// **'DNSSEC validated'**
+  String get dnsDnssec;
+
+  /// No description provided for @dnsMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} doesn\'t exist.'**
+  String dnsMissing(Object name);
+
+  /// No description provided for @dnsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has no {type} records.'**
+  String dnsEmpty(Object name, Object type);
+
+  /// No description provided for @dnsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{resolver} couldn\'t answer this lookup. Try another resolver.'**
+  String dnsFailed(Object resolver);
+
+  /// No description provided for @dnsRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{resolver} refused this lookup.'**
+  String dnsRefused(Object resolver);
+
+  /// No description provided for @dnsOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach {resolver}. Check your internet connection and try again.'**
+  String dnsOffline(Object resolver);
+
+  /// No description provided for @dnsServerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Toolix couldn\'t read the answer from {resolver}. Try another resolver.'**
+  String dnsServerError(Object resolver);
+
+  /// No description provided for @dnsTtl.
+  ///
+  /// In en, this message translates to:
+  /// **'TTL {value}'**
+  String dnsTtl(Object value);
+
+  /// No description provided for @dnsSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} s'**
+  String dnsSeconds(Object value);
+
+  /// No description provided for @dnsMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} min'**
+  String dnsMinutes(Object value);
+
+  /// No description provided for @dnsHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} h'**
+  String dnsHours(Object value);
+
+  /// No description provided for @dnsDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} d'**
+  String dnsDays(Object value);
+
+  /// No description provided for @dnsRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get dnsRecent;
+
+  /// No description provided for @dnsClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get dnsClear;
+
+  /// No description provided for @dnsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Lookups go over encrypted HTTPS to the resolver you choose, which sees the name and your IP address. Recent names stay on this device.'**
+  String get dnsPrivacy;
 }
 
 class _AppLocalizationsDelegate

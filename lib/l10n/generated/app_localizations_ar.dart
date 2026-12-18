@@ -1712,4 +1712,128 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get netPrivacy =>
       'تُقرأ كل هذه التفاصيل على هذا الجهاز ولا يُحفظ شيء. لا يُبحث عن IP العام إلا عند النقر.';
+
+  @override
+  String get dnsLookup => 'استعلام DNS';
+
+  @override
+  String get toolDns => 'استعلام DNS';
+
+  @override
+  String get dnsHint => 'سجلات A وAAAA وMX وTXT وغيرها';
+
+  @override
+  String get dnsWords =>
+      'استعلام dns نطاق دومين اسم النطاق سجلات خادم الأسماء بريد عكسي nslookup dig a aaaa mx txt ns soa cname caa srv ptr';
+
+  @override
+  String get dnsField => 'النطاق أو عنوان IP';
+
+  @override
+  String get dnsType => 'نوع السجل';
+
+  @override
+  String get dnsResolver => 'الخادم';
+
+  @override
+  String get dnsLookUp => 'استعلام';
+
+  @override
+  String get dnsLooking => 'جارٍ الاستعلام…';
+
+  @override
+  String get dnsIdle =>
+      'أدخل نطاقاً لعرض سجلاته. يُستعلم عن عنوان IP بشكل عكسي.';
+
+  @override
+  String get dnsEmptyName => 'أدخل نطاقاً مثل example.com أو عنوان IP.';
+
+  @override
+  String get dnsInvalidName => 'هذا ليس اسم نطاق صالحاً.';
+
+  @override
+  String get dnsLongName => 'هذا الاسم أطول مما يسمح به DNS.';
+
+  @override
+  String dnsRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سجل',
+      many: '$count سجلاً',
+      few: '$count سجلات',
+      two: 'سجلان',
+      one: 'سجل واحد',
+      zero: 'لا سجلات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dnsDnssec => 'موثّق بـ DNSSEC';
+
+  @override
+  String dnsMissing(Object name) {
+    return '$name غير موجود.';
+  }
+
+  @override
+  String dnsEmpty(Object name, Object type) {
+    return 'لا توجد سجلات $type للاسم $name.';
+  }
+
+  @override
+  String dnsFailed(Object resolver) {
+    return 'تعذّر على $resolver الإجابة عن هذا الاستعلام. جرّب خادماً آخر.';
+  }
+
+  @override
+  String dnsRefused(Object resolver) {
+    return 'رفض $resolver هذا الاستعلام.';
+  }
+
+  @override
+  String dnsOffline(Object resolver) {
+    return 'تعذّر الوصول إلى $resolver. تحقّق من اتصالك بالإنترنت وحاول مجدداً.';
+  }
+
+  @override
+  String dnsServerError(Object resolver) {
+    return 'تعذّر على Toolix قراءة الإجابة من $resolver. جرّب خادماً آخر.';
+  }
+
+  @override
+  String dnsTtl(Object value) {
+    return 'TTL $value';
+  }
+
+  @override
+  String dnsSeconds(Object value) {
+    return '$value ث';
+  }
+
+  @override
+  String dnsMinutes(Object value) {
+    return '$value د';
+  }
+
+  @override
+  String dnsHours(Object value) {
+    return '$value س';
+  }
+
+  @override
+  String dnsDays(Object value) {
+    return '$value ي';
+  }
+
+  @override
+  String get dnsRecent => 'الأخيرة';
+
+  @override
+  String get dnsClear => 'مسح';
+
+  @override
+  String get dnsPrivacy =>
+      'تمر الاستعلامات عبر HTTPS مشفّر إلى الخادم الذي تختاره، وهو يرى الاسم وعنوان IP الخاص بك. تبقى الأسماء الأخيرة على هذا الجهاز.';
 }

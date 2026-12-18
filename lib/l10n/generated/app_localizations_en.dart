@@ -1707,4 +1707,125 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get netPrivacy =>
       'Everything here is read on this device and nothing is saved. The public IP is looked up only when you tap.';
+
+  @override
+  String get dnsLookup => 'DNS lookup';
+
+  @override
+  String get toolDns => 'DNS lookup';
+
+  @override
+  String get dnsHint => 'A, AAAA, MX, TXT and other records';
+
+  @override
+  String get dnsWords =>
+      'dns lookup nslookup dig domain name records a aaaa mx mail txt spf ns nameserver soa cname alias caa srv ptr reverse resolver doh';
+
+  @override
+  String get dnsField => 'Domain or IP address';
+
+  @override
+  String get dnsType => 'Record type';
+
+  @override
+  String get dnsResolver => 'Resolver';
+
+  @override
+  String get dnsLookUp => 'Look up';
+
+  @override
+  String get dnsLooking => 'Looking up…';
+
+  @override
+  String get dnsIdle =>
+      'Enter a domain to see its records. An IP address is looked up in reverse.';
+
+  @override
+  String get dnsEmptyName =>
+      'Enter a domain such as example.com, or an IP address.';
+
+  @override
+  String get dnsInvalidName => 'That isn\'t a valid domain name.';
+
+  @override
+  String get dnsLongName => 'That name is too long for DNS.';
+
+  @override
+  String dnsRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: '1 record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dnsDnssec => 'DNSSEC validated';
+
+  @override
+  String dnsMissing(Object name) {
+    return '$name doesn\'t exist.';
+  }
+
+  @override
+  String dnsEmpty(Object name, Object type) {
+    return '$name has no $type records.';
+  }
+
+  @override
+  String dnsFailed(Object resolver) {
+    return '$resolver couldn\'t answer this lookup. Try another resolver.';
+  }
+
+  @override
+  String dnsRefused(Object resolver) {
+    return '$resolver refused this lookup.';
+  }
+
+  @override
+  String dnsOffline(Object resolver) {
+    return 'Couldn\'t reach $resolver. Check your internet connection and try again.';
+  }
+
+  @override
+  String dnsServerError(Object resolver) {
+    return 'Toolix couldn\'t read the answer from $resolver. Try another resolver.';
+  }
+
+  @override
+  String dnsTtl(Object value) {
+    return 'TTL $value';
+  }
+
+  @override
+  String dnsSeconds(Object value) {
+    return '$value s';
+  }
+
+  @override
+  String dnsMinutes(Object value) {
+    return '$value min';
+  }
+
+  @override
+  String dnsHours(Object value) {
+    return '$value h';
+  }
+
+  @override
+  String dnsDays(Object value) {
+    return '$value d';
+  }
+
+  @override
+  String get dnsRecent => 'Recent';
+
+  @override
+  String get dnsClear => 'Clear';
+
+  @override
+  String get dnsPrivacy =>
+      'Lookups go over encrypted HTTPS to the resolver you choose, which sees the name and your IP address. Recent names stay on this device.';
 }

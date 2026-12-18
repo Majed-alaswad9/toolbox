@@ -1,5 +1,14 @@
 # Progress
 
+## 2026-12-18 · DNS lookup, awaiting review
+
+- Added **DNS lookup** at `/network/dns` to Network, Tools and search ("nslookup", "mx record", "استعلام dns"). Enter a domain, link or IP address, choose A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, SRV or PTR, and a resolver. The answer shows the record count, time, resolver and DNSSEC status. Each record shows its value, owner name in a CNAME chain, TTL and a copy button. MX and SRV records are sorted by priority. Missing names, names without records of that type, resolver failures and refusals each have their own message. Changing the type or resolver repeats the lookup. IP addresses switch to PTR.
+- The owner chose encrypted public resolvers and keeping the last 10 names. Queries are RFC 8484 POSTs with a codec written for this tool, so there is no new package or permission. Quad9 turned out to need HTTP/2, and the owner chose AdGuard Unfiltered in its place. The resolver choice is remembered.
+- Found in testing: the field's semantics merged "Record type" and "Resolver" into its accessible name. `AppTextField` is now a semantics container, and the screen reader on the simulator reads them separately.
+- Formatting, analysis and 290 host tests passed. The 27 new tests cover parsing (links, ports, trailing dots, SRV names, punycode vectors including Arabic, reverse names, invalid and long names), the query bytes, decoding every type with compression, UTF-8 text, a null MX, CNAME chains, priority order, statuses and broken messages (truncated, not a response, pointer loop), the transport against a local server (method, headers, body, HTTP errors, garbage, closed port, timeout), the Cubit (history, PTR switch, repeats, failures, superseded lookups) and the screen in English and Arabic with both themes.
+- A live check from the Mac decoded A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, SRV, both PTR forms, NXDOMAIN, null MX and `münchen.de` with all three resolvers, in about 0.3–0.5 s. On the iPhone 17 Pro Max simulator in Arabic dark, gmail.com MX came back sorted by priority from Cloudflare, and the recent name survived a relaunch. The debug APK built.
+- Not verified: an Android device (not connected), networks that block these resolvers, and very large TXT answers.
+
 ## 2026-12-18 · Network info, awaiting review
 
 - Added **Network info** at `/network/info` to Network, Tools and search ("network", "public ip", "5g", "عنوان ip"). It shows the connection type with internet access, VPN, metered and data-saving badges; local IPv4 and IPv6, router and DNS; Wi-Fi signal (quality, dBm and bars), band, channel, link speed and standard; and mobile carrier, network type with generation, signal, data switch and roaming. It updates on connection changes, on return to the app and when pulled down. Addresses can be copied.

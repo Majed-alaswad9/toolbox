@@ -18,7 +18,8 @@ enum Tool {
   videoMerge(ToolCategory.video, '/video/merge'),
   videoDetails(ToolCategory.video, '/video/info'),
   speedTest(ToolCategory.network, '/network/speed'),
-  networkInfo(ToolCategory.network, '/network/info');
+  networkInfo(ToolCategory.network, '/network/info'),
+  dnsLookup(ToolCategory.network, '/network/dns');
 
   const Tool(this.category, this.path);
   final ToolCategory category;

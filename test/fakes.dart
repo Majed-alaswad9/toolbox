@@ -7,6 +7,7 @@ import 'package:toolix/core/services/local_files.dart';
 import 'package:toolix/features/images/domain/metadata.dart';
 import 'package:toolix/features/images/domain/photo.dart';
 import 'package:toolix/core/services/file_selection.dart';
+import 'package:toolix/features/network/domain/dns.dart';
 import 'package:toolix/features/network/domain/network_info.dart';
 import 'package:toolix/features/network/domain/speed_test.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
@@ -265,5 +266,61 @@ class TestNetwork implements NetworkRepository {
     lookups++;
     if (publicError case final error?) throw error;
     return public;
+  }
+}
+
+/// Answers set by the test, per record type.
+class TestDns implements DnsLookup {
+  TestDns([Map<DnsType, List<DnsRecord>>? records]) : records = records ?? {};
+  final Map<DnsType, List<DnsRecord>> records;
+  DnsStatus? status;
+  Object? error;
+  Completer<void>? hold;
+  final asked = <(DnsQuery, DnsType, DnsResolver)>[];
+
+  @override
+  Future<DnsAnswer> lookup(
+    DnsQuery query,
+    DnsType type,
+    DnsResolver resolver,
+  ) async {
+    asked.add((query, type, resolver));
+    await hold?.future;
+    if (error case final error?) throw error;
+    final found = records[type] ?? const [];
+    return DnsAnswer(
+      query: query.name,
+      type: type,
+      resolver: resolver,
+      status: status ?? (found.isEmpty ? DnsStatus.empty : DnsStatus.found),
+      elapsed: const Duration(milliseconds: 24),
+      records: found,
+      authenticated: true,
+    );
+  }
+}
+
+class MemoryDnsHistory implements DnsHistory {
+  MemoryDnsHistory({this.names = const [], this.resolver});
+  List<String> names;
+  DnsResolver? resolver;
+  bool fail = false;
+
+  @override
+  Future<({List<String> names, DnsResolver? resolver})> load() async {
+    if (fail) throw StateError('unavailable');
+    return (names: names, resolver: resolver);
+  }
+
+  @override
+  Future<void> saveNames(List<String> names) async {
+    if (fail) throw StateError('unavailable');
+    this.names = names;
+  }
+
+  @override
+  Future<void> saveResolver(DnsResolver resolver) async {
+    if (fail) throw StateError('unavailable');
+    this.resolver = resolver;
   }
 }

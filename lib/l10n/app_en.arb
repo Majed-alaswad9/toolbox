@@ -925,5 +925,97 @@
   "netLimited": "Some details aren't shared with apps on this system.",
   "netReadFailed": "Couldn't read the network details.",
   "netRefresh": "Refresh",
-  "netPrivacy": "Everything here is read on this device and nothing is saved. The public IP is looked up only when you tap."
+  "netPrivacy": "Everything here is read on this device and nothing is saved. The public IP is looked up only when you tap.",
+  "dnsLookup": "DNS lookup",
+  "toolDns": "DNS lookup",
+  "dnsHint": "A, AAAA, MX, TXT and other records",
+  "dnsWords": "dns lookup nslookup dig domain name records a aaaa mx mail txt spf ns nameserver soa cname alias caa srv ptr reverse resolver doh",
+  "dnsField": "Domain or IP address",
+  "dnsType": "Record type",
+  "dnsResolver": "Resolver",
+  "dnsLookUp": "Look up",
+  "dnsLooking": "Looking up…",
+  "dnsIdle": "Enter a domain to see its records. An IP address is looked up in reverse.",
+  "dnsEmptyName": "Enter a domain such as example.com, or an IP address.",
+  "dnsInvalidName": "That isn't a valid domain name.",
+  "dnsLongName": "That name is too long for DNS.",
+  "dnsRecords": "{count, plural, =1{1 record} other{{count} records}}",
+  "@dnsRecords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dnsDnssec": "DNSSEC validated",
+  "dnsMissing": "{name} doesn't exist.",
+  "@dnsMissing": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "dnsEmpty": "{name} has no {type} records.",
+  "@dnsEmpty": {
+    "placeholders": {
+      "name": {},
+      "type": {}
+    }
+  },
+  "dnsFailed": "{resolver} couldn't answer this lookup. Try another resolver.",
+  "@dnsFailed": {
+    "placeholders": {
+      "resolver": {}
+    }
+  },
+  "dnsRefused": "{resolver} refused this lookup.",
+  "@dnsRefused": {
+    "placeholders": {
+      "resolver": {}
+    }
+  },
+  "dnsOffline": "Couldn't reach {resolver}. Check your internet connection and try again.",
+  "@dnsOffline": {
+    "placeholders": {
+      "resolver": {}
+    }
+  },
+  "dnsServerError": "Toolix couldn't read the answer from {resolver}. Try another resolver.",
+  "@dnsServerError": {
+    "placeholders": {
+      "resolver": {}
+    }
+  },
+  "dnsTtl": "TTL {value}",
+  "@dnsTtl": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "dnsSeconds": "{value} s",
+  "@dnsSeconds": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "dnsMinutes": "{value} min",
+  "@dnsMinutes": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "dnsHours": "{value} h",
+  "@dnsHours": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "dnsDays": "{value} d",
+  "@dnsDays": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "dnsRecent": "Recent",
+  "dnsClear": "Clear",
+  "dnsPrivacy": "Lookups go over encrypted HTTPS to the resolver you choose, which sees the name and your IP address. Recent names stay on this device."
 }

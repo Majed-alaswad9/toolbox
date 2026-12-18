@@ -1,6 +1,6 @@
 # Toolix
 
-An offline-first Flutter app for Android and iOS. It currently offers network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
+An offline-first Flutter app for Android and iOS. It currently offers DNS lookup, network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
 
 ## Run locally
 
@@ -30,6 +30,12 @@ Only the network tools use the internet. The speed test talks to Cloudflare's sp
 Open **Network → Network info** to see how the device is connected: Wi-Fi, mobile data, Ethernet or none, whether the internet works, and whether a VPN, a metered connection or data saving is on. It lists the local IP addresses, the router and DNS, and for Wi-Fi the signal, band and channel, link speed and standard. For mobile data it shows the carrier, the network type (such as 4G · LTE or 5G), the signal, the data switch and roaming. The page updates when the connection changes, and pulling down refreshes it.
 
 Three things need a tap. **Show public IP** asks Cloudflare which address it sees. **Show name** reads the Wi-Fi name, which Android and iOS only share with apps allowed to use location, so the system asks for location then. Toolix doesn't read or keep the location. Nothing on the page is saved. iOS shares less than Android: no Wi-Fi signal, band or link speed, and no carrier name. The Wi-Fi password can't be shown: neither system lets apps read saved passwords. Android 10 and later show it under **Settings → Wi-Fi → Share**, and iOS 16 and later under **Settings → Wi-Fi → ⓘ → Password**.
+
+## Look up DNS records
+
+Open **Network → DNS lookup**, enter a domain or paste a link, choose a record type (A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, SRV or PTR) and a resolver (Cloudflare, Google or AdGuard), and tap **Look up**. Each record shows its value, TTL and a copy button. MX and SRV records are listed by priority, a CNAME chain is shown in full, and DNSSEC-validated answers are marked. An IP address is looked up in reverse. Names in other scripts, such as Arabic domains, are converted to punycode. Changing the type or resolver repeats the lookup.
+
+Queries go over encrypted DNS-over-HTTPS to the chosen resolver, which sees the name and the device's IP address. The last 10 names and the chosen resolver stay on the device and can be cleared. Results are not saved.
 
 ## See a video's details
 

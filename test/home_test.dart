@@ -40,7 +40,11 @@ void main() {
     expect(findTools('network', english.toolWords), [
       Tool.speedTest,
       Tool.networkInfo,
+      Tool.dnsLookup,
     ]);
+    expect(findTools('nslookup', english.toolWords), [Tool.dnsLookup]);
+    expect(findTools('mx record', english.toolWords), [Tool.dnsLookup]);
+    expect(findTools('استعلام dns', arabic.toolWords), [Tool.dnsLookup]);
     expect(findTools('public ip', english.toolWords), [Tool.networkInfo]);
     expect(findTools('5g', english.toolWords), [Tool.networkInfo]);
     expect(findTools('عنوان ip', arabic.toolWords), [Tool.networkInfo]);

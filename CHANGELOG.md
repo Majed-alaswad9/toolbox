@@ -2,6 +2,11 @@
 
 ## Unreleased · 2026-12-18
 
+### DNS lookup
+
+- Added **DNS lookup**: A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, SRV and reverse PTR records from Cloudflare, Google or AdGuard over encrypted DNS-over-HTTPS, with TTLs, DNSSEC status, copying, links and international names. The last 10 names and the chosen resolver stay on the device.
+- Text fields no longer merge nearby labels into their accessible name.
+
 ### Network info
 
 - Added **Network info**: the connection type, internet access, VPN, metering and data saving; local IP addresses, router and DNS; Wi-Fi signal, band, channel, link speed and standard; and mobile carrier, network type, signal, data switch and roaming. The page follows connection changes.

@@ -58,6 +58,10 @@ class AppTextField extends StatelessWidget {
     this.leading,
     this.trailing,
     this.action,
+    this.onSubmitted,
+    this.keyboardType,
+    this.autocorrect = true,
+    this.textDirection,
   });
   final String label;
   final TextEditingController? controller;
@@ -66,11 +70,26 @@ class AppTextField extends StatelessWidget {
   final Widget? leading;
   final Widget? trailing;
   final TextInputAction? action;
+  final ValueChanged<String>? onSubmitted;
+  final TextInputType? keyboardType;
+  final bool autocorrect;
+
+  /// For text that reads left to right in any language, such as addresses.
+  final TextDirection? textDirection;
+  // A container keeps neighbouring text out of the field's label.
   @override
-  Widget build(BuildContext context) => TextField(
+  Widget build(BuildContext context) =>
+      Semantics(container: true, child: _field());
+
+  Widget _field() => TextField(
     controller: controller,
     onChanged: onChanged,
+    onSubmitted: onSubmitted,
     textInputAction: action,
+    keyboardType: keyboardType,
+    autocorrect: autocorrect,
+    enableSuggestions: autocorrect,
+    textDirection: textDirection,
     decoration: InputDecoration(
       labelText: label,
       errorText: error,

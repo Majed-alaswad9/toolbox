@@ -40,10 +40,14 @@ import 'package:toolix/features/images/data/photo_transcoder.dart' as _i1065;
 import 'package:toolix/features/images/domain/photo.dart' as _i948;
 import 'package:toolix/features/network/data/cloudflare_speed_tester.dart'
     as _i323;
+import 'package:toolix/features/network/data/dns_history_store.dart' as _i714;
+import 'package:toolix/features/network/data/dns_over_https.dart' as _i450;
 import 'package:toolix/features/network/data/local_network.dart' as _i632;
 import 'package:toolix/features/network/data/speed_history_store.dart' as _i982;
+import 'package:toolix/features/network/domain/dns.dart' as _i916;
 import 'package:toolix/features/network/domain/network_info.dart' as _i715;
 import 'package:toolix/features/network/domain/speed_test.dart' as _i936;
+import 'package:toolix/features/network/presentation/dns_cubit.dart' as _i598;
 import 'package:toolix/features/network/presentation/network_info_cubit.dart'
     as _i61;
 import 'package:toolix/features/network/presentation/speed_cubit.dart' as _i247;
@@ -74,6 +78,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i936.SpeedTester>(
       () => _i323.CloudflareSpeedTester.cloudflare(),
     );
+    gh.lazySingleton<_i916.DnsHistory>(() => _i714.DnsHistoryStore());
+    gh.factory<_i916.DnsLookup>(() => _i450.DnsOverHttps.public());
     gh.lazySingleton<_i936.SpeedHistory>(
       () => _i982.SpeedHistoryStore(gh<_i779.DatabaseFactory>()),
       dispose: _i982.closeSpeedHistory,
@@ -96,6 +102,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i1065.PhotoTranscoder>(
       () => _i1065.PhotoTranscoder(gh<_i467.ImageCodec>()),
+    );
+    gh.factory<_i598.DnsCubit>(
+      () => _i598.DnsCubit(gh<_i916.DnsLookup>(), gh<_i916.DnsHistory>()),
     );
     gh.factory<_i247.SpeedTestCubit>(
       () => _i247.SpeedTestCubit(
