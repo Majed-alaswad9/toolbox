@@ -1356,4 +1356,355 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listSeparator => ', ';
+
+  @override
+  String get categoryNetwork => 'Network';
+
+  @override
+  String get speedTest => 'Internet speed test';
+
+  @override
+  String get toolSpeed => 'Speed test';
+
+  @override
+  String get speedHint => 'Download, upload, ping and jitter';
+
+  @override
+  String get speedWords =>
+      'internet wifi wi-fi bandwidth connection ping jitter latency download upload mbps network';
+
+  @override
+  String get speedStart => 'Start';
+
+  @override
+  String get speedStartLabel => 'Start speed test';
+
+  @override
+  String get speedAgain => 'Test again';
+
+  @override
+  String get speedStop => 'Stop';
+
+  @override
+  String get speedDownload => 'Download';
+
+  @override
+  String get speedUpload => 'Upload';
+
+  @override
+  String get speedPing => 'Ping';
+
+  @override
+  String get speedJitter => 'Jitter';
+
+  @override
+  String get speedMbps => 'Mbps';
+
+  @override
+  String get speedMs => 'ms';
+
+  @override
+  String get speedIdle => 'Tap Start to measure your connection.';
+
+  @override
+  String get speedMeasuringPing => 'Measuring ping…';
+
+  @override
+  String get speedMeasuringDownload => 'Testing download…';
+
+  @override
+  String get speedMeasuringUpload => 'Testing upload…';
+
+  @override
+  String get speedFinished => 'Test finished';
+
+  @override
+  String speedServer(String location) {
+    return 'Cloudflare · $location';
+  }
+
+  @override
+  String get speedServerUnknown => 'Cloudflare';
+
+  @override
+  String speedReading(String label, String value, String unit) {
+    return '$label: $value $unit';
+  }
+
+  @override
+  String get speedUses => 'What this connection handles';
+
+  @override
+  String get speedUsesNote =>
+      'A guide based on common requirements, not a promise.';
+
+  @override
+  String get useBrowsing => 'Browsing and email';
+
+  @override
+  String get useHdVideo => 'HD video';
+
+  @override
+  String get useUhdVideo => '4K video';
+
+  @override
+  String get useVideoCalls => 'Video calls';
+
+  @override
+  String get useGaming => 'Online gaming';
+
+  @override
+  String get speedFits => 'Ready';
+
+  @override
+  String get speedStruggles => 'May struggle';
+
+  @override
+  String speedDataUsed(String size) {
+    return 'Data used: $size';
+  }
+
+  @override
+  String get speedRecent => 'Recent tests';
+
+  @override
+  String speedPrivacy(String size) {
+    return 'The test runs over the internet with Cloudflare. Only random test data is sent, and results stay on this device. One test can use up to $size on a fast connection.';
+  }
+
+  @override
+  String get speedOffline =>
+      'Couldn\'t reach the test server. Check your internet connection and try again.';
+
+  @override
+  String get speedInterrupted =>
+      'The test couldn\'t finish. The connection dropped or the server stopped answering.';
+
+  @override
+  String get networkInfo => 'Network info';
+
+  @override
+  String get toolNetwork => 'Network info';
+
+  @override
+  String get networkHint => 'Wi-Fi, mobile data and IP addresses';
+
+  @override
+  String get networkWords =>
+      'network information details wifi wi-fi wlan ssid router mobile data cellular sim carrier operator 4g 5g lte ip address local public ipv4 ipv6 gateway dns signal strength connection type vpn';
+
+  @override
+  String get netConnection => 'Connection';
+
+  @override
+  String get netWifi => 'Wi-Fi';
+
+  @override
+  String get netCellular => 'Mobile data';
+
+  @override
+  String get netEthernet => 'Ethernet';
+
+  @override
+  String get netOther => 'Other connection';
+
+  @override
+  String get netNone => 'Not connected';
+
+  @override
+  String get netChecking => 'Reading connection…';
+
+  @override
+  String get netOnline => 'Internet works';
+
+  @override
+  String get netNoInternet => 'No internet access';
+
+  @override
+  String get netVpn => 'VPN on';
+
+  @override
+  String get netMetered => 'Metered';
+
+  @override
+  String get netLowData => 'Data saving on';
+
+  @override
+  String get netAddresses => 'IP addresses';
+
+  @override
+  String get netLocalIp => 'Local IP';
+
+  @override
+  String get netLocalIpv6 => 'Local IPv6';
+
+  @override
+  String get netVpnIp => 'VPN address';
+
+  @override
+  String get netPublicIp => 'Public IP';
+
+  @override
+  String get netShowPublic => 'Show public IP';
+
+  @override
+  String get netPublicNote =>
+      'Asks Cloudflare which address it sees. Nothing else is sent.';
+
+  @override
+  String get netCountry => 'Country';
+
+  @override
+  String get netLookingUp => 'Looking up public IP…';
+
+  @override
+  String get netPublicOffline =>
+      'Couldn\'t reach Cloudflare. Check your internet connection and try again.';
+
+  @override
+  String get netPublicFailed =>
+      'Cloudflare didn\'t return an address. Try again.';
+
+  @override
+  String netCopy(Object label) {
+    return 'Copy $label';
+  }
+
+  @override
+  String netCopied(Object label) {
+    return '$label copied';
+  }
+
+  @override
+  String get netWifiName => 'Network name';
+
+  @override
+  String get netShowName => 'Show name';
+
+  @override
+  String get netNameWhy =>
+      'Android and iOS share the Wi-Fi name only with apps allowed to use location. Toolix doesn\'t read or keep your location.';
+
+  @override
+  String get netNameDenied =>
+      'Location wasn\'t allowed, so the name stays hidden.';
+
+  @override
+  String get netNameBlocked =>
+      'Location is off for Toolix. Allow it in Settings to show the name.';
+
+  @override
+  String get netNameImprecise =>
+      'The name needs precise location. Turn on Precise Location for Toolix in Settings.';
+
+  @override
+  String get netNameLocationOff =>
+      'Location services are off. Turn them on to show the name.';
+
+  @override
+  String get netNameUnavailable => 'The system didn\'t share the network name.';
+
+  @override
+  String get netOpenSettings => 'Open Settings';
+
+  @override
+  String get netSignal => 'Signal';
+
+  @override
+  String get netExcellent => 'Excellent';
+
+  @override
+  String get netGood => 'Good';
+
+  @override
+  String get netFair => 'Fair';
+
+  @override
+  String get netWeak => 'Weak';
+
+  @override
+  String netDbm(Object value) {
+    return '$value dBm';
+  }
+
+  @override
+  String netBars(Object count) {
+    return '$count of 4 bars';
+  }
+
+  @override
+  String get netBand => 'Band';
+
+  @override
+  String netGhz(Object value) {
+    return '$value GHz';
+  }
+
+  @override
+  String netChannel(Object channel) {
+    return 'Channel $channel';
+  }
+
+  @override
+  String get netLinkSpeed => 'Link speed';
+
+  @override
+  String get netLinkNote =>
+      'Between this device and the router, not the internet speed.';
+
+  @override
+  String get netStandard => 'Standard';
+
+  @override
+  String get netGateway => 'Router';
+
+  @override
+  String get netDns => 'DNS';
+
+  @override
+  String get netNoWifi => 'Not connected to Wi-Fi.';
+
+  @override
+  String get netCarrier => 'Carrier';
+
+  @override
+  String get netTechnology => 'Network type';
+
+  @override
+  String get netDataSwitch => 'Mobile data switch';
+
+  @override
+  String get netOn => 'On';
+
+  @override
+  String get netOff => 'Off';
+
+  @override
+  String get netRoaming => 'Roaming';
+
+  @override
+  String get netYes => 'Yes';
+
+  @override
+  String get netNo => 'No';
+
+  @override
+  String get netNoSim => 'No SIM card.';
+
+  @override
+  String get netNoCellular => 'This device has no mobile network.';
+
+  @override
+  String get netLimited =>
+      'Some details aren\'t shared with apps on this system.';
+
+  @override
+  String get netReadFailed => 'Couldn\'t read the network details.';
+
+  @override
+  String get netRefresh => 'Refresh';
+
+  @override
+  String get netPrivacy =>
+      'Everything here is read on this device and nothing is saved. The public IP is looked up only when you tap.';
 }

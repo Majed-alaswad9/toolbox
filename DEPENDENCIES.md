@@ -2,6 +2,21 @@
 
 Toolix uses Flutter 3.47.9 and Dart 3.13.7. Versions below are the resolved packages in `pubspec.lock`. The review covered SDK constraints, package manifests, repository links, change histories and direct license files from the local package cache. Both target builds exercise the native dependency graph. This is a compatibility review of the chosen versions. It does not certify every transitive library or establish that a cached version is the newest release.
 
+## Network speed test
+
+The speed test adds no package. It uses `dart:io` [HttpClient](https://api.dart.dev/dart-io/HttpClient-class.html) and the existing sqflite. Android now declares `android.permission.INTERNET` in the main manifest, which the system grants at install without asking. Before, only debug and profile builds had it, for Flutter tooling. iOS needs no entry for outgoing HTTPS.
+
+The test server is Cloudflare's speed test service (`speed.cloudflare.com`: `/cdn-cgi/trace`, `/__down` and `/__up`), chosen by the owner over M-Lab NDT7. It needs no key or package and is served from a nearby edge. These endpoints are public and used by Cloudflare's own page, but they are not a documented API with a stability promise. Downloads of 100 MB or more are refused, so requests stay at 32 MiB or less. If the service changes, the test reports a failure instead of a wrong number. Cloudflare receives the device's IP address and the request timing. Toolix sends a `Toolix` user agent and random bytes, and keeps nothing from the trace answer except the airport code. M-Lab would need a WebSocket package and publishes each test with the client's IP address as open data.
+
+## Network info
+
+Network info adds no package. Native code uses Android's `ConnectivityManager`, `WifiManager` and `TelephonyManager`, and Apple's Network, Core Telephony, Core Location and NetworkExtension frameworks. Dart uses `NetworkInterface.list`.
+
+- Android permissions: `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` and `READ_BASIC_PHONE_STATE` are granted at install without a prompt. `ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION` are requested only when the user taps **Show name**, because Android hides the Wi-Fi name otherwise. Telephony, Wi-Fi and location hardware are declared optional so tablets can still install.
+- iOS: `NSLocationWhenInUseUsageDescription` in English and Arabic, and the `com.apple.developer.networking.wifi-info` entitlement in `Runner.entitlements`. The App ID on the Apple developer account must have **Access Wi-Fi Information** enabled before a device build or App Store upload can be signed. The simulator build doesn't need it and returns no Wi-Fi name.
+- Privacy: no location is read or kept. Store listings must still declare location use for the Wi-Fi name. **Show public IP** sends one request to `speed.cloudflare.com/cdn-cgi/trace`, which sees the address like any website. Toolix shows the address and country it returns and keeps nothing.
+- Platform limits: neither system lets apps read saved Wi-Fi passwords. iOS gives apps no Wi-Fi signal, band or link speed, and no carrier name since iOS 16. Android 11 and 12 hide the mobile network type without the Phone permission.
+
 ## Native video processing
 
 Android uses [AndroidX Media3 Transformer](https://developer.android.com/media/media3/transformer/getting-started) and Effect 1.9.0 (Android Open Source Project, Apache 2.0 per Maven metadata), aligned with the project's Media3 libraries. H.264 targets are 0.5, 1.2 and 2.5 Mbps with short-side limits of 360, 540 and 720 pixels and AAC audio. Device encoders can adjust these settings. Review API changes when upgrading the unstable Transformer APIs.

@@ -16,6 +16,7 @@ import UIKit
       ImageCodec.register(with: registrar.messenger())
       PhotoPicker.register(with: registrar)
       VideoProcessor.register(with: registrar.messenger())
+      NetworkInfo.register(with: registrar.messenger())
     }
   }
 }

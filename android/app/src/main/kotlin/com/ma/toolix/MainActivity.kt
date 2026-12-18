@@ -8,6 +8,7 @@ import io.flutter.plugin.common.StandardMethodCodec
 class MainActivity : FlutterActivity() {
     private var video: VideoProcessor? = null
     private var images: MethodChannel? = null
+    private var network: NetworkInfo? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -17,6 +18,17 @@ class MainActivity : FlutterActivity() {
             messenger, "com.ma.toolix/images", StandardMethodCodec.INSTANCE,
             messenger.makeBackgroundTaskQueue()
         ).apply { setMethodCallHandler(ImageCodec(applicationContext)) }
+        network = NetworkInfo(this, messenger)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        if (network?.onPermissionResult(requestCode) != true) {
+            super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        }
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
@@ -24,6 +36,8 @@ class MainActivity : FlutterActivity() {
         video = null
         images?.setMethodCallHandler(null)
         images = null
+        network?.dispose()
+        network = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 }

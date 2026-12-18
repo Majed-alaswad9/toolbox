@@ -1,6 +1,24 @@
 # Architecture
 
-## Video tools
+## Network tools
+
+`/network/speed` has a route-scoped `SpeedTestCubit` and `SpeedScreen`. The domain (`speed_test.dart`) holds `SpeedResult`, the progress events, `SpeedBudget`, the `SpeedTester` and `SpeedHistory` contracts, the statistics and `ConnectionUse`. Nothing in it knows about HTTP or SQLite.
+
+`CloudflareSpeedTester` uses `dart:io` `HttpClient` against `speed.cloudflare.com`. `run()` returns a single-subscription stream. Cancelling it force-closes every client, which ends the running requests. Each test:
+
+1. Reads `/cdn-cgi/trace` for the serving airport code. The address in that answer is ignored. An `IOException` or timeout here becomes `SpeedFailure.offline`.
+2. Times 20 empty `__down` requests on one kept-alive connection and subtracts the server's `Server-Timing` durations. A sample is dropped when the local port changes, because that round trip includes a handshake. Ping is the median and jitter the mean change between consecutive samples. On the development Mac this gave 84 ms against 81 ms from ICMP ping.
+3. Downloads, then uploads, over four connections until 10 seconds or the data budget (250 MB and 120 MB). Requests double in size while they finish quickly, up to 32 MiB, below Cloudflare's 100 MB limit. The rate leaves out the first 30% of the phase, while TCP ramps up. Downloads count bytes as they arrive. Uploads count a request only when the server answers, because the device's send buffers accept data early and grow during the test, and counting accepted bytes nearly doubled the upload figure on the development link. Upload requests aim for about half a second, so confirmed counts stay fine-grained. Every request asks for `identity` encoding, so compression cannot change the count.
+
+`SpeedMeasured` reports each direction as it finishes, and `SpeedDone` the whole result. The Cubit keeps one trace per direction for the tiles and records the result through `SpeedHistoryStore`. That store keeps the latest 10 results in its own `speed_tests.db`, so the file history needs no migration. A failed history write keeps the result on screen.
+
+`/network/info` has a route-scoped `NetworkInfoCubit` and `NetworkInfoScreen`. The domain (`network_info.dart`) holds `NetworkSnapshot`, `WifiDetails`, `CellularDetails`, `MobileRadio`, `PublicAddress`, `WifiNameFailure` and the `NetworkRepository` contract. Band, channel, signal quality and generation are derived there from the raw platform values. `LocalNetwork` reads the native `com.ma.toolix/network` channel for a snapshot and the Wi-Fi name, listens to `com.ma.toolix/network/changes`, adds addresses from `NetworkInterface.list` by interface name, and asks Cloudflare's `/cdn-cgi/trace` for the public address only when called.
+
+- Android (`NetworkInfo.kt`): `ConnectivityManager` for the default network, its transports, validation and metering, and for each non-VPN network's interface, gateway and DNS. Wi-Fi signal, frequency, link speed and standard come from the capabilities' `WifiInfo`, which the system redacts of location data without permission. `TelephonyManager` gives the carrier, SIM state, data switch, roaming, signal level and, on Android 13 and later through the install-time `READ_BASIC_PHONE_STATE`, the data network type. Android 11 and 12 would need the Phone permission, so the type is not shown there. The name needs precise location: on Android 12 and later it comes from a callback with `FLAG_INCLUDE_LOCATION_INFO`. A default-network callback forwards changes.
+- iOS (`NetworkInfo.swift`): `NWPathMonitor` for the default path, plus one-off monitors that require Wi-Fi and cellular, because a VPN leaves only the tunnel on the default path. Those paths list their interface but report unsatisfied under a VPN, so presence counts, and their gateways are hidden then because they are the VPN's. `CTTelephonyNetworkInfo` gives the radio technology. The name comes from `NEHotspotNetwork.fetchCurrent`, which needs precise location and the Access Wi-Fi Information entitlement.
+
+The Cubit re-reads 400 ms after the last change event and when the app resumes, so a permission granted in Settings shows at once. It checks the name quietly whenever Wi-Fi is up and only shows a reason after the user has asked. A new route clears the public address and drops a lookup still running.
+
 
 `ToolFactories` creates a route-scoped `VideoCubit` at `/video/compress`, `/video/resize`, `/video/convert`, `/video/gif` and `/video/audio`. `/video/merge` has its own `VideoMergeCubit` and `MergeScreen`. `/video/info` has `VideoDetailsCubit` and `DetailsScreen`. The selected file, `VideoJob` and result live in immutable state. A selector rebuilds the options on changes to quality, dimensions or format. Only the progress widget watches percentage changes. Closing the page signals cancellation and defers picker cleanup until the encoder stops.
 

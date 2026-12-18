@@ -5,14 +5,15 @@ Import `lib/core/design/design.dart`. The app uses Material 3. Raw values belong
 | Token | Use |
 | --- | --- |
 | AppColors | Primary #404040 with a monochrome scheme. Dark mode uses #E5E5E5 for primary text and icons, because #404040 is unreadable on black, and keeps #404040 for filled surfaces such as the logo tile. White and black backgrounds, outline lines, mint and pine success tones |
-| AppCategoryColors | Indigo for Images and rose for Video, used on category icon tiles |
+| AppCategoryColors | Indigo for Images, rose for Video and cyan (#0891B2) for Network, used on category icon tiles |
+| AppSpeedColors | Download cyan (#0891B2) and upload violet (#7C3AED). Both keep at least 3:1 contrast as graphics on white and on black |
 | AppEditorColors | Frame, guides and shade drawn over photos, the same in both modes |
 | AppTheme | Cached light and dark ThemeData, component defaults and semantic ColorScheme roles |
 | AppThemeExtension | Interpolated success and accent colors accessed through context.palette |
-| AppTypography | Bundled Tajawal for Arabic and Latin in weights 400, 500, 700 and 800. Material text scales without letter spacing, stronger headings and readable body line height. Other weights are not bundled, so add the file to `pubspec.yaml` before using one |
-| AppSpacing | 4, 8, 12, 16, 24 and 32 logical pixels. Standard gutter 16, maximum content width 680, picture previews at most 320 high |
+| AppTypography | `TextRole.display` is the large live reading, weight 800 with tabular figures so digits do not shift. Bundled Tajawal for Arabic and Latin in weights 400, 500, 700 and 800. Material text scales without letter spacing, stronger headings and readable body line height. Other weights are not bundled, so add the file to `pubspec.yaml` before using one |
+| AppSpacing | 4, 8, 12, 16, 24 and 32 logical pixels. Standard gutter 16, maximum content width 680, picture previews at most 320 high, speed dial at most 300 wide |
 | AppRadius | Controls 12 and cards 16 |
-| AppDurations | Theme transition 220 ms and message duration 3 s |
+| AppDurations | Theme transition 220 ms, message duration 3 s, a dial easing to its next reading in 350 ms and one 1.8 s breath of an idle call to action |
 
 ## Components
 
@@ -43,6 +44,18 @@ Watermark uses wrapping chips for text or logo and black or white lettering. The
 `PhotoBatchView` lists the chosen photos as outlined cards: a 48 px thumbnail, name, size and dimensions, and one status line. The line is a hint before running, the label style for the photo in progress, the success color for a saved copy and the error color for a failure. A remove button closes each card before running, and a share button replaces it after. Above the list, the count reads "N of 20 photos". Below it, an outlined **Add photos** button, the tool's options card, the filled action button with the photo count and **Clear all**. While running, one card shows the overall progress, "Photo i of n" and Cancel. The result card names how many copies were saved and offers **Share all copies** and **Start a new batch**. Single-photo tools that support batches show **Process several photos at once** as a text button in their empty state. Metadata kinds are joined with the locale's list separator.
 
 Background removal shows the destination dimensions and the model's limitations. The result uses the shared comparison slider. A checkerboard from the active surface colors is clipped to the output rectangle and is never exported.
+
+## Network tools
+
+The speed test centers on a 240° dial that opens at the bottom, with marks at 0, 1, 5, 10, 25, 50, 100, 250, 500 and 1000 Mbps evenly spaced, so a 2 Mbps and a 500 Mbps line both move the arc visibly. The arc fades in from the start in the direction's color and ends in a glowing tip. It eases to each reading in 350 ms. The dial stays left to right in Arabic, like a physical gauge. Its numbers are capped at 1.3× text scale so they do not collide.
+
+Before a test the middle holds a round **Start** button in the brand fill, inside a cyan halo that breathes three times, then rests. While testing, the middle shows the reading in `TextRole.display` with its unit and the measurement's name. After the test it shows the download.
+
+Four tiles sit below in a two-column `TileGrid`: download, upload, ping and jitter. The running one is outlined in its color. Download and upload have a bottom band where the live speed draws across the phase like a time axis, so the line also shows progress. Ping and jitter show a progress bar there while measured. Each tile is one semantic node, such as "Download: 94.2 Mbps".
+
+When finished, a card lists everyday uses with a success check or a neutral sign, and a note that this is a guide. Recent results show the date and three figures with icons. Screen readers hear each figure's name. Reduced motion stops the halo and makes the dial jump.
+
+Network info opens with a connection card: the connection's icon in a soft cyan ring, its name in `TextRole.headline`, the Wi-Fi name or the carrier and generation below, four signal bars, and small tinted badges for internet access, VPN, metered and data saving. Cards for addresses, Wi-Fi and mobile data follow, each a list of label and value rows. Addresses, routers and DNS stay left to right in Arabic and have a copy button. The bars carry a "3 of 4 bars" label and the quality is also written in words, so color is never the only signal. Missing platform details are left out, with one line saying the system doesn't share them.
 
 ## Preview checklist
 

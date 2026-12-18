@@ -756,5 +756,174 @@
   "metadataAuthor": "author and descriptions",
   "metadataSoftware": "software",
   "metadataOther": "other details",
-  "listSeparator": ", "
+  "listSeparator": ", ",
+  "categoryNetwork": "Network",
+  "speedTest": "Internet speed test",
+  "toolSpeed": "Speed test",
+  "speedHint": "Download, upload, ping and jitter",
+  "speedWords": "internet wifi wi-fi bandwidth connection ping jitter latency download upload mbps network",
+  "speedStart": "Start",
+  "speedStartLabel": "Start speed test",
+  "speedAgain": "Test again",
+  "speedStop": "Stop",
+  "speedDownload": "Download",
+  "speedUpload": "Upload",
+  "speedPing": "Ping",
+  "speedJitter": "Jitter",
+  "speedMbps": "Mbps",
+  "speedMs": "ms",
+  "speedIdle": "Tap Start to measure your connection.",
+  "speedMeasuringPing": "Measuring ping…",
+  "speedMeasuringDownload": "Testing download…",
+  "speedMeasuringUpload": "Testing upload…",
+  "speedFinished": "Test finished",
+  "speedServer": "Cloudflare · {location}",
+  "@speedServer": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "speedServerUnknown": "Cloudflare",
+  "speedReading": "{label}: {value} {unit}",
+  "@speedReading": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "speedUses": "What this connection handles",
+  "speedUsesNote": "A guide based on common requirements, not a promise.",
+  "useBrowsing": "Browsing and email",
+  "useHdVideo": "HD video",
+  "useUhdVideo": "4K video",
+  "useVideoCalls": "Video calls",
+  "useGaming": "Online gaming",
+  "speedFits": "Ready",
+  "speedStruggles": "May struggle",
+  "speedDataUsed": "Data used: {size}",
+  "@speedDataUsed": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "speedRecent": "Recent tests",
+  "speedPrivacy": "The test runs over the internet with Cloudflare. Only random test data is sent, and results stay on this device. One test can use up to {size} on a fast connection.",
+  "@speedPrivacy": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "speedOffline": "Couldn't reach the test server. Check your internet connection and try again.",
+  "speedInterrupted": "The test couldn't finish. The connection dropped or the server stopped answering.",
+  "networkInfo": "Network info",
+  "toolNetwork": "Network info",
+  "networkHint": "Wi-Fi, mobile data and IP addresses",
+  "networkWords": "network information details wifi wi-fi wlan ssid router mobile data cellular sim carrier operator 4g 5g lte ip address local public ipv4 ipv6 gateway dns signal strength connection type vpn",
+  "netConnection": "Connection",
+  "netWifi": "Wi-Fi",
+  "netCellular": "Mobile data",
+  "netEthernet": "Ethernet",
+  "netOther": "Other connection",
+  "netNone": "Not connected",
+  "netChecking": "Reading connection…",
+  "netOnline": "Internet works",
+  "netNoInternet": "No internet access",
+  "netVpn": "VPN on",
+  "netMetered": "Metered",
+  "netLowData": "Data saving on",
+  "netAddresses": "IP addresses",
+  "netLocalIp": "Local IP",
+  "netLocalIpv6": "Local IPv6",
+  "netVpnIp": "VPN address",
+  "netPublicIp": "Public IP",
+  "netShowPublic": "Show public IP",
+  "netPublicNote": "Asks Cloudflare which address it sees. Nothing else is sent.",
+  "netCountry": "Country",
+  "netLookingUp": "Looking up public IP…",
+  "netPublicOffline": "Couldn't reach Cloudflare. Check your internet connection and try again.",
+  "netPublicFailed": "Cloudflare didn't return an address. Try again.",
+  "netCopy": "Copy {label}",
+  "@netCopy": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "netCopied": "{label} copied",
+  "@netCopied": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "netWifiName": "Network name",
+  "netShowName": "Show name",
+  "netNameWhy": "Android and iOS share the Wi-Fi name only with apps allowed to use location. Toolix doesn't read or keep your location.",
+  "netNameDenied": "Location wasn't allowed, so the name stays hidden.",
+  "netNameBlocked": "Location is off for Toolix. Allow it in Settings to show the name.",
+  "netNameImprecise": "The name needs precise location. Turn on Precise Location for Toolix in Settings.",
+  "netNameLocationOff": "Location services are off. Turn them on to show the name.",
+  "netNameUnavailable": "The system didn't share the network name.",
+  "netOpenSettings": "Open Settings",
+  "netSignal": "Signal",
+  "netExcellent": "Excellent",
+  "netGood": "Good",
+  "netFair": "Fair",
+  "netWeak": "Weak",
+  "netDbm": "{value} dBm",
+  "@netDbm": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "netBars": "{count} of 4 bars",
+  "@netBars": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "netBand": "Band",
+  "netGhz": "{value} GHz",
+  "@netGhz": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "netChannel": "Channel {channel}",
+  "@netChannel": {
+    "placeholders": {
+      "channel": {}
+    }
+  },
+  "netLinkSpeed": "Link speed",
+  "netLinkNote": "Between this device and the router, not the internet speed.",
+  "netStandard": "Standard",
+  "netGateway": "Router",
+  "netDns": "DNS",
+  "netNoWifi": "Not connected to Wi-Fi.",
+  "netCarrier": "Carrier",
+  "netTechnology": "Network type",
+  "netDataSwitch": "Mobile data switch",
+  "netOn": "On",
+  "netOff": "Off",
+  "netRoaming": "Roaming",
+  "netYes": "Yes",
+  "netNo": "No",
+  "netNoSim": "No SIM card.",
+  "netNoCellular": "This device has no mobile network.",
+  "netLimited": "Some details aren't shared with apps on this system.",
+  "netReadFailed": "Couldn't read the network details.",
+  "netRefresh": "Refresh",
+  "netPrivacy": "Everything here is read on this device and nothing is saved. The public IP is looked up only when you tap."
 }

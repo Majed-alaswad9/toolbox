@@ -1366,4 +1366,350 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get listSeparator => '، ';
+
+  @override
+  String get categoryNetwork => 'الشبكة';
+
+  @override
+  String get speedTest => 'اختبار سرعة الإنترنت';
+
+  @override
+  String get toolSpeed => 'اختبار السرعة';
+
+  @override
+  String get speedHint => 'التحميل والرفع وزمن الاستجابة والتذبذب';
+
+  @override
+  String get speedWords =>
+      'سرعة الإنترنت انترنت واي فاي شبكة اتصال بنغ تحميل تنزيل رفع ميغابت';
+
+  @override
+  String get speedStart => 'ابدأ';
+
+  @override
+  String get speedStartLabel => 'ابدأ اختبار السرعة';
+
+  @override
+  String get speedAgain => 'أعد الاختبار';
+
+  @override
+  String get speedStop => 'إيقاف';
+
+  @override
+  String get speedDownload => 'التحميل';
+
+  @override
+  String get speedUpload => 'الرفع';
+
+  @override
+  String get speedPing => 'زمن الاستجابة';
+
+  @override
+  String get speedJitter => 'التذبذب';
+
+  @override
+  String get speedMbps => 'ميغابت/ث';
+
+  @override
+  String get speedMs => 'ملي ث';
+
+  @override
+  String get speedIdle => 'اضغط «ابدأ» لقياس سرعة اتصالك.';
+
+  @override
+  String get speedMeasuringPing => 'جارٍ قياس زمن الاستجابة…';
+
+  @override
+  String get speedMeasuringDownload => 'جارٍ اختبار التحميل…';
+
+  @override
+  String get speedMeasuringUpload => 'جارٍ اختبار الرفع…';
+
+  @override
+  String get speedFinished => 'اكتمل الاختبار';
+
+  @override
+  String speedServer(String location) {
+    return 'Cloudflare · $location';
+  }
+
+  @override
+  String get speedServerUnknown => 'Cloudflare';
+
+  @override
+  String speedReading(String label, String value, String unit) {
+    return '$label: $value $unit';
+  }
+
+  @override
+  String get speedUses => 'ما يناسب هذا الاتصال';
+
+  @override
+  String get speedUsesNote =>
+      'دليل تقريبي مبني على المتطلبات الشائعة، وليس ضماناً.';
+
+  @override
+  String get useBrowsing => 'التصفح والبريد';
+
+  @override
+  String get useHdVideo => 'فيديو HD';
+
+  @override
+  String get useUhdVideo => 'فيديو 4K';
+
+  @override
+  String get useVideoCalls => 'مكالمات الفيديو';
+
+  @override
+  String get useGaming => 'الألعاب عبر الإنترنت';
+
+  @override
+  String get speedFits => 'مناسب';
+
+  @override
+  String get speedStruggles => 'قد يتعثّر';
+
+  @override
+  String speedDataUsed(String size) {
+    return 'البيانات المستخدمة: $size';
+  }
+
+  @override
+  String get speedRecent => 'الاختبارات الأخيرة';
+
+  @override
+  String speedPrivacy(String size) {
+    return 'يجري الاختبار عبر الإنترنت مع Cloudflare. لا تُرسَل سوى بيانات اختبار عشوائية، وتبقى النتائج على هذا الجهاز. قد يستهلك الاختبار الواحد حتى $size على اتصال سريع.';
+  }
+
+  @override
+  String get speedOffline =>
+      'تعذّر الوصول إلى خادم الاختبار. تحقّق من اتصالك بالإنترنت وحاول مجدداً.';
+
+  @override
+  String get speedInterrupted =>
+      'تعذّر إكمال الاختبار. انقطع الاتصال أو توقّف الخادم عن الاستجابة.';
+
+  @override
+  String get networkInfo => 'معلومات الشبكة';
+
+  @override
+  String get toolNetwork => 'معلومات الشبكة';
+
+  @override
+  String get networkHint => 'Wi-Fi وبيانات الجوال وعناوين IP';
+
+  @override
+  String get networkWords =>
+      'شبكة معلومات الشبكة واي فاي wifi wi-fi راوتر موجه بيانات الجوال خلوي شريحة sim المشغل الشركة 4g 5g lte عنوان ip محلي عام ipv4 ipv6 بوابة dns الإشارة قوة الإشارة نوع الاتصال vpn';
+
+  @override
+  String get netConnection => 'الاتصال';
+
+  @override
+  String get netWifi => 'Wi-Fi';
+
+  @override
+  String get netCellular => 'بيانات الجوال';
+
+  @override
+  String get netEthernet => 'إيثرنت';
+
+  @override
+  String get netOther => 'اتصال آخر';
+
+  @override
+  String get netNone => 'غير متصل';
+
+  @override
+  String get netChecking => 'جارٍ قراءة الاتصال…';
+
+  @override
+  String get netOnline => 'الإنترنت يعمل';
+
+  @override
+  String get netNoInternet => 'لا يوجد وصول إلى الإنترنت';
+
+  @override
+  String get netVpn => 'VPN مفعّل';
+
+  @override
+  String get netMetered => 'محسوب الاستهلاك';
+
+  @override
+  String get netLowData => 'توفير البيانات مفعّل';
+
+  @override
+  String get netAddresses => 'عناوين IP';
+
+  @override
+  String get netLocalIp => 'IP المحلي';
+
+  @override
+  String get netLocalIpv6 => 'IPv6 المحلي';
+
+  @override
+  String get netVpnIp => 'عنوان VPN';
+
+  @override
+  String get netPublicIp => 'IP العام';
+
+  @override
+  String get netShowPublic => 'إظهار IP العام';
+
+  @override
+  String get netPublicNote =>
+      'يسأل Cloudflare عن العنوان الذي يراه، ولا يُرسَل أي شيء آخر.';
+
+  @override
+  String get netCountry => 'الدولة';
+
+  @override
+  String get netLookingUp => 'جارٍ البحث عن IP العام…';
+
+  @override
+  String get netPublicOffline =>
+      'تعذّر الوصول إلى Cloudflare. تحقّق من اتصالك بالإنترنت وحاول مجدداً.';
+
+  @override
+  String get netPublicFailed => 'لم يُرجع Cloudflare أي عنوان. حاول مجدداً.';
+
+  @override
+  String netCopy(Object label) {
+    return 'نسخ $label';
+  }
+
+  @override
+  String netCopied(Object label) {
+    return 'تم نسخ $label';
+  }
+
+  @override
+  String get netWifiName => 'اسم الشبكة';
+
+  @override
+  String get netShowName => 'إظهار الاسم';
+
+  @override
+  String get netNameWhy =>
+      'لا يشارك Android وiOS اسم شبكة Wi-Fi إلا مع التطبيقات المسموح لها باستخدام الموقع. لا يقرأ Toolix موقعك ولا يحتفظ به.';
+
+  @override
+  String get netNameDenied => 'لم يُسمح بالموقع، لذا يبقى الاسم مخفياً.';
+
+  @override
+  String get netNameBlocked =>
+      'الموقع متوقف لـ Toolix. اسمح به من الإعدادات لإظهار الاسم.';
+
+  @override
+  String get netNameImprecise =>
+      'يحتاج الاسم إلى الموقع الدقيق. فعّل الموقع الدقيق لـ Toolix من الإعدادات.';
+
+  @override
+  String get netNameLocationOff => 'خدمات الموقع متوقفة. فعّلها لإظهار الاسم.';
+
+  @override
+  String get netNameUnavailable => 'لم يشارك النظام اسم الشبكة.';
+
+  @override
+  String get netOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get netSignal => 'الإشارة';
+
+  @override
+  String get netExcellent => 'ممتازة';
+
+  @override
+  String get netGood => 'جيدة';
+
+  @override
+  String get netFair => 'متوسطة';
+
+  @override
+  String get netWeak => 'ضعيفة';
+
+  @override
+  String netDbm(Object value) {
+    return '$value dBm';
+  }
+
+  @override
+  String netBars(Object count) {
+    return '$count من 4 أشرطة';
+  }
+
+  @override
+  String get netBand => 'النطاق';
+
+  @override
+  String netGhz(Object value) {
+    return '$value غيغاهرتز';
+  }
+
+  @override
+  String netChannel(Object channel) {
+    return 'القناة $channel';
+  }
+
+  @override
+  String get netLinkSpeed => 'سرعة الربط';
+
+  @override
+  String get netLinkNote => 'بين هذا الجهاز والموجّه، وليست سرعة الإنترنت.';
+
+  @override
+  String get netStandard => 'المعيار';
+
+  @override
+  String get netGateway => 'الموجّه';
+
+  @override
+  String get netDns => 'DNS';
+
+  @override
+  String get netNoWifi => 'غير متصل بشبكة Wi-Fi.';
+
+  @override
+  String get netCarrier => 'المشغّل';
+
+  @override
+  String get netTechnology => 'نوع الشبكة';
+
+  @override
+  String get netDataSwitch => 'مفتاح بيانات الجوال';
+
+  @override
+  String get netOn => 'مفعّل';
+
+  @override
+  String get netOff => 'متوقف';
+
+  @override
+  String get netRoaming => 'التجوال';
+
+  @override
+  String get netYes => 'نعم';
+
+  @override
+  String get netNo => 'لا';
+
+  @override
+  String get netNoSim => 'لا توجد شريحة SIM.';
+
+  @override
+  String get netNoCellular => 'لا يدعم هذا الجهاز شبكات الجوال.';
+
+  @override
+  String get netLimited => 'لا يشارك هذا النظام بعض التفاصيل مع التطبيقات.';
+
+  @override
+  String get netReadFailed => 'تعذّرت قراءة تفاصيل الشبكة.';
+
+  @override
+  String get netRefresh => 'تحديث';
+
+  @override
+  String get netPrivacy =>
+      'تُقرأ كل هذه التفاصيل على هذا الجهاز ولا يُحفظ شيء. لا يُبحث عن IP العام إلا عند النقر.';
 }

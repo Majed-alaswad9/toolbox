@@ -21,6 +21,13 @@ abstract final class AppColors {
 abstract final class AppCategoryColors {
   static const video = Color(0xffdb4672);
   static const images = Color(0xff6366f1);
+  static const network = Color(0xff0891b2);
+}
+
+/// The two directions of a speed test, legible on white and on black.
+abstract final class AppSpeedColors {
+  static const download = AppCategoryColors.network;
+  static const upload = Color(0xff7c3aed);
 }
 
 /// Drawn over photos, so they stay the same in light and dark mode.
@@ -41,6 +48,9 @@ abstract final class AppSpacing {
 
   /// Tallest a picture preview may be, so portrait results stay on screen.
   static const preview = 320.0;
+
+  /// Widest a speed gauge is drawn.
+  static const gauge = 300.0;
 }
 
 abstract final class AppRadius {
@@ -51,6 +61,12 @@ abstract final class AppRadius {
 abstract final class AppDurations {
   static const change = Duration(milliseconds: 220);
   static const message = Duration(seconds: 3);
+
+  /// A dial easing to its next reading.
+  static const gauge = Duration(milliseconds: 350);
+
+  /// One slow pulse of an idle call to action.
+  static const breathe = Duration(milliseconds: 1800);
 }
 
 abstract final class AppTypography {
@@ -79,6 +95,12 @@ abstract final class AppTypography {
   });
 
   static TextTheme apply(TextTheme base) => base.copyWith(
+    // Live readings, with digits of equal width so they do not shift.
+    displayMedium: base.displayMedium?.copyWith(
+      fontWeight: FontWeight.w800,
+      height: 1.1,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    ),
     headlineMedium: base.headlineMedium?.copyWith(
       fontWeight: FontWeight.w800,
       height: 1.25,

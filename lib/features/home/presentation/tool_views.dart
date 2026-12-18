@@ -16,6 +16,8 @@ extension ToolText on AppLocalizations {
     Tool.videoAudio => videoAudio,
     Tool.videoMerge => videoMerge,
     Tool.videoDetails => videoDetails,
+    Tool.speedTest => speedTest,
+    Tool.networkInfo => networkInfo,
     Tool.crop => imageCrop,
     Tool.rotate => imageRotate,
     Tool.watermark => imageWatermark,
@@ -35,6 +37,8 @@ extension ToolText on AppLocalizations {
     Tool.videoAudio => videoAudio,
     Tool.videoMerge => videoMerge,
     Tool.videoDetails => videoDetails,
+    Tool.speedTest => toolSpeed,
+    Tool.networkInfo => toolNetwork,
     Tool.crop => toolCrop,
     Tool.rotate => toolRotate,
     Tool.watermark => toolWatermark,
@@ -53,6 +57,8 @@ extension ToolText on AppLocalizations {
     Tool.videoAudio => videoAudioHint,
     Tool.videoMerge => videoMergeHint,
     Tool.videoDetails => videoDetailsHint,
+    Tool.speedTest => speedHint,
+    Tool.networkInfo => networkHint,
     Tool.crop => cropHint,
     Tool.rotate => rotateHint,
     Tool.watermark => watermarkHint,
@@ -66,6 +72,7 @@ extension ToolText on AppLocalizations {
   String categoryName(ToolCategory category) => switch (category) {
     ToolCategory.video => categoryVideo,
     ToolCategory.images => categoryImages,
+    ToolCategory.network => categoryNetwork,
   };
 
   List<String> toolWords(Tool tool) => [
@@ -82,6 +89,8 @@ extension ToolText on AppLocalizations {
     if (tool == Tool.videoDetails)
       'metadata info properties codec fps resolution bitrate duration hdr',
     if (tool == Tool.metadata) metadataWords,
+    if (tool == Tool.speedTest) speedWords,
+    if (tool == Tool.networkInfo) networkWords,
   ];
 }
 
@@ -94,6 +103,8 @@ extension ToolIcons on Tool {
     Tool.videoAudio => Icons.audio_file_outlined,
     Tool.videoMerge => Icons.video_collection_outlined,
     Tool.videoDetails => Icons.info_outline_rounded,
+    Tool.speedTest => Icons.speed_rounded,
+    Tool.networkInfo => Icons.lan_outlined,
     Tool.crop => Icons.crop_rounded,
     Tool.rotate => Icons.rotate_right_rounded,
     Tool.watermark => Icons.branding_watermark_outlined,
@@ -109,11 +120,13 @@ extension CategoryLooks on ToolCategory {
   IconData get icon => switch (this) {
     ToolCategory.video => Icons.video_library_outlined,
     ToolCategory.images => Icons.image_outlined,
+    ToolCategory.network => Icons.wifi_rounded,
   };
 
   Color get color => switch (this) {
     ToolCategory.video => AppCategoryColors.video,
     ToolCategory.images => AppCategoryColors.images,
+    ToolCategory.network => AppCategoryColors.network,
   };
 }
 

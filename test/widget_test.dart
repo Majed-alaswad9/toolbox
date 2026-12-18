@@ -14,6 +14,8 @@ import 'package:toolix/features/image_watermark/presentation/watermark_cubit.dar
 import 'package:toolix/features/image_background/presentation/background_cubit.dart';
 import 'package:toolix/features/image_metadata/presentation/metadata_cubit.dart';
 import 'package:toolix/features/image_resize/presentation/resize_cubit.dart';
+import 'package:toolix/features/network/presentation/network_info_cubit.dart';
+import 'package:toolix/features/network/presentation/speed_cubit.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
 import 'package:toolix/features/settings/presentation/settings_cubit.dart';
 import 'package:toolix/features/settings/presentation/settings_screen.dart';
@@ -32,6 +34,9 @@ Future<SettingsCubit> launch(
   TestFiles? files,
   TestPhotos? photos,
   VideoRepository? videos,
+  TestSpeedTester? speed,
+  MemorySpeedHistory? speedHistory,
+  TestNetwork? network,
 }) async {
   final cubit = SettingsCubit(MemoryPreferences(initial));
   await cubit.restore();
@@ -54,6 +59,11 @@ Future<SettingsCubit> launch(
         compressionBatch: () => CompressionBatchCubit(photos ?? TestPhotos()),
         resizeBatch: () => ResizeBatchCubit(photos ?? TestPhotos()),
         convertBatch: () => ConvertBatchCubit(photos ?? TestPhotos()),
+        speed: () => SpeedTestCubit(
+          speed ?? TestSpeedTester(),
+          speedHistory ?? MemorySpeedHistory(),
+        ),
+        network: () => NetworkInfoCubit(network ?? TestNetwork()),
       ),
     ),
   );

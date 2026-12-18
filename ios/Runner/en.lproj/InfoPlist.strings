@@ -1,2 +1,3 @@
 "NSPhotoLibraryAddUsageDescription" = "Toolix adds the copy you made to your photos when you choose Save Image.";
 "NSPhotoLibraryUsageDescription" = "Toolix uses the photo you select to create a new copy on this device.";
+"NSLocationWhenInUseUsageDescription" = "Toolix uses your location only to read the name of the Wi-Fi network you are connected to, when you ask for it. Your location is not stored or sent.";

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -6,6 +7,8 @@ import 'package:toolix/core/services/local_files.dart';
 import 'package:toolix/features/images/domain/metadata.dart';
 import 'package:toolix/features/images/domain/photo.dart';
 import 'package:toolix/core/services/file_selection.dart';
+import 'package:toolix/features/network/domain/network_info.dart';
+import 'package:toolix/features/network/domain/speed_test.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
 
 class MemoryPreferences implements PreferencesRepository {
@@ -150,5 +153,117 @@ class TestPhotos implements PhotoRepository {
   Future<void> shareAll(List<SavedPhoto> photos, ShareOrigin origin) async {
     shared.addAll(photos);
     await sharing();
+  }
+}
+
+/// Plays back a scripted test. Each run gets its own controller, so a test
+/// can push progress, fail or watch for cancellation.
+class TestSpeedTester implements SpeedTester {
+  final runs = <StreamController<SpeedProgress>>[];
+  var cancelled = 0;
+
+  StreamController<SpeedProgress> get current => runs.last;
+
+  @override
+  Stream<SpeedProgress> run() {
+    final run = StreamController<SpeedProgress>(onCancel: () => cancelled++);
+    runs.add(run);
+    return run.stream;
+  }
+
+  /// A complete test with these readings.
+  void finish(SpeedResult result) {
+    current
+      ..add(const SpeedServerFound('AMS'))
+      ..add(SpeedLatency(ping: result.ping, jitter: result.jitter, done: 1))
+      ..add(
+        SpeedThroughput(
+          SpeedPhase.download,
+          rate: result.download,
+          done: 1,
+          bytes: result.bytes ~/ 2,
+        ),
+      )
+      ..add(SpeedMeasured(SpeedPhase.download, result.download))
+      ..add(
+        SpeedThroughput(
+          SpeedPhase.upload,
+          rate: result.upload,
+          done: 1,
+          bytes: result.bytes,
+        ),
+      )
+      ..add(SpeedDone(result));
+  }
+}
+
+class MemorySpeedHistory implements SpeedHistory {
+  MemorySpeedHistory([List<SpeedResult>? results]) : results = results ?? [];
+  final List<SpeedResult> results;
+  bool fail = false;
+
+  @override
+  Future<void> record(SpeedResult result) async {
+    if (fail) throw StateError('unavailable');
+    results.insert(0, result);
+  }
+
+  @override
+  Future<List<SpeedResult>> recent() async {
+    if (fail) throw StateError('unavailable');
+    return [...results];
+  }
+}
+
+/// Network details set by the test. [changed] stands in for the system's
+/// change events.
+class TestNetwork implements NetworkRepository {
+  TestNetwork({
+    this.snapshot = const NetworkSnapshot(),
+    this.name,
+    this.nameFailure = WifiNameFailure.denied,
+    this.public = const PublicAddress(ip: '203.0.113.7', country: 'NL'),
+  });
+
+  NetworkSnapshot snapshot;
+  String? name;
+  WifiNameFailure nameFailure;
+
+  /// Granted once the user is asked.
+  bool grantsOnAsk = true;
+  PublicAddress public;
+  Object? publicError;
+  Object? readError;
+  final asks = <bool>[];
+  int reads = 0;
+  int lookups = 0;
+  int settingsOpened = 0;
+  final changed = StreamController<void>.broadcast();
+
+  @override
+  Future<NetworkSnapshot> read() async {
+    reads++;
+    if (readError case final error?) throw error;
+    return snapshot;
+  }
+
+  @override
+  Stream<void> changes() => changed.stream;
+
+  @override
+  Future<String> wifiName({required bool ask}) async {
+    asks.add(ask);
+    if (ask && grantsOnAsk && name == null) name = 'Home';
+    return name ?? (throw nameFailure);
+  }
+
+  @override
+  Future<void> openSettings() async => settingsOpened++;
+
+  @override
+  Future<PublicAddress> publicAddress() async {
+    lookups++;
+    if (publicError case final error?) throw error;
+    return public;
   }
 }

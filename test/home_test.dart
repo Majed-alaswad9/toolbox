@@ -34,6 +34,16 @@ void main() {
     expect(findTools('fps', english.toolWords), [Tool.videoDetails]);
     expect(findTools('معدل الإطارات', arabic.toolWords), [Tool.videoDetails]);
     expect(findTools('استخراج الصوت', arabic.toolWords), [Tool.videoAudio]);
+    expect(findTools('ping', english.toolWords), [Tool.speedTest]);
+    expect(findTools('internet speed', english.toolWords), [Tool.speedTest]);
+    expect(findTools('سرعة الإنترنت', arabic.toolWords), [Tool.speedTest]);
+    expect(findTools('network', english.toolWords), [
+      Tool.speedTest,
+      Tool.networkInfo,
+    ]);
+    expect(findTools('public ip', english.toolWords), [Tool.networkInfo]);
+    expect(findTools('5g', english.toolWords), [Tool.networkInfo]);
+    expect(findTools('عنوان ip', arabic.toolWords), [Tool.networkInfo]);
     for (final category in ToolCategory.values) {
       expect(category.tools, isNotEmpty);
     }
@@ -57,11 +67,17 @@ void main() {
             expect(find.text(strings.toolTitle(tool)), findsOneWidget);
           }
           // Only built tools are offered.
-          expect(find.byType(CategoryTile), findsNWidgets(2));
+          expect(find.byType(CategoryTile), findsNWidgets(3));
 
           await tapVisible(tester, find.text(strings.viewAll));
           expect(find.byType(ToolsScreen), findsOneWidget);
           for (final tool in Tool.values) {
+            // Lazy lists do not build rows beyond their cache extent.
+            await tester.scrollUntilVisible(
+              find.text(strings.toolName(tool)),
+              200,
+              scrollable: find.byType(Scrollable).first,
+            );
             expect(find.text(strings.toolName(tool)), findsOneWidget);
           }
           await tapVisible(tester, find.text(strings.navHome));
@@ -108,9 +124,9 @@ void main() {
     expect(find.text('Resize and save'), findsNothing);
     await tester.pageBack();
     await tester.pumpAndSettle();
-    await tester.enterText(field, 'speed test');
+    await tester.enterText(field, 'calculator');
     await tester.pumpAndSettle();
-    expect(find.text('No tools match “speed test”.'), findsOneWidget);
+    expect(find.text('No tools match “calculator”.'), findsOneWidget);
     await tapVisible(tester, find.byTooltip('Clear'));
     expect(find.text('Categories'), findsOneWidget);
   });

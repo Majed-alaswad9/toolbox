@@ -18,6 +18,8 @@ import 'features/image_watermark/presentation/watermark_cubit.dart';
 import 'features/image_background/presentation/background_cubit.dart';
 import 'features/image_metadata/presentation/metadata_cubit.dart';
 import 'features/image_resize/presentation/resize_cubit.dart';
+import 'features/network/presentation/network_info_cubit.dart';
+import 'features/network/presentation/speed_cubit.dart';
 import 'features/settings/presentation/settings_cubit.dart';
 
 Future<void> main() async {
@@ -55,6 +57,8 @@ Future<void> main() async {
         compressionBatch: () => services<CompressionBatchCubit>(),
         resizeBatch: () => services<ResizeBatchCubit>(),
         convertBatch: () => services<ConvertBatchCubit>(),
+        speed: () => services<SpeedTestCubit>(),
+        network: () => services<NetworkInfoCubit>(),
       ),
       galleryFiles: kDebugMode ? services<FileSelection>() : null,
       onDispose: () => services.reset(),

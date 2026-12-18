@@ -2251,6 +2251,636 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **', '**
   String get listSeparator;
+
+  /// No description provided for @categoryNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get categoryNetwork;
+
+  /// No description provided for @speedTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet speed test'**
+  String get speedTest;
+
+  /// No description provided for @toolSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed test'**
+  String get toolSpeed;
+
+  /// No description provided for @speedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Download, upload, ping and jitter'**
+  String get speedHint;
+
+  /// No description provided for @speedWords.
+  ///
+  /// In en, this message translates to:
+  /// **'internet wifi wi-fi bandwidth connection ping jitter latency download upload mbps network'**
+  String get speedWords;
+
+  /// No description provided for @speedStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get speedStart;
+
+  /// No description provided for @speedStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Start speed test'**
+  String get speedStartLabel;
+
+  /// No description provided for @speedAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Test again'**
+  String get speedAgain;
+
+  /// No description provided for @speedStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get speedStop;
+
+  /// No description provided for @speedDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get speedDownload;
+
+  /// No description provided for @speedUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get speedUpload;
+
+  /// No description provided for @speedPing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ping'**
+  String get speedPing;
+
+  /// No description provided for @speedJitter.
+  ///
+  /// In en, this message translates to:
+  /// **'Jitter'**
+  String get speedJitter;
+
+  /// No description provided for @speedMbps.
+  ///
+  /// In en, this message translates to:
+  /// **'Mbps'**
+  String get speedMbps;
+
+  /// No description provided for @speedMs.
+  ///
+  /// In en, this message translates to:
+  /// **'ms'**
+  String get speedMs;
+
+  /// No description provided for @speedIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Start to measure your connection.'**
+  String get speedIdle;
+
+  /// No description provided for @speedMeasuringPing.
+  ///
+  /// In en, this message translates to:
+  /// **'Measuring ping…'**
+  String get speedMeasuringPing;
+
+  /// No description provided for @speedMeasuringDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing download…'**
+  String get speedMeasuringDownload;
+
+  /// No description provided for @speedMeasuringUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing upload…'**
+  String get speedMeasuringUpload;
+
+  /// No description provided for @speedFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Test finished'**
+  String get speedFinished;
+
+  /// No description provided for @speedServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloudflare · {location}'**
+  String speedServer(String location);
+
+  /// No description provided for @speedServerUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloudflare'**
+  String get speedServerUnknown;
+
+  /// No description provided for @speedReading.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value} {unit}'**
+  String speedReading(String label, String value, String unit);
+
+  /// No description provided for @speedUses.
+  ///
+  /// In en, this message translates to:
+  /// **'What this connection handles'**
+  String get speedUses;
+
+  /// No description provided for @speedUsesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A guide based on common requirements, not a promise.'**
+  String get speedUsesNote;
+
+  /// No description provided for @useBrowsing.
+  ///
+  /// In en, this message translates to:
+  /// **'Browsing and email'**
+  String get useBrowsing;
+
+  /// No description provided for @useHdVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'HD video'**
+  String get useHdVideo;
+
+  /// No description provided for @useUhdVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'4K video'**
+  String get useUhdVideo;
+
+  /// No description provided for @useVideoCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Video calls'**
+  String get useVideoCalls;
+
+  /// No description provided for @useGaming.
+  ///
+  /// In en, this message translates to:
+  /// **'Online gaming'**
+  String get useGaming;
+
+  /// No description provided for @speedFits.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get speedFits;
+
+  /// No description provided for @speedStruggles.
+  ///
+  /// In en, this message translates to:
+  /// **'May struggle'**
+  String get speedStruggles;
+
+  /// No description provided for @speedDataUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Data used: {size}'**
+  String speedDataUsed(String size);
+
+  /// No description provided for @speedRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent tests'**
+  String get speedRecent;
+
+  /// No description provided for @speedPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'The test runs over the internet with Cloudflare. Only random test data is sent, and results stay on this device. One test can use up to {size} on a fast connection.'**
+  String speedPrivacy(String size);
+
+  /// No description provided for @speedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the test server. Check your internet connection and try again.'**
+  String get speedOffline;
+
+  /// No description provided for @speedInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'The test couldn\'t finish. The connection dropped or the server stopped answering.'**
+  String get speedInterrupted;
+
+  /// No description provided for @networkInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Network info'**
+  String get networkInfo;
+
+  /// No description provided for @toolNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Network info'**
+  String get toolNetwork;
+
+  /// No description provided for @networkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi, mobile data and IP addresses'**
+  String get networkHint;
+
+  /// No description provided for @networkWords.
+  ///
+  /// In en, this message translates to:
+  /// **'network information details wifi wi-fi wlan ssid router mobile data cellular sim carrier operator 4g 5g lte ip address local public ipv4 ipv6 gateway dns signal strength connection type vpn'**
+  String get networkWords;
+
+  /// No description provided for @netConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection'**
+  String get netConnection;
+
+  /// No description provided for @netWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi'**
+  String get netWifi;
+
+  /// No description provided for @netCellular.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile data'**
+  String get netCellular;
+
+  /// No description provided for @netEthernet.
+  ///
+  /// In en, this message translates to:
+  /// **'Ethernet'**
+  String get netEthernet;
+
+  /// No description provided for @netOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other connection'**
+  String get netOther;
+
+  /// No description provided for @netNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get netNone;
+
+  /// No description provided for @netChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading connection…'**
+  String get netChecking;
+
+  /// No description provided for @netOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet works'**
+  String get netOnline;
+
+  /// No description provided for @netNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet access'**
+  String get netNoInternet;
+
+  /// No description provided for @netVpn.
+  ///
+  /// In en, this message translates to:
+  /// **'VPN on'**
+  String get netVpn;
+
+  /// No description provided for @netMetered.
+  ///
+  /// In en, this message translates to:
+  /// **'Metered'**
+  String get netMetered;
+
+  /// No description provided for @netLowData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data saving on'**
+  String get netLowData;
+
+  /// No description provided for @netAddresses.
+  ///
+  /// In en, this message translates to:
+  /// **'IP addresses'**
+  String get netAddresses;
+
+  /// No description provided for @netLocalIp.
+  ///
+  /// In en, this message translates to:
+  /// **'Local IP'**
+  String get netLocalIp;
+
+  /// No description provided for @netLocalIpv6.
+  ///
+  /// In en, this message translates to:
+  /// **'Local IPv6'**
+  String get netLocalIpv6;
+
+  /// No description provided for @netVpnIp.
+  ///
+  /// In en, this message translates to:
+  /// **'VPN address'**
+  String get netVpnIp;
+
+  /// No description provided for @netPublicIp.
+  ///
+  /// In en, this message translates to:
+  /// **'Public IP'**
+  String get netPublicIp;
+
+  /// No description provided for @netShowPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Show public IP'**
+  String get netShowPublic;
+
+  /// No description provided for @netPublicNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks Cloudflare which address it sees. Nothing else is sent.'**
+  String get netPublicNote;
+
+  /// No description provided for @netCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get netCountry;
+
+  /// No description provided for @netLookingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking up public IP…'**
+  String get netLookingUp;
+
+  /// No description provided for @netPublicOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach Cloudflare. Check your internet connection and try again.'**
+  String get netPublicOffline;
+
+  /// No description provided for @netPublicFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloudflare didn\'t return an address. Try again.'**
+  String get netPublicFailed;
+
+  /// No description provided for @netCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy {label}'**
+  String netCopy(Object label);
+
+  /// No description provided for @netCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} copied'**
+  String netCopied(Object label);
+
+  /// No description provided for @netWifiName.
+  ///
+  /// In en, this message translates to:
+  /// **'Network name'**
+  String get netWifiName;
+
+  /// No description provided for @netShowName.
+  ///
+  /// In en, this message translates to:
+  /// **'Show name'**
+  String get netShowName;
+
+  /// No description provided for @netNameWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Android and iOS share the Wi-Fi name only with apps allowed to use location. Toolix doesn\'t read or keep your location.'**
+  String get netNameWhy;
+
+  /// No description provided for @netNameDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location wasn\'t allowed, so the name stays hidden.'**
+  String get netNameDenied;
+
+  /// No description provided for @netNameBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off for Toolix. Allow it in Settings to show the name.'**
+  String get netNameBlocked;
+
+  /// No description provided for @netNameImprecise.
+  ///
+  /// In en, this message translates to:
+  /// **'The name needs precise location. Turn on Precise Location for Toolix in Settings.'**
+  String get netNameImprecise;
+
+  /// No description provided for @netNameLocationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location services are off. Turn them on to show the name.'**
+  String get netNameLocationOff;
+
+  /// No description provided for @netNameUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The system didn\'t share the network name.'**
+  String get netNameUnavailable;
+
+  /// No description provided for @netOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get netOpenSettings;
+
+  /// No description provided for @netSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Signal'**
+  String get netSignal;
+
+  /// No description provided for @netExcellent.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get netExcellent;
+
+  /// No description provided for @netGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get netGood;
+
+  /// No description provided for @netFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get netFair;
+
+  /// No description provided for @netWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak'**
+  String get netWeak;
+
+  /// No description provided for @netDbm.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} dBm'**
+  String netDbm(Object value);
+
+  /// No description provided for @netBars.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 4 bars'**
+  String netBars(Object count);
+
+  /// No description provided for @netBand.
+  ///
+  /// In en, this message translates to:
+  /// **'Band'**
+  String get netBand;
+
+  /// No description provided for @netGhz.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} GHz'**
+  String netGhz(Object value);
+
+  /// No description provided for @netChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel {channel}'**
+  String netChannel(Object channel);
+
+  /// No description provided for @netLinkSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Link speed'**
+  String get netLinkSpeed;
+
+  /// No description provided for @netLinkNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Between this device and the router, not the internet speed.'**
+  String get netLinkNote;
+
+  /// No description provided for @netStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get netStandard;
+
+  /// No description provided for @netGateway.
+  ///
+  /// In en, this message translates to:
+  /// **'Router'**
+  String get netGateway;
+
+  /// No description provided for @netDns.
+  ///
+  /// In en, this message translates to:
+  /// **'DNS'**
+  String get netDns;
+
+  /// No description provided for @netNoWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected to Wi-Fi.'**
+  String get netNoWifi;
+
+  /// No description provided for @netCarrier.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier'**
+  String get netCarrier;
+
+  /// No description provided for @netTechnology.
+  ///
+  /// In en, this message translates to:
+  /// **'Network type'**
+  String get netTechnology;
+
+  /// No description provided for @netDataSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile data switch'**
+  String get netDataSwitch;
+
+  /// No description provided for @netOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get netOn;
+
+  /// No description provided for @netOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get netOff;
+
+  /// No description provided for @netRoaming.
+  ///
+  /// In en, this message translates to:
+  /// **'Roaming'**
+  String get netRoaming;
+
+  /// No description provided for @netYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get netYes;
+
+  /// No description provided for @netNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get netNo;
+
+  /// No description provided for @netNoSim.
+  ///
+  /// In en, this message translates to:
+  /// **'No SIM card.'**
+  String get netNoSim;
+
+  /// No description provided for @netNoCellular.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no mobile network.'**
+  String get netNoCellular;
+
+  /// No description provided for @netLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Some details aren\'t shared with apps on this system.'**
+  String get netLimited;
+
+  /// No description provided for @netReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read the network details.'**
+  String get netReadFailed;
+
+  /// No description provided for @netRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get netRefresh;
+
+  /// No description provided for @netPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything here is read on this device and nothing is saved. The public IP is looked up only when you tap.'**
+  String get netPrivacy;
 }
 
 class _AppLocalizationsDelegate

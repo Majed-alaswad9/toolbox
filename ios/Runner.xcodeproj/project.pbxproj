@@ -21,6 +21,7 @@
 		B501E003ABCDDC5600515810 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = B501E002ABCDDC5600515810 /* InfoPlist.strings */; };
 		B501E005ABCDDC5600515810 /* PhotoPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B501E004ABCDDC5600515810 /* PhotoPicker.swift */; };
 		B501E015ABCDDC5600515810 /* VideoProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B501E014ABCDDC5600515810 /* VideoProcessor.swift */; };
+		B601E017ABCDDC5600515810 /* NetworkInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = B601E016ABCDDC5600515810 /* NetworkInfo.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -69,6 +70,8 @@
 		B501E001ABCDDC5600515810 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		B501E004ABCDDC5600515810 /* PhotoPicker.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PhotoPicker.swift; sourceTree = "<group>"; };
 		B501E014ABCDDC5600515810 /* VideoProcessor.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VideoProcessor.swift; sourceTree = "<group>"; };
+		B601E016ABCDDC5600515810 /* NetworkInfo.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NetworkInfo.swift; sourceTree = "<group>"; };
+		B601E018ABCDDC5600515810 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -137,6 +140,8 @@
 				B501DFFEABCDDC5600515810 /* ImageCodec.swift */,
 				B501E004ABCDDC5600515810 /* PhotoPicker.swift */,
 				B501E014ABCDDC5600515810 /* VideoProcessor.swift */,
+				B601E016ABCDDC5600515810 /* NetworkInfo.swift */,
+				B601E018ABCDDC5600515810 /* Runner.entitlements */,
 				7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 			);
@@ -304,6 +309,7 @@
 				B501DFFFABCDDC5600515810 /* ImageCodec.swift in Sources */,
 				B501E005ABCDDC5600515810 /* PhotoPicker.swift in Sources */,
 				B501E015ABCDDC5600515810 /* VideoProcessor.swift in Sources */,
+				B601E017ABCDDC5600515810 /* NetworkInfo.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 				7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */,
 			);
@@ -408,6 +414,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = 47AY2XQF5U;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
@@ -590,6 +597,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = 47AY2XQF5U;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
@@ -613,6 +621,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				DEVELOPMENT_TEAM = 47AY2XQF5U;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;

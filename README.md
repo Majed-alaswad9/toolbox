@@ -1,6 +1,6 @@
 # Toolix
 
-An offline-first Flutter app for Android and iOS. It currently offers video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
+An offline-first Flutter app for Android and iOS. It currently offers network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
 
 ## Run locally
 
@@ -18,6 +18,18 @@ The generated localization and injection sources belong with the app. Regenerate
 ## Find a tool
 
 Home lists the tool categories, a few quick tools and a search field that matches tool names in the current language. **Tools** lists every tool by category, and **Settings** holds appearance and language. Categories and tools appear only once they work.
+
+## Test your internet speed
+
+Open **Network → Speed test** and tap **Start**. Toolix measures ping and jitter, then download, then upload, with a live dial and a line of the speed for each direction. A test takes about 25 seconds and can be stopped at any time. The result shows the data it used and which everyday uses the connection suits: browsing, HD and 4K video, video calls and online gaming. The last 10 results stay on the device.
+
+Only the network tools use the internet. The speed test talks to Cloudflare's speed test service over HTTPS, sends only random test data and uploads nothing from the device. Cloudflare sees the device's IP address, as for any website. One test uses at most 370 MB, so a fast connection ends on that budget rather than the 10-second limit for each direction.
+
+## See your network details
+
+Open **Network → Network info** to see how the device is connected: Wi-Fi, mobile data, Ethernet or none, whether the internet works, and whether a VPN, a metered connection or data saving is on. It lists the local IP addresses, the router and DNS, and for Wi-Fi the signal, band and channel, link speed and standard. For mobile data it shows the carrier, the network type (such as 4G · LTE or 5G), the signal, the data switch and roaming. The page updates when the connection changes, and pulling down refreshes it.
+
+Three things need a tap. **Show public IP** asks Cloudflare which address it sees. **Show name** reads the Wi-Fi name, which Android and iOS only share with apps allowed to use location, so the system asks for location then. Toolix doesn't read or keep the location. Nothing on the page is saved. iOS shares less than Android: no Wi-Fi signal, band or link speed, and no carrier name. The Wi-Fi password can't be shown: neither system lets apps read saved passwords. Android 10 and later show it under **Settings → Wi-Fi → Share**, and iOS 16 and later under **Settings → Wi-Fi → ⓘ → Password**.
 
 ## See a video's details
 

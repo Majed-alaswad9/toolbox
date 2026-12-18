@@ -2,6 +2,17 @@
 
 ## Unreleased · 2026-12-18
 
+### Network info
+
+- Added **Network info**: the connection type, internet access, VPN, metering and data saving; local IP addresses, router and DNS; Wi-Fi signal, band, channel, link speed and standard; and mobile carrier, network type, signal, data switch and roaming. The page follows connection changes.
+- The public IP is looked up from Cloudflare only after a tap. The Wi-Fi name is shown only after a tap and the system's location prompt. Nothing is saved.
+- Android declares network, Wi-Fi and basic phone state (granted at install) and location (asked for only for the Wi-Fi name). iOS adds a location usage text and the Access Wi-Fi Information entitlement.
+
+### Internet speed test
+
+- Added the **Network** category with **Speed test**: ping, jitter, download and upload against Cloudflare, with a live dial, a speed line for each direction, stopping, the data used, what the connection suits and the last 10 results on the device.
+- Android release builds now declare the INTERNET permission. Only the speed test connects, and only after **Start**.
+
 ### Video info
 
 - Added **Video info**: see a video's format, size, duration, resolution, frame rate, codec, HDR, average bitrate and sound details. The details are read on the device, can be selected and copied, and nothing is saved.

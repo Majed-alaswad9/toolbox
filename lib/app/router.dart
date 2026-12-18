@@ -24,6 +24,10 @@ import '../features/image_metadata/presentation/metadata_cubit.dart';
 import '../features/image_metadata/presentation/metadata_screen.dart';
 import '../features/image_resize/presentation/resize_cubit.dart';
 import '../features/image_resize/presentation/resize_screen.dart';
+import '../features/network/presentation/network_info_cubit.dart';
+import '../features/network/presentation/network_info_screen.dart';
+import '../features/network/presentation/speed_cubit.dart';
+import '../features/network/presentation/speed_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/showcase/presentation/gallery_screen.dart';
 import '../l10n/l10n.dart';
@@ -52,6 +56,8 @@ typedef ToolFactories = ({
   CompressionBatchCubit Function() compressionBatch,
   ResizeBatchCubit Function() resizeBatch,
   ConvertBatchCubit Function() convertBatch,
+  SpeedTestCubit Function() speed,
+  NetworkInfoCubit Function() network,
 });
 
 /// Tabs keep their own stacks. Tools and categories open above the tabs and
@@ -110,6 +116,14 @@ GoRouter createRouter(FileSelection? galleryFiles, ToolFactories tools) {
           Tool.videoDetails => () => BlocProvider(
             create: (_) => tools.details(),
             child: const DetailsScreen(),
+          ),
+          Tool.speedTest => () => BlocProvider(
+            create: (_) => tools.speed()..initialize(),
+            child: const SpeedScreen(),
+          ),
+          Tool.networkInfo => () => BlocProvider(
+            create: (_) => tools.network()..initialize(),
+            child: const NetworkInfoScreen(),
           ),
           Tool.videoMerge => () => BlocProvider(
             create: (_) => tools.merge(),

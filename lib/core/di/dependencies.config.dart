@@ -38,6 +38,15 @@ import 'package:toolix/features/images/data/local_photos.dart' as _i1040;
 import 'package:toolix/features/images/data/photo_picker.dart' as _i754;
 import 'package:toolix/features/images/data/photo_transcoder.dart' as _i1065;
 import 'package:toolix/features/images/domain/photo.dart' as _i948;
+import 'package:toolix/features/network/data/cloudflare_speed_tester.dart'
+    as _i323;
+import 'package:toolix/features/network/data/local_network.dart' as _i632;
+import 'package:toolix/features/network/data/speed_history_store.dart' as _i982;
+import 'package:toolix/features/network/domain/network_info.dart' as _i715;
+import 'package:toolix/features/network/domain/speed_test.dart' as _i936;
+import 'package:toolix/features/network/presentation/network_info_cubit.dart'
+    as _i61;
+import 'package:toolix/features/network/presentation/speed_cubit.dart' as _i247;
 import 'package:toolix/features/settings/data/local_preferences.dart' as _i845;
 import 'package:toolix/features/settings/domain/preferences.dart' as _i737;
 import 'package:toolix/features/settings/presentation/settings_cubit.dart'
@@ -62,6 +71,16 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i68.AppDirectories>(() => _i68.AppDirectories());
     gh.lazySingleton<_i467.ImageCodec>(() => _i467.ImageCodec());
     gh.lazySingleton<_i754.PhotoPicker>(() => _i754.PhotoPicker());
+    gh.factory<_i936.SpeedTester>(
+      () => _i323.CloudflareSpeedTester.cloudflare(),
+    );
+    gh.lazySingleton<_i936.SpeedHistory>(
+      () => _i982.SpeedHistoryStore(gh<_i779.DatabaseFactory>()),
+      dispose: _i982.closeSpeedHistory,
+    );
+    gh.lazySingleton<_i715.NetworkRepository>(
+      () => _i632.LocalNetwork.device(),
+    );
     gh.lazySingleton<_i657.HistoryStore>(
       () => _i657.HistoryStore(gh<_i779.DatabaseFactory>()),
       dispose: (i) => i.close(),
@@ -72,8 +91,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i66.SettingsCubit>(
       () => _i66.SettingsCubit(gh<_i737.PreferencesRepository>()),
     );
+    gh.factory<_i61.NetworkInfoCubit>(
+      () => _i61.NetworkInfoCubit(gh<_i715.NetworkRepository>()),
+    );
     gh.lazySingleton<_i1065.PhotoTranscoder>(
       () => _i1065.PhotoTranscoder(gh<_i467.ImageCodec>()),
+    );
+    gh.factory<_i247.SpeedTestCubit>(
+      () => _i247.SpeedTestCubit(
+        gh<_i936.SpeedTester>(),
+        gh<_i936.SpeedHistory>(),
+      ),
     );
     gh.lazySingleton<_i68.LocalFiles>(
       () =>

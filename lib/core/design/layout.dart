@@ -32,7 +32,7 @@ class AppScaffold extends StatelessWidget {
   );
 }
 
-enum TextRole { headline, title, body, hint, label }
+enum TextRole { display, headline, title, body, hint, label }
 
 class AppText extends StatelessWidget {
   const AppText(
@@ -52,6 +52,7 @@ class AppText extends StatelessWidget {
   Widget build(BuildContext context) {
     final type = Theme.of(context).textTheme;
     final style = switch (role) {
+      TextRole.display => type.displayMedium,
       TextRole.headline => type.headlineMedium,
       TextRole.title => type.titleMedium,
       TextRole.body || TextRole.hint => type.bodyMedium,
