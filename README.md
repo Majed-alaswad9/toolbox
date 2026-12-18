@@ -1,6 +1,6 @@
 # Toolix
 
-An offline-first Flutter app for Android and iOS. It currently offers a connection monitor, DNS lookup, network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
+An offline-first Flutter app for Android and iOS. It currently offers images to PDF, PDF pages to images, a connection monitor, DNS lookup, network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
 
 ## Run locally
 
@@ -36,6 +36,34 @@ Three things need a tap. **Show public IP** asks Cloudflare which address it see
 Open **Network → DNS lookup**, enter a domain or paste a link, choose a record type (A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, SRV or PTR) and a resolver (Cloudflare, Google or AdGuard), and tap **Look up**. Each record shows its value, TTL and a copy button. MX and SRV records are listed by priority, a CNAME chain is shown in full, and DNSSEC-validated answers are marked. An IP address is looked up in reverse. Names in other scripts, such as Arabic domains, are converted to punycode. Changing the type or resolver repeats the lookup.
 
 Queries go over encrypted DNS-over-HTTPS to the chosen resolver, which sees the name and the device's IP address. The last 10 names and the chosen resolver stay on the device and can be cleared. Results are not saved.
+
+## Turn photos into a PDF
+
+Open **PDF → Images to PDF** and choose up to 20 photos from the library or Files. Every format Toolix reads works: JPEG, PNG, HEIC, GIF, WebP, AVIF, SVG, BMP and TIFF. Each photo becomes one page. Hold a photo or drag its handle to change the order, and remove any you don't want. Then pick a page size and photo quality and use **Create PDF**. The originals stay unchanged.
+
+| Page size | What you get |
+| --- | --- |
+| A4 (default) or Letter | The page turns to portrait or landscape to match each photo, which is centered and scaled to fill it. **White margin** adds 10 mm on every side. |
+| Fit to photo | Each page is exactly the photo's size, without a margin. |
+
+| Photo quality | Long edge at most | JPEG quality |
+| --- | --- | --- |
+| High | 4,096 px | 90 |
+| Balanced (default) | 2,480 px | 80 |
+| Smaller file | 1,600 px | 70 |
+
+Photos are never enlarged. Each one is saved upright as a JPEG inside the PDF, with transparency on white. Animated files use their first frame. If a photo can't be added, the page number is named and nothing is saved. The PDF is kept in the app and can be shared. The last five are listed on the page. Everything happens on the device.
+
+## Save PDF pages as images
+
+Open **PDF → PDF to images** and choose a PDF from Files. Every page appears as a thumbnail and all of them start selected. Tap a page to leave it out, or use **Select none** and **Select all**. Up to 50 pages are saved per run, so a longer PDF starts with its first 50. Choose the format and resolution, then **Save images**.
+
+| Option | Choice |
+| --- | --- |
+| Format | JPEG (smaller files, the default) or PNG (sharpest text) |
+| Resolution | Screen 72 DPI, Standard 150 DPI (the default) or High 300 DPI |
+
+The hint under the options gives the first selected page's size in pixels. A Letter page at 150 DPI is 1275 × 1650. The long edge is capped at 4,096 px. Pages are drawn upright at their crop box on white paper. Each image is kept in the app as soon as it is saved, so if a page fails or you cancel, the earlier images stay. Share them all at once or one by one from the recent list. Password-protected PDFs are refused with a message. The PDF itself is never changed, and the picker's copy is deleted when you leave the tool.
 
 ## Monitor the connection
 

@@ -1978,4 +1978,235 @@ class AppLocalizationsAr extends AppLocalizations {
   String monPrivacy(Object size) {
     return 'أثناء المراقبة يجلب Toolix صفحة تتبّع صغيرة من Cloudflare كل ثانيتين تقريباً، بنحو $size في الساعة. تتوقف المراقبة مؤقتاً عندما يكون Toolix في الخلفية. لا يُحفظ على هذا الجهاز إلا ملخص كل جلسة.';
   }
+
+  @override
+  String get categoryPdf => 'PDF';
+
+  @override
+  String get imagesToPdf => 'تحويل الصور إلى PDF';
+
+  @override
+  String get toolImagesToPdf => 'صور إلى PDF';
+
+  @override
+  String get imagesToPdfHint => 'حوّل عدة صور إلى ملف PDF واحد';
+
+  @override
+  String imagesToPdfHelp(int limit) {
+    return 'اختر حتى $limit صورة من المعرض أو الملفات. تصبح كل صورة صفحة بالترتيب الذي تحدده، وتبقى الملفات الأصلية دون تغيير.';
+  }
+
+  @override
+  String get pdfWords =>
+      'jpg to pdf png jpeg صور إلى pdf الى صورة صفحة صفحات مستند ملف مسح ضوئي تحويل جمع بي دي اف';
+
+  @override
+  String pdfSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صفحة',
+      many: '$count صفحة',
+      few: '$count صفحات',
+      two: 'صفحتان',
+      one: 'صفحة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pdfOrder =>
+      'تظهر الصفحات بهذا الترتيب. اضغط مطولًا على صورة أو اسحب مقبضها لنقلها.';
+
+  @override
+  String pdfPage(int number) {
+    return 'الصفحة $number';
+  }
+
+  @override
+  String get pdfPageSize => 'حجم الصفحة';
+
+  @override
+  String get pdfFit => 'بحجم الصورة';
+
+  @override
+  String get pdfA4 => 'A4';
+
+  @override
+  String get pdfLetter => 'Letter';
+
+  @override
+  String get pdfMargin => 'هامش أبيض';
+
+  @override
+  String get pdfFitHint => 'كل صفحة بحجم صورتها، دون هامش.';
+
+  @override
+  String get pdfPaperHint =>
+      'تتوسط كل صورة صفحتها وتملؤها، وتدور الصفحة لتناسب الصورة.';
+
+  @override
+  String get pdfQuality => 'جودة الصور';
+
+  @override
+  String get pdfQualityHigh => 'عالية';
+
+  @override
+  String get pdfQualityBalanced => 'متوازنة';
+
+  @override
+  String get pdfQualitySmall => 'ملف أصغر';
+
+  @override
+  String get pdfCreate => 'إنشاء PDF';
+
+  @override
+  String get pdfCreating => 'جارٍ إنشاء PDF…';
+
+  @override
+  String get pdfShare => 'مشاركة PDF';
+
+  @override
+  String get pdfNew => 'ملف PDF جديد';
+
+  @override
+  String get pdfRecent => 'ملفات PDF الأخيرة';
+
+  @override
+  String pdfPageFailed(int number) {
+    return 'تعذّرت إضافة الصفحة $number.';
+  }
+
+  @override
+  String get pdfFailed => 'تعذّر إنشاء ملف PDF. حاول مرة أخرى.';
+
+  @override
+  String get pdfToImages => 'تحويل الصفحات إلى صور';
+
+  @override
+  String get toolPdfToImages => 'PDF إلى صور';
+
+  @override
+  String get pdfToImagesHint => 'احفظ صفحات PDF كصور JPEG أو PNG';
+
+  @override
+  String get pdfToImagesHelp =>
+      'اختر ملف PDF من الملفات، وحدّد الصفحات التي تريدها لتُحفظ كل صفحة كصورة. يبقى ملف PDF دون تغيير.';
+
+  @override
+  String get pdfToImagesWords =>
+      'pdf to jpg png صور صورة صفحات صفحة تحويل استخراج تصدير بي دي اف';
+
+  @override
+  String get pdfChoose => 'اختيار ملف PDF';
+
+  @override
+  String get pdfChooseAnother => 'اختيار ملف PDF آخر';
+
+  @override
+  String get pdfImageFormat => 'صيغة الصور';
+
+  @override
+  String get pdfJpegOption => 'JPEG · ملفات أصغر';
+
+  @override
+  String get pdfPngOption => 'PNG · نص أوضح';
+
+  @override
+  String get pdfResolution => 'الدقة';
+
+  @override
+  String get pdfResScreen => 'للشاشة · 72 DPI';
+
+  @override
+  String get pdfResStandard => 'عادية · 150 DPI';
+
+  @override
+  String get pdfResHigh => 'عالية · 300 DPI';
+
+  @override
+  String pdfPixelHint(int number, String size) {
+    return 'تصبح الصفحة $number بمقاس $size.';
+  }
+
+  @override
+  String pdfSelected(int count, int total) {
+    return '$count من $total صفحة محددة';
+  }
+
+  @override
+  String get pdfSelectAll => 'تحديد الكل';
+
+  @override
+  String get pdfSelectNone => 'إلغاء التحديد';
+
+  @override
+  String pdfPageLimit(int limit) {
+    return 'حتى $limit صفحة في كل مرة.';
+  }
+
+  @override
+  String pdfSaveImages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حفظ $count صورة',
+      many: 'حفظ $count صورة',
+      few: 'حفظ $count صور',
+      two: 'حفظ صورتين',
+      one: 'حفظ صورة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pdfRendering(int index, int total) {
+    return 'الصفحة $index من $total…';
+  }
+
+  @override
+  String pdfImagesSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حُفظت $count صورة في Toolix',
+      many: 'حُفظت $count صورة في Toolix',
+      few: 'حُفظت $count صور في Toolix',
+      two: 'حُفظت صورتان في Toolix',
+      one: 'حُفظت صورة واحدة في Toolix',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pdfImagesPartial(int saved, int total) {
+    return 'حُفظت $saved من $total صورة في Toolix';
+  }
+
+  @override
+  String get pdfLocked =>
+      'هذا الملف محمي بكلمة مرور. أزل كلمة المرور في تطبيق آخر ثم حاول مرة أخرى.';
+
+  @override
+  String get pdfUnsupported =>
+      'تعذّر فتح هذا الملف كملف PDF. ربما يكون تالفًا.';
+
+  @override
+  String get pdfEmpty => 'لا يحتوي ملف PDF هذا على صفحات.';
+
+  @override
+  String pdfRenderFailed(int number) {
+    return 'تعذّر حفظ الصفحة $number كصورة.';
+  }
+
+  @override
+  String get pdfPageFallback => 'معاينة الصفحة غير متاحة';
+
+  @override
+  String get pdfTooLarge =>
+      'هذه الصفحة كبيرة جدًا بالنسبة للذاكرة المتاحة. اختر دقة أقل.';
+
+  @override
+  String get pdfCancelled =>
+      'أُلغيت العملية. احتُفظ بالصور المحفوظة قبل الإلغاء.';
 }

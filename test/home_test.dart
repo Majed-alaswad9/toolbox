@@ -20,7 +20,16 @@ void main() {
       Tool.videoResize,
     ]);
     expect(findTools('image  format', english.toolWords), [Tool.convert]);
-    expect(findTools('images', english.toolWords), ToolCategory.images.tools);
+    expect(findTools('images', english.toolWords), [
+      ...ToolCategory.images.tools,
+      Tool.imagesToPdf,
+      Tool.pdfToImages,
+    ]);
+    // Word order is not compared, so both directions match.
+    expect(findTools('pdf to png', english.toolWords), ToolCategory.pdf.tools);
+    expect(findTools('extract page', english.toolWords), [Tool.pdfToImages]);
+    expect(findTools('استخراج صفحات', arabic.toolWords), [Tool.pdfToImages]);
+    expect(findTools('pdf', english.toolWords), ToolCategory.pdf.tools);
     expect(findTools('قص', arabic.toolWords), [Tool.crop]);
     expect(findTools('قلب', arabic.toolWords), [Tool.rotate]);
     expect(findTools('flip', english.toolWords), [Tool.rotate]);
@@ -74,7 +83,7 @@ void main() {
             expect(find.text(strings.toolTitle(tool)), findsOneWidget);
           }
           // Only built tools are offered.
-          expect(find.byType(CategoryTile), findsNWidgets(3));
+          expect(find.byType(CategoryTile), findsNWidgets(4));
 
           await tapVisible(tester, find.text(strings.viewAll));
           expect(find.byType(ToolsScreen), findsOneWidget);

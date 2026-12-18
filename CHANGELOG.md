@@ -2,6 +2,14 @@
 
 ## Unreleased · 2026-12-19
 
+### PDF to images
+
+- Added **PDF to images**: choose a PDF from Files, pick pages from a thumbnail grid (up to 50 at a time) and save each as a JPEG or PNG at 72, 150 or 300 DPI. Images are kept in the app and can be shared together. Password-protected PDFs are refused with a message.
+
+### Images to PDF
+
+- Added the **PDF** category with **Images to PDF**: turn up to 20 photos of any supported format into one PDF, one page each, in the order you choose. Pages can be A4 or Letter, with or without a white margin, or the size of each photo. Photo quality is High, Balanced or Smaller file. The PDF is saved in the app and can be shared.
+
 ### Connection monitor
 
 - Added **Connection monitor**: checks the internet every 2 seconds while its screen is open, with live latency, a 5-minute chart, uptime, missed checks, jitter, outages with their cause and length, and Wi-Fi or mobile switches. It pauses in the background. The last 10 session summaries stay on the device.

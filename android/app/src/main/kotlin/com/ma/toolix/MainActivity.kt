@@ -9,6 +9,8 @@ class MainActivity : FlutterActivity() {
     private var video: VideoProcessor? = null
     private var images: MethodChannel? = null
     private var network: NetworkInfo? = null
+    private var pdf: MethodChannel? = null
+    private var pages: PdfPages? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -19,6 +21,11 @@ class MainActivity : FlutterActivity() {
             messenger.makeBackgroundTaskQueue()
         ).apply { setMethodCallHandler(ImageCodec(applicationContext)) }
         network = NetworkInfo(this, messenger)
+        pages = PdfPages()
+        pdf = MethodChannel(
+            messenger, "com.ma.toolix/pdf", StandardMethodCodec.INSTANCE,
+            messenger.makeBackgroundTaskQueue()
+        ).apply { setMethodCallHandler(pages) }
     }
 
     override fun onRequestPermissionsResult(
@@ -38,6 +45,9 @@ class MainActivity : FlutterActivity() {
         images = null
         network?.dispose()
         network = null
+        pdf?.setMethodCallHandler(null)
+        pdf = null
+        pages = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 }

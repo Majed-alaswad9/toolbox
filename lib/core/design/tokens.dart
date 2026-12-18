@@ -22,6 +22,7 @@ abstract final class AppCategoryColors {
   static const video = Color(0xffdb4672);
   static const images = Color(0xff6366f1);
   static const network = Color(0xff0891b2);
+  static const pdf = Color(0xffea580c);
 }
 
 /// The two directions of a speed test, legible on white and on black.
@@ -51,6 +52,9 @@ abstract final class AppSpacing {
 
   /// Widest a speed gauge is drawn.
   static const gauge = 300.0;
+
+  /// Widest a PDF page thumbnail cell is drawn.
+  static const pageCell = 132.0;
 }
 
 abstract final class AppRadius {

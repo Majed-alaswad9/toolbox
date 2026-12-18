@@ -18,6 +18,8 @@ import 'package:toolix/features/network/presentation/dns_cubit.dart';
 import 'package:toolix/features/network/presentation/monitor_cubit.dart';
 import 'package:toolix/features/network/presentation/network_info_cubit.dart';
 import 'package:toolix/features/network/presentation/speed_cubit.dart';
+import 'package:toolix/features/pdf/presentation/images_to_pdf_cubit.dart';
+import 'package:toolix/features/pdf/presentation/pdf_to_images_cubit.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
 import 'package:toolix/features/settings/presentation/settings_cubit.dart';
 import 'package:toolix/features/settings/presentation/settings_screen.dart';
@@ -43,6 +45,8 @@ Future<SettingsCubit> launch(
   MemoryDnsHistory? dnsHistory,
   TestProbe? probe,
   MemoryMonitorHistory? monitorHistory,
+  TestPdfs? pdfs,
+  TestPdfPages? pdfPages,
 }) async {
   final cubit = SettingsCubit(MemoryPreferences(initial));
   await cubit.restore();
@@ -75,6 +79,11 @@ Future<SettingsCubit> launch(
           probe ?? TestProbe(),
           network ?? TestNetwork(),
           monitorHistory ?? MemoryMonitorHistory(),
+        ),
+        pdf: () => ImagesToPdfCubit(photos ?? TestPhotos(), pdfs ?? TestPdfs()),
+        pdfPages: () => PdfToImagesCubit(
+          pdfPages ?? TestPdfPages(),
+          photos ?? TestPhotos(),
         ),
       ),
     ),

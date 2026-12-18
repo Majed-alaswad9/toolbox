@@ -57,6 +57,15 @@ import 'package:toolix/features/network/presentation/monitor_cubit.dart'
 import 'package:toolix/features/network/presentation/network_info_cubit.dart'
     as _i61;
 import 'package:toolix/features/network/presentation/speed_cubit.dart' as _i247;
+import 'package:toolix/features/pdf/data/local_pdf_pages.dart' as _i198;
+import 'package:toolix/features/pdf/data/local_pdfs.dart' as _i11;
+import 'package:toolix/features/pdf/data/pdf_renderer.dart' as _i679;
+import 'package:toolix/features/pdf/domain/pdf.dart' as _i677;
+import 'package:toolix/features/pdf/domain/pdf_pages.dart' as _i720;
+import 'package:toolix/features/pdf/presentation/images_to_pdf_cubit.dart'
+    as _i90;
+import 'package:toolix/features/pdf/presentation/pdf_to_images_cubit.dart'
+    as _i89;
 import 'package:toolix/features/settings/data/local_preferences.dart' as _i845;
 import 'package:toolix/features/settings/domain/preferences.dart' as _i737;
 import 'package:toolix/features/settings/presentation/settings_cubit.dart'
@@ -81,6 +90,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i68.AppDirectories>(() => _i68.AppDirectories());
     gh.lazySingleton<_i467.ImageCodec>(() => _i467.ImageCodec());
     gh.lazySingleton<_i754.PhotoPicker>(() => _i754.PhotoPicker());
+    gh.lazySingleton<_i679.PdfPageRenderer>(() => _i679.PdfPageRenderer());
     gh.lazySingleton<_i828.MonitorHistory>(
       () => _i75.MonitorHistoryStore(gh<_i779.DatabaseFactory>()),
       dispose: _i75.closeMonitorHistory,
@@ -146,6 +156,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i754.PhotoPicker>(),
       ),
     );
+    gh.lazySingleton<_i677.PdfRepository>(
+      () => _i11.LocalPdfs(
+        gh<_i68.LocalFiles>(),
+        gh<_i657.HistoryStore>(),
+        gh<_i68.AppDirectories>(),
+        gh<_i1065.PhotoTranscoder>(),
+      ),
+    );
     gh.factory<_i374.VideoDetailsCubit>(
       () => _i374.VideoDetailsCubit(gh<_i140.VideoRepository>()),
     );
@@ -154,6 +172,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i245.VideoCubit>(
       () => _i245.VideoCubit(gh<_i140.VideoRepository>()),
+    );
+    gh.factory<_i90.ImagesToPdfCubit>(
+      () => _i90.ImagesToPdfCubit(
+        gh<_i948.PhotoRepository>(),
+        gh<_i677.PdfRepository>(),
+      ),
     );
     gh.factory<_i885.BackgroundCubit>(
       () => _i885.BackgroundCubit(gh<_i948.PhotoRepository>()),
@@ -182,11 +206,23 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i542.RotateCubit>(
       () => _i542.RotateCubit(gh<_i948.PhotoRepository>()),
     );
+    gh.lazySingleton<_i720.PdfPagesRepository>(
+      () => _i198.LocalPdfPages(
+        gh<_i68.LocalFiles>(),
+        gh<_i679.PdfPageRenderer>(),
+      ),
+    );
     gh.factory<_i907.MetadataCubit>(
       () => _i907.MetadataCubit(gh<_i948.PhotoRepository>()),
     );
     gh.factory<_i813.WatermarkCubit>(
       () => _i813.WatermarkCubit(gh<_i948.PhotoRepository>()),
+    );
+    gh.factory<_i89.PdfToImagesCubit>(
+      () => _i89.PdfToImagesCubit(
+        gh<_i720.PdfPagesRepository>(),
+        gh<_i948.PhotoRepository>(),
+      ),
     );
     return this;
   }

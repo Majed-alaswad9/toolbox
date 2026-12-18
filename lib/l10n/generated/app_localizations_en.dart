@@ -1966,4 +1966,227 @@ class AppLocalizationsEn extends AppLocalizations {
   String monPrivacy(Object size) {
     return 'While monitoring, Toolix fetches Cloudflare\'s small trace page about every 2 seconds, about $size an hour. Monitoring pauses when Toolix is in the background. Only session summaries are kept on this device.';
   }
+
+  @override
+  String get categoryPdf => 'PDF';
+
+  @override
+  String get imagesToPdf => 'Images to PDF';
+
+  @override
+  String get toolImagesToPdf => 'Images to PDF';
+
+  @override
+  String get imagesToPdfHint => 'Turn several photos into one PDF';
+
+  @override
+  String imagesToPdfHelp(int limit) {
+    return 'Choose up to $limit photos from your library or Files. Each photo becomes one page, in the order you set. Your originals stay unchanged.';
+  }
+
+  @override
+  String get pdfWords =>
+      'pdf jpg to pdf png to pdf photo to pdf image to pdf picture document scan convert combine';
+
+  @override
+  String pdfSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pdfOrder =>
+      'Pages follow this order. Hold a photo or drag its handle to move it.';
+
+  @override
+  String pdfPage(int number) {
+    return 'Page $number';
+  }
+
+  @override
+  String get pdfPageSize => 'Page size';
+
+  @override
+  String get pdfFit => 'Fit to photo';
+
+  @override
+  String get pdfA4 => 'A4';
+
+  @override
+  String get pdfLetter => 'Letter';
+
+  @override
+  String get pdfMargin => 'White margin';
+
+  @override
+  String get pdfFitHint =>
+      'Each page is the size of its photo, without a margin.';
+
+  @override
+  String get pdfPaperHint =>
+      'Each photo is centered and scaled to fill its page, which turns to match the photo.';
+
+  @override
+  String get pdfQuality => 'Photo quality';
+
+  @override
+  String get pdfQualityHigh => 'High';
+
+  @override
+  String get pdfQualityBalanced => 'Balanced';
+
+  @override
+  String get pdfQualitySmall => 'Smaller file';
+
+  @override
+  String get pdfCreate => 'Create PDF';
+
+  @override
+  String get pdfCreating => 'Creating PDF…';
+
+  @override
+  String get pdfShare => 'Share PDF';
+
+  @override
+  String get pdfNew => 'New PDF';
+
+  @override
+  String get pdfRecent => 'Recent PDFs';
+
+  @override
+  String pdfPageFailed(int number) {
+    return 'Page $number couldn’t be added.';
+  }
+
+  @override
+  String get pdfFailed => 'The PDF couldn’t be created. Try again.';
+
+  @override
+  String get pdfToImages => 'PDF to images';
+
+  @override
+  String get toolPdfToImages => 'PDF to images';
+
+  @override
+  String get pdfToImagesHint => 'Save PDF pages as JPEG or PNG images';
+
+  @override
+  String get pdfToImagesHelp =>
+      'Choose a PDF from Files, pick the pages you want and save each one as an image. The PDF stays unchanged.';
+
+  @override
+  String get pdfToImagesWords =>
+      'pdf to jpg pdf to png pdf to image convert pages export extract page picture';
+
+  @override
+  String get pdfChoose => 'Choose PDF';
+
+  @override
+  String get pdfChooseAnother => 'Choose another PDF';
+
+  @override
+  String get pdfImageFormat => 'Image format';
+
+  @override
+  String get pdfJpegOption => 'JPEG · smaller files';
+
+  @override
+  String get pdfPngOption => 'PNG · sharpest text';
+
+  @override
+  String get pdfResolution => 'Resolution';
+
+  @override
+  String get pdfResScreen => 'Screen · 72 DPI';
+
+  @override
+  String get pdfResStandard => 'Standard · 150 DPI';
+
+  @override
+  String get pdfResHigh => 'High · 300 DPI';
+
+  @override
+  String pdfPixelHint(int number, String size) {
+    return 'Page $number becomes $size.';
+  }
+
+  @override
+  String pdfSelected(int count, int total) {
+    return '$count of $total pages selected';
+  }
+
+  @override
+  String get pdfSelectAll => 'Select all';
+
+  @override
+  String get pdfSelectNone => 'Select none';
+
+  @override
+  String pdfPageLimit(int limit) {
+    return 'Up to $limit pages at a time.';
+  }
+
+  @override
+  String pdfSaveImages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Save $count images',
+      one: 'Save 1 image',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pdfRendering(int index, int total) {
+    return 'Page $index of $total…';
+  }
+
+  @override
+  String pdfImagesSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count images saved in Toolix',
+      one: '1 image saved in Toolix',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pdfImagesPartial(int saved, int total) {
+    return '$saved of $total images saved in Toolix';
+  }
+
+  @override
+  String get pdfLocked =>
+      'This PDF is protected with a password. Remove the password in another app, then try again.';
+
+  @override
+  String get pdfUnsupported =>
+      'This file can’t be opened as a PDF. It may be damaged.';
+
+  @override
+  String get pdfEmpty => 'This PDF has no pages.';
+
+  @override
+  String pdfRenderFailed(int number) {
+    return 'Page $number couldn’t be saved as an image.';
+  }
+
+  @override
+  String get pdfPageFallback => 'Page preview unavailable';
+
+  @override
+  String get pdfTooLarge =>
+      'This page is too large for the available memory. Choose a lower resolution.';
+
+  @override
+  String get pdfCancelled =>
+      'Cancelled. Images saved before cancelling are kept.';
 }

@@ -20,6 +20,8 @@ extension ToolText on AppLocalizations {
     Tool.networkInfo => networkInfo,
     Tool.dnsLookup => dnsLookup,
     Tool.connectionMonitor => connectionMonitor,
+    Tool.imagesToPdf => imagesToPdf,
+    Tool.pdfToImages => pdfToImages,
     Tool.crop => imageCrop,
     Tool.rotate => imageRotate,
     Tool.watermark => imageWatermark,
@@ -43,6 +45,8 @@ extension ToolText on AppLocalizations {
     Tool.networkInfo => toolNetwork,
     Tool.dnsLookup => toolDns,
     Tool.connectionMonitor => toolMonitor,
+    Tool.imagesToPdf => toolImagesToPdf,
+    Tool.pdfToImages => toolPdfToImages,
     Tool.crop => toolCrop,
     Tool.rotate => toolRotate,
     Tool.watermark => toolWatermark,
@@ -65,6 +69,8 @@ extension ToolText on AppLocalizations {
     Tool.networkInfo => networkHint,
     Tool.dnsLookup => dnsHint,
     Tool.connectionMonitor => monitorHint,
+    Tool.imagesToPdf => imagesToPdfHint,
+    Tool.pdfToImages => pdfToImagesHint,
     Tool.crop => cropHint,
     Tool.rotate => rotateHint,
     Tool.watermark => watermarkHint,
@@ -79,6 +85,7 @@ extension ToolText on AppLocalizations {
     ToolCategory.video => categoryVideo,
     ToolCategory.images => categoryImages,
     ToolCategory.network => categoryNetwork,
+    ToolCategory.pdf => categoryPdf,
   };
 
   List<String> toolWords(Tool tool) => [
@@ -99,6 +106,8 @@ extension ToolText on AppLocalizations {
     if (tool == Tool.networkInfo) networkWords,
     if (tool == Tool.dnsLookup) dnsWords,
     if (tool == Tool.connectionMonitor) monitorWords,
+    if (tool == Tool.imagesToPdf) pdfWords,
+    if (tool == Tool.pdfToImages) pdfToImagesWords,
   ];
 }
 
@@ -115,6 +124,8 @@ extension ToolIcons on Tool {
     Tool.networkInfo => Icons.lan_outlined,
     Tool.dnsLookup => Icons.dns_outlined,
     Tool.connectionMonitor => Icons.monitor_heart_outlined,
+    Tool.imagesToPdf => Icons.picture_as_pdf_outlined,
+    Tool.pdfToImages => Icons.collections_outlined,
     Tool.crop => Icons.crop_rounded,
     Tool.rotate => Icons.rotate_right_rounded,
     Tool.watermark => Icons.branding_watermark_outlined,
@@ -131,12 +142,14 @@ extension CategoryLooks on ToolCategory {
     ToolCategory.video => Icons.video_library_outlined,
     ToolCategory.images => Icons.image_outlined,
     ToolCategory.network => Icons.wifi_rounded,
+    ToolCategory.pdf => Icons.picture_as_pdf_outlined,
   };
 
   Color get color => switch (this) {
     ToolCategory.video => AppCategoryColors.video,
     ToolCategory.images => AppCategoryColors.images,
     ToolCategory.network => AppCategoryColors.network,
+    ToolCategory.pdf => AppCategoryColors.pdf,
   };
 }
 

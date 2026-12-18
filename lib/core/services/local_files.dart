@@ -130,6 +130,25 @@ class LocalFiles {
     }
   }
 
+  /// Remove a copy made by the system file picker (file_picker).
+  Future<void> discardPicked(String path) async {
+    if (!Platform.isIOS) return discardTemporary(path);
+    final file = File(path);
+    try {
+      // Darwin gives each pick a private subdirectory outside the app cache.
+      final root = p.join(Directory.systemTemp.path, 'flutter_file_picker');
+      if (p.equals(
+        await file.parent.parent.resolveSymbolicLinks(),
+        await Directory(root).resolveSymbolicLinks(),
+      )) {
+        await file.delete();
+        await file.parent.delete();
+      }
+    } on FileSystemException {
+      // The OS may have evicted the temporary copy.
+    }
+  }
+
   /// Clear what a killed process left behind, once, before the first job.
   Future<void> _sweep(Directory root, String prefix) async {
     try {

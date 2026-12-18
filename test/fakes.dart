@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:path/path.dart' as p;
 import 'package:toolix/core/services/local_files.dart';
@@ -11,6 +12,8 @@ import 'package:toolix/features/network/domain/dns.dart';
 import 'package:toolix/features/network/domain/monitor.dart';
 import 'package:toolix/features/network/domain/network_info.dart';
 import 'package:toolix/features/network/domain/speed_test.dart';
+import 'package:toolix/features/pdf/domain/pdf.dart';
+import 'package:toolix/features/pdf/domain/pdf_pages.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
 
 class MemoryPreferences implements PreferencesRepository {
@@ -368,5 +371,126 @@ class MemoryMonitorHistory implements MonitorHistory {
   Future<void> clear() async {
     if (fail) throw StateError('unavailable');
     saved.clear();
+  }
+}
+
+const testPdf = (
+  name: 'toolix-1.pdf',
+  path: '/documents/toolix-1.pdf',
+  bytes: 480000,
+);
+
+typedef PdfCall = ({
+  List<Photo> photos,
+  PdfOptions options,
+  bool Function() cancelled,
+  void Function(double) progress,
+  void Function() committing,
+});
+
+class TestPdfs implements PdfRepository {
+  Future<({SavedPdf pdf, int pages})> Function(PdfCall call) work = (
+    call,
+  ) async => (pdf: testPdf, pages: call.photos.length);
+  Future<List<SavedPdf>> Function() history = () async => const [];
+  final calls = <PdfCall>[];
+  final shared = <SavedPdf>[];
+
+  @override
+  Future<({SavedPdf pdf, int pages})> create(
+    List<Photo> photos,
+    PdfOptions options, {
+    required bool Function() cancelled,
+    required void Function(double fraction) progress,
+    required void Function() committing,
+  }) {
+    final call = (
+      photos: photos,
+      options: options,
+      cancelled: cancelled,
+      progress: progress,
+      committing: committing,
+    );
+    calls.add(call);
+    return work(call);
+  }
+
+  @override
+  Future<List<SavedPdf>> recent() => history();
+
+  @override
+  Future<void> share(SavedPdf pdf, ShareOrigin origin) async => shared.add(pdf);
+}
+
+/// An A4 PDF with [pages] portrait pages.
+PdfFile testPdfFile({int pages = 3}) => PdfFile(
+  path: '/tmp/flutter_file_picker/1/report.pdf',
+  name: 'report.pdf',
+  bytes: 420000,
+  pages: List.filled(pages, (width: 595.0, height: 842.0)),
+);
+
+SavedPhoto testPageCopy(int page, [String extension = 'jpg']) => (
+  name: 'toolix-1-page-${page + 1}.$extension',
+  path: '/documents/toolix-1-page-${page + 1}.$extension',
+  bytes: 120000,
+);
+
+typedef PdfPagesCall = ({
+  PdfFile file,
+  List<int> pages,
+  PdfPagesOptions options,
+  bool Function() cancelled,
+  void Function(double fraction) progress,
+  void Function(SavedPhoto copy) saved,
+});
+
+class TestPdfPages implements PdfPagesRepository {
+  Future<PdfFile?> Function() next = () async => testPdfFile();
+  Future<Uint8List> Function(int page) drawn = (_) async => pixel;
+
+  /// Saves every page unless replaced.
+  Future<void> Function(PdfPagesCall call) work = (call) async {
+    for (final (index, page) in call.pages.indexed) {
+      if (call.cancelled()) throw PdfPagesFailure.cancelled;
+      call.saved(testPageCopy(page, call.options.format.photo.extension));
+      call.progress((index + 1) / call.pages.length);
+    }
+  };
+  final calls = <PdfPagesCall>[];
+  final discarded = <PdfFile>[];
+  final thumbnails = <int>[];
+
+  @override
+  Future<PdfFile?> pick() => next();
+
+  @override
+  Future<void> discard(PdfFile file) async => discarded.add(file);
+
+  @override
+  Future<Uint8List> thumbnail(PdfFile file, int page) {
+    thumbnails.add(page);
+    return drawn(page);
+  }
+
+  @override
+  Future<void> render(
+    PdfFile file,
+    List<int> pages,
+    PdfPagesOptions options, {
+    required bool Function() cancelled,
+    required void Function(double fraction) progress,
+    required void Function(SavedPhoto copy) saved,
+  }) {
+    final call = (
+      file: file,
+      pages: pages,
+      options: options,
+      cancelled: cancelled,
+      progress: progress,
+      saved: saved,
+    );
+    calls.add(call);
+    return work(call);
   }
 }

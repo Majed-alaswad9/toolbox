@@ -3277,6 +3277,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'While monitoring, Toolix fetches Cloudflare\'s small trace page about every 2 seconds, about {size} an hour. Monitoring pauses when Toolix is in the background. Only session summaries are kept on this device.'**
   String monPrivacy(Object size);
+
+  /// No description provided for @categoryPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get categoryPdf;
+
+  /// No description provided for @imagesToPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Images to PDF'**
+  String get imagesToPdf;
+
+  /// No description provided for @toolImagesToPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Images to PDF'**
+  String get toolImagesToPdf;
+
+  /// No description provided for @imagesToPdfHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn several photos into one PDF'**
+  String get imagesToPdfHint;
+
+  /// No description provided for @imagesToPdfHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose up to {limit} photos from your library or Files. Each photo becomes one page, in the order you set. Your originals stay unchanged.'**
+  String imagesToPdfHelp(int limit);
+
+  /// No description provided for @pdfWords.
+  ///
+  /// In en, this message translates to:
+  /// **'pdf jpg to pdf png to pdf photo to pdf image to pdf picture document scan convert combine'**
+  String get pdfWords;
+
+  /// No description provided for @pdfSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 page} other{{count} pages}}'**
+  String pdfSummary(int count);
+
+  /// No description provided for @pdfOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages follow this order. Hold a photo or drag its handle to move it.'**
+  String get pdfOrder;
+
+  /// No description provided for @pdfPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {number}'**
+  String pdfPage(int number);
+
+  /// No description provided for @pdfPageSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Page size'**
+  String get pdfPageSize;
+
+  /// No description provided for @pdfFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit to photo'**
+  String get pdfFit;
+
+  /// No description provided for @pdfA4.
+  ///
+  /// In en, this message translates to:
+  /// **'A4'**
+  String get pdfA4;
+
+  /// No description provided for @pdfLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter'**
+  String get pdfLetter;
+
+  /// No description provided for @pdfMargin.
+  ///
+  /// In en, this message translates to:
+  /// **'White margin'**
+  String get pdfMargin;
+
+  /// No description provided for @pdfFitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each page is the size of its photo, without a margin.'**
+  String get pdfFitHint;
+
+  /// No description provided for @pdfPaperHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each photo is centered and scaled to fill its page, which turns to match the photo.'**
+  String get pdfPaperHint;
+
+  /// No description provided for @pdfQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo quality'**
+  String get pdfQuality;
+
+  /// No description provided for @pdfQualityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get pdfQualityHigh;
+
+  /// No description provided for @pdfQualityBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get pdfQualityBalanced;
+
+  /// No description provided for @pdfQualitySmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller file'**
+  String get pdfQualitySmall;
+
+  /// No description provided for @pdfCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create PDF'**
+  String get pdfCreate;
+
+  /// No description provided for @pdfCreating.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating PDF…'**
+  String get pdfCreating;
+
+  /// No description provided for @pdfShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share PDF'**
+  String get pdfShare;
+
+  /// No description provided for @pdfNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New PDF'**
+  String get pdfNew;
+
+  /// No description provided for @pdfRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent PDFs'**
+  String get pdfRecent;
+
+  /// No description provided for @pdfPageFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {number} couldn’t be added.'**
+  String pdfPageFailed(int number);
+
+  /// No description provided for @pdfFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF couldn’t be created. Try again.'**
+  String get pdfFailed;
+
+  /// No description provided for @pdfToImages.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF to images'**
+  String get pdfToImages;
+
+  /// No description provided for @toolPdfToImages.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF to images'**
+  String get toolPdfToImages;
+
+  /// No description provided for @pdfToImagesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save PDF pages as JPEG or PNG images'**
+  String get pdfToImagesHint;
+
+  /// No description provided for @pdfToImagesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PDF from Files, pick the pages you want and save each one as an image. The PDF stays unchanged.'**
+  String get pdfToImagesHelp;
+
+  /// No description provided for @pdfToImagesWords.
+  ///
+  /// In en, this message translates to:
+  /// **'pdf to jpg pdf to png pdf to image convert pages export extract page picture'**
+  String get pdfToImagesWords;
+
+  /// No description provided for @pdfChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose PDF'**
+  String get pdfChoose;
+
+  /// No description provided for @pdfChooseAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another PDF'**
+  String get pdfChooseAnother;
+
+  /// No description provided for @pdfImageFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Image format'**
+  String get pdfImageFormat;
+
+  /// No description provided for @pdfJpegOption.
+  ///
+  /// In en, this message translates to:
+  /// **'JPEG · smaller files'**
+  String get pdfJpegOption;
+
+  /// No description provided for @pdfPngOption.
+  ///
+  /// In en, this message translates to:
+  /// **'PNG · sharpest text'**
+  String get pdfPngOption;
+
+  /// No description provided for @pdfResolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolution'**
+  String get pdfResolution;
+
+  /// No description provided for @pdfResScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen · 72 DPI'**
+  String get pdfResScreen;
+
+  /// No description provided for @pdfResStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard · 150 DPI'**
+  String get pdfResStandard;
+
+  /// No description provided for @pdfResHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High · 300 DPI'**
+  String get pdfResHigh;
+
+  /// No description provided for @pdfPixelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {number} becomes {size}.'**
+  String pdfPixelHint(int number, String size);
+
+  /// No description provided for @pdfSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total} pages selected'**
+  String pdfSelected(int count, int total);
+
+  /// No description provided for @pdfSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get pdfSelectAll;
+
+  /// No description provided for @pdfSelectNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Select none'**
+  String get pdfSelectNone;
+
+  /// No description provided for @pdfPageLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {limit} pages at a time.'**
+  String pdfPageLimit(int limit);
+
+  /// No description provided for @pdfSaveImages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Save 1 image} other{Save {count} images}}'**
+  String pdfSaveImages(int count);
+
+  /// No description provided for @pdfRendering.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {index} of {total}…'**
+  String pdfRendering(int index, int total);
+
+  /// No description provided for @pdfImagesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 image saved in Toolix} other{{count} images saved in Toolix}}'**
+  String pdfImagesSaved(int count);
+
+  /// No description provided for @pdfImagesPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {total} images saved in Toolix'**
+  String pdfImagesPartial(int saved, int total);
+
+  /// No description provided for @pdfLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF is protected with a password. Remove the password in another app, then try again.'**
+  String get pdfLocked;
+
+  /// No description provided for @pdfUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This file can’t be opened as a PDF. It may be damaged.'**
+  String get pdfUnsupported;
+
+  /// No description provided for @pdfEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF has no pages.'**
+  String get pdfEmpty;
+
+  /// No description provided for @pdfRenderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {number} couldn’t be saved as an image.'**
+  String pdfRenderFailed(int number);
+
+  /// No description provided for @pdfPageFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Page preview unavailable'**
+  String get pdfPageFallback;
+
+  /// No description provided for @pdfTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This page is too large for the available memory. Choose a lower resolution.'**
+  String get pdfTooLarge;
+
+  /// No description provided for @pdfCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled. Images saved before cancelling are kept.'**
+  String get pdfCancelled;
 }
 
 class _AppLocalizationsDelegate

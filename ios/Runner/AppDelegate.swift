@@ -17,6 +17,7 @@ import UIKit
       PhotoPicker.register(with: registrar)
       VideoProcessor.register(with: registrar.messenger())
       NetworkInfo.register(with: registrar.messenger())
+      PdfPages.register(with: registrar.messenger())
     }
   }
 }

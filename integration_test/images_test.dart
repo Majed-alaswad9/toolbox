@@ -23,6 +23,8 @@ import 'package:toolix/features/images/data/photo_picker.dart';
 import 'package:toolix/features/images/data/raster.dart';
 import 'package:toolix/features/images/domain/photo.dart';
 import 'package:toolix/features/image_metadata/domain/metadata_job.dart';
+import 'package:toolix/features/pdf/data/pdf_writer.dart';
+import 'package:toolix/features/pdf/domain/pdf.dart';
 import 'package:toolix/features/images/data/metadata.dart';
 import 'package:image/image.dart' as img;
 
@@ -1103,5 +1105,104 @@ void main() {
       await repository.discard(photo);
     }
     await services.reset();
+  });
+
+  testWidgets('images become upright JPEG pages of one PDF', (tester) async {
+    final services = configureDependencies();
+    addTearDown(services.reset);
+    final temporary = await services<AppDirectories>().temporary();
+    final sandbox = await temporary.createTemp('pdf-test-');
+    addTearDown(() => sandbox.delete(recursive: true));
+    Future<String> place(File file, String name) async =>
+        (await file.copy(p.join(sandbox.path, name))).path;
+    final bmp = File(p.join(folder.path, 'red.bmp'))
+      ..writeAsBytesSync(
+        img.encodeBmp(
+          img.Image(width: 50, height: 30)..clear(img.ColorRgb8(230, 20, 20)),
+        ),
+      );
+    final paths = [
+      await place(await png(640, 480), 'transparent.png'),
+      await place(await rotatedJpeg(), 'rotated.jpg'),
+      await place(bmp, 'red.bmp'),
+    ];
+    await services.unregister<PhotoPicker>();
+    services.registerSingleton<PhotoPicker>(_PickedFiles(paths));
+    final selection = await services<PhotoRepository>().pickMany(
+      limit: 20,
+      fromFiles: true,
+      anyFormat: true,
+    );
+    final photos = selection.photos;
+    expect(
+      [for (final photo in photos) photo.format],
+      const [PhotoFormat.png, PhotoFormat.jpeg, PhotoFormat.bmp],
+    );
+    final progress = <double>[];
+    final result = await services<PdfRepository>().create(
+      photos,
+      const PdfOptions(),
+      cancelled: () => false,
+      progress: progress.add,
+      committing: () {},
+    );
+    final file = File(result.pdf.path);
+    addTearDown(() => file.parent.delete(recursive: true));
+    expect(result.pages, 3);
+    expect(await checkPdf(file), 3);
+    expect(progress.last, 1);
+    expect(await services<PdfRepository>().recent(), contains(result.pdf));
+    expect(
+      await temporary
+          .list()
+          .where((entry) => p.basename(entry.path).startsWith('toolix-work-'))
+          .isEmpty,
+      isTrue,
+    );
+
+    final bytes = await file.readAsBytes();
+    final text = latin1.decode(bytes);
+    expect(
+      RegExp(r'/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]')
+          .allMatches(text)
+          .map((m) => '${m[1]}x${m[2]}'),
+      ['841.89x595.28', '595.28x841.89', '841.89x595.28'],
+    );
+    final images = [
+      for (final match in RegExp(
+        r'/Width (\d+) /Height (\d+) /ColorSpace /DeviceRGB '
+        r'/BitsPerComponent 8 /Filter /DCTDecode /Length (\d+) >>\nstream\n',
+      ).allMatches(text))
+        (
+          size: PixelSize(int.parse(match[1]!), int.parse(match[2]!)),
+          jpeg: bytes.sublist(match.end, match.end + int.parse(match[3]!)),
+        ),
+    ];
+    expect(
+      [for (final image in images) image.size],
+      const [PixelSize(640, 480), PixelSize(60, 80), PixelSize(50, 30)],
+    );
+    final decoded = <(PixelSize, ByteData)>[];
+    for (final (index, image) in images.indexed) {
+      final jpeg = File(p.join(folder.path, 'page-$index.jpg'));
+      await jpeg.writeAsBytes(image.jpeg);
+      decoded.add(await _decode(jpeg));
+      expect(decoded.last.$1, image.size);
+    }
+    // Transparent columns are backed with white.
+    expect(decoded[0].$2.getUint8((240 * 640 + 10) * 4), greaterThan(245));
+    // EXIF orientation is applied: the white half is on top.
+    expect(_brightness(decoded[1].$2, decoded[1].$1, .125), greaterThan(245));
+    expect(_brightness(decoded[1].$2, decoded[1].$1, .875), lessThan(200));
+    final red = decoded[2].$2;
+    expect(red.getUint8((15 * 50 + 25) * 4), greaterThan(200));
+    expect(red.getUint8((15 * 50 + 25) * 4 + 1), lessThan(60));
+
+    for (final photo in photos) {
+      await services<PhotoRepository>().discard(photo);
+    }
+    for (final path in paths) {
+      expect(await File(path).exists(), isFalse);
+    }
   });
 }

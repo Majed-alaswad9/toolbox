@@ -21,6 +21,14 @@ Network info adds no package. Native code uses Android's `ConnectivityManager`, 
 
 DNS lookup adds no package or permission. It uses `dart:io` `HttpClient` and its own DNS message codec, and the existing shared_preferences for recent names. Resolvers, over RFC 8484 POST: `cloudflare-dns.com/dns-query`, `dns.google/dns-query` and `unfiltered.adguard-dns.com/dns-query`. All three answered every record type in a live check. Quad9 (`dns.quad9.net`) answers HTTP/1.1 with 505 and needs HTTP/2. The owner chose AdGuard's unfiltered service over adding the http2 package. The chosen resolver receives the looked-up name and the device's IP address. Nothing else is sent.
 
+## Images to PDF
+
+Images to PDF adds no package or permission. Its PDF writer and JPEG header reader are Dart code in `lib/features/pdf/data`, written for this tool so pages can be streamed to disk one at a time. Packages that build the whole document in memory, such as [pdf](https://pub.dev/packages/pdf), were not needed for one image per page. Photos are encoded by the existing system codecs through `PhotoTranscoder`, saved with the existing sqflite history and shared with share_plus as `application/pdf`. Nothing leaves the device unless the user shares it.
+
+## PDF to images
+
+PDF to images adds no package or permission. Pages are drawn by the system: Android's [PdfRenderer](https://developer.android.com/reference/android/graphics/pdf/PdfRenderer) (API 21+) and Core Graphics' `CGPDFDocument` on iOS, through the new `com.ma.toolix/pdf` channel. Packages such as pdfx and printing wrap the same engines, so a package was not needed. The existing file_picker chooses the PDF with a `pdf` filter. Images are saved with the existing sqflite history and shared with share_plus. Android's `PdfRenderer` cannot open password-protected files before Android 15, so both platforms refuse them the same way. Nothing leaves the device unless the user shares it.
+
 ## Connection monitor
 
 Connection monitor adds no package or permission. It uses `dart:io` `HttpClient` against `https://speed.cloudflare.com/cdn-cgi/trace`, the existing sqflite for summaries and the existing network channel for connection changes. Cloudflare sees the device's IP address and the time of each check while monitoring runs. A measured check is about 970 bytes plus packet headers, about 2.1 MB an hour at one every 2 seconds.

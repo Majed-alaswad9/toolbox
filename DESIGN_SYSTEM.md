@@ -5,7 +5,7 @@ Import `lib/core/design/design.dart`. The app uses Material 3. Raw values belong
 | Token | Use |
 | --- | --- |
 | AppColors | Primary #404040 with a monochrome scheme. Dark mode uses #E5E5E5 for primary text and icons, because #404040 is unreadable on black, and keeps #404040 for filled surfaces such as the logo tile. White and black backgrounds, outline lines, mint and pine success tones |
-| AppCategoryColors | Indigo for Images, rose for Video and cyan (#0891B2) for Network, used on category icon tiles |
+| AppCategoryColors | Indigo for Images, rose for Video, cyan (#0891B2) for Network and orange (#EA580C) for PDF, used on category icon tiles |
 | AppSpeedColors | Download cyan (#0891B2) and upload violet (#7C3AED). Both keep at least 3:1 contrast as graphics on white and on black |
 | AppEditorColors | Frame, guides and shade drawn over photos, the same in both modes |
 | AppTheme | Cached light and dark ThemeData, component defaults and semantic ColorScheme roles |
@@ -60,6 +60,12 @@ Network info opens with a connection card: the connection's icon in a soft cyan 
 DNS lookup puts the field, record type chips, resolver chips and the **Look up** button in one card. Domains and values stay left to right in Arabic. Recent names follow as chips with **Clear**. The answer card shows the name, the record count, time and resolver, a success-colored DNSSEC mark, then one row per record: a tinted type badge, the value, the owner name when it differs (in a CNAME chain), the TTL in its largest unit and a copy button. `AppTextField` is now its own semantics container, so nearby labels no longer join the field's name. It also takes `onSubmitted`, `keyboardType`, `autocorrect` and `textDirection`.
 
 Connection monitor opens with a status card: an icon in a soft ring tinted success, error or neutral, the state in `TextRole.headline` with the same color, the connection and monitored time below, the latest latency in `TextRole.display`, and **Start** or **Stop**. The card is a live region. The latency chart draws each run of answers as a cyan line over a fading fill, with missed checks as error-tinted bars. Newest checks sit on the right in both languages, like a time axis. The screen reader gets a summary of answered and missed checks. Six stats follow in a two-column `TileGrid`, then the timeline (newest first, with tinted icons for lost and restored) and previous sessions with **Delete all**. Times use Western digits in Arabic like every other figure.
+
+## PDF tools
+
+Images to PDF follows Merge videos: a reorderable list of outlined cards with a 48 px thumbnail, the page number as the label, then name, size and dimensions as a hint, a remove button and a drag handle. Holding a card also moves it. The handle and the long press are hidden while a document is being created. Below the list come **Add photos** and **Add from Files**, then an options card with page size and quality dropdowns, a **White margin** switch for paper sizes and one hint line that explains how pages are laid out. Progress, the saved result with **Share PDF** and **New PDF**, and errors take the place of **Create PDF**. Before any photo is chosen, the page shows the empty card and the last five PDFs.
+
+PDF to images shows the chosen file as an `AppFilePreview` card with **Choose another PDF**, then the selection count with one **Select all** or **Select none** button, then a grid of page cells no wider than `AppSpacing.pageCell`. A cell is an outlined card with the thumbnail and the page number. A selected page has a filled check in its top corner at the end side. An unselected page is dimmed and shows an empty circle. Each cell is one button for screen readers, named "Page N" and marked selected. An options card with format and resolution dropdowns and a pixel-size hint follows. Progress, the saved result with thumbnails and **Share all copies**, and errors take the place of **Save images**. The recent list reuses `RecentCopies`.
 
 ## Preview checklist
 

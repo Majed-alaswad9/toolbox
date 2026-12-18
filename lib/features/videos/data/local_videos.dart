@@ -42,22 +42,7 @@ class LocalVideos implements VideoRepository {
     }
   }
 
-  Future<void> _discard(File file) async {
-    if (!Platform.isIOS) return _files.discardTemporary(file.path);
-    try {
-      // Darwin gives each pick a private subdirectory outside the app cache.
-      final root = p.join(Directory.systemTemp.path, 'flutter_file_picker');
-      if (p.equals(
-        await file.parent.parent.resolveSymbolicLinks(),
-        await Directory(root).resolveSymbolicLinks(),
-      )) {
-        await file.delete();
-        await file.parent.delete();
-      }
-    } on FileSystemException {
-      // The OS may have evicted the temporary copy.
-    }
-  }
+  Future<void> _discard(File file) => _files.discardPicked(file.path);
 
   @override
   Future<void> discard(VideoFile source) => _discard(File(source.path));

@@ -32,6 +32,10 @@ import '../features/network/presentation/network_info_cubit.dart';
 import '../features/network/presentation/network_info_screen.dart';
 import '../features/network/presentation/speed_cubit.dart';
 import '../features/network/presentation/speed_screen.dart';
+import '../features/pdf/presentation/pdf_to_images_cubit.dart';
+import '../features/pdf/presentation/pdf_to_images_screen.dart';
+import '../features/pdf/presentation/images_to_pdf_cubit.dart';
+import '../features/pdf/presentation/images_to_pdf_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/showcase/presentation/gallery_screen.dart';
 import '../l10n/l10n.dart';
@@ -64,6 +68,8 @@ typedef ToolFactories = ({
   NetworkInfoCubit Function() network,
   DnsCubit Function() dns,
   MonitorCubit Function() monitor,
+  ImagesToPdfCubit Function() pdf,
+  PdfToImagesCubit Function() pdfPages,
 });
 
 /// Tabs keep their own stacks. Tools and categories open above the tabs and
@@ -138,6 +144,14 @@ GoRouter createRouter(FileSelection? galleryFiles, ToolFactories tools) {
           Tool.connectionMonitor => () => BlocProvider(
             create: (_) => tools.monitor()..initialize(),
             child: const MonitorScreen(),
+          ),
+          Tool.imagesToPdf => () => BlocProvider(
+            create: (_) => tools.pdf()..initialize(),
+            child: const ImagesToPdfScreen(),
+          ),
+          Tool.pdfToImages => () => BlocProvider(
+            create: (_) => tools.pdfPages()..initialize(),
+            child: const PdfToImagesScreen(),
           ),
           Tool.videoMerge => () => BlocProvider(
             create: (_) => tools.merge(),
