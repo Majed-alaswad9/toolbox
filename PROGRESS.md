@@ -1,5 +1,28 @@
 # Progress
 
+## 2026-12-18 · Video conversion, awaiting review
+
+- Added **Convert video** at `/video/convert` to Video, Tools and search. Pick one video from the library or Files. A bounded header read identifies common containers independently of the filename. Available exports exclude the input container. Output verification checks container, display dimensions and audio presence before saving under `video.convert`. Existing progress, cancellation and sharing are reused.
+- Android exports MP4 or WebM depending on the VP8 and Opus encoders. Media3 1.9.0 needs an explicit language for untagged WebM tracks. The adapter supplies the undetermined language code and resamples to 48 kHz. A trial Android 3GP muxer wrote an MP4 header, so 3GP export was removed. iOS offers supported MP4, MOV and M4V types using AVFoundation.
+- Formatting, localization generation, analysis and 174 Flutter tests passed. Android debug APK and iOS simulator app built. All four Android and five iOS video integration tests passed on emulators/simulators. An original H.264/AAC MP4 went to WebM and back on Android and to MOV and M4V and back on iOS. Tests checked size in pixels, audio presence, unchanged original and SQLite history. No new permissions.
+- Untested on physical devices, live picker and sharing flows for this tool, long or HDR clips, exact audio sync, subtitles, additional tracks and other input combinations. Native changes require an updated app build on the device.
+
+## 2026-12-18 · Video resizing, awaiting review
+
+- Corrected the requested interaction at `/video/resize`. The user chooses 360p, 480p, 720p or 1080p. The short display side determines the resolution. The long side is rounded to even pixels. The original resolution is disabled and enlargement shows a warning. A separate MP4 is recorded as `video.resize` only after a dimension check.
+- The connected Android installation contained the earlier VideoCompressor class and lacked VideoProcessor with its inspect method. A missing method reproduced the misleading unreadable-file failure. It now has a distinct localized error. After approval, the normal debug APK was updated in place without uninstalling. The original installation timestamp stayed intact, cold launch succeeded and SHA-256 matched the new build. No personal videos were accessed.
+- Regenerated l10n, formatted Dart and passed analysis and 166 host tests. Coverage includes all four resolutions, both orientations, square video, localization, disabled current resolution, file size independence, wrong output dimensions and missing native reader.
+- A temporary gallery test on the Android emulator selected an original 640×360 H.264/AAC fixture through the real picker and read its dimensions. All three video integration tests passed on Android API 36.1 and iOS 26.5 simulators. The clip and its rotated variant exported at 854×480 and 480×854 and back to 640×360 and 360×640. Tests checked audio markers, history, source bytes and the three compression settings.
+- Remaining checks include the specific video that failed on the phone, 720p and 1080p exports on hardware, live iOS picker, share sheets, long recordings, HDR, visual orientation and audio sync.
+
+## 2026-12-18 · Video compression, awaiting review
+
+- Added Video → Compress video at `/video/compress` to the catalog, search and both locales. One video is exported locally to MP4 with Smaller file, Balanced or Higher quality. The page shows progress, cancellation, input and output sizes, savings and sharing. No upload or added permission. Only a smaller result is committed to history.
+- Android uses Media3 Transformer and iOS uses AVFoundation. Quality and supported inputs vary by encoder. Keep the tool open until completion. Back cancels before commit. The user must share a copy from the result page to keep it outside Toolix.
+- Regenerated localization and Injectable. Formatting, analysis, 160 host tests, Android debug APK and iOS simulator builds passed. Tests include Arabic and English UI, retry, duplicate starts, cancellation and late cleanup, full storage and unchanged size.
+- The video integration test passed on an Android API 36.1 emulator in read-only mode and iPhone 17 Pro Max simulator (iOS 26.5). The original 1,090,303-byte synthetic H.264/AAC clip stayed byte-identical. Small, balanced and clear outputs measured 452,904 / 466,547 / 493,865 bytes on Android and 39,110 / 103,495 / 78,034 bytes on iOS. The test checked MP4 audio/video markers, file size and SQLite history. No general reduction ratio is implied. A very short low-bitrate Android sample previously hit the no-reduction guard.
+- Unverified on physical devices, live pickers and share sheets, long recordings, HDR, actual playback and audio sync, real low disk and cancellation during a live native encode. Only the video integration suite was run for this change.
+
 ## 2026-12-16 · Metadata removal and batches, awaiting review
 
 - The owner widened the scope: batches for existing tools now, and metadata removal for all nine formats. Added **Remove metadata** at `/images/metadata` in Images, Tools and search, including "EXIF" and "GPS". It accepts up to 20 images from the library or Files and lists what each carries: location, device and camera, dates, author and descriptions, software, other. Images without metadata are skipped.

@@ -2,6 +2,16 @@
 
 Toolix uses Flutter 3.47.9 and Dart 3.13.7. Versions below are the resolved packages in `pubspec.lock`. The review covered SDK constraints, package manifests, repository links, change histories and direct license files from the local package cache. Both target builds exercise the native dependency graph. This is a compatibility review of the chosen versions. It does not certify every transitive library or establish that a cached version is the newest release.
 
+## Native video processing
+
+Android uses [AndroidX Media3 Transformer](https://developer.android.com/media/media3/transformer/getting-started) and Effect 1.9.0 (Android Open Source Project, Apache 2.0 per Maven metadata), aligned with the project's Media3 libraries. H.264 targets are 0.5, 1.2 and 2.5 Mbps with short-side limits of 360, 540 and 720 pixels and AAC audio. Device encoders can adjust these settings. Review API changes when upgrading the unstable Transformer APIs.
+
+iOS uses Apple's [AVAssetExportSession](https://developer.apple.com/documentation/avfoundation/avassetexportsession) in the system AVFoundation framework, using low, medium and 1280×720 presets. No additional Flutter dependency, permission or remote service. The existing file_picker and share_plus handle selection and sharing.
+
+Video resizing reuses these native frameworks and the existing video picker. Android reads rotated dimensions via [MediaMetadataRetriever](https://developer.android.com/reference/android/media/MediaMetadataRetriever) and scales with Media3 Effect. iOS uses [AVMutableVideoComposition](https://developer.apple.com/documentation/avfoundation/avmutablevideocomposition) and applies the track transform before scaling. No new dependency or permission.
+
+Video conversion explicitly links the existing Media3 Muxer 1.9.0 (AndroidX, Apache 2.0) for [WebM output](https://developer.android.com/media/media3/transformer/supported-formats). The adapter supplies the undetermined language tag for untagged tracks, ignores unsupported MP4 metadata and uses VP8 with Opus at 48 kHz. MP4 uses H.264 and AAC. AVFoundation [reports supported output types](https://developer.apple.com/documentation/avfoundation/avassetexportsession/supportedfiletypes) for the selected asset. No new Flutter package, permission or network service.
+
 ## Runtime
 
 | Dependency | Version | License | Purpose and maintenance |

@@ -27,10 +27,14 @@ import '../features/image_resize/presentation/resize_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/showcase/presentation/gallery_screen.dart';
 import '../l10n/l10n.dart';
+import '../features/videos/domain/video.dart';
+import '../features/videos/presentation/video_cubit.dart';
+import '../features/videos/presentation/video_screen.dart';
 import 'shell.dart';
 
 /// Creates one Cubit per visit to a tool.
-typedef ImageTools = ({
+typedef ToolFactories = ({
+  VideoCubit Function() video,
   CompressionCubit Function() compression,
   ConvertCubit Function() convert,
   RotateCubit Function() rotate,
@@ -46,7 +50,7 @@ typedef ImageTools = ({
 
 /// Tabs keep their own stacks. Tools and categories open above the tabs and
 /// are pushed, so going back returns to wherever they were opened from.
-GoRouter createRouter(FileSelection? galleryFiles, ImageTools images) {
+GoRouter createRouter(FileSelection? galleryFiles, ToolFactories tools) {
   const gallery = '/gallery';
   final enabled = kDebugMode && galleryFiles != null;
   GoRoute tool(Tool tool, Widget Function() page) =>
@@ -83,36 +87,46 @@ GoRouter createRouter(FileSelection? galleryFiles, ImageTools images) {
         ),
       for (final entry in Tool.values)
         tool(entry, switch (entry) {
+          Tool.videoConvert ||
+          Tool.videoResize ||
+          Tool.videoCompress => () => BlocProvider(
+            create: (_) => tools.video(),
+            child: VideoScreen(switch (entry) {
+              Tool.videoConvert => VideoTool.convert,
+              Tool.videoResize => VideoTool.resize,
+              _ => VideoTool.compress,
+            }),
+          ),
           Tool.rotate => () => BlocProvider(
-            create: (_) => images.rotate()..initialize(),
+            create: (_) => tools.rotate()..initialize(),
             child: const RotateScreen(),
           ),
           Tool.watermark => () => BlocProvider(
-            create: (_) => images.watermark()..initialize(),
+            create: (_) => tools.watermark()..initialize(),
             child: const WatermarkScreen(),
           ),
           Tool.background => () => BlocProvider(
-            create: (_) => images.background()..initialize(),
+            create: (_) => tools.background()..initialize(),
             child: const BackgroundScreen(),
           ),
           Tool.crop => () => BlocProvider(
-            create: (_) => images.crop()..initialize(),
+            create: (_) => tools.crop()..initialize(),
             child: const CropScreen(),
           ),
           Tool.compress => () => BlocProvider(
-            create: (_) => images.compression()..initialize(),
+            create: (_) => tools.compression()..initialize(),
             child: const CompressionScreen(),
           ),
           Tool.resize => () => BlocProvider(
-            create: (_) => images.resize()..initialize(),
+            create: (_) => tools.resize()..initialize(),
             child: const ResizeScreen(),
           ),
           Tool.convert => () => BlocProvider(
-            create: (_) => images.convert()..initialize(),
+            create: (_) => tools.convert()..initialize(),
             child: const ConvertScreen(),
           ),
           Tool.metadata => () => BlocProvider(
-            create: (_) => images.metadata()..initialize(),
+            create: (_) => tools.metadata()..initialize(),
             child: const MetadataScreen(),
           ),
         }),
@@ -121,15 +135,15 @@ GoRouter createRouter(FileSelection? galleryFiles, ImageTools images) {
           path: entry.batchPath,
           builder: (_, _) => switch (entry) {
             Tool.compress => BlocProvider(
-              create: (_) => images.compressionBatch()..initialize(),
+              create: (_) => tools.compressionBatch()..initialize(),
               child: const CompressionBatchScreen(),
             ),
             Tool.resize => BlocProvider(
-              create: (_) => images.resizeBatch()..initialize(),
+              create: (_) => tools.resizeBatch()..initialize(),
               child: const ResizeBatchScreen(),
             ),
             Tool.convert => BlocProvider(
-              create: (_) => images.convertBatch()..initialize(),
+              create: (_) => tools.convertBatch()..initialize(),
               child: const ConvertBatchScreen(),
             ),
             _ => throw StateError('$entry has no batch page'),

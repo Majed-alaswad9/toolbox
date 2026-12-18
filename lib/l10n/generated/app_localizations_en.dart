@@ -10,6 +10,100 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get videoConvert => 'Convert video';
+
+  @override
+  String get videoConvertHint => 'Save a video in another format';
+
+  @override
+  String get videoConvertHelp =>
+      'Choose a video from your library or Files to see available formats. Your original stays unchanged.';
+
+  @override
+  String get videoConvertInfo =>
+      'The copy keeps the video dimensions. Quality and file size may change. Extra tracks and subtitles may be lost.';
+
+  @override
+  String get videoConverting => 'Converting video…';
+
+  @override
+  String get videoConvertError =>
+      'Couldn’t save this video in the selected format. Try another format or video.';
+
+  @override
+  String get videoNoFormats =>
+      'This device has no other output format for this video. Choose another video.';
+
+  @override
+  String get videoResize => 'Resize video';
+
+  @override
+  String get videoResizeHint => 'Change video resolution from 360p to 1080p';
+
+  @override
+  String get videoResizeHelp =>
+      'Choose a video to resize on this device. Your original stays unchanged.';
+
+  @override
+  String get videoResolution => 'Video resolution';
+
+  @override
+  String get videoResizeInfo =>
+      'The MP4 copy keeps the proportions and orientation. File size may change.';
+
+  @override
+  String get videoUpscale =>
+      'This resolution exceeds the original. It may increase file size without adding detail.';
+
+  @override
+  String get videoReaderMissing =>
+      'The video reader is missing from this build. Update and reopen the app.';
+
+  @override
+  String get videoResizeFailed =>
+      'This device couldn’t export the requested dimensions. Try a different size or video.';
+
+  @override
+  String get videoResizing => 'Resizing video…';
+
+  @override
+  String get categoryVideo => 'Video';
+
+  @override
+  String get videoCompression => 'Compress video';
+
+  @override
+  String get videoHint => 'Make a smaller MP4 copy';
+
+  @override
+  String get videoPick => 'Choose video';
+
+  @override
+  String get videoHelp =>
+      'Choose a video to compress on this device. Your original stays unchanged.';
+
+  @override
+  String get videoQuality => 'Video quality';
+
+  @override
+  String get videoBalanced => 'Balanced';
+
+  @override
+  String get videoInfo =>
+      'A smaller file can lose detail and resolution. Keep this screen open until saving finishes.';
+
+  @override
+  String get videoEncoding => 'Compressing video…';
+
+  @override
+  String get videoFailed =>
+      'This device couldn’t compress the video. Try another video or quality setting.';
+
+  @override
+  String get videoNotSmaller =>
+      'No copy saved. Try a lower quality or another video to reduce the size.';
+
+  @override
   String get appName => 'Toolix';
 
   @override

@@ -5,7 +5,7 @@ Import `lib/core/design/design.dart`. The app uses Material 3. Raw values belong
 | Token | Use |
 | --- | --- |
 | AppColors | Primary #404040 with a monochrome scheme. Dark mode uses #E5E5E5 for primary text and icons, because #404040 is unreadable on black, and keeps #404040 for filled surfaces such as the logo tile. White and black backgrounds, outline lines, mint and pine success tones |
-| AppCategoryColors | One accent per tool category, for its icon tile |
+| AppCategoryColors | Indigo for Images and rose for Video, used on category icon tiles |
 | AppEditorColors | Frame, guides and shade drawn over photos, the same in both modes |
 | AppTheme | Cached light and dark ThemeData, component defaults and semantic ColorScheme roles |
 | AppThemeExtension | Interpolated success and accent colors accessed through context.palette |
@@ -49,3 +49,7 @@ Background removal shows the destination dimensions and the model's limitations.
 Run in debug mode and open the gallery. Use the tune button to test both languages and both themes. Check RTL, long labels, keyboard visibility, accessible control names and enlarged text on a device. The gallery uses a small eager column for its seven searchable groups. Filtering out a sample resets its local controls. File selection remains route-scoped. The gallery never reports a utility job as completed.
 
 Update both ARBs and regenerate with `flutter gen-l10n`. See [Flutter internationalization](https://docs.flutter.dev/ui/internationalization) and [Material theming](https://api.flutter.dev/flutter/material/ThemeData-class.html).
+
+Video resizing presents four resolution chips, a live dimensions preview and an upscaling warning. The current resolution is disabled. The original and result cards show dimensions in display order.
+
+Video conversion reuses the picker, progress and result cards. The output chips use left-to-right format names in both locales. The source format is excluded from output choices.

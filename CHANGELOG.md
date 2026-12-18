@@ -1,6 +1,20 @@
 # Changelog
 
-## Unreleased · 2026-12-16
+## Unreleased · 2026-12-18
+
+### Video conversion
+
+- Added local conversion from the library or Files. Export choices are MP4 and supported WebM on Android, and MP4, MOV and M4V on iOS. The original container is excluded. Copies are checked for container, dimensions and audio before saving and sharing.
+
+### Video resizing
+
+- A missing native video reader now asks for an app update instead of reporting a bad video.
+
+- Added local MP4 resizing with 360p, 480p, 720p and 1080p presets, a proportional size preview, orientation-aware dimension checks, cancellation, sharing and history. No new dependencies or permissions.
+
+### Video compression
+
+- Added the Video category with local single-video compression, three quality options, progress, cancellation, size comparison and MP4 sharing in English and Arabic. Only smaller copies are saved.
 
 ### Metadata removal and batches
 

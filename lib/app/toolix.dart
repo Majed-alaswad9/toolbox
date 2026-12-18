@@ -16,12 +16,12 @@ class ToolixApp extends StatefulWidget {
   const ToolixApp({
     super.key,
     required this.settings,
-    required this.images,
+    required this.tools,
     this.galleryFiles,
     this.onDispose,
   });
   final SettingsCubit settings;
-  final ImageTools images;
+  final ToolFactories tools;
   final FileSelection? galleryFiles;
   final Future<void> Function()? onDispose;
   @override
@@ -29,7 +29,7 @@ class ToolixApp extends StatefulWidget {
 }
 
 class _ToolixAppState extends State<ToolixApp> {
-  late final _router = createRouter(widget.galleryFiles, widget.images);
+  late final _router = createRouter(widget.galleryFiles, widget.tools);
 
   @override
   void dispose() {

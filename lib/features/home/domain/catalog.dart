@@ -1,5 +1,5 @@
 /// Only tools that exist are listed. A category appears with its first tool.
-enum ToolCategory { images }
+enum ToolCategory { images, video }
 
 enum Tool {
   crop(ToolCategory.images, '/images/crop'),
@@ -9,7 +9,10 @@ enum Tool {
   rotate(ToolCategory.images, '/images/rotate'),
   watermark(ToolCategory.images, '/images/watermark'),
   background(ToolCategory.images, '/images/background'),
-  metadata(ToolCategory.images, '/images/metadata');
+  metadata(ToolCategory.images, '/images/metadata'),
+  videoCompress(ToolCategory.video, '/video/compress'),
+  videoResize(ToolCategory.video, '/video/resize'),
+  videoConvert(ToolCategory.video, '/video/convert');
 
   const Tool(this.category, this.path);
   final ToolCategory category;

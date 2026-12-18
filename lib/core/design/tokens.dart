@@ -19,6 +19,7 @@ abstract final class AppColors {
 
 /// One accent per tool category, for its icon tile on the home screen.
 abstract final class AppCategoryColors {
+  static const video = Color(0xffdb4672);
   static const images = Color(0xff6366f1);
 }
 

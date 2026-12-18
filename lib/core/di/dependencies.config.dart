@@ -42,6 +42,9 @@ import 'package:toolix/features/settings/data/local_preferences.dart' as _i845;
 import 'package:toolix/features/settings/domain/preferences.dart' as _i737;
 import 'package:toolix/features/settings/presentation/settings_cubit.dart'
     as _i66;
+import 'package:toolix/features/videos/data/local_videos.dart' as _i897;
+import 'package:toolix/features/videos/domain/video.dart' as _i140;
+import 'package:toolix/features/videos/presentation/video_cubit.dart' as _i245;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -73,6 +76,9 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i68.LocalFiles(gh<_i68.AppDirectories>(), gh<_i657.HistoryStore>()),
     );
+    gh.lazySingleton<_i140.VideoRepository>(
+      () => _i897.LocalVideos(gh<_i68.LocalFiles>()),
+    );
     gh.lazySingleton<_i948.PhotoRepository>(
       () => _i1040.LocalPhotos(
         gh<_i68.LocalFiles>(),
@@ -81,6 +87,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1065.PhotoTranscoder>(),
         gh<_i754.PhotoPicker>(),
       ),
+    );
+    gh.factory<_i245.VideoCubit>(
+      () => _i245.VideoCubit(gh<_i140.VideoRepository>()),
     );
     gh.factory<_i885.BackgroundCubit>(
       () => _i885.BackgroundCubit(gh<_i948.PhotoRepository>()),

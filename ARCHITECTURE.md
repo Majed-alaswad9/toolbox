@@ -1,5 +1,15 @@
 # Architecture
 
+## Video tools
+
+`ToolFactories` creates a route-scoped `VideoCubit` at `/video/compress`, `/video/resize` and `/video/convert`. The selected file, `VideoJob` and result live in immutable state. A selector rebuilds the options on changes to quality, dimensions or format. Only the progress widget watches percentage changes. Closing the page signals cancellation and defers picker cleanup until the encoder stops.
+
+`VideoConversion` pairs the detected container with the native output options. The reader probes up to 4 KiB of the file header because names from a picker can be misleading. Native code inspects tracks on a worker queue. The service reopens the encoded copy to verify its container, dimensions and audio before recording `video.convert`. Sharing uses the MIME type for the selected output.
+
+`VideoResize` maps the chosen resolution to the shorter display edge after rotation, rounding the proportional long edge to even pixels. Decoder metadata is read off the main thread. The same inspection checks the output before committing `video.resize`. A device fallback to different dimensions fails cleanly. The byte reduction rule belongs only to compression.
+
+`LocalVideos` uses file_picker and a [Flutter platform channel](https://docs.flutter.dev/platform-integration/platform-channels) for paths, quality, progress and cancellation. Media3 and AVFoundation own encoding. The app-wide workspace serializes heavy jobs and discards intermediate files. The first 90% covers export and the rest covers streaming into `LocalFiles.save`. The final rename and SQLite entry for `video.compress` are non-cancellable.
+
 ## Composition and state
 
 `lib/main.dart` initializes Flutter, installs framework and asynchronous error handlers, builds a fresh GetIt container and restores preferences before rendering. SharedPreferences failures fall back to system defaults with a visible warning. Preloading avoids a wrong-theme first frame at the cost of a small startup read.

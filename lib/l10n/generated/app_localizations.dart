@@ -98,6 +98,168 @@ abstract class AppLocalizations {
     Locale('ar'),
   ];
 
+  /// No description provided for @videoConvert.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert video'**
+  String get videoConvert;
+
+  /// No description provided for @videoConvertHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a video in another format'**
+  String get videoConvertHint;
+
+  /// No description provided for @videoConvertHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a video from your library or Files to see available formats. Your original stays unchanged.'**
+  String get videoConvertHelp;
+
+  /// No description provided for @videoConvertInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy keeps the video dimensions. Quality and file size may change. Extra tracks and subtitles may be lost.'**
+  String get videoConvertInfo;
+
+  /// No description provided for @videoConverting.
+  ///
+  /// In en, this message translates to:
+  /// **'Converting video…'**
+  String get videoConverting;
+
+  /// No description provided for @videoConvertError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save this video in the selected format. Try another format or video.'**
+  String get videoConvertError;
+
+  /// No description provided for @videoNoFormats.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no other output format for this video. Choose another video.'**
+  String get videoNoFormats;
+
+  /// No description provided for @videoResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize video'**
+  String get videoResize;
+
+  /// No description provided for @videoResizeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Change video resolution from 360p to 1080p'**
+  String get videoResizeHint;
+
+  /// No description provided for @videoResizeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a video to resize on this device. Your original stays unchanged.'**
+  String get videoResizeHelp;
+
+  /// No description provided for @videoResolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Video resolution'**
+  String get videoResolution;
+
+  /// No description provided for @videoResizeInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'The MP4 copy keeps the proportions and orientation. File size may change.'**
+  String get videoResizeInfo;
+
+  /// No description provided for @videoUpscale.
+  ///
+  /// In en, this message translates to:
+  /// **'This resolution exceeds the original. It may increase file size without adding detail.'**
+  String get videoUpscale;
+
+  /// No description provided for @videoReaderMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The video reader is missing from this build. Update and reopen the app.'**
+  String get videoReaderMissing;
+
+  /// No description provided for @videoResizeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This device couldn’t export the requested dimensions. Try a different size or video.'**
+  String get videoResizeFailed;
+
+  /// No description provided for @videoResizing.
+  ///
+  /// In en, this message translates to:
+  /// **'Resizing video…'**
+  String get videoResizing;
+
+  /// No description provided for @categoryVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get categoryVideo;
+
+  /// No description provided for @videoCompression.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress video'**
+  String get videoCompression;
+
+  /// No description provided for @videoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a smaller MP4 copy'**
+  String get videoHint;
+
+  /// No description provided for @videoPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose video'**
+  String get videoPick;
+
+  /// No description provided for @videoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a video to compress on this device. Your original stays unchanged.'**
+  String get videoHelp;
+
+  /// No description provided for @videoQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Video quality'**
+  String get videoQuality;
+
+  /// No description provided for @videoBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get videoBalanced;
+
+  /// No description provided for @videoInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'A smaller file can lose detail and resolution. Keep this screen open until saving finishes.'**
+  String get videoInfo;
+
+  /// No description provided for @videoEncoding.
+  ///
+  /// In en, this message translates to:
+  /// **'Compressing video…'**
+  String get videoEncoding;
+
+  /// No description provided for @videoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This device couldn’t compress the video. Try another video or quality setting.'**
+  String get videoFailed;
+
+  /// No description provided for @videoNotSmaller.
+  ///
+  /// In en, this message translates to:
+  /// **'No copy saved. Try a lower quality or another video to reduce the size.'**
+  String get videoNotSmaller;
+
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:

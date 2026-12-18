@@ -10,6 +10,100 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get videoConvert => 'تحويل صيغة الفيديو';
+
+  @override
+  String get videoConvertHint => 'حفظ الفيديو بصيغة أخرى';
+
+  @override
+  String get videoConvertHelp =>
+      'اختر فيديو من المعرض أو الملفات لعرض الصيغ المتاحة. يبقى الملف الأصلي دون تغيير.';
+
+  @override
+  String get videoConvertInfo =>
+      'تحتفظ النسخة بأبعاد الفيديو. قد تتغيّر الجودة وحجم الملف، وقد لا تُنقل المسارات الإضافية والترجمة.';
+
+  @override
+  String get videoConverting => 'جارٍ تحويل الفيديو…';
+
+  @override
+  String get videoConvertError =>
+      'تعذّر حفظ الفيديو بالصيغة المختارة. جرّب صيغة أخرى أو فيديو آخر.';
+
+  @override
+  String get videoNoFormats =>
+      'لا تتوفر على هذا الجهاز صيغة أخرى لهذا الفيديو. اختر فيديو آخر.';
+
+  @override
+  String get videoResize => 'تغيير أبعاد الفيديو';
+
+  @override
+  String get videoResizeHint => 'تغيير دقة الفيديو من 360p إلى 1080p';
+
+  @override
+  String get videoResizeHelp =>
+      'اختر فيديو لتغيير أبعاده على جهازك. يبقى الملف الأصلي دون تغيير.';
+
+  @override
+  String get videoResolution => 'دقة الفيديو';
+
+  @override
+  String get videoResizeInfo =>
+      'تُحفظ نسخة MP4 بنفس التناسب والاتجاه. قد يختلف حجم الملف.';
+
+  @override
+  String get videoUpscale =>
+      'الدقة المختارة أعلى من الأصل. قد يزيد حجم الملف دون تحسين التفاصيل.';
+
+  @override
+  String get videoReaderMissing =>
+      'قارئ الفيديو غير متاح في هذه النسخة. حدّث التطبيق وأعد فتحه.';
+
+  @override
+  String get videoResizeFailed =>
+      'تعذّر تصدير الفيديو بالأبعاد المطلوبة على هذا الجهاز. جرّب أبعادًا أخرى أو فيديو آخر.';
+
+  @override
+  String get videoResizing => 'جارٍ تغيير أبعاد الفيديو…';
+
+  @override
+  String get categoryVideo => 'الفيديو';
+
+  @override
+  String get videoCompression => 'ضغط الفيديو';
+
+  @override
+  String get videoHint => 'إنشاء نسخة MP4 بحجم أصغر';
+
+  @override
+  String get videoPick => 'اختيار فيديو';
+
+  @override
+  String get videoHelp =>
+      'اختر فيديو لضغطه على جهازك. يبقى الملف الأصلي دون تغيير.';
+
+  @override
+  String get videoQuality => 'جودة الفيديو';
+
+  @override
+  String get videoBalanced => 'متوازنة';
+
+  @override
+  String get videoInfo =>
+      'قد تقل الدقة والتفاصيل مع تصغير الحجم. أبقِ هذه الشاشة مفتوحة حتى انتهاء الحفظ.';
+
+  @override
+  String get videoEncoding => 'جارٍ ضغط الفيديو…';
+
+  @override
+  String get videoFailed =>
+      'تعذّر ضغط الفيديو على هذا الجهاز. جرّب فيديو آخر أو مستوى جودة مختلفًا.';
+
+  @override
+  String get videoNotSmaller =>
+      'لم ينخفض الحجم، فلم تُحفظ نسخة. جرّب جودة أقل أو فيديو آخر.';
+
+  @override
   String get appName => 'Toolix';
 
   @override

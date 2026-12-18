@@ -49,6 +49,9 @@ flutter {
 }
 
 dependencies {
+    implementation("androidx.media3:media3-transformer:1.9.0")
+    implementation("androidx.media3:media3-effect:1.9.0")
+    implementation("androidx.media3:media3-muxer:1.9.0")
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.28.0")
     implementation("androidx.heifwriter:heifwriter:1.2.0")
 }

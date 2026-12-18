@@ -19,6 +19,9 @@ import 'package:toolix/features/settings/presentation/settings_cubit.dart';
 import 'package:toolix/features/settings/presentation/settings_screen.dart';
 import 'package:toolix/features/showcase/presentation/gallery_screen.dart';
 
+import 'package:toolix/features/videos/presentation/video_cubit.dart';
+import 'package:toolix/features/videos/domain/video.dart';
+
 import 'fakes.dart';
 
 Future<SettingsCubit> launch(
@@ -26,6 +29,7 @@ Future<SettingsCubit> launch(
   Preferences initial = const Preferences(),
   TestFiles? files,
   TestPhotos? photos,
+  VideoRepository? videos,
 }) async {
   final cubit = SettingsCubit(MemoryPreferences(initial));
   await cubit.restore();
@@ -33,7 +37,8 @@ Future<SettingsCubit> launch(
     ToolixApp(
       settings: cubit,
       galleryFiles: files,
-      images: (
+      tools: (
+        video: () => VideoCubit(videos!),
         compression: () => CompressionCubit(photos ?? TestPhotos()),
         convert: () => ConvertCubit(photos ?? TestPhotos()),
         crop: () => CropCubit(photos ?? TestPhotos()),

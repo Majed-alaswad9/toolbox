@@ -15,6 +15,7 @@ import UIKit
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "ToolixImages") {
       ImageCodec.register(with: registrar.messenger())
       PhotoPicker.register(with: registrar)
+      VideoProcessor.register(with: registrar.messenger())
     }
   }
 }

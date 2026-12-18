@@ -9,6 +9,9 @@ import '../domain/catalog.dart';
 extension ToolText on AppLocalizations {
   /// The long name, used in lists and on the tool's own page.
   String toolTitle(Tool tool) => switch (tool) {
+    Tool.videoCompress => videoCompression,
+    Tool.videoResize => videoResize,
+    Tool.videoConvert => videoConvert,
     Tool.crop => imageCrop,
     Tool.rotate => imageRotate,
     Tool.watermark => imageWatermark,
@@ -21,6 +24,9 @@ extension ToolText on AppLocalizations {
 
   /// The short name, used in grids.
   String toolName(Tool tool) => switch (tool) {
+    Tool.videoCompress => videoCompression,
+    Tool.videoResize => videoResize,
+    Tool.videoConvert => videoConvert,
     Tool.crop => toolCrop,
     Tool.rotate => toolRotate,
     Tool.watermark => toolWatermark,
@@ -32,6 +38,9 @@ extension ToolText on AppLocalizations {
   };
 
   String toolHint(Tool tool) => switch (tool) {
+    Tool.videoCompress => videoHint,
+    Tool.videoResize => videoResizeHint,
+    Tool.videoConvert => videoConvertHint,
     Tool.crop => cropHint,
     Tool.rotate => rotateHint,
     Tool.watermark => watermarkHint,
@@ -43,6 +52,7 @@ extension ToolText on AppLocalizations {
   };
 
   String categoryName(ToolCategory category) => switch (category) {
+    ToolCategory.video => categoryVideo,
     ToolCategory.images => categoryImages,
   };
 
@@ -52,12 +62,17 @@ extension ToolText on AppLocalizations {
     toolHint(tool),
     categoryName(tool.category),
     if (Tool.batched.contains(tool)) batchWords,
+    if (tool == Tool.videoConvert) 'video converter mp4 mov m4v webm 3gp',
+    if (tool == Tool.videoResize) 'video resizer',
     if (tool == Tool.metadata) metadataWords,
   ];
 }
 
 extension ToolIcons on Tool {
   IconData get icon => switch (this) {
+    Tool.videoCompress => Icons.video_file_outlined,
+    Tool.videoResize => Icons.aspect_ratio_rounded,
+    Tool.videoConvert => Icons.video_settings_outlined,
     Tool.crop => Icons.crop_rounded,
     Tool.rotate => Icons.rotate_right_rounded,
     Tool.watermark => Icons.branding_watermark_outlined,
@@ -71,10 +86,12 @@ extension ToolIcons on Tool {
 
 extension CategoryLooks on ToolCategory {
   IconData get icon => switch (this) {
+    ToolCategory.video => Icons.video_library_outlined,
     ToolCategory.images => Icons.image_outlined,
   };
 
   Color get color => switch (this) {
+    ToolCategory.video => AppCategoryColors.video,
     ToolCategory.images => AppCategoryColors.images,
   };
 }

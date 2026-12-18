@@ -1,6 +1,6 @@
 # Toolix
 
-An offline-first Flutter app for Android and iOS. It currently offers metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
+An offline-first Flutter app for Android and iOS. It currently offers video compression, resizing and conversion, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
 
 ## Run locally
 
@@ -18,6 +18,29 @@ The generated localization and injection sources belong with the app. Regenerate
 ## Find a tool
 
 Home lists the tool categories, a few quick tools and a search field that matches tool names in the current language. **Tools** lists every tool by category, and **Settings** holds appearance and language. Categories and tools appear only once they work.
+
+## Convert video
+
+Open **Video → Convert video** and choose a clip from the library or Files. Toolix checks the video on the device and offers alternative output formats. The original stays unchanged. Use **Convert and save**, keep the tool open until the copy is saved and use **Share copy** to export it.
+
+| Platform | Output choices |
+| --- | --- |
+| Android | MP4 and WebM. WebM needs a VP8 encoder and, for videos with sound, an Opus encoder. |
+| iOS | MP4, MOV and M4V when allowed by the system export session. |
+
+Input support depends on the tracks, container and system decoder. A conversion can change quality and byte size. Extra audio tracks, subtitles and metadata may be omitted. Before saving, Toolix checks the output container, displayed dimensions and presence of audio when the original has audio.
+
+## Resize video
+
+Open **Video → Resize video** and choose a video. Select **360p**, **480p**, **720p** or **1080p**. The resolution sets the shorter display edge. Toolix rounds the other edge to even pixels and shows the resulting dimensions. The current resolution is disabled. Enlarging cannot restore detail and may increase file size.
+
+Keep the screen open during export. The app checks the MP4's displayed dimensions before saving. The copy can take more bytes than the original. Use **Share copy** before leaving the screen to export it.
+
+## Compress video
+
+Open **Video → Compress video**, choose one local video and pick Smaller file, Balanced (default) or Higher quality. Keep the screen open during export. You can cancel until the final save. Toolix saves a separate MP4 only if it is smaller, records it in local history and offers **Share copy**. Share or export the result before leaving the screen. The global files browser is still planned.
+
+Encoding is lossy. Resolution, bitrate and supported inputs depend on the platform and device. Allow space for the picked file, temporary export and saved copy. There is no upload or background processing service.
 
 ## Remove metadata
 

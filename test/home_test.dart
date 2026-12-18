@@ -15,13 +15,16 @@ void main() {
     final english = lookupAppLocalizations(const Locale('en'));
     final arabic = lookupAppLocalizations(const Locale('ar'));
     expect(findTools('  ', english.toolWords), isEmpty);
-    expect(findTools('RESIZ', english.toolWords), [Tool.resize]);
+    expect(findTools('RESIZ', english.toolWords), [
+      Tool.resize,
+      Tool.videoResize,
+    ]);
     expect(findTools('image  format', english.toolWords), [Tool.convert]);
-    expect(findTools('images', english.toolWords), Tool.values);
+    expect(findTools('images', english.toolWords), ToolCategory.images.tools);
     expect(findTools('قص', arabic.toolWords), [Tool.crop]);
     expect(findTools('قلب', arabic.toolWords), [Tool.rotate]);
     expect(findTools('flip', english.toolWords), [Tool.rotate]);
-    expect(findTools('video', english.toolWords), isEmpty);
+    expect(findTools('video', english.toolWords), ToolCategory.video.tools);
     for (final category in ToolCategory.values) {
       expect(category.tools, isNotEmpty);
     }
@@ -45,7 +48,7 @@ void main() {
             expect(find.text(strings.toolTitle(tool)), findsOneWidget);
           }
           // Only built tools are offered.
-          expect(find.byType(CategoryTile), findsNWidgets(1));
+          expect(find.byType(CategoryTile), findsNWidgets(2));
 
           await tapVisible(tester, find.text(strings.viewAll));
           expect(find.byType(ToolsScreen), findsOneWidget);

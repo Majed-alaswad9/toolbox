@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 
 import 'app/toolix.dart';
+import 'features/videos/presentation/video_cubit.dart';
 import 'core/design/design.dart';
 import 'core/di/dependencies.dart';
 import 'core/services/errors.dart';
@@ -37,7 +38,8 @@ Future<void> main() async {
   runApp(
     ToolixApp(
       settings: settings,
-      images: (
+      tools: (
+        video: () => services<VideoCubit>(),
         compression: () => services<CompressionCubit>(),
         convert: () => services<ConvertCubit>(),
         crop: () => services<CropCubit>(),
