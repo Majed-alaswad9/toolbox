@@ -1,6 +1,6 @@
 # Toolix
 
-An offline-first Flutter app for Android and iOS. It currently offers DNS lookup, network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
+An offline-first Flutter app for Android and iOS. It currently offers a connection monitor, DNS lookup, network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
 
 ## Run locally
 
@@ -36,6 +36,12 @@ Three things need a tap. **Show public IP** asks Cloudflare which address it see
 Open **Network → DNS lookup**, enter a domain or paste a link, choose a record type (A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, SRV or PTR) and a resolver (Cloudflare, Google or AdGuard), and tap **Look up**. Each record shows its value, TTL and a copy button. MX and SRV records are listed by priority, a CNAME chain is shown in full, and DNSSEC-validated answers are marked. An IP address is looked up in reverse. Names in other scripts, such as Arabic domains, are converted to punycode. Changing the type or resolver repeats the lookup.
 
 Queries go over encrypted DNS-over-HTTPS to the chosen resolver, which sees the name and the device's IP address. The last 10 names and the chosen resolver stay on the device and can be cleared. Results are not saved.
+
+## Monitor the connection
+
+Open **Network → Connection monitor** and tap **Start monitoring**. Toolix checks the internet about every 2 seconds and shows whether it works, the latest latency, a chart of the last 5 minutes with missed checks marked, uptime, missed checks, average latency, jitter, the number of outages and the longest one. The timeline lists switches between Wi-Fi and mobile data, each outage with its cause (no connection, no answer, or a blocked or login page) and how long it lasted. Two missed checks in a row, or the system reporting no connection, count as an outage. One missed check only counts as a miss.
+
+Monitoring runs only while the screen is open and pauses when Toolix goes to the background, so background time does not count. Each check fetches Cloudflare's small trace page, about 2.1 MB an hour. **Stop** saves a summary: start, length, uptime, outages, longest outage, average latency and missed checks. The last 10 summaries stay on the device and **Delete all** removes them. Individual checks are not saved.
 
 ## See a video's details
 

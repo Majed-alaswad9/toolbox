@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased · 2026-12-18
+## Unreleased · 2026-12-19
+
+### Connection monitor
+
+- Added **Connection monitor**: checks the internet every 2 seconds while its screen is open, with live latency, a 5-minute chart, uptime, missed checks, jitter, outages with their cause and length, and Wi-Fi or mobile switches. It pauses in the background. The last 10 session summaries stay on the device.
 
 ### DNS lookup
 

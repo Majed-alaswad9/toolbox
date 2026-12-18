@@ -21,6 +21,10 @@ Network info adds no package. Native code uses Android's `ConnectivityManager`, 
 
 DNS lookup adds no package or permission. It uses `dart:io` `HttpClient` and its own DNS message codec, and the existing shared_preferences for recent names. Resolvers, over RFC 8484 POST: `cloudflare-dns.com/dns-query`, `dns.google/dns-query` and `unfiltered.adguard-dns.com/dns-query`. All three answered every record type in a live check. Quad9 (`dns.quad9.net`) answers HTTP/1.1 with 505 and needs HTTP/2. The owner chose AdGuard's unfiltered service over adding the http2 package. The chosen resolver receives the looked-up name and the device's IP address. Nothing else is sent.
 
+## Connection monitor
+
+Connection monitor adds no package or permission. It uses `dart:io` `HttpClient` against `https://speed.cloudflare.com/cdn-cgi/trace`, the existing sqflite for summaries and the existing network channel for connection changes. Cloudflare sees the device's IP address and the time of each check while monitoring runs. A measured check is about 970 bytes plus packet headers, about 2.1 MB an hour at one every 2 seconds.
+
 ## Native video processing
 
 Android uses [AndroidX Media3 Transformer](https://developer.android.com/media/media3/transformer/getting-started) and Effect 1.9.0 (Android Open Source Project, Apache 2.0 per Maven metadata), aligned with the project's Media3 libraries. H.264 targets are 0.5, 1.2 and 2.5 Mbps with short-side limits of 360, 540 and 720 pixels and AAC audio. Device encoders can adjust these settings. Review API changes when upgrading the unstable Transformer APIs.

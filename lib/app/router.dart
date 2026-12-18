@@ -25,6 +25,8 @@ import '../features/image_metadata/presentation/metadata_screen.dart';
 import '../features/image_resize/presentation/resize_cubit.dart';
 import '../features/image_resize/presentation/resize_screen.dart';
 import '../features/network/presentation/dns_cubit.dart';
+import '../features/network/presentation/monitor_cubit.dart';
+import '../features/network/presentation/monitor_screen.dart';
 import '../features/network/presentation/dns_screen.dart';
 import '../features/network/presentation/network_info_cubit.dart';
 import '../features/network/presentation/network_info_screen.dart';
@@ -61,6 +63,7 @@ typedef ToolFactories = ({
   SpeedTestCubit Function() speed,
   NetworkInfoCubit Function() network,
   DnsCubit Function() dns,
+  MonitorCubit Function() monitor,
 });
 
 /// Tabs keep their own stacks. Tools and categories open above the tabs and
@@ -131,6 +134,10 @@ GoRouter createRouter(FileSelection? galleryFiles, ToolFactories tools) {
           Tool.dnsLookup => () => BlocProvider(
             create: (_) => tools.dns()..initialize(),
             child: const DnsScreen(),
+          ),
+          Tool.connectionMonitor => () => BlocProvider(
+            create: (_) => tools.monitor()..initialize(),
+            child: const MonitorScreen(),
           ),
           Tool.videoMerge => () => BlocProvider(
             create: (_) => tools.merge(),

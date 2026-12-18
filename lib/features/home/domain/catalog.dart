@@ -19,7 +19,8 @@ enum Tool {
   videoDetails(ToolCategory.video, '/video/info'),
   speedTest(ToolCategory.network, '/network/speed'),
   networkInfo(ToolCategory.network, '/network/info'),
-  dnsLookup(ToolCategory.network, '/network/dns');
+  dnsLookup(ToolCategory.network, '/network/dns'),
+  connectionMonitor(ToolCategory.network, '/network/monitor');
 
   const Tool(this.category, this.path);
   final ToolCategory category;

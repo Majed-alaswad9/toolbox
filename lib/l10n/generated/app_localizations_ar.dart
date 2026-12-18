@@ -1836,4 +1836,146 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get dnsPrivacy =>
       'تمر الاستعلامات عبر HTTPS مشفّر إلى الخادم الذي تختاره، وهو يرى الاسم وعنوان IP الخاص بك. تبقى الأسماء الأخيرة على هذا الجهاز.';
+
+  @override
+  String get connectionMonitor => 'مراقبة الاتصال';
+
+  @override
+  String get toolMonitor => 'مراقبة الاتصال';
+
+  @override
+  String get monitorHint =>
+      'الانقطاعات وزمن الاستجابة والفحوص الفاشلة مع الوقت';
+
+  @override
+  String get monitorWords =>
+      'مراقبة الاتصال انقطاع انقطاعات فصل استقرار ثبات الشبكة زمن الاستجابة فقد الحزم سجل إنترنت';
+
+  @override
+  String get monStart => 'بدء المراقبة';
+
+  @override
+  String get monStop => 'إيقاف';
+
+  @override
+  String get monIdle =>
+      'يفحص الإنترنت كل ثانيتين ما دامت هذه الشاشة مفتوحة، ويسجّل كل انقطاع.';
+
+  @override
+  String get monOnline => 'متصل';
+
+  @override
+  String get monDown => 'لا يوجد إنترنت';
+
+  @override
+  String get monChecking => 'جارٍ الفحص…';
+
+  @override
+  String get monPaused => 'متوقفة مؤقتاً ما دام Toolix في الخلفية';
+
+  @override
+  String get monStopped => 'متوقفة';
+
+  @override
+  String monFor(Object time) {
+    return 'مدة المراقبة $time';
+  }
+
+  @override
+  String get monLatency => 'زمن الاستجابة';
+
+  @override
+  String get monChart => 'آخر 5 دقائق';
+
+  @override
+  String monChartLabel(Object answered, Object missed) {
+    return 'زمن الاستجابة في الفحوص الأخيرة: $answered ناجح و$missed فاشل';
+  }
+
+  @override
+  String get monUptime => 'نسبة الاتصال';
+
+  @override
+  String get monLoss => 'الفحوص الفاشلة';
+
+  @override
+  String get monAverage => 'متوسط زمن الاستجابة';
+
+  @override
+  String get monOutages => 'الانقطاعات';
+
+  @override
+  String get monLongest => 'أطول انقطاع';
+
+  @override
+  String get monTimeline => 'السجل الزمني';
+
+  @override
+  String monEventStarted(Object connection) {
+    return 'بدأت على $connection';
+  }
+
+  @override
+  String monEventConnection(Object connection) {
+    return 'تحوّل إلى $connection';
+  }
+
+  @override
+  String get monEventLost => 'انقطع الإنترنت';
+
+  @override
+  String monEventLostReason(Object reason) {
+    return 'انقطع الإنترنت: $reason';
+  }
+
+  @override
+  String get monReasonOffline => 'لا يوجد اتصال';
+
+  @override
+  String get monReasonTimeout => 'لا توجد استجابة';
+
+  @override
+  String get monReasonBlocked => 'محجوب أو صفحة تسجيل دخول';
+
+  @override
+  String monEventRestored(Object duration) {
+    return 'عاد الإنترنت بعد $duration';
+  }
+
+  @override
+  String get monEventPaused => 'إيقاف مؤقت';
+
+  @override
+  String get monEventResumed => 'استئناف';
+
+  @override
+  String get monSessions => 'الجلسات السابقة';
+
+  @override
+  String monOutageCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count انقطاع',
+      many: '$count انقطاعاً',
+      few: '$count انقطاعات',
+      two: 'انقطاعان',
+      one: 'انقطاع واحد',
+      zero: 'بلا انقطاعات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monUptimeShort(Object value) {
+    return 'اتصال $value';
+  }
+
+  @override
+  String get monClear => 'حذف الكل';
+
+  @override
+  String monPrivacy(Object size) {
+    return 'أثناء المراقبة يجلب Toolix صفحة تتبّع صغيرة من Cloudflare كل ثانيتين تقريباً، بنحو $size في الساعة. تتوقف المراقبة مؤقتاً عندما يكون Toolix في الخلفية. لا يُحفظ على هذا الجهاز إلا ملخص كل جلسة.';
+  }
 }

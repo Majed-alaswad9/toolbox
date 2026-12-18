@@ -1828,4 +1828,142 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dnsPrivacy =>
       'Lookups go over encrypted HTTPS to the resolver you choose, which sees the name and your IP address. Recent names stay on this device.';
+
+  @override
+  String get connectionMonitor => 'Connection monitor';
+
+  @override
+  String get toolMonitor => 'Connection monitor';
+
+  @override
+  String get monitorHint => 'Outages, latency and missed checks over time';
+
+  @override
+  String get monitorWords =>
+      'connection monitor uptime downtime outage drop disconnect stability stable latency packet loss watch log internet';
+
+  @override
+  String get monStart => 'Start monitoring';
+
+  @override
+  String get monStop => 'Stop';
+
+  @override
+  String get monIdle =>
+      'Checks the internet every 2 seconds while this screen is open, and records every outage.';
+
+  @override
+  String get monOnline => 'Online';
+
+  @override
+  String get monDown => 'No internet';
+
+  @override
+  String get monChecking => 'Checking…';
+
+  @override
+  String get monPaused => 'Paused while Toolix is in the background';
+
+  @override
+  String get monStopped => 'Stopped';
+
+  @override
+  String monFor(Object time) {
+    return 'Monitored for $time';
+  }
+
+  @override
+  String get monLatency => 'Latency';
+
+  @override
+  String get monChart => 'Last 5 minutes';
+
+  @override
+  String monChartLabel(Object answered, Object missed) {
+    return 'Latency over the last checks: $answered answered, $missed missed';
+  }
+
+  @override
+  String get monUptime => 'Uptime';
+
+  @override
+  String get monLoss => 'Missed checks';
+
+  @override
+  String get monAverage => 'Average latency';
+
+  @override
+  String get monOutages => 'Outages';
+
+  @override
+  String get monLongest => 'Longest outage';
+
+  @override
+  String get monTimeline => 'Timeline';
+
+  @override
+  String monEventStarted(Object connection) {
+    return 'Started on $connection';
+  }
+
+  @override
+  String monEventConnection(Object connection) {
+    return 'Switched to $connection';
+  }
+
+  @override
+  String get monEventLost => 'Internet lost';
+
+  @override
+  String monEventLostReason(Object reason) {
+    return 'Internet lost: $reason';
+  }
+
+  @override
+  String get monReasonOffline => 'no connection';
+
+  @override
+  String get monReasonTimeout => 'no answer';
+
+  @override
+  String get monReasonBlocked => 'blocked or a login page';
+
+  @override
+  String monEventRestored(Object duration) {
+    return 'Internet back after $duration';
+  }
+
+  @override
+  String get monEventPaused => 'Paused';
+
+  @override
+  String get monEventResumed => 'Resumed';
+
+  @override
+  String get monSessions => 'Previous sessions';
+
+  @override
+  String monOutageCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count outages',
+      one: '1 outage',
+      zero: 'No outages',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monUptimeShort(Object value) {
+    return '$value uptime';
+  }
+
+  @override
+  String get monClear => 'Delete all';
+
+  @override
+  String monPrivacy(Object size) {
+    return 'While monitoring, Toolix fetches Cloudflare\'s small trace page about every 2 seconds, about $size an hour. Monitoring pauses when Toolix is in the background. Only session summaries are kept on this device.';
+  }
 }

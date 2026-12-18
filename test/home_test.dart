@@ -41,7 +41,10 @@ void main() {
       Tool.speedTest,
       Tool.networkInfo,
       Tool.dnsLookup,
+      Tool.connectionMonitor,
     ]);
+    expect(findTools('uptime', english.toolWords), [Tool.connectionMonitor]);
+    expect(findTools('انقطاع', arabic.toolWords), [Tool.connectionMonitor]);
     expect(findTools('nslookup', english.toolWords), [Tool.dnsLookup]);
     expect(findTools('mx record', english.toolWords), [Tool.dnsLookup]);
     expect(findTools('استعلام dns', arabic.toolWords), [Tool.dnsLookup]);

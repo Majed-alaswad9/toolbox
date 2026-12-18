@@ -19,6 +19,7 @@ import 'features/image_background/presentation/background_cubit.dart';
 import 'features/image_metadata/presentation/metadata_cubit.dart';
 import 'features/image_resize/presentation/resize_cubit.dart';
 import 'features/network/presentation/dns_cubit.dart';
+import 'features/network/presentation/monitor_cubit.dart';
 import 'features/network/presentation/network_info_cubit.dart';
 import 'features/network/presentation/speed_cubit.dart';
 import 'features/settings/presentation/settings_cubit.dart';
@@ -61,6 +62,7 @@ Future<void> main() async {
         speed: () => services<SpeedTestCubit>(),
         network: () => services<NetworkInfoCubit>(),
         dns: () => services<DnsCubit>(),
+        monitor: () => services<MonitorCubit>(),
       ),
       galleryFiles: kDebugMode ? services<FileSelection>() : null,
       onDispose: () => services.reset(),

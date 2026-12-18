@@ -1017,5 +1017,90 @@
   },
   "dnsRecent": "Recent",
   "dnsClear": "Clear",
-  "dnsPrivacy": "Lookups go over encrypted HTTPS to the resolver you choose, which sees the name and your IP address. Recent names stay on this device."
+  "dnsPrivacy": "Lookups go over encrypted HTTPS to the resolver you choose, which sees the name and your IP address. Recent names stay on this device.",
+  "connectionMonitor": "Connection monitor",
+  "toolMonitor": "Connection monitor",
+  "monitorHint": "Outages, latency and missed checks over time",
+  "monitorWords": "connection monitor uptime downtime outage drop disconnect stability stable latency packet loss watch log internet",
+  "monStart": "Start monitoring",
+  "monStop": "Stop",
+  "monIdle": "Checks the internet every 2 seconds while this screen is open, and records every outage.",
+  "monOnline": "Online",
+  "monDown": "No internet",
+  "monChecking": "Checking…",
+  "monPaused": "Paused while Toolix is in the background",
+  "monStopped": "Stopped",
+  "monFor": "Monitored for {time}",
+  "@monFor": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "monLatency": "Latency",
+  "monChart": "Last 5 minutes",
+  "monChartLabel": "Latency over the last checks: {answered} answered, {missed} missed",
+  "@monChartLabel": {
+    "placeholders": {
+      "answered": {},
+      "missed": {}
+    }
+  },
+  "monUptime": "Uptime",
+  "monLoss": "Missed checks",
+  "monAverage": "Average latency",
+  "monOutages": "Outages",
+  "monLongest": "Longest outage",
+  "monTimeline": "Timeline",
+  "monEventStarted": "Started on {connection}",
+  "@monEventStarted": {
+    "placeholders": {
+      "connection": {}
+    }
+  },
+  "monEventConnection": "Switched to {connection}",
+  "@monEventConnection": {
+    "placeholders": {
+      "connection": {}
+    }
+  },
+  "monEventLost": "Internet lost",
+  "monEventLostReason": "Internet lost: {reason}",
+  "@monEventLostReason": {
+    "placeholders": {
+      "reason": {}
+    }
+  },
+  "monReasonOffline": "no connection",
+  "monReasonTimeout": "no answer",
+  "monReasonBlocked": "blocked or a login page",
+  "monEventRestored": "Internet back after {duration}",
+  "@monEventRestored": {
+    "placeholders": {
+      "duration": {}
+    }
+  },
+  "monEventPaused": "Paused",
+  "monEventResumed": "Resumed",
+  "monSessions": "Previous sessions",
+  "monOutageCount": "{count, plural, =0{No outages} =1{1 outage} other{{count} outages}}",
+  "@monOutageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monUptimeShort": "{value} uptime",
+  "@monUptimeShort": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "monClear": "Delete all",
+  "monPrivacy": "While monitoring, Toolix fetches Cloudflare's small trace page about every 2 seconds, about {size} an hour. Monitoring pauses when Toolix is in the background. Only session summaries are kept on this device.",
+  "@monPrivacy": {
+    "placeholders": {
+      "size": {}
+    }
+  }
 }

@@ -19,6 +19,7 @@ extension ToolText on AppLocalizations {
     Tool.speedTest => speedTest,
     Tool.networkInfo => networkInfo,
     Tool.dnsLookup => dnsLookup,
+    Tool.connectionMonitor => connectionMonitor,
     Tool.crop => imageCrop,
     Tool.rotate => imageRotate,
     Tool.watermark => imageWatermark,
@@ -41,6 +42,7 @@ extension ToolText on AppLocalizations {
     Tool.speedTest => toolSpeed,
     Tool.networkInfo => toolNetwork,
     Tool.dnsLookup => toolDns,
+    Tool.connectionMonitor => toolMonitor,
     Tool.crop => toolCrop,
     Tool.rotate => toolRotate,
     Tool.watermark => toolWatermark,
@@ -62,6 +64,7 @@ extension ToolText on AppLocalizations {
     Tool.speedTest => speedHint,
     Tool.networkInfo => networkHint,
     Tool.dnsLookup => dnsHint,
+    Tool.connectionMonitor => monitorHint,
     Tool.crop => cropHint,
     Tool.rotate => rotateHint,
     Tool.watermark => watermarkHint,
@@ -95,6 +98,7 @@ extension ToolText on AppLocalizations {
     if (tool == Tool.speedTest) speedWords,
     if (tool == Tool.networkInfo) networkWords,
     if (tool == Tool.dnsLookup) dnsWords,
+    if (tool == Tool.connectionMonitor) monitorWords,
   ];
 }
 
@@ -110,6 +114,7 @@ extension ToolIcons on Tool {
     Tool.speedTest => Icons.speed_rounded,
     Tool.networkInfo => Icons.lan_outlined,
     Tool.dnsLookup => Icons.dns_outlined,
+    Tool.connectionMonitor => Icons.monitor_heart_outlined,
     Tool.crop => Icons.crop_rounded,
     Tool.rotate => Icons.rotate_right_rounded,
     Tool.watermark => Icons.branding_watermark_outlined,

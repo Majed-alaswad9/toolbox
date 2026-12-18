@@ -42,12 +42,18 @@ import 'package:toolix/features/network/data/cloudflare_speed_tester.dart'
     as _i323;
 import 'package:toolix/features/network/data/dns_history_store.dart' as _i714;
 import 'package:toolix/features/network/data/dns_over_https.dart' as _i450;
+import 'package:toolix/features/network/data/https_probe.dart' as _i671;
 import 'package:toolix/features/network/data/local_network.dart' as _i632;
+import 'package:toolix/features/network/data/monitor_history_store.dart'
+    as _i75;
 import 'package:toolix/features/network/data/speed_history_store.dart' as _i982;
 import 'package:toolix/features/network/domain/dns.dart' as _i916;
+import 'package:toolix/features/network/domain/monitor.dart' as _i828;
 import 'package:toolix/features/network/domain/network_info.dart' as _i715;
 import 'package:toolix/features/network/domain/speed_test.dart' as _i936;
 import 'package:toolix/features/network/presentation/dns_cubit.dart' as _i598;
+import 'package:toolix/features/network/presentation/monitor_cubit.dart'
+    as _i780;
 import 'package:toolix/features/network/presentation/network_info_cubit.dart'
     as _i61;
 import 'package:toolix/features/network/presentation/speed_cubit.dart' as _i247;
@@ -75,10 +81,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i68.AppDirectories>(() => _i68.AppDirectories());
     gh.lazySingleton<_i467.ImageCodec>(() => _i467.ImageCodec());
     gh.lazySingleton<_i754.PhotoPicker>(() => _i754.PhotoPicker());
+    gh.lazySingleton<_i828.MonitorHistory>(
+      () => _i75.MonitorHistoryStore(gh<_i779.DatabaseFactory>()),
+      dispose: _i75.closeMonitorHistory,
+    );
     gh.factory<_i936.SpeedTester>(
       () => _i323.CloudflareSpeedTester.cloudflare(),
     );
     gh.lazySingleton<_i916.DnsHistory>(() => _i714.DnsHistoryStore());
+    gh.factory<_i828.ConnectionProbe>(() => _i671.HttpsProbe.cloudflare());
     gh.factory<_i916.DnsLookup>(() => _i450.DnsOverHttps.public());
     gh.lazySingleton<_i936.SpeedHistory>(
       () => _i982.SpeedHistoryStore(gh<_i779.DatabaseFactory>()),
@@ -93,6 +104,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i737.PreferencesRepository>(
       () => _i845.LocalPreferences(),
+    );
+    gh.factory<_i780.MonitorCubit>(
+      () => _i780.MonitorCubit(
+        gh<_i828.ConnectionProbe>(),
+        gh<_i715.NetworkRepository>(),
+        gh<_i828.MonitorHistory>(),
+      ),
     );
     gh.factory<_i66.SettingsCubit>(
       () => _i66.SettingsCubit(gh<_i737.PreferencesRepository>()),

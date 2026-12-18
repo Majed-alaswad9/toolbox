@@ -15,6 +15,7 @@ import 'package:toolix/features/image_background/presentation/background_cubit.d
 import 'package:toolix/features/image_metadata/presentation/metadata_cubit.dart';
 import 'package:toolix/features/image_resize/presentation/resize_cubit.dart';
 import 'package:toolix/features/network/presentation/dns_cubit.dart';
+import 'package:toolix/features/network/presentation/monitor_cubit.dart';
 import 'package:toolix/features/network/presentation/network_info_cubit.dart';
 import 'package:toolix/features/network/presentation/speed_cubit.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
@@ -40,6 +41,8 @@ Future<SettingsCubit> launch(
   TestNetwork? network,
   TestDns? dns,
   MemoryDnsHistory? dnsHistory,
+  TestProbe? probe,
+  MemoryMonitorHistory? monitorHistory,
 }) async {
   final cubit = SettingsCubit(MemoryPreferences(initial));
   await cubit.restore();
@@ -68,6 +71,11 @@ Future<SettingsCubit> launch(
         ),
         network: () => NetworkInfoCubit(network ?? TestNetwork()),
         dns: () => DnsCubit(dns ?? TestDns(), dnsHistory ?? MemoryDnsHistory()),
+        monitor: () => MonitorCubit(
+          probe ?? TestProbe(),
+          network ?? TestNetwork(),
+          monitorHistory ?? MemoryMonitorHistory(),
+        ),
       ),
     ),
   );

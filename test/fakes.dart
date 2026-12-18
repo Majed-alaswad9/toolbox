@@ -8,6 +8,7 @@ import 'package:toolix/features/images/domain/metadata.dart';
 import 'package:toolix/features/images/domain/photo.dart';
 import 'package:toolix/core/services/file_selection.dart';
 import 'package:toolix/features/network/domain/dns.dart';
+import 'package:toolix/features/network/domain/monitor.dart';
 import 'package:toolix/features/network/domain/network_info.dart';
 import 'package:toolix/features/network/domain/speed_test.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
@@ -322,5 +323,50 @@ class MemoryDnsHistory implements DnsHistory {
   Future<void> saveResolver(DnsResolver resolver) async {
     if (fail) throw StateError('unavailable');
     this.resolver = resolver;
+  }
+}
+
+/// Answers each check with the next queued result, or success.
+class TestProbe implements ConnectionProbe {
+  final queue = <ProbeFailure?>[];
+  Duration latency = const Duration(milliseconds: 40);
+  int probes = 0;
+  bool closed = false;
+
+  @override
+  Future<ProbeResult> probe() async {
+    probes++;
+    final failure = queue.isEmpty ? null : queue.removeAt(0);
+    final at = DateTime.now();
+    return failure == null
+        ? ProbeResult.ok(at, latency)
+        : ProbeResult.failed(at, failure);
+  }
+
+  @override
+  void close() => closed = true;
+}
+
+class MemoryMonitorHistory implements MonitorHistory {
+  MemoryMonitorHistory([List<MonitorSummary>? saved]) : saved = saved ?? [];
+  final List<MonitorSummary> saved;
+  bool fail = false;
+
+  @override
+  Future<void> record(MonitorSummary summary) async {
+    if (fail) throw StateError('unavailable');
+    saved.insert(0, summary);
+  }
+
+  @override
+  Future<List<MonitorSummary>> recent() async {
+    if (fail) throw StateError('unavailable');
+    return [...saved];
+  }
+
+  @override
+  Future<void> clear() async {
+    if (fail) throw StateError('unavailable');
+    saved.clear();
   }
 }

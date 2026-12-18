@@ -3055,6 +3055,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lookups go over encrypted HTTPS to the resolver you choose, which sees the name and your IP address. Recent names stay on this device.'**
   String get dnsPrivacy;
+
+  /// No description provided for @connectionMonitor.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection monitor'**
+  String get connectionMonitor;
+
+  /// No description provided for @toolMonitor.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection monitor'**
+  String get toolMonitor;
+
+  /// No description provided for @monitorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Outages, latency and missed checks over time'**
+  String get monitorHint;
+
+  /// No description provided for @monitorWords.
+  ///
+  /// In en, this message translates to:
+  /// **'connection monitor uptime downtime outage drop disconnect stability stable latency packet loss watch log internet'**
+  String get monitorWords;
+
+  /// No description provided for @monStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start monitoring'**
+  String get monStart;
+
+  /// No description provided for @monStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get monStop;
+
+  /// No description provided for @monIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks the internet every 2 seconds while this screen is open, and records every outage.'**
+  String get monIdle;
+
+  /// No description provided for @monOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get monOnline;
+
+  /// No description provided for @monDown.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet'**
+  String get monDown;
+
+  /// No description provided for @monChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get monChecking;
+
+  /// No description provided for @monPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused while Toolix is in the background'**
+  String get monPaused;
+
+  /// No description provided for @monStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get monStopped;
+
+  /// No description provided for @monFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Monitored for {time}'**
+  String monFor(Object time);
+
+  /// No description provided for @monLatency.
+  ///
+  /// In en, this message translates to:
+  /// **'Latency'**
+  String get monLatency;
+
+  /// No description provided for @monChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 5 minutes'**
+  String get monChart;
+
+  /// No description provided for @monChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Latency over the last checks: {answered} answered, {missed} missed'**
+  String monChartLabel(Object answered, Object missed);
+
+  /// No description provided for @monUptime.
+  ///
+  /// In en, this message translates to:
+  /// **'Uptime'**
+  String get monUptime;
+
+  /// No description provided for @monLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed checks'**
+  String get monLoss;
+
+  /// No description provided for @monAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average latency'**
+  String get monAverage;
+
+  /// No description provided for @monOutages.
+  ///
+  /// In en, this message translates to:
+  /// **'Outages'**
+  String get monOutages;
+
+  /// No description provided for @monLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest outage'**
+  String get monLongest;
+
+  /// No description provided for @monTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get monTimeline;
+
+  /// No description provided for @monEventStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started on {connection}'**
+  String monEventStarted(Object connection);
+
+  /// No description provided for @monEventConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Switched to {connection}'**
+  String monEventConnection(Object connection);
+
+  /// No description provided for @monEventLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet lost'**
+  String get monEventLost;
+
+  /// No description provided for @monEventLostReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet lost: {reason}'**
+  String monEventLostReason(Object reason);
+
+  /// No description provided for @monReasonOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'no connection'**
+  String get monReasonOffline;
+
+  /// No description provided for @monReasonTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'no answer'**
+  String get monReasonTimeout;
+
+  /// No description provided for @monReasonBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'blocked or a login page'**
+  String get monReasonBlocked;
+
+  /// No description provided for @monEventRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet back after {duration}'**
+  String monEventRestored(Object duration);
+
+  /// No description provided for @monEventPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get monEventPaused;
+
+  /// No description provided for @monEventResumed.
+  ///
+  /// In en, this message translates to:
+  /// **'Resumed'**
+  String get monEventResumed;
+
+  /// No description provided for @monSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous sessions'**
+  String get monSessions;
+
+  /// No description provided for @monOutageCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No outages} =1{1 outage} other{{count} outages}}'**
+  String monOutageCount(int count);
+
+  /// No description provided for @monUptimeShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} uptime'**
+  String monUptimeShort(Object value);
+
+  /// No description provided for @monClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all'**
+  String get monClear;
+
+  /// No description provided for @monPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'While monitoring, Toolix fetches Cloudflare\'s small trace page about every 2 seconds, about {size} an hour. Monitoring pauses when Toolix is in the background. Only session summaries are kept on this device.'**
+  String monPrivacy(Object size);
 }
 
 class _AppLocalizationsDelegate
