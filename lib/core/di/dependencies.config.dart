@@ -57,18 +57,37 @@ import 'package:toolix/features/network/presentation/monitor_cubit.dart'
 import 'package:toolix/features/network/presentation/network_info_cubit.dart'
     as _i61;
 import 'package:toolix/features/network/presentation/speed_cubit.dart' as _i247;
+import 'package:toolix/features/pdf/data/local_pdf_compress.dart' as _i34;
 import 'package:toolix/features/pdf/data/local_pdf_merge.dart' as _i801;
 import 'package:toolix/features/pdf/data/local_pdf_pages.dart' as _i198;
+import 'package:toolix/features/pdf/data/local_pdf_protect.dart' as _i6;
+import 'package:toolix/features/pdf/data/local_pdf_reorder.dart' as _i202;
+import 'package:toolix/features/pdf/data/local_pdf_unlock.dart' as _i342;
 import 'package:toolix/features/pdf/data/local_pdfs.dart' as _i11;
 import 'package:toolix/features/pdf/data/pdf_renderer.dart' as _i679;
 import 'package:toolix/features/pdf/domain/pdf.dart' as _i677;
+import 'package:toolix/features/pdf/domain/pdf_compress.dart' as _i299;
+import 'package:toolix/features/pdf/domain/pdf_extract.dart' as _i635;
 import 'package:toolix/features/pdf/domain/pdf_merge.dart' as _i788;
 import 'package:toolix/features/pdf/domain/pdf_pages.dart' as _i720;
+import 'package:toolix/features/pdf/domain/pdf_protect.dart' as _i298;
+import 'package:toolix/features/pdf/domain/pdf_reorder.dart' as _i986;
+import 'package:toolix/features/pdf/domain/pdf_unlock.dart' as _i924;
+import 'package:toolix/features/pdf/presentation/compress_pdf_cubit.dart'
+    as _i774;
+import 'package:toolix/features/pdf/presentation/extract_pdf_cubit.dart'
+    as _i305;
 import 'package:toolix/features/pdf/presentation/images_to_pdf_cubit.dart'
     as _i90;
 import 'package:toolix/features/pdf/presentation/merge_pdf_cubit.dart' as _i580;
 import 'package:toolix/features/pdf/presentation/pdf_to_images_cubit.dart'
     as _i89;
+import 'package:toolix/features/pdf/presentation/protect_pdf_cubit.dart'
+    as _i934;
+import 'package:toolix/features/pdf/presentation/reorder_pdf_cubit.dart'
+    as _i1031;
+import 'package:toolix/features/pdf/presentation/unlock_pdf_cubit.dart'
+    as _i133;
 import 'package:toolix/features/settings/data/local_preferences.dart' as _i845;
 import 'package:toolix/features/settings/domain/preferences.dart' as _i737;
 import 'package:toolix/features/settings/presentation/settings_cubit.dart'
@@ -182,11 +201,29 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i677.PdfRepository>(),
       ),
     );
+    gh.lazySingleton<_i299.PdfCompressRepository>(
+      () => _i34.LocalPdfCompress(
+        gh<_i68.LocalFiles>(),
+        gh<_i657.HistoryStore>(),
+        gh<_i68.AppDirectories>(),
+      ),
+    );
     gh.lazySingleton<_i788.PdfMergeRepository>(
       () => _i801.LocalPdfMerge(
         gh<_i68.LocalFiles>(),
         gh<_i657.HistoryStore>(),
         gh<_i68.AppDirectories>(),
+      ),
+    );
+    gh.factory<_i774.CompressPdfCubit>(
+      () => _i774.CompressPdfCubit(gh<_i299.PdfCompressRepository>()),
+    );
+    gh.lazySingleton<_i986.PdfReorderRepository>(
+      () => _i202.LocalPdfReorder(
+        gh<_i68.LocalFiles>(),
+        gh<_i657.HistoryStore>(),
+        gh<_i68.AppDirectories>(),
+        gh<_i679.PdfPageRenderer>(),
       ),
     );
     gh.factory<_i885.BackgroundCubit>(
@@ -216,11 +253,45 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i542.RotateCubit>(
       () => _i542.RotateCubit(gh<_i948.PhotoRepository>()),
     );
+    gh.factory<_i1031.ReorderPdfCubit>(
+      () => _i1031.ReorderPdfCubit(gh<_i986.PdfReorderRepository>()),
+    );
+    gh.lazySingleton<_i924.PdfUnlockRepository>(
+      () => _i342.LocalPdfUnlock(
+        gh<_i68.LocalFiles>(),
+        gh<_i657.HistoryStore>(),
+        gh<_i68.AppDirectories>(),
+      ),
+    );
+    gh.lazySingleton<_i298.PdfProtectRepository>(
+      () => _i6.LocalPdfProtect(
+        gh<_i68.LocalFiles>(),
+        gh<_i657.HistoryStore>(),
+        gh<_i68.AppDirectories>(),
+      ),
+    );
     gh.lazySingleton<_i720.PdfPagesRepository>(
       () => _i198.LocalPdfPages(
         gh<_i68.LocalFiles>(),
         gh<_i679.PdfPageRenderer>(),
       ),
+    );
+    gh.lazySingleton<_i635.PdfExtractRepository>(
+      () => _i202.LocalPdfExtract(
+        gh<_i68.LocalFiles>(),
+        gh<_i657.HistoryStore>(),
+        gh<_i68.AppDirectories>(),
+        gh<_i679.PdfPageRenderer>(),
+      ),
+    );
+    gh.factory<_i133.UnlockPdfCubit>(
+      () => _i133.UnlockPdfCubit(gh<_i924.PdfUnlockRepository>()),
+    );
+    gh.factory<_i305.ExtractPdfCubit>(
+      () => _i305.ExtractPdfCubit(gh<_i635.PdfExtractRepository>()),
+    );
+    gh.factory<_i934.ProtectPdfCubit>(
+      () => _i934.ProtectPdfCubit(gh<_i298.PdfProtectRepository>()),
     );
     gh.factory<_i580.MergePdfCubit>(
       () => _i580.MergePdfCubit(gh<_i788.PdfMergeRepository>()),

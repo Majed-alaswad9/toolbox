@@ -33,6 +33,26 @@ PDF to images adds no package or permission. Pages are drawn by the system: Andr
 
 Merge PDF adds no package, permission or native code. Its PDF reader and merger are Dart code in `lib/features/pdf/data`, so both platforms merge the same way and run in a background isolate. Packages that load whole documents into an object model, such as [syncfusion_flutter_pdf](https://pub.dev/packages/syncfusion_flutter_pdf), need a commercial license for many teams, and PDFKit and Android's PDF APIs would give each platform different results. The existing file_picker chooses several PDFs with a `pdf` filter, the existing sqflite keeps history and share_plus shares the result. Nothing leaves the device unless the user shares it.
 
+## Compress PDF
+
+Compress PDF adds no package, permission or native code. It reuses the Dart PDF reader from Merge PDF and the existing [image](https://pub.dev/packages/image) package (MIT, pure Dart) to decode and encode pictures, so both platforms produce the same file and the work runs in a killable isolate. System codecs were not used because they apply EXIF orientation, which PDF readers ignore, and would need a round trip per picture. On the Mac, ten 12 MP JPEG pages took 8.3 s at Balanced, about 0.8 s a picture, so phones will be slower. Tools such as Ghostscript and qpdf are GPL or C++ libraries that would need native builds on both platforms. The existing file_picker chooses the PDF, sqflite keeps history and share_plus shares the result. Nothing leaves the device unless the user shares it.
+
+## Reorder PDF
+
+Reorder PDF adds no package, permission or native code. It reuses the Dart PDF reader, the object writer shared with Compress PDF and the existing PDF renderer channel for thumbnails, so both platforms write the same file. Flutter has no reorderable grid, so the grid uses the framework's `LongPressDraggable`, `DragTarget` and `EdgeDraggingAutoScroller` instead of a package. On the Mac, reversing a 73 MB, 10-page scan took 40 ms, because stream data is copied without decoding. The existing file_picker chooses the PDF, sqflite keeps history and share_plus shares the result. Nothing leaves the device unless the user shares it.
+
+## Extract pages
+
+Extract pages adds no package, permission or native code. It saves through the Reorder PDF repository and writer, and parses page ranges in Dart. The existing file_picker chooses the PDF, sqflite keeps history and share_plus shares the result. Nothing leaves the device unless the user shares it.
+
+## Protect PDF
+
+Protect PDF adds [pointycastle](https://pub.dev/packages/pointycastle) 4.0.0 (MIT, pure Dart, maintained by the Legion of the Bouncy Castle, released 2025-02-12) for the AES block cipher and SHA-256, SHA-384 and SHA-512. Only these primitives are used: CBC chaining, padding, the revision 6 password hash (ISO 32000-2, algorithm 2.B) and the Encrypt dictionary are Dart code in `pdf_security.dart`, so both platforms write the same file. Neither platform offers a usable writer. Android has no PDF encryption API. iOS PDFKit can write a password but uses AES-128 (revision 4) and saves the document through its own writer. The `crypto` package already in the lock file has SHA-2 but no AES. No permission or native code is added. On the Mac, encrypting a 50 MB PDF and reading it back took 2.4 s. Passwords are never stored, logged or sent, and nothing leaves the device unless the user shares the copy.
+
+## Unlock PDF
+
+Unlock PDF adds no package or permission. It uses pointycastle's RC4 and MD5 as well as AES and SHA-2, for the older standard security handlers (revisions 2 to 4) and AES-256 (revisions 5 and 6). Neither platform could do the job: Android's PdfRenderer can't open password-protected files before Android 15 and has no writer, and PDFKit can unlock a document but saves it through its own writer. Files protected with certificates (`Adobe.PubSec`) or a reader plug-in are refused. RC4 and 40-bit keys are weak, but they are read only to remove them. On the Mac, unlocking a 50 MB PDF and reading it back took 0.84 s. Test fixtures in `test/fixtures/pdf` were made with pypdf 6.16.1 and macOS PDFKit and Core Graphics. Passwords are never stored, logged or sent, and nothing leaves the device unless the user shares the copy.
+
 ## Connection monitor
 
 Connection monitor adds no package or permission. It uses `dart:io` `HttpClient` against `https://speed.cloudflare.com/cdn-cgi/trace`, the existing sqflite for summaries and the existing network channel for connection changes. Cloudflare sees the device's IP address and the time of each check while monitoring runs. A measured check is about 970 bytes plus packet headers, about 2.1 MB an hour at one every 2 seconds.
@@ -78,6 +98,7 @@ Video conversion explicitly links the existing Media3 Muxer 1.9.0 (AndroidX, Apa
 | [AndroidX HeifWriter](https://developer.android.com/jetpack/androidx/releases/heifwriter) | 1.2.0 | Apache-2.0 | HEIC output on Android |
 | [path_provider](https://pub.dev/packages/path_provider) | 2.1.6 | BSD-3-Clause | Flutter team, application documents and temporary directories |
 | [path](https://pub.dev/packages/path) | 1.9.1 | BSD-3-Clause | Dart team, safe path composition and relative paths |
+| [pointycastle](https://pub.dev/packages/pointycastle) | 4.0.0 | MIT | Bouncy Castle team, pure Dart AES, RC4, MD5 and SHA-256/384/512 for Protect PDF and Unlock PDF |
 
 The Android SDK minimum is 24. The iOS project targets 15.0. The preferences and directory plugins document Android 24 and iOS 13 minimums. File selection supports both targets. image_picker requires Android 24 and iOS 15, share_plus Android 21 and iOS 13. No broad Android storage permission was added. iOS declares an add-only photo permission for Save Image in the share sheet. The library usage text remains because the linked image_picker code references that API. The app does not request library access. File type filters must be checked separately when a feature requests them.
 

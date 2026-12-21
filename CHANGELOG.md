@@ -1,6 +1,30 @@
 # Changelog
 
-## Unreleased · 2026-12-19
+## Unreleased · 2026-12-21
+
+### Unlock PDF
+
+- Added **Unlock PDF**: choose a protected PDF from Files, type its user or owner password, and save a copy without a password or restrictions. PDFs that only restrict printing, copying or editing are unlocked without a password. RC4, AES-128 and AES-256 files are supported. Certificate-protected and unprotected PDFs are refused, and signed PDFs show a warning.
+- The PDF reader opens every standard security handler from revision 2 to 6, with crypt filters, and can inspect a locked file. Added encrypted test fixtures made by pypdf and macOS.
+
+### Protect PDF
+
+- Added **Protect PDF**: choose a PDF from Files, type a password of at least 6 characters twice, and save a copy encrypted with AES-256 that opens only with that password. Arabic and other letters are allowed. Pages, links, bookmarks and forms are kept, and the copy is checked with the password before saving. Already protected PDFs are refused and signed PDFs show a warning.
+- The PDF reader can open AES-256 files with their password, and the shared writer can encrypt. `AppTextField` can hide its text. Added pointycastle 4.0.0 for AES and SHA-2.
+
+### Extract pages
+
+- Added **Extract pages**: choose a PDF from Files, tap the pages to keep or type them as ranges such as `1-3, 7`, and save them in their original order as a new PDF. The grid and the field stay in step, Arabic digits are accepted, and wrong or missing pages are explained under the field. Pages are copied unchanged through the Reorder PDF writer, with the same 100 MB and 500-page limits, and bookmarks to pages left out are removed.
+- Reorder PDF and Extract pages share one thumbnail queue, and `AppTextField` can be disabled.
+
+### Reorder PDF
+
+- Added **Reorder PDF**: choose a PDF from Files, drag its pages into a new order in a thumbnail grid, turn pages a quarter at a time or delete them, then save a new copy. Pages are copied unchanged, and bookmarks, links and forms are kept. Bookmarks to deleted pages are removed. Encrypted PDFs and PDFs over 100 MB or 500 pages are refused, and signed PDFs show a warning.
+- Compress PDF now writes through the shared `pdf_rewriter.dart`, and page thumbnails that are being drawn are no longer queued twice.
+
+### Compress PDF
+
+- Added **Compress PDF**: choose a PDF from Files and Toolix measures its pictures, fonts and structure, recommends a level and saves a smaller copy. **Lossless** packs the file tighter and removes unused data, page thumbnails and private editor data. **Balanced** and **Strong** also save photos as JPEG at 150 or 96 DPI where they appear. Text and drawings stay sharp and selectable. A copy that would not be smaller is not saved. Encrypted PDFs are refused, and signed PDFs show a warning.
 
 ### Merge PDF
 

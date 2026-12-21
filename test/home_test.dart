@@ -35,9 +35,46 @@ void main() {
       contains(Tool.mergePdf),
     );
     expect(findTools('دمج pdf', arabic.toolWords), [Tool.mergePdf]);
-    expect(findTools('extract page', english.toolWords), [Tool.pdfToImages]);
-    expect(findTools('استخراج صفحات', arabic.toolWords), [Tool.pdfToImages]);
+    expect(findTools('extract page', english.toolWords), [
+      Tool.pdfToImages,
+      Tool.extractPdf,
+    ]);
+    expect(findTools('استخراج صفحات', arabic.toolWords), [
+      Tool.pdfToImages,
+      Tool.extractPdf,
+    ]);
+    expect(findTools('split pdf', english.toolWords), [Tool.extractPdf]);
+    expect(findTools('extract pages pdf', english.toolWords), [
+      Tool.pdfToImages,
+      Tool.extractPdf,
+    ]);
+    expect(findTools('صفحات محددة', arabic.toolWords), [Tool.extractPdf]);
+    expect(findTools('password pdf', english.toolWords), [
+      Tool.protectPdf,
+      Tool.unlockPdf,
+    ]);
+    expect(findTools('encrypt', english.toolWords), [Tool.protectPdf]);
+    expect(findTools('كلمة مرور', arabic.toolWords), [
+      Tool.protectPdf,
+      Tool.unlockPdf,
+    ]);
+    expect(findTools('remove password', english.toolWords), [Tool.unlockPdf]);
+    expect(findTools('decrypt pdf', english.toolWords), [Tool.unlockPdf]);
+    expect(findTools('unlock', english.toolWords), [Tool.unlockPdf]);
+    expect(findTools('إزالة كلمة المرور', arabic.toolWords), [Tool.unlockPdf]);
+    expect(findTools('فك التشفير', arabic.toolWords), [Tool.unlockPdf]);
+    // "Decrypt" is written "undo encryption" in Arabic.
+    expect(findTools('تشفير pdf', arabic.toolWords), [
+      Tool.protectPdf,
+      Tool.unlockPdf,
+    ]);
     expect(findTools('pdf', english.toolWords), ToolCategory.pdf.tools);
+    expect(findTools('compress pdf', english.toolWords), [Tool.compressPdf]);
+    expect(findTools('reduce pdf size', english.toolWords), [Tool.compressPdf]);
+    expect(findTools('تصغير pdf', arabic.toolWords), [Tool.compressPdf]);
+    expect(findTools('reorder pdf', english.toolWords), [Tool.reorderPdf]);
+    expect(findTools('rearrange pages', english.toolWords), [Tool.reorderPdf]);
+    expect(findTools('ترتيب صفحات', arabic.toolWords), [Tool.reorderPdf]);
     expect(findTools('قص', arabic.toolWords), [Tool.crop]);
     expect(findTools('قلب', arabic.toolWords), [Tool.rotate]);
     expect(findTools('flip', english.toolWords), [Tool.rotate]);

@@ -1318,5 +1318,298 @@
     }
   },
   "pdfMergeTooLarge": "These PDFs need more memory than is available. Try fewer or smaller files.",
-  "pdfMergeFailed": "The PDFs couldn’t be merged."
+  "pdfMergeFailed": "The PDFs couldn’t be merged.",
+  "compressPdf": "Compress PDF",
+  "toolCompressPdf": "Compress PDF",
+  "compressPdfHint": "Make a PDF smaller based on what’s inside",
+  "compressPdfHelp": "Choose a PDF from Files. Toolix measures its pictures, fonts and structure, recommends a level and saves a smaller copy. Text stays sharp and selectable, and the original stays unchanged.",
+  "compressPdfWords": "compress shrink reduce smaller size optimize optimise email upload limit mb",
+  "pdfInside": "What’s inside",
+  "pdfPartImages": "Pictures",
+  "pdfPartFonts": "Fonts",
+  "pdfPartOther": "Text and structure",
+  "pdfImageCount": "{count, plural, =0{No pictures} =1{1 picture} other{{count} pictures}}",
+  "@pdfImageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfSharpImages": "{count, plural, =1{1 picture is sharper than {dpi} DPI where it appears.} other{{count} pictures are sharper than {dpi} DPI where they appear.}}",
+  "@pdfSharpImages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "dpi": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfSigned": "This PDF is signed. The compressed copy won’t keep a valid signature.",
+  "pdfLevel": "Compression level",
+  "pdfLevelLossless": "Lossless",
+  "pdfLevelBalanced": "Balanced",
+  "pdfLevelStrong": "Strong",
+  "pdfLosslessInfo": "Every picture keeps every pixel. Data is packed tighter, and unused objects, page thumbnails and private editor data are removed.",
+  "pdfBalancedInfo": "Pictures keep up to {dpi} DPI where they appear and are saved as JPEG. Good for screens and everyday printing. Text and drawings stay sharp.",
+  "@pdfBalancedInfo": {
+    "placeholders": {
+      "dpi": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfStrongInfo": "Pictures keep up to {dpi} DPI with stronger JPEG compression. The smallest file, for sharing and reading on screens. Text and drawings stay sharp.",
+  "@pdfStrongInfo": {
+    "placeholders": {
+      "dpi": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfRecommended": "Recommended for this file: {level}",
+  "@pdfRecommended": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfCompress": "Compress PDF",
+  "pdfCompressing": "Compressing…",
+  "pdfCompressSaved": "{percent} smaller than the original ({size})",
+  "@pdfCompressSaved": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfCompressNew": "Compress another PDF",
+  "pdfCompressNotSmaller": "This PDF is already compact at this level, so no copy was saved.",
+  "pdfTryStronger": "Try a stronger level.",
+  "pdfCompressLocked": "Encrypted PDFs can’t be compressed. Save an unprotected copy in another app, then try again.",
+  "pdfCompressTooBig": "PDFs larger than {size} can’t be compressed.",
+  "@pdfCompressTooBig": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfCompressTooLarge": "This PDF needs more memory than is available.",
+  "pdfCompressFailed": "The PDF couldn’t be compressed.",
+  "reorderPdf": "Reorder PDF",
+  "toolReorderPdf": "Reorder PDF",
+  "reorderPdfHint": "Move, turn and delete pages",
+  "reorderPdfHelp": "Choose a PDF from Files. Drag pages into a new order, turn them or delete them, then save a new copy. Text, links and bookmarks stay, and the original stays unchanged.",
+  "reorderPdfWords": "reorder rearrange organize organise sort order move pages rotate turn delete remove page arrange",
+  "pdfReorderKept": "{count} of {total} pages",
+  "@pdfReorderKept": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfReverse": "Reverse",
+  "pdfReset": "Reset",
+  "pdfReorderTip": "Hold a page and drag it to move it. Tap a page to turn, move or delete it.",
+  "pdfTurnLeft": "Turn left",
+  "pdfTurnRight": "Turn right",
+  "pdfMoveFirst": "Move to start",
+  "pdfMoveEarlier": "Move back one",
+  "pdfMoveLater": "Move forward one",
+  "pdfMoveLast": "Move to end",
+  "pdfDeletePage": "Delete page",
+  "pdfLastPage": "The last page can’t be deleted",
+  "pdfPageWas": "originally page {number}",
+  "@pdfPageWas": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfPageTurned": "turned {degrees}°",
+  "@pdfPageTurned": {
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfPageMoved": "{position} · was {page}",
+  "@pdfPageMoved": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfReorderSave": "Save new PDF",
+  "pdfReorderSaving": "Writing pages…",
+  "pdfReorderUnchanged": "Move, turn or delete a page to save a new copy.",
+  "pdfReorderNew": "Reorder another PDF",
+  "pdfReorderSigned": "This PDF is signed. The new copy won’t keep a valid signature.",
+  "pdfReorderLocked": "Encrypted PDFs can’t be reordered. Save an unprotected copy in another app, then try again.",
+  "pdfReorderTooBig": "PDFs larger than {size} can’t be reordered.",
+  "@pdfReorderTooBig": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfReorderTooMany": "PDFs with more than {count} pages can’t be reordered.",
+  "@pdfReorderTooMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfReorderTooLarge": "This PDF needs more memory than is available.",
+  "pdfReorderFailed": "The new PDF couldn’t be saved.",
+  "extractPdf": "Extract pages",
+  "toolExtractPdf": "Extract pages",
+  "extractPdfHint": "Save chosen pages as a new PDF",
+  "extractPdfHelp": "Choose a PDF from Files. Tap the pages you want, or type them, such as 1-3, 7. Then save them as a new PDF. Text, links and bookmarks to those pages stay, and the original stays unchanged.",
+  "extractPdfWords": "extract split pages select chosen specific some part range take out separate keep save",
+  "pdfExtractRanges": "Pages, such as 1-3, 7",
+  "pdfExtractTip": "Tap pages to choose them, or type page numbers and ranges.",
+  "pdfExtractInvalid": "Type page numbers and ranges, such as 1-3, 7.",
+  "pdfExtractOutOfRange": "This PDF has pages 1 to {count}.",
+  "@pdfExtractOutOfRange": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfExtractNone": "Choose the pages to keep.",
+  "pdfExtractEvery": "Every page is chosen. Leave some out to extract the rest.",
+  "pdfExtractSave": "Extract pages",
+  "pdfExtractNew": "Extract from another PDF",
+  "pdfExtractLocked": "Pages can’t be extracted from encrypted PDFs. Save an unprotected copy in another app, then try again.",
+  "pdfExtractTooBig": "Pages can’t be extracted from PDFs larger than {size}.",
+  "@pdfExtractTooBig": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfExtractTooMany": "Pages can’t be extracted from PDFs with more than {count} pages.",
+  "@pdfExtractTooMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "protectPdf": "Protect PDF",
+  "toolProtectPdf": "Protect PDF",
+  "protectPdfHint": "Add a password to open a PDF",
+  "protectPdfHelp": "Choose a PDF from Files and set a password. Toolix saves a copy encrypted with AES-256 that opens only with that password. Pages, text, links and bookmarks stay, and the original stays unchanged.",
+  "protectPdfWords": "protect password lock encrypt encryption secure aes secret private add password",
+  "pdfPassword": "Password",
+  "pdfPasswordConfirm": "Type the password again",
+  "pdfPasswordShow": "Show password",
+  "pdfPasswordHide": "Hide password",
+  "pdfPasswordRules": "At least {count} characters. Letters in any language, digits, symbols and spaces all count.",
+  "@pdfPasswordRules": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfPasswordTooShort": "Use at least {count} characters.",
+  "@pdfPasswordTooShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfPasswordTooLong": "This password is too long. Use fewer characters.",
+  "pdfPasswordInvisible": "Remove line breaks and tabs from the password.",
+  "pdfPasswordMismatch": "The passwords don’t match.",
+  "pdfPasswordWarning": "Keep this password safe. Without it the protected copy can’t be opened, and Toolix can’t recover it.",
+  "pdfProtectSigned": "This PDF is signed. The protected copy won’t keep a valid signature.",
+  "pdfProtectSave": "Protect PDF",
+  "pdfProtectSaving": "Encrypting the PDF…",
+  "pdfProtectDone": "Encrypted with AES-256. It opens only with the password.",
+  "pdfProtectNew": "Protect another PDF",
+  "pdfProtectLocked": "This PDF is already protected or encrypted.",
+  "pdfProtectTooBig": "PDFs larger than {size} can’t be protected.",
+  "@pdfProtectTooBig": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfProtectFailed": "The protected PDF couldn’t be saved.",
+  "unlockPdf": "Unlock PDF",
+  "toolUnlockPdf": "Unlock PDF",
+  "unlockPdfHint": "Remove a PDF's password",
+  "unlockPdfHelp": "Choose a protected PDF from Files and type its password. Toolix saves a copy that opens without a password and without printing or copying restrictions. Pages, text, links and bookmarks stay, and the original stays unchanged.",
+  "unlockPdfWords": "unlock remove password decrypt decryption unprotect open restrictions permissions print copy owner password",
+  "pdfUnlockNeedsPassword": "Opens only with a password · {cipher}",
+  "@pdfUnlockNeedsPassword": {
+    "placeholders": {
+      "cipher": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfUnlockRestricted": "Opens without a password, with restrictions on printing, copying or editing · {cipher}",
+  "@pdfUnlockRestricted": {
+    "placeholders": {
+      "cipher": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfUnlockRc4": "RC4 {bits}-bit",
+  "@pdfUnlockRc4": {
+    "placeholders": {
+      "bits": {
+        "type": "int"
+      }
+    }
+  },
+  "pdfUnlockNoPassword": "No password is needed. The copy will open anywhere without printing, copying or editing restrictions.",
+  "pdfUnlockPasswordHint": "Type the password that opens this PDF. Its owner password also works.",
+  "pdfUnlockWrong": "That password doesn’t open this PDF.",
+  "pdfUnlockSigned": "This PDF is signed. The unlocked copy won’t keep a valid signature.",
+  "pdfUnlockSave": "Remove password",
+  "pdfUnlockSaveRestricted": "Remove restrictions",
+  "pdfUnlockSaving": "Decrypting the PDF…",
+  "pdfUnlockDone": "Saved without a password or restrictions.",
+  "pdfUnlockNew": "Unlock another PDF",
+  "pdfUnlockNotProtected": "This PDF isn’t protected, so there’s nothing to remove.",
+  "pdfUnlockUnsupported": "This PDF is damaged or protected in a way Toolix can’t open, such as with a certificate.",
+  "pdfUnlockTooBig": "PDFs larger than {size} can’t be unlocked.",
+  "@pdfUnlockTooBig": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfUnlockFailed": "The unlocked PDF couldn’t be saved."
 }

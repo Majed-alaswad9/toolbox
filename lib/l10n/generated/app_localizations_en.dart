@@ -2274,4 +2274,457 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pdfMergeFailed => 'The PDFs couldn’t be merged.';
+
+  @override
+  String get compressPdf => 'Compress PDF';
+
+  @override
+  String get toolCompressPdf => 'Compress PDF';
+
+  @override
+  String get compressPdfHint => 'Make a PDF smaller based on what’s inside';
+
+  @override
+  String get compressPdfHelp =>
+      'Choose a PDF from Files. Toolix measures its pictures, fonts and structure, recommends a level and saves a smaller copy. Text stays sharp and selectable, and the original stays unchanged.';
+
+  @override
+  String get compressPdfWords =>
+      'compress shrink reduce smaller size optimize optimise email upload limit mb';
+
+  @override
+  String get pdfInside => 'What’s inside';
+
+  @override
+  String get pdfPartImages => 'Pictures';
+
+  @override
+  String get pdfPartFonts => 'Fonts';
+
+  @override
+  String get pdfPartOther => 'Text and structure';
+
+  @override
+  String pdfImageCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pictures',
+      one: '1 picture',
+      zero: 'No pictures',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pdfSharpImages(int count, int dpi) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pictures are sharper than $dpi DPI where they appear.',
+      one: '1 picture is sharper than $dpi DPI where it appears.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pdfSigned =>
+      'This PDF is signed. The compressed copy won’t keep a valid signature.';
+
+  @override
+  String get pdfLevel => 'Compression level';
+
+  @override
+  String get pdfLevelLossless => 'Lossless';
+
+  @override
+  String get pdfLevelBalanced => 'Balanced';
+
+  @override
+  String get pdfLevelStrong => 'Strong';
+
+  @override
+  String get pdfLosslessInfo =>
+      'Every picture keeps every pixel. Data is packed tighter, and unused objects, page thumbnails and private editor data are removed.';
+
+  @override
+  String pdfBalancedInfo(int dpi) {
+    return 'Pictures keep up to $dpi DPI where they appear and are saved as JPEG. Good for screens and everyday printing. Text and drawings stay sharp.';
+  }
+
+  @override
+  String pdfStrongInfo(int dpi) {
+    return 'Pictures keep up to $dpi DPI with stronger JPEG compression. The smallest file, for sharing and reading on screens. Text and drawings stay sharp.';
+  }
+
+  @override
+  String pdfRecommended(String level) {
+    return 'Recommended for this file: $level';
+  }
+
+  @override
+  String get pdfCompress => 'Compress PDF';
+
+  @override
+  String get pdfCompressing => 'Compressing…';
+
+  @override
+  String pdfCompressSaved(String percent, String size) {
+    return '$percent smaller than the original ($size)';
+  }
+
+  @override
+  String get pdfCompressNew => 'Compress another PDF';
+
+  @override
+  String get pdfCompressNotSmaller =>
+      'This PDF is already compact at this level, so no copy was saved.';
+
+  @override
+  String get pdfTryStronger => 'Try a stronger level.';
+
+  @override
+  String get pdfCompressLocked =>
+      'Encrypted PDFs can’t be compressed. Save an unprotected copy in another app, then try again.';
+
+  @override
+  String pdfCompressTooBig(String size) {
+    return 'PDFs larger than $size can’t be compressed.';
+  }
+
+  @override
+  String get pdfCompressTooLarge =>
+      'This PDF needs more memory than is available.';
+
+  @override
+  String get pdfCompressFailed => 'The PDF couldn’t be compressed.';
+
+  @override
+  String get reorderPdf => 'Reorder PDF';
+
+  @override
+  String get toolReorderPdf => 'Reorder PDF';
+
+  @override
+  String get reorderPdfHint => 'Move, turn and delete pages';
+
+  @override
+  String get reorderPdfHelp =>
+      'Choose a PDF from Files. Drag pages into a new order, turn them or delete them, then save a new copy. Text, links and bookmarks stay, and the original stays unchanged.';
+
+  @override
+  String get reorderPdfWords =>
+      'reorder rearrange organize organise sort order move pages rotate turn delete remove page arrange';
+
+  @override
+  String pdfReorderKept(int count, int total) {
+    return '$count of $total pages';
+  }
+
+  @override
+  String get pdfReverse => 'Reverse';
+
+  @override
+  String get pdfReset => 'Reset';
+
+  @override
+  String get pdfReorderTip =>
+      'Hold a page and drag it to move it. Tap a page to turn, move or delete it.';
+
+  @override
+  String get pdfTurnLeft => 'Turn left';
+
+  @override
+  String get pdfTurnRight => 'Turn right';
+
+  @override
+  String get pdfMoveFirst => 'Move to start';
+
+  @override
+  String get pdfMoveEarlier => 'Move back one';
+
+  @override
+  String get pdfMoveLater => 'Move forward one';
+
+  @override
+  String get pdfMoveLast => 'Move to end';
+
+  @override
+  String get pdfDeletePage => 'Delete page';
+
+  @override
+  String get pdfLastPage => 'The last page can’t be deleted';
+
+  @override
+  String pdfPageWas(int number) {
+    return 'originally page $number';
+  }
+
+  @override
+  String pdfPageTurned(int degrees) {
+    return 'turned $degrees°';
+  }
+
+  @override
+  String pdfPageMoved(int position, int page) {
+    return '$position · was $page';
+  }
+
+  @override
+  String get pdfReorderSave => 'Save new PDF';
+
+  @override
+  String get pdfReorderSaving => 'Writing pages…';
+
+  @override
+  String get pdfReorderUnchanged =>
+      'Move, turn or delete a page to save a new copy.';
+
+  @override
+  String get pdfReorderNew => 'Reorder another PDF';
+
+  @override
+  String get pdfReorderSigned =>
+      'This PDF is signed. The new copy won’t keep a valid signature.';
+
+  @override
+  String get pdfReorderLocked =>
+      'Encrypted PDFs can’t be reordered. Save an unprotected copy in another app, then try again.';
+
+  @override
+  String pdfReorderTooBig(String size) {
+    return 'PDFs larger than $size can’t be reordered.';
+  }
+
+  @override
+  String pdfReorderTooMany(int count) {
+    return 'PDFs with more than $count pages can’t be reordered.';
+  }
+
+  @override
+  String get pdfReorderTooLarge =>
+      'This PDF needs more memory than is available.';
+
+  @override
+  String get pdfReorderFailed => 'The new PDF couldn’t be saved.';
+
+  @override
+  String get extractPdf => 'Extract pages';
+
+  @override
+  String get toolExtractPdf => 'Extract pages';
+
+  @override
+  String get extractPdfHint => 'Save chosen pages as a new PDF';
+
+  @override
+  String get extractPdfHelp =>
+      'Choose a PDF from Files. Tap the pages you want, or type them, such as 1-3, 7. Then save them as a new PDF. Text, links and bookmarks to those pages stay, and the original stays unchanged.';
+
+  @override
+  String get extractPdfWords =>
+      'extract split pages select chosen specific some part range take out separate keep save';
+
+  @override
+  String get pdfExtractRanges => 'Pages, such as 1-3, 7';
+
+  @override
+  String get pdfExtractTip =>
+      'Tap pages to choose them, or type page numbers and ranges.';
+
+  @override
+  String get pdfExtractInvalid =>
+      'Type page numbers and ranges, such as 1-3, 7.';
+
+  @override
+  String pdfExtractOutOfRange(int count) {
+    return 'This PDF has pages 1 to $count.';
+  }
+
+  @override
+  String get pdfExtractNone => 'Choose the pages to keep.';
+
+  @override
+  String get pdfExtractEvery =>
+      'Every page is chosen. Leave some out to extract the rest.';
+
+  @override
+  String get pdfExtractSave => 'Extract pages';
+
+  @override
+  String get pdfExtractNew => 'Extract from another PDF';
+
+  @override
+  String get pdfExtractLocked =>
+      'Pages can’t be extracted from encrypted PDFs. Save an unprotected copy in another app, then try again.';
+
+  @override
+  String pdfExtractTooBig(String size) {
+    return 'Pages can’t be extracted from PDFs larger than $size.';
+  }
+
+  @override
+  String pdfExtractTooMany(int count) {
+    return 'Pages can’t be extracted from PDFs with more than $count pages.';
+  }
+
+  @override
+  String get protectPdf => 'Protect PDF';
+
+  @override
+  String get toolProtectPdf => 'Protect PDF';
+
+  @override
+  String get protectPdfHint => 'Add a password to open a PDF';
+
+  @override
+  String get protectPdfHelp =>
+      'Choose a PDF from Files and set a password. Toolix saves a copy encrypted with AES-256 that opens only with that password. Pages, text, links and bookmarks stay, and the original stays unchanged.';
+
+  @override
+  String get protectPdfWords =>
+      'protect password lock encrypt encryption secure aes secret private add password';
+
+  @override
+  String get pdfPassword => 'Password';
+
+  @override
+  String get pdfPasswordConfirm => 'Type the password again';
+
+  @override
+  String get pdfPasswordShow => 'Show password';
+
+  @override
+  String get pdfPasswordHide => 'Hide password';
+
+  @override
+  String pdfPasswordRules(int count) {
+    return 'At least $count characters. Letters in any language, digits, symbols and spaces all count.';
+  }
+
+  @override
+  String pdfPasswordTooShort(int count) {
+    return 'Use at least $count characters.';
+  }
+
+  @override
+  String get pdfPasswordTooLong =>
+      'This password is too long. Use fewer characters.';
+
+  @override
+  String get pdfPasswordInvisible =>
+      'Remove line breaks and tabs from the password.';
+
+  @override
+  String get pdfPasswordMismatch => 'The passwords don’t match.';
+
+  @override
+  String get pdfPasswordWarning =>
+      'Keep this password safe. Without it the protected copy can’t be opened, and Toolix can’t recover it.';
+
+  @override
+  String get pdfProtectSigned =>
+      'This PDF is signed. The protected copy won’t keep a valid signature.';
+
+  @override
+  String get pdfProtectSave => 'Protect PDF';
+
+  @override
+  String get pdfProtectSaving => 'Encrypting the PDF…';
+
+  @override
+  String get pdfProtectDone =>
+      'Encrypted with AES-256. It opens only with the password.';
+
+  @override
+  String get pdfProtectNew => 'Protect another PDF';
+
+  @override
+  String get pdfProtectLocked => 'This PDF is already protected or encrypted.';
+
+  @override
+  String pdfProtectTooBig(String size) {
+    return 'PDFs larger than $size can’t be protected.';
+  }
+
+  @override
+  String get pdfProtectFailed => 'The protected PDF couldn’t be saved.';
+
+  @override
+  String get unlockPdf => 'Unlock PDF';
+
+  @override
+  String get toolUnlockPdf => 'Unlock PDF';
+
+  @override
+  String get unlockPdfHint => 'Remove a PDF\'s password';
+
+  @override
+  String get unlockPdfHelp =>
+      'Choose a protected PDF from Files and type its password. Toolix saves a copy that opens without a password and without printing or copying restrictions. Pages, text, links and bookmarks stay, and the original stays unchanged.';
+
+  @override
+  String get unlockPdfWords =>
+      'unlock remove password decrypt decryption unprotect open restrictions permissions print copy owner password';
+
+  @override
+  String pdfUnlockNeedsPassword(String cipher) {
+    return 'Opens only with a password · $cipher';
+  }
+
+  @override
+  String pdfUnlockRestricted(String cipher) {
+    return 'Opens without a password, with restrictions on printing, copying or editing · $cipher';
+  }
+
+  @override
+  String pdfUnlockRc4(int bits) {
+    return 'RC4 $bits-bit';
+  }
+
+  @override
+  String get pdfUnlockNoPassword =>
+      'No password is needed. The copy will open anywhere without printing, copying or editing restrictions.';
+
+  @override
+  String get pdfUnlockPasswordHint =>
+      'Type the password that opens this PDF. Its owner password also works.';
+
+  @override
+  String get pdfUnlockWrong => 'That password doesn’t open this PDF.';
+
+  @override
+  String get pdfUnlockSigned =>
+      'This PDF is signed. The unlocked copy won’t keep a valid signature.';
+
+  @override
+  String get pdfUnlockSave => 'Remove password';
+
+  @override
+  String get pdfUnlockSaveRestricted => 'Remove restrictions';
+
+  @override
+  String get pdfUnlockSaving => 'Decrypting the PDF…';
+
+  @override
+  String get pdfUnlockDone => 'Saved without a password or restrictions.';
+
+  @override
+  String get pdfUnlockNew => 'Unlock another PDF';
+
+  @override
+  String get pdfUnlockNotProtected =>
+      'This PDF isn’t protected, so there’s nothing to remove.';
+
+  @override
+  String get pdfUnlockUnsupported =>
+      'This PDF is damaged or protected in a way Toolix can’t open, such as with a certificate.';
+
+  @override
+  String pdfUnlockTooBig(String size) {
+    return 'PDFs larger than $size can’t be unlocked.';
+  }
+
+  @override
+  String get pdfUnlockFailed => 'The unlocked PDF couldn’t be saved.';
 }

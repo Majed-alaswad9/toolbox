@@ -22,8 +22,13 @@ import 'features/network/presentation/dns_cubit.dart';
 import 'features/network/presentation/monitor_cubit.dart';
 import 'features/network/presentation/network_info_cubit.dart';
 import 'features/network/presentation/speed_cubit.dart';
+import 'features/pdf/presentation/compress_pdf_cubit.dart';
+import 'features/pdf/presentation/extract_pdf_cubit.dart';
+import 'features/pdf/presentation/protect_pdf_cubit.dart';
+import 'features/pdf/presentation/unlock_pdf_cubit.dart';
 import 'features/pdf/presentation/merge_pdf_cubit.dart';
 import 'features/pdf/presentation/pdf_to_images_cubit.dart';
+import 'features/pdf/presentation/reorder_pdf_cubit.dart';
 import 'features/pdf/presentation/images_to_pdf_cubit.dart';
 import 'features/settings/presentation/settings_cubit.dart';
 
@@ -69,6 +74,11 @@ Future<void> main() async {
         pdf: () => services<ImagesToPdfCubit>(),
         pdfPages: () => services<PdfToImagesCubit>(),
         pdfMerge: () => services<MergePdfCubit>(),
+        pdfCompress: () => services<CompressPdfCubit>(),
+        pdfReorder: () => services<ReorderPdfCubit>(),
+        pdfExtract: () => services<ExtractPdfCubit>(),
+        pdfProtect: () => services<ProtectPdfCubit>(),
+        pdfUnlock: () => services<UnlockPdfCubit>(),
       ),
       galleryFiles: kDebugMode ? services<FileSelection>() : null,
       onDispose: () => services.reset(),

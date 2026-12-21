@@ -13,8 +13,13 @@ import 'package:toolix/features/network/domain/monitor.dart';
 import 'package:toolix/features/network/domain/network_info.dart';
 import 'package:toolix/features/network/domain/speed_test.dart';
 import 'package:toolix/features/pdf/domain/pdf.dart';
+import 'package:toolix/features/pdf/domain/pdf_compress.dart';
 import 'package:toolix/features/pdf/domain/pdf_merge.dart';
 import 'package:toolix/features/pdf/domain/pdf_pages.dart';
+import 'package:toolix/features/pdf/domain/pdf_extract.dart';
+import 'package:toolix/features/pdf/domain/pdf_protect.dart';
+import 'package:toolix/features/pdf/domain/pdf_unlock.dart';
+import 'package:toolix/features/pdf/domain/pdf_reorder.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
 
 class MemoryPreferences implements PreferencesRepository {
@@ -549,6 +554,286 @@ class TestPdfMerge implements PdfMergeRepository {
   }) {
     final call = (
       files: files,
+      cancelled: cancelled,
+      progress: progress,
+      committing: committing,
+    );
+    calls.add(call);
+    return work(call);
+  }
+
+  @override
+  Future<List<SavedPdf>> recent() => history();
+
+  @override
+  Future<void> share(SavedPdf pdf, ShareOrigin origin) async => shared.add(pdf);
+}
+
+/// A PDF that is mostly pictures, so Balanced is recommended.
+PdfCompressFile testCompressFile({
+  String name = 'report.pdf',
+  int bytes = 4000000,
+  int imageBytes = 3000000,
+  int images = 3,
+  int sharpImages = 2,
+  bool signed = false,
+}) => PdfCompressFile(
+  path: '/tmp/$name',
+  name: name,
+  content: PdfContent(
+    pages: 4,
+    bytes: bytes,
+    imageBytes: imageBytes,
+    fontBytes: bytes ~/ 10,
+    images: images,
+    sharpImages: sharpImages,
+    signed: signed,
+  ),
+);
+
+typedef PdfCompressCall = ({
+  PdfCompressFile file,
+  PdfCompressLevel level,
+  bool Function() cancelled,
+  void Function(double fraction) progress,
+  void Function() committing,
+});
+
+class TestPdfCompress implements PdfCompressRepository {
+  Future<PdfCompressFile?> Function() picked = () async => null;
+  Future<({SavedPdf pdf, int pages})> Function(PdfCompressCall call) work = (
+    call,
+  ) async => (pdf: testPdf, pages: call.file.content.pages);
+  Future<List<SavedPdf>> Function() history = () async => const [];
+  final calls = <PdfCompressCall>[];
+  final discarded = <PdfCompressFile>[];
+  final shared = <SavedPdf>[];
+
+  @override
+  Future<PdfCompressFile?> pick() => picked();
+
+  @override
+  Future<void> discard(PdfCompressFile file) async => discarded.add(file);
+
+  @override
+  Future<({SavedPdf pdf, int pages})> compress(
+    PdfCompressFile file,
+    PdfCompressLevel level, {
+    required bool Function() cancelled,
+    required void Function(double fraction) progress,
+    required void Function() committing,
+  }) {
+    final call = (
+      file: file,
+      level: level,
+      cancelled: cancelled,
+      progress: progress,
+      committing: committing,
+    );
+    calls.add(call);
+    return work(call);
+  }
+
+  @override
+  Future<List<SavedPdf>> recent() => history();
+
+  @override
+  Future<void> share(SavedPdf pdf, ShareOrigin origin) async => shared.add(pdf);
+}
+
+PdfReorderFile testReorderFile({
+  String name = 'report.pdf',
+  int pages = 4,
+  bool signed = false,
+}) => PdfReorderFile(
+  path: '/tmp/$name',
+  name: name,
+  bytes: 250000,
+  pages: List.unmodifiable([
+    for (var page = 0; page < pages; page++)
+      page.isEven
+          ? (width: 595.0, height: 842.0)
+          : (width: 842.0, height: 595.0),
+  ]),
+  signed: signed,
+);
+
+typedef PdfReorderCall = ({
+  PdfReorderFile file,
+  List<PdfPageEdit> pages,
+  bool Function() cancelled,
+  void Function(double fraction) progress,
+  void Function() committing,
+});
+
+class TestPdfReorder implements PdfReorderRepository {
+  Future<PdfReorderFile?> Function() picked = () async => null;
+  Future<({SavedPdf pdf, int pages})> Function(PdfReorderCall call) work = (
+    call,
+  ) async => (pdf: testPdf, pages: call.pages.length);
+  Future<Uint8List> Function(int page) drawn = (_) async => pixel;
+  Future<List<SavedPdf>> Function() history = () async => const [];
+  final calls = <PdfReorderCall>[];
+  final thumbnails = <int>[];
+  final discarded = <PdfReorderFile>[];
+  final shared = <SavedPdf>[];
+
+  @override
+  Future<PdfReorderFile?> pick() => picked();
+
+  @override
+  Future<void> discard(PdfReorderFile file) async => discarded.add(file);
+
+  @override
+  Future<Uint8List> thumbnail(PdfReorderFile file, int page) {
+    thumbnails.add(page);
+    return drawn(page);
+  }
+
+  @override
+  Future<({SavedPdf pdf, int pages})> save(
+    PdfReorderFile file,
+    List<PdfPageEdit> pages, {
+    required bool Function() cancelled,
+    required void Function(double fraction) progress,
+    required void Function() committing,
+  }) {
+    final call = (
+      file: file,
+      pages: pages,
+      cancelled: cancelled,
+      progress: progress,
+      committing: committing,
+    );
+    calls.add(call);
+    return work(call);
+  }
+
+  @override
+  Future<List<SavedPdf>> recent() => history();
+
+  @override
+  Future<void> share(SavedPdf pdf, ShareOrigin origin) async => shared.add(pdf);
+}
+
+/// Extract Pages uses the same files and writer as Reorder PDF.
+class TestPdfExtract extends TestPdfReorder implements PdfExtractRepository {}
+
+PdfProtectFile testProtectFile({
+  String name = 'report.pdf',
+  int pages = 3,
+  bool signed = false,
+}) => PdfProtectFile(
+  path: '/tmp/$name',
+  name: name,
+  bytes: 180000,
+  pages: pages,
+  signed: signed,
+);
+
+typedef PdfProtectCall = ({
+  PdfProtectFile file,
+  String password,
+  bool Function() cancelled,
+  void Function(double fraction) progress,
+  void Function() committing,
+});
+
+class TestPdfProtect implements PdfProtectRepository {
+  Future<PdfProtectFile?> Function() picked = () async => null;
+  Future<({SavedPdf pdf, int pages})> Function(PdfProtectCall call) work = (
+    call,
+  ) async => (pdf: testPdf, pages: call.file.pages);
+  Future<List<SavedPdf>> Function() history = () async => const [];
+  final calls = <PdfProtectCall>[];
+  final discarded = <PdfProtectFile>[];
+  final shared = <SavedPdf>[];
+
+  @override
+  Future<PdfProtectFile?> pick() => picked();
+
+  @override
+  Future<void> discard(PdfProtectFile file) async => discarded.add(file);
+
+  @override
+  Future<({SavedPdf pdf, int pages})> protect(
+    PdfProtectFile file,
+    String password, {
+    required bool Function() cancelled,
+    required void Function(double fraction) progress,
+    required void Function() committing,
+  }) {
+    final call = (
+      file: file,
+      password: password,
+      cancelled: cancelled,
+      progress: progress,
+      committing: committing,
+    );
+    calls.add(call);
+    return work(call);
+  }
+
+  @override
+  Future<List<SavedPdf>> recent() => history();
+
+  @override
+  Future<void> share(SavedPdf pdf, ShareOrigin origin) async => shared.add(pdf);
+}
+
+PdfUnlockFile testUnlockFile({
+  String name = 'locked.pdf',
+  bool needsPassword = true,
+  PdfLockCipher cipher = PdfLockCipher.aes256,
+  int bits = 256,
+  int? pages,
+  bool signed = false,
+}) => PdfUnlockFile(
+  path: '/tmp/$name',
+  name: name,
+  bytes: 180000,
+  cipher: cipher,
+  bits: bits,
+  needsPassword: needsPassword,
+  pages: pages,
+  signed: signed,
+);
+
+typedef PdfUnlockCall = ({
+  PdfUnlockFile file,
+  String password,
+  bool Function() cancelled,
+  void Function(double fraction) progress,
+  void Function() committing,
+});
+
+class TestPdfUnlock implements PdfUnlockRepository {
+  Future<PdfUnlockFile?> Function() picked = () async => null;
+  Future<({SavedPdf pdf, int pages})> Function(PdfUnlockCall call) work = (
+    call,
+  ) async => (pdf: testPdf, pages: call.file.pages ?? 3);
+  Future<List<SavedPdf>> Function() history = () async => const [];
+  final calls = <PdfUnlockCall>[];
+  final discarded = <PdfUnlockFile>[];
+  final shared = <SavedPdf>[];
+
+  @override
+  Future<PdfUnlockFile?> pick() => picked();
+
+  @override
+  Future<void> discard(PdfUnlockFile file) async => discarded.add(file);
+
+  @override
+  Future<({SavedPdf pdf, int pages})> unlock(
+    PdfUnlockFile file,
+    String password, {
+    required bool Function() cancelled,
+    required void Function(double fraction) progress,
+    required void Function() committing,
+  }) {
+    final call = (
+      file: file,
+      password: password,
       cancelled: cancelled,
       progress: progress,
       committing: committing,

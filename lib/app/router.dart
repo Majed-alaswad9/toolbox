@@ -32,6 +32,16 @@ import '../features/network/presentation/network_info_cubit.dart';
 import '../features/network/presentation/network_info_screen.dart';
 import '../features/network/presentation/speed_cubit.dart';
 import '../features/network/presentation/speed_screen.dart';
+import '../features/pdf/presentation/compress_pdf_cubit.dart';
+import '../features/pdf/presentation/compress_pdf_screen.dart';
+import '../features/pdf/presentation/extract_pdf_cubit.dart';
+import '../features/pdf/presentation/extract_pdf_screen.dart';
+import '../features/pdf/presentation/protect_pdf_cubit.dart';
+import '../features/pdf/presentation/protect_pdf_screen.dart';
+import '../features/pdf/presentation/unlock_pdf_cubit.dart';
+import '../features/pdf/presentation/unlock_pdf_screen.dart';
+import '../features/pdf/presentation/reorder_pdf_cubit.dart';
+import '../features/pdf/presentation/reorder_pdf_screen.dart';
 import '../features/pdf/presentation/merge_pdf_cubit.dart';
 import '../features/pdf/presentation/merge_pdf_screen.dart';
 import '../features/pdf/presentation/pdf_to_images_cubit.dart';
@@ -73,6 +83,11 @@ typedef ToolFactories = ({
   ImagesToPdfCubit Function() pdf,
   PdfToImagesCubit Function() pdfPages,
   MergePdfCubit Function() pdfMerge,
+  CompressPdfCubit Function() pdfCompress,
+  ReorderPdfCubit Function() pdfReorder,
+  ExtractPdfCubit Function() pdfExtract,
+  ProtectPdfCubit Function() pdfProtect,
+  UnlockPdfCubit Function() pdfUnlock,
 });
 
 /// Tabs keep their own stacks. Tools and categories open above the tabs and
@@ -159,6 +174,26 @@ GoRouter createRouter(FileSelection? galleryFiles, ToolFactories tools) {
           Tool.mergePdf => () => BlocProvider(
             create: (_) => tools.pdfMerge()..initialize(),
             child: const MergePdfScreen(),
+          ),
+          Tool.compressPdf => () => BlocProvider(
+            create: (_) => tools.pdfCompress()..initialize(),
+            child: const CompressPdfScreen(),
+          ),
+          Tool.reorderPdf => () => BlocProvider(
+            create: (_) => tools.pdfReorder()..initialize(),
+            child: const ReorderPdfScreen(),
+          ),
+          Tool.extractPdf => () => BlocProvider(
+            create: (_) => tools.pdfExtract()..initialize(),
+            child: const ExtractPdfScreen(),
+          ),
+          Tool.protectPdf => () => BlocProvider(
+            create: (_) => tools.pdfProtect()..initialize(),
+            child: const ProtectPdfScreen(),
+          ),
+          Tool.unlockPdf => () => BlocProvider(
+            create: (_) => tools.pdfUnlock()..initialize(),
+            child: const UnlockPdfScreen(),
           ),
           Tool.videoMerge => () => BlocProvider(
             create: (_) => tools.merge(),

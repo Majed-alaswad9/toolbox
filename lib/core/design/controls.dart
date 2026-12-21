@@ -62,6 +62,8 @@ class AppTextField extends StatelessWidget {
     this.keyboardType,
     this.autocorrect = true,
     this.textDirection,
+    this.enabled = true,
+    this.obscure = false,
   });
   final String label;
   final TextEditingController? controller;
@@ -76,6 +78,10 @@ class AppTextField extends StatelessWidget {
 
   /// For text that reads left to right in any language, such as addresses.
   final TextDirection? textDirection;
+  final bool enabled;
+
+  /// Hides the text, for passwords. Suggestions and correction stay off.
+  final bool obscure;
   // A container keeps neighbouring text out of the field's label.
   @override
   Widget build(BuildContext context) =>
@@ -85,10 +91,12 @@ class AppTextField extends StatelessWidget {
     controller: controller,
     onChanged: onChanged,
     onSubmitted: onSubmitted,
+    enabled: enabled,
+    obscureText: obscure,
     textInputAction: action,
     keyboardType: keyboardType,
-    autocorrect: autocorrect,
-    enableSuggestions: autocorrect,
+    autocorrect: autocorrect && !obscure,
+    enableSuggestions: autocorrect && !obscure,
     textDirection: textDirection,
     decoration: InputDecoration(
       labelText: label,

@@ -19,6 +19,11 @@ import 'package:toolix/features/network/presentation/monitor_cubit.dart';
 import 'package:toolix/features/network/presentation/network_info_cubit.dart';
 import 'package:toolix/features/network/presentation/speed_cubit.dart';
 import 'package:toolix/features/pdf/presentation/images_to_pdf_cubit.dart';
+import 'package:toolix/features/pdf/presentation/compress_pdf_cubit.dart';
+import 'package:toolix/features/pdf/presentation/extract_pdf_cubit.dart';
+import 'package:toolix/features/pdf/presentation/protect_pdf_cubit.dart';
+import 'package:toolix/features/pdf/presentation/reorder_pdf_cubit.dart';
+import 'package:toolix/features/pdf/presentation/unlock_pdf_cubit.dart';
 import 'package:toolix/features/pdf/presentation/merge_pdf_cubit.dart';
 import 'package:toolix/features/pdf/presentation/pdf_to_images_cubit.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
@@ -49,6 +54,11 @@ Future<SettingsCubit> launch(
   TestPdfs? pdfs,
   TestPdfPages? pdfPages,
   TestPdfMerge? pdfMerge,
+  TestPdfCompress? pdfCompress,
+  TestPdfReorder? pdfReorder,
+  TestPdfExtract? pdfExtract,
+  TestPdfProtect? pdfProtect,
+  TestPdfUnlock? pdfUnlock,
 }) async {
   final cubit = SettingsCubit(MemoryPreferences(initial));
   await cubit.restore();
@@ -88,6 +98,11 @@ Future<SettingsCubit> launch(
           photos ?? TestPhotos(),
         ),
         pdfMerge: () => MergePdfCubit(pdfMerge ?? TestPdfMerge()),
+        pdfCompress: () => CompressPdfCubit(pdfCompress ?? TestPdfCompress()),
+        pdfReorder: () => ReorderPdfCubit(pdfReorder ?? TestPdfReorder()),
+        pdfExtract: () => ExtractPdfCubit(pdfExtract ?? TestPdfExtract()),
+        pdfProtect: () => ProtectPdfCubit(pdfProtect ?? TestPdfProtect()),
+        pdfUnlock: () => UnlockPdfCubit(pdfUnlock ?? TestPdfUnlock()),
       ),
     ),
   );

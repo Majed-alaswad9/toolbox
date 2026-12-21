@@ -2297,4 +2297,458 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pdfMergeFailed => 'تعذّر دمج الملفات.';
+
+  @override
+  String get compressPdf => 'ضغط PDF';
+
+  @override
+  String get toolCompressPdf => 'ضغط PDF';
+
+  @override
+  String get compressPdfHint => 'صغّر ملف PDF حسب محتواه';
+
+  @override
+  String get compressPdfHelp =>
+      'اختر ملف PDF من الملفات. يقيس Toolix صوره وخطوطه وبنيته، ويقترح مستوى للضغط ويحفظ نسخة أصغر. يبقى النص واضحًا وقابلًا للتحديد، ويبقى الملف الأصلي دون تغيير.';
+
+  @override
+  String get compressPdfWords =>
+      'compress pdf ضغط تصغير تقليل حجم تخفيف ملف بي دي اف';
+
+  @override
+  String get pdfInside => 'محتوى الملف';
+
+  @override
+  String get pdfPartImages => 'الصور';
+
+  @override
+  String get pdfPartFonts => 'الخطوط';
+
+  @override
+  String get pdfPartOther => 'النص والبنية';
+
+  @override
+  String pdfImageCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صورة',
+      many: '$count صورة',
+      few: '$count صور',
+      two: 'صورتان',
+      one: 'صورة واحدة',
+      zero: 'لا توجد صور',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pdfSharpImages(int count, int dpi) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صورة أدق من $dpi DPI في مكان ظهورها.',
+      few: '$count صور أدق من $dpi DPI في مكان ظهورها.',
+      two: 'صورتان أدق من $dpi DPI في مكان ظهورهما.',
+      one: 'صورة واحدة أدق من $dpi DPI في مكان ظهورها.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pdfSigned =>
+      'هذا الملف موقّع رقميًا. لن تحتفظ النسخة المضغوطة بتوقيع صالح.';
+
+  @override
+  String get pdfLevel => 'مستوى الضغط';
+
+  @override
+  String get pdfLevelLossless => 'بلا فقد';
+
+  @override
+  String get pdfLevelBalanced => 'متوازن';
+
+  @override
+  String get pdfLevelStrong => 'قوي';
+
+  @override
+  String get pdfLosslessInfo =>
+      'تحتفظ كل صورة بكل بكسلاتها. تُرتَّب البيانات بإحكام أكبر، وتُحذف الكائنات غير المستخدمة والصور المصغّرة للصفحات وبيانات برامج التحرير الخاصة.';
+
+  @override
+  String pdfBalancedInfo(int dpi) {
+    return 'تحتفظ الصور بدقة حتى $dpi DPI في مكان ظهورها وتُحفظ بصيغة JPEG. مناسب للشاشات والطباعة اليومية. يبقى النص والرسوم واضحة.';
+  }
+
+  @override
+  String pdfStrongInfo(int dpi) {
+    return 'تحتفظ الصور بدقة حتى $dpi DPI مع ضغط JPEG أقوى. أصغر ملف، للمشاركة والقراءة على الشاشات. يبقى النص والرسوم واضحة.';
+  }
+
+  @override
+  String pdfRecommended(String level) {
+    return 'المستوى المقترح لهذا الملف: $level';
+  }
+
+  @override
+  String get pdfCompress => 'ضغط PDF';
+
+  @override
+  String get pdfCompressing => 'جارٍ الضغط…';
+
+  @override
+  String pdfCompressSaved(String percent, String size) {
+    return 'أصغر بنسبة $percent من الأصل ($size)';
+  }
+
+  @override
+  String get pdfCompressNew => 'ضغط ملف PDF آخر';
+
+  @override
+  String get pdfCompressNotSmaller =>
+      'هذا الملف مضغوط أصلًا في هذا المستوى، لذلك لم تُحفظ أي نسخة.';
+
+  @override
+  String get pdfTryStronger => 'جرّب مستوى أقوى.';
+
+  @override
+  String get pdfCompressLocked =>
+      'لا يمكن ضغط ملفات PDF المشفّرة. احفظ نسخة غير محمية في تطبيق آخر ثم حاول مرة أخرى.';
+
+  @override
+  String pdfCompressTooBig(String size) {
+    return 'لا يمكن ضغط ملفات PDF الأكبر من $size.';
+  }
+
+  @override
+  String get pdfCompressTooLarge =>
+      'يحتاج هذا الملف إلى ذاكرة أكثر من المتاحة.';
+
+  @override
+  String get pdfCompressFailed => 'تعذّر ضغط الملف.';
+
+  @override
+  String get reorderPdf => 'ترتيب صفحات PDF';
+
+  @override
+  String get toolReorderPdf => 'ترتيب صفحات PDF';
+
+  @override
+  String get reorderPdfHint => 'انقل الصفحات ودوّرها واحذفها';
+
+  @override
+  String get reorderPdfHelp =>
+      'اختر ملف PDF من الملفات. اسحب الصفحات إلى ترتيب جديد، أو دوّرها أو احذفها، ثم احفظ نسخة جديدة. يبقى النص والروابط والفهرس، ويبقى الملف الأصلي دون تغيير.';
+
+  @override
+  String get reorderPdfWords =>
+      'reorder pdf ترتيب إعادة ترتيب صفحات نقل تدوير حذف صفحة تنظيم بي دي اف';
+
+  @override
+  String pdfReorderKept(int count, int total) {
+    return '$count من $total صفحة';
+  }
+
+  @override
+  String get pdfReverse => 'عكس';
+
+  @override
+  String get pdfReset => 'استعادة';
+
+  @override
+  String get pdfReorderTip =>
+      'اضغط مطولًا على صفحة واسحبها لنقلها. اضغط على صفحة لتدويرها أو نقلها أو حذفها.';
+
+  @override
+  String get pdfTurnLeft => 'تدوير لليسار';
+
+  @override
+  String get pdfTurnRight => 'تدوير لليمين';
+
+  @override
+  String get pdfMoveFirst => 'نقل إلى البداية';
+
+  @override
+  String get pdfMoveEarlier => 'نقل للخلف صفحة';
+
+  @override
+  String get pdfMoveLater => 'نقل للأمام صفحة';
+
+  @override
+  String get pdfMoveLast => 'نقل إلى النهاية';
+
+  @override
+  String get pdfDeletePage => 'حذف الصفحة';
+
+  @override
+  String get pdfLastPage => 'لا يمكن حذف الصفحة الأخيرة';
+
+  @override
+  String pdfPageWas(int number) {
+    return 'كانت الصفحة $number';
+  }
+
+  @override
+  String pdfPageTurned(int degrees) {
+    return 'مدوّرة $degrees°';
+  }
+
+  @override
+  String pdfPageMoved(int position, int page) {
+    return '$position · كانت $page';
+  }
+
+  @override
+  String get pdfReorderSave => 'حفظ ملف PDF جديد';
+
+  @override
+  String get pdfReorderSaving => 'جارٍ كتابة الصفحات…';
+
+  @override
+  String get pdfReorderUnchanged =>
+      'انقل صفحة أو دوّرها أو احذفها لحفظ نسخة جديدة.';
+
+  @override
+  String get pdfReorderNew => 'ترتيب ملف PDF آخر';
+
+  @override
+  String get pdfReorderSigned =>
+      'هذا الملف موقّع رقميًا. لن تحتفظ النسخة الجديدة بتوقيع صالح.';
+
+  @override
+  String get pdfReorderLocked =>
+      'لا يمكن ترتيب ملفات PDF المشفّرة. احفظ نسخة غير محمية في تطبيق آخر ثم حاول مرة أخرى.';
+
+  @override
+  String pdfReorderTooBig(String size) {
+    return 'لا يمكن ترتيب ملفات PDF الأكبر من $size.';
+  }
+
+  @override
+  String pdfReorderTooMany(int count) {
+    return 'لا يمكن ترتيب ملفات PDF التي تزيد على $count صفحة.';
+  }
+
+  @override
+  String get pdfReorderTooLarge => 'يحتاج هذا الملف إلى ذاكرة أكثر من المتاحة.';
+
+  @override
+  String get pdfReorderFailed => 'تعذّر حفظ ملف PDF الجديد.';
+
+  @override
+  String get extractPdf => 'استخراج صفحات';
+
+  @override
+  String get toolExtractPdf => 'استخراج صفحات';
+
+  @override
+  String get extractPdfHint => 'احفظ صفحات محددة في ملف PDF جديد';
+
+  @override
+  String get extractPdfHelp =>
+      'اختر ملف PDF من الملفات. اضغط على الصفحات التي تريدها أو اكتب أرقامها، مثل 1-3, 7، ثم احفظها في ملف PDF جديد. يبقى النص والروابط والفهرس لتلك الصفحات، ويبقى الملف الأصلي دون تغيير.';
+
+  @override
+  String get extractPdfWords =>
+      'extract split pdf استخراج صفحات محددة تقسيم فصل اقتطاع جزء نطاق اختيار حفظ بي دي اف';
+
+  @override
+  String get pdfExtractRanges => 'الصفحات، مثل 1-3, 7';
+
+  @override
+  String get pdfExtractTip =>
+      'اضغط على الصفحات لاختيارها، أو اكتب أرقام الصفحات ونطاقاتها.';
+
+  @override
+  String get pdfExtractInvalid => 'اكتب أرقام صفحات ونطاقات، مثل 1-3, 7.';
+
+  @override
+  String pdfExtractOutOfRange(int count) {
+    return 'صفحات هذا الملف من 1 إلى $count.';
+  }
+
+  @override
+  String get pdfExtractNone => 'اختر الصفحات التي تريد الاحتفاظ بها.';
+
+  @override
+  String get pdfExtractEvery =>
+      'كل الصفحات مختارة. اترك بعضها لاستخراج الباقي.';
+
+  @override
+  String get pdfExtractSave => 'استخراج الصفحات';
+
+  @override
+  String get pdfExtractNew => 'الاستخراج من ملف PDF آخر';
+
+  @override
+  String get pdfExtractLocked =>
+      'لا يمكن استخراج صفحات من ملفات PDF المشفّرة. احفظ نسخة غير محمية في تطبيق آخر ثم حاول مرة أخرى.';
+
+  @override
+  String pdfExtractTooBig(String size) {
+    return 'لا يمكن استخراج صفحات من ملفات PDF الأكبر من $size.';
+  }
+
+  @override
+  String pdfExtractTooMany(int count) {
+    return 'لا يمكن استخراج صفحات من ملفات PDF التي تزيد على $count صفحة.';
+  }
+
+  @override
+  String get protectPdf => 'حماية PDF بكلمة مرور';
+
+  @override
+  String get toolProtectPdf => 'حماية PDF';
+
+  @override
+  String get protectPdfHint => 'أضف كلمة مرور لفتح ملف PDF';
+
+  @override
+  String get protectPdfHelp =>
+      'اختر ملف PDF من الملفات وحدّد كلمة مرور. يحفظ Toolix نسخة مشفّرة بمعيار AES-256 لا تُفتح إلا بهذه الكلمة. تبقى الصفحات والنص والروابط والفهرس، ويبقى الملف الأصلي دون تغيير.';
+
+  @override
+  String get protectPdfWords =>
+      'protect password lock encrypt pdf حماية كلمة مرور سر سرية قفل تشفير تأمين بي دي اف';
+
+  @override
+  String get pdfPassword => 'كلمة المرور';
+
+  @override
+  String get pdfPasswordConfirm => 'أعد كتابة كلمة المرور';
+
+  @override
+  String get pdfPasswordShow => 'إظهار كلمة المرور';
+
+  @override
+  String get pdfPasswordHide => 'إخفاء كلمة المرور';
+
+  @override
+  String pdfPasswordRules(int count) {
+    return '$count أحرف على الأقل. تُحتسب الحروف بأي لغة والأرقام والرموز والمسافات.';
+  }
+
+  @override
+  String pdfPasswordTooShort(int count) {
+    return 'استخدم $count أحرف على الأقل.';
+  }
+
+  @override
+  String get pdfPasswordTooLong => 'كلمة المرور طويلة جدًا. استخدم أحرفًا أقل.';
+
+  @override
+  String get pdfPasswordInvisible =>
+      'احذف أسطر الإدخال الجديدة وعلامات الجدولة من كلمة المرور.';
+
+  @override
+  String get pdfPasswordMismatch => 'كلمتا المرور غير متطابقتين.';
+
+  @override
+  String get pdfPasswordWarning =>
+      'احتفظ بكلمة المرور في مكان آمن. بدونها لا يمكن فتح النسخة المحمية، ولا يستطيع Toolix استعادتها.';
+
+  @override
+  String get pdfProtectSigned =>
+      'هذا الملف موقّع رقميًا. لن تحتفظ النسخة المحمية بتوقيع صالح.';
+
+  @override
+  String get pdfProtectSave => 'حماية الملف';
+
+  @override
+  String get pdfProtectSaving => 'جارٍ تشفير الملف…';
+
+  @override
+  String get pdfProtectDone =>
+      'مشفّر بمعيار AES-256، ولا يُفتح إلا بكلمة المرور.';
+
+  @override
+  String get pdfProtectNew => 'حماية ملف PDF آخر';
+
+  @override
+  String get pdfProtectLocked => 'هذا الملف محمي أو مشفّر مسبقًا.';
+
+  @override
+  String pdfProtectTooBig(String size) {
+    return 'لا يمكن حماية ملفات PDF الأكبر من $size.';
+  }
+
+  @override
+  String get pdfProtectFailed => 'تعذّر حفظ ملف PDF المحمي.';
+
+  @override
+  String get unlockPdf => 'إزالة كلمة مرور PDF';
+
+  @override
+  String get toolUnlockPdf => 'إزالة كلمة مرور PDF';
+
+  @override
+  String get unlockPdfHint => 'إزالة كلمة المرور من ملف PDF';
+
+  @override
+  String get unlockPdfHelp =>
+      'اختر ملف PDF محميًا من الملفات واكتب كلمة مروره. يحفظ Toolix نسخة تُفتح بلا كلمة مرور وبلا قيود على الطباعة أو النسخ. تبقى الصفحات والنص والروابط والفهرس، ولا يتغيّر الملف الأصلي.';
+
+  @override
+  String get unlockPdfWords =>
+      'unlock remove password decrypt unprotect pdf إزالة كلمة المرور فك الحماية فك التشفير فتح قفل القيود الصلاحيات الطباعة النسخ كلمة مرور المالك بي دي اف';
+
+  @override
+  String pdfUnlockNeedsPassword(String cipher) {
+    return 'يُفتح بكلمة مرور فقط · $cipher';
+  }
+
+  @override
+  String pdfUnlockRestricted(String cipher) {
+    return 'يُفتح بلا كلمة مرور، مع قيود على الطباعة أو النسخ أو التعديل · $cipher';
+  }
+
+  @override
+  String pdfUnlockRc4(int bits) {
+    return 'RC4 ‏$bits بت';
+  }
+
+  @override
+  String get pdfUnlockNoPassword =>
+      'لا حاجة إلى كلمة مرور. ستُفتح النسخة في أي مكان بلا قيود على الطباعة أو النسخ أو التعديل.';
+
+  @override
+  String get pdfUnlockPasswordHint =>
+      'اكتب كلمة المرور التي تفتح هذا الملف. تعمل كلمة مرور المالك أيضًا.';
+
+  @override
+  String get pdfUnlockWrong => 'كلمة المرور هذه لا تفتح الملف.';
+
+  @override
+  String get pdfUnlockSigned =>
+      'هذا الملف موقّع رقميًا. لن تحتفظ النسخة غير المحمية بتوقيع صالح.';
+
+  @override
+  String get pdfUnlockSave => 'إزالة كلمة المرور';
+
+  @override
+  String get pdfUnlockSaveRestricted => 'إزالة القيود';
+
+  @override
+  String get pdfUnlockSaving => 'جارٍ فك تشفير الملف…';
+
+  @override
+  String get pdfUnlockDone => 'حُفظ بلا كلمة مرور أو قيود.';
+
+  @override
+  String get pdfUnlockNew => 'إزالة كلمة مرور ملف آخر';
+
+  @override
+  String get pdfUnlockNotProtected => 'هذا الملف غير محمي، فلا شيء لإزالته.';
+
+  @override
+  String get pdfUnlockUnsupported =>
+      'هذا الملف تالف أو محمي بطريقة لا يستطيع Toolix فتحها، مثل الشهادات.';
+
+  @override
+  String pdfUnlockTooBig(String size) {
+    return 'لا يمكن فك حماية ملفات PDF أكبر من $size.';
+  }
+
+  @override
+  String get pdfUnlockFailed => 'تعذّر حفظ ملف PDF غير المحمي.';
 }

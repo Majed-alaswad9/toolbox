@@ -23,7 +23,12 @@ enum Tool {
   connectionMonitor(ToolCategory.network, '/network/monitor'),
   imagesToPdf(ToolCategory.pdf, '/pdf/images'),
   pdfToImages(ToolCategory.pdf, '/pdf/pages'),
-  mergePdf(ToolCategory.pdf, '/pdf/merge');
+  mergePdf(ToolCategory.pdf, '/pdf/merge'),
+  compressPdf(ToolCategory.pdf, '/pdf/compress'),
+  reorderPdf(ToolCategory.pdf, '/pdf/reorder'),
+  extractPdf(ToolCategory.pdf, '/pdf/extract'),
+  protectPdf(ToolCategory.pdf, '/pdf/protect'),
+  unlockPdf(ToolCategory.pdf, '/pdf/unlock');
 
   const Tool(this.category, this.path);
   final ToolCategory category;

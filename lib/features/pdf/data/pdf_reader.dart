@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'pdf_security.dart';
+
 /// What makes a PDF impossible to copy pages from.
 enum PdfStructureError implements Exception {
   /// Encrypted, with or without a password to open it. Encrypted strings
@@ -332,8 +334,17 @@ final class PdfDocument {
   PdfDocument._(this.bytes);
 
   /// Reads [bytes]. With [strict], a broken cross-reference is an error
-  /// instead of being rebuilt, which is how written files are checked.
-  factory PdfDocument.read(Uint8List bytes, {bool strict = false}) {
+  /// instead of being rebuilt, which is how written files are checked. An
+  /// encrypted file is read only with its [password], which is empty for
+  /// files that only restrict permissions; otherwise it throws
+  /// [PdfStructureError.encrypted]. With [allowLocked] it returns the
+  /// document instead, [locked], so [encryption] can be inspected.
+  factory PdfDocument.read(
+    Uint8List bytes, {
+    bool strict = false,
+    String? password,
+    bool allowLocked = false,
+  }) {
     final document = PdfDocument._(bytes).._strict = strict;
     final header = _indexOf(
       bytes,
@@ -345,7 +356,9 @@ final class PdfDocument {
     document._header = header;
     try {
       document._readCrossReference();
-      if (document.resolve(document._root) is! PdfDict) {
+      // Encrypted object streams need the key before the catalog.
+      document._unlock(password, allowLocked: allowLocked);
+      if (!document.locked && document.resolve(document._root) is! PdfDict) {
         throw const FormatException('Root');
       }
     } on PdfStructureError {
@@ -355,16 +368,79 @@ final class PdfDocument {
       document._rebuilt = true;
       document._rebuild();
     }
-    if (document.trailer['Encrypt'] != null) throw PdfStructureError.encrypted;
+    document._unlock(password, allowLocked: allowLocked);
     return document;
   }
 
+  /// Takes the key from [password] when the file is encrypted. Throws
+  /// [PdfStructureError.encrypted] when it can't, unless [allowLocked].
+  void _unlock(String? password, {bool allowLocked = false}) {
+    if (_security != null || !encrypted) return;
+    final encrypt = trailer['Encrypt'];
+    final dict = encryption;
+    final id = switch (resolve(trailer['ID'])) {
+      PdfArray(:final items) when items.isNotEmpty => switch (resolve(
+        items.first,
+      )) {
+        final PdfString first => pdfStringBytes(first),
+        _ => null,
+      },
+      _ => null,
+    };
+    final security = password == null || dict == null
+        ? null
+        : PdfSecurity.open(dict, id, password);
+    if (security == null) {
+      if (allowLocked) {
+        locked = true;
+        return;
+      }
+      throw PdfStructureError.encrypted;
+    }
+    this
+      .._security = security
+      .._encryptNumber = encrypt is PdfRef ? encrypt.number : null
+      ..locked = false
+      // Objects read before the key were not decrypted.
+      .._cache.clear()
+      .._objectStreams.clear();
+  }
+
+  /// Whether the file is encrypted, opened or not.
+  bool get encrypted => trailer['Encrypt'] != null;
+
+  /// Encrypted and not opened, only with `allowLocked`. Its objects can't
+  /// be read.
+  bool locked = false;
+
+  /// The Encrypt dictionary of an encrypted file.
+  PdfDict? get encryption => switch (resolve(trailer['Encrypt'])) {
+    final PdfDict dict => dict,
+    _ => null,
+  };
+
+  /// How the opened file was encrypted, or null.
+  PdfSecurity? get security => _security;
+
   /// Reads the file at [path] in full.
-  factory PdfDocument.open(String path, {bool strict = false}) =>
-      PdfDocument.read(File(path).readAsBytesSync(), strict: strict);
+  factory PdfDocument.open(
+    String path, {
+    bool strict = false,
+    String? password,
+    bool allowLocked = false,
+  }) => PdfDocument.read(
+    File(path).readAsBytesSync(),
+    strict: strict,
+    password: password,
+    allowLocked: allowLocked,
+  );
 
   final Uint8List bytes;
   bool _strict = false;
+
+  /// The handler of an encrypted document opened with its password.
+  PdfSecurity? _security;
+  int? _encryptNumber;
   bool _rebuilt = false;
   int _header = 0;
   final _entries = <int, _Entry>{};
@@ -467,18 +543,120 @@ final class PdfDocument {
   /// The catalog's object number.
   int? get catalog => _root?.number;
 
+  /// The objects the cross-reference data lists as in use.
+  List<int> get objectNumbers => [
+    for (final MapEntry(:key, :value) in _entries.entries)
+      if (value is! _Free && key > 0) key,
+  ];
+
   PdfValue _indirect(int offset, int number) {
     for (final start in {offset, offset + _header}) {
       if (start >= bytes.length) continue;
       final parser = PdfParser(bytes, start);
-      if (parser.integer() != number ||
-          parser.integer() == null ||
-          !parser.keyword('obj')) {
-        continue;
-      }
-      return _afterObj(parser);
+      if (parser.integer() != number) continue;
+      final generation = parser.integer();
+      if (generation == null || !parser.keyword('obj')) continue;
+      return _decrypted(_afterObj(parser), number, generation);
     }
     throw const FormatException('Object offset');
+  }
+
+  /// [value] with its strings and stream data decrypted. Objects inside
+  /// object streams are decrypted with their container.
+  PdfValue _decrypted(PdfValue value, int number, int generation) {
+    final security = _security;
+    if (security == null || number == _encryptNumber) return value;
+    PdfValue strings(PdfValue value) => switch (value) {
+      final PdfString string => pdfHexString(
+        security.decrypt(
+          pdfStringBytes(string),
+          number,
+          generation,
+          stream: false,
+        ),
+      ),
+      PdfArray(:final items) => PdfArray([
+        for (final item in items) strings(item),
+      ]),
+      PdfDict(:final entries) => PdfDict({
+        for (final MapEntry(:key, :value) in entries.entries)
+          // A signature's contents are never encrypted.
+          key: key == 'Contents' && _isSignature(value, entries)
+              ? value
+              : strings(value),
+      }),
+      _ => value,
+    };
+    switch (value) {
+      case PdfStream(:final dict) when dict.name('Type') == 'XRef':
+        return value;
+      case PdfStream(:final dict)
+          when security.plainMetadata && dict.name('Type') == 'Metadata':
+        return value;
+      case PdfStream(:final dict, :final data):
+        final (cleaned, cipher) = _cryptFilter(dict, security);
+        return PdfStream(
+          strings(cleaned) as PdfDict,
+          security.decrypt(
+            data,
+            number,
+            generation,
+            stream: true,
+            cipher: cipher,
+          ),
+        );
+      default:
+        return strings(value);
+    }
+  }
+
+  static bool _isSignature(PdfValue value, Map<String, PdfValue> entries) =>
+      value is PdfString &&
+      (entries['ByteRange'] != null ||
+          switch (entries['Type']) {
+            PdfName(value: 'Sig' || 'DocTimeStamp') => true,
+            _ => false,
+          });
+
+  /// A stream that names its own crypt filter first: the filter's cipher,
+  /// and the dictionary without it.
+  (PdfDict, PdfCipher?) _cryptFilter(PdfDict dict, PdfSecurity security) {
+    final filters = resolve(dict['Filter']);
+    final first = switch (filters) {
+      PdfName(:final value) => value,
+      PdfArray(:final items) when items.isNotEmpty => switch (resolve(
+        items.first,
+      )) {
+        PdfName(:final value) => value,
+        _ => null,
+      },
+      _ => null,
+    };
+    if (first != 'Crypt') return (dict, null);
+    final parameters = switch (resolve(dict['DecodeParms'])) {
+      PdfArray(:final items) when items.isNotEmpty => resolve(items.first),
+      final other => other,
+    };
+    final name = parameters is PdfDict
+        ? parameters.name('Name') ?? 'Identity'
+        : 'Identity';
+    final cipher = security.filter(name);
+    if (cipher == null) throw const FormatException('Crypt filter');
+    PdfValue? rest(PdfValue? value) => switch (resolve(value)) {
+      PdfArray(:final items) when items.length > 1 => PdfArray(
+        items.sublist(1),
+      ),
+      _ => null,
+    };
+    return (
+      PdfDict({
+        for (final MapEntry(:key, :value) in dict.entries.entries)
+          if (key != 'Filter' && key != 'DecodeParms') key: value,
+        'Filter': ?rest(dict['Filter']),
+        'DecodeParms': ?rest(dict['DecodeParms']),
+      }),
+      cipher,
+    );
   }
 
   PdfValue _afterObj(PdfParser parser) {

@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -3745,6 +3742,726 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The PDFs couldn’t be merged.'**
   String get pdfMergeFailed;
+
+  /// No description provided for @compressPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress PDF'**
+  String get compressPdf;
+
+  /// No description provided for @toolCompressPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress PDF'**
+  String get toolCompressPdf;
+
+  /// No description provided for @compressPdfHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a PDF smaller based on what’s inside'**
+  String get compressPdfHint;
+
+  /// No description provided for @compressPdfHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PDF from Files. Toolix measures its pictures, fonts and structure, recommends a level and saves a smaller copy. Text stays sharp and selectable, and the original stays unchanged.'**
+  String get compressPdfHelp;
+
+  /// No description provided for @compressPdfWords.
+  ///
+  /// In en, this message translates to:
+  /// **'compress shrink reduce smaller size optimize optimise email upload limit mb'**
+  String get compressPdfWords;
+
+  /// No description provided for @pdfInside.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s inside'**
+  String get pdfInside;
+
+  /// No description provided for @pdfPartImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures'**
+  String get pdfPartImages;
+
+  /// No description provided for @pdfPartFonts.
+  ///
+  /// In en, this message translates to:
+  /// **'Fonts'**
+  String get pdfPartFonts;
+
+  /// No description provided for @pdfPartOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Text and structure'**
+  String get pdfPartOther;
+
+  /// No description provided for @pdfImageCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No pictures} =1{1 picture} other{{count} pictures}}'**
+  String pdfImageCount(int count);
+
+  /// No description provided for @pdfSharpImages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 picture is sharper than {dpi} DPI where it appears.} other{{count} pictures are sharper than {dpi} DPI where they appear.}}'**
+  String pdfSharpImages(int count, int dpi);
+
+  /// No description provided for @pdfSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF is signed. The compressed copy won’t keep a valid signature.'**
+  String get pdfSigned;
+
+  /// No description provided for @pdfLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Compression level'**
+  String get pdfLevel;
+
+  /// No description provided for @pdfLevelLossless.
+  ///
+  /// In en, this message translates to:
+  /// **'Lossless'**
+  String get pdfLevelLossless;
+
+  /// No description provided for @pdfLevelBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get pdfLevelBalanced;
+
+  /// No description provided for @pdfLevelStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get pdfLevelStrong;
+
+  /// No description provided for @pdfLosslessInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Every picture keeps every pixel. Data is packed tighter, and unused objects, page thumbnails and private editor data are removed.'**
+  String get pdfLosslessInfo;
+
+  /// No description provided for @pdfBalancedInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures keep up to {dpi} DPI where they appear and are saved as JPEG. Good for screens and everyday printing. Text and drawings stay sharp.'**
+  String pdfBalancedInfo(int dpi);
+
+  /// No description provided for @pdfStrongInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures keep up to {dpi} DPI with stronger JPEG compression. The smallest file, for sharing and reading on screens. Text and drawings stay sharp.'**
+  String pdfStrongInfo(int dpi);
+
+  /// No description provided for @pdfRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended for this file: {level}'**
+  String pdfRecommended(String level);
+
+  /// No description provided for @pdfCompress.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress PDF'**
+  String get pdfCompress;
+
+  /// No description provided for @pdfCompressing.
+  ///
+  /// In en, this message translates to:
+  /// **'Compressing…'**
+  String get pdfCompressing;
+
+  /// No description provided for @pdfCompressSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} smaller than the original ({size})'**
+  String pdfCompressSaved(String percent, String size);
+
+  /// No description provided for @pdfCompressNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress another PDF'**
+  String get pdfCompressNew;
+
+  /// No description provided for @pdfCompressNotSmaller.
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF is already compact at this level, so no copy was saved.'**
+  String get pdfCompressNotSmaller;
+
+  /// No description provided for @pdfTryStronger.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a stronger level.'**
+  String get pdfTryStronger;
+
+  /// No description provided for @pdfCompressLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted PDFs can’t be compressed. Save an unprotected copy in another app, then try again.'**
+  String get pdfCompressLocked;
+
+  /// No description provided for @pdfCompressTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'PDFs larger than {size} can’t be compressed.'**
+  String pdfCompressTooBig(String size);
+
+  /// No description provided for @pdfCompressTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF needs more memory than is available.'**
+  String get pdfCompressTooLarge;
+
+  /// No description provided for @pdfCompressFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF couldn’t be compressed.'**
+  String get pdfCompressFailed;
+
+  /// No description provided for @reorderPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder PDF'**
+  String get reorderPdf;
+
+  /// No description provided for @toolReorderPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder PDF'**
+  String get toolReorderPdf;
+
+  /// No description provided for @reorderPdfHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move, turn and delete pages'**
+  String get reorderPdfHint;
+
+  /// No description provided for @reorderPdfHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PDF from Files. Drag pages into a new order, turn them or delete them, then save a new copy. Text, links and bookmarks stay, and the original stays unchanged.'**
+  String get reorderPdfHelp;
+
+  /// No description provided for @reorderPdfWords.
+  ///
+  /// In en, this message translates to:
+  /// **'reorder rearrange organize organise sort order move pages rotate turn delete remove page arrange'**
+  String get reorderPdfWords;
+
+  /// No description provided for @pdfReorderKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total} pages'**
+  String pdfReorderKept(int count, int total);
+
+  /// No description provided for @pdfReverse.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse'**
+  String get pdfReverse;
+
+  /// No description provided for @pdfReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get pdfReset;
+
+  /// No description provided for @pdfReorderTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold a page and drag it to move it. Tap a page to turn, move or delete it.'**
+  String get pdfReorderTip;
+
+  /// No description provided for @pdfTurnLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn left'**
+  String get pdfTurnLeft;
+
+  /// No description provided for @pdfTurnRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn right'**
+  String get pdfTurnRight;
+
+  /// No description provided for @pdfMoveFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to start'**
+  String get pdfMoveFirst;
+
+  /// No description provided for @pdfMoveEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Move back one'**
+  String get pdfMoveEarlier;
+
+  /// No description provided for @pdfMoveLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Move forward one'**
+  String get pdfMoveLater;
+
+  /// No description provided for @pdfMoveLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to end'**
+  String get pdfMoveLast;
+
+  /// No description provided for @pdfDeletePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete page'**
+  String get pdfDeletePage;
+
+  /// No description provided for @pdfLastPage.
+  ///
+  /// In en, this message translates to:
+  /// **'The last page can’t be deleted'**
+  String get pdfLastPage;
+
+  /// No description provided for @pdfPageWas.
+  ///
+  /// In en, this message translates to:
+  /// **'originally page {number}'**
+  String pdfPageWas(int number);
+
+  /// No description provided for @pdfPageTurned.
+  ///
+  /// In en, this message translates to:
+  /// **'turned {degrees}°'**
+  String pdfPageTurned(int degrees);
+
+  /// No description provided for @pdfPageMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{position} · was {page}'**
+  String pdfPageMoved(int position, int page);
+
+  /// No description provided for @pdfReorderSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save new PDF'**
+  String get pdfReorderSave;
+
+  /// No description provided for @pdfReorderSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing pages…'**
+  String get pdfReorderSaving;
+
+  /// No description provided for @pdfReorderUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Move, turn or delete a page to save a new copy.'**
+  String get pdfReorderUnchanged;
+
+  /// No description provided for @pdfReorderNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder another PDF'**
+  String get pdfReorderNew;
+
+  /// No description provided for @pdfReorderSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF is signed. The new copy won’t keep a valid signature.'**
+  String get pdfReorderSigned;
+
+  /// No description provided for @pdfReorderLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted PDFs can’t be reordered. Save an unprotected copy in another app, then try again.'**
+  String get pdfReorderLocked;
+
+  /// No description provided for @pdfReorderTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'PDFs larger than {size} can’t be reordered.'**
+  String pdfReorderTooBig(String size);
+
+  /// No description provided for @pdfReorderTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'PDFs with more than {count} pages can’t be reordered.'**
+  String pdfReorderTooMany(int count);
+
+  /// No description provided for @pdfReorderTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF needs more memory than is available.'**
+  String get pdfReorderTooLarge;
+
+  /// No description provided for @pdfReorderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The new PDF couldn’t be saved.'**
+  String get pdfReorderFailed;
+
+  /// No description provided for @extractPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract pages'**
+  String get extractPdf;
+
+  /// No description provided for @toolExtractPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract pages'**
+  String get toolExtractPdf;
+
+  /// No description provided for @extractPdfHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save chosen pages as a new PDF'**
+  String get extractPdfHint;
+
+  /// No description provided for @extractPdfHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PDF from Files. Tap the pages you want, or type them, such as 1-3, 7. Then save them as a new PDF. Text, links and bookmarks to those pages stay, and the original stays unchanged.'**
+  String get extractPdfHelp;
+
+  /// No description provided for @extractPdfWords.
+  ///
+  /// In en, this message translates to:
+  /// **'extract split pages select chosen specific some part range take out separate keep save'**
+  String get extractPdfWords;
+
+  /// No description provided for @pdfExtractRanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages, such as 1-3, 7'**
+  String get pdfExtractRanges;
+
+  /// No description provided for @pdfExtractTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap pages to choose them, or type page numbers and ranges.'**
+  String get pdfExtractTip;
+
+  /// No description provided for @pdfExtractInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Type page numbers and ranges, such as 1-3, 7.'**
+  String get pdfExtractInvalid;
+
+  /// No description provided for @pdfExtractOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF has pages 1 to {count}.'**
+  String pdfExtractOutOfRange(int count);
+
+  /// No description provided for @pdfExtractNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the pages to keep.'**
+  String get pdfExtractNone;
+
+  /// No description provided for @pdfExtractEvery.
+  ///
+  /// In en, this message translates to:
+  /// **'Every page is chosen. Leave some out to extract the rest.'**
+  String get pdfExtractEvery;
+
+  /// No description provided for @pdfExtractSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract pages'**
+  String get pdfExtractSave;
+
+  /// No description provided for @pdfExtractNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract from another PDF'**
+  String get pdfExtractNew;
+
+  /// No description provided for @pdfExtractLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages can’t be extracted from encrypted PDFs. Save an unprotected copy in another app, then try again.'**
+  String get pdfExtractLocked;
+
+  /// No description provided for @pdfExtractTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages can’t be extracted from PDFs larger than {size}.'**
+  String pdfExtractTooBig(String size);
+
+  /// No description provided for @pdfExtractTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages can’t be extracted from PDFs with more than {count} pages.'**
+  String pdfExtractTooMany(int count);
+
+  /// No description provided for @protectPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Protect PDF'**
+  String get protectPdf;
+
+  /// No description provided for @toolProtectPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Protect PDF'**
+  String get toolProtectPdf;
+
+  /// No description provided for @protectPdfHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a password to open a PDF'**
+  String get protectPdfHint;
+
+  /// No description provided for @protectPdfHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PDF from Files and set a password. Toolix saves a copy encrypted with AES-256 that opens only with that password. Pages, text, links and bookmarks stay, and the original stays unchanged.'**
+  String get protectPdfHelp;
+
+  /// No description provided for @protectPdfWords.
+  ///
+  /// In en, this message translates to:
+  /// **'protect password lock encrypt encryption secure aes secret private add password'**
+  String get protectPdfWords;
+
+  /// No description provided for @pdfPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get pdfPassword;
+
+  /// No description provided for @pdfPasswordConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the password again'**
+  String get pdfPasswordConfirm;
+
+  /// No description provided for @pdfPasswordShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get pdfPasswordShow;
+
+  /// No description provided for @pdfPasswordHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get pdfPasswordHide;
+
+  /// No description provided for @pdfPasswordRules.
+  ///
+  /// In en, this message translates to:
+  /// **'At least {count} characters. Letters in any language, digits, symbols and spaces all count.'**
+  String pdfPasswordRules(int count);
+
+  /// No description provided for @pdfPasswordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least {count} characters.'**
+  String pdfPasswordTooShort(int count);
+
+  /// No description provided for @pdfPasswordTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'This password is too long. Use fewer characters.'**
+  String get pdfPasswordTooLong;
+
+  /// No description provided for @pdfPasswordInvisible.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove line breaks and tabs from the password.'**
+  String get pdfPasswordInvisible;
+
+  /// No description provided for @pdfPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords don’t match.'**
+  String get pdfPasswordMismatch;
+
+  /// No description provided for @pdfPasswordWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this password safe. Without it the protected copy can’t be opened, and Toolix can’t recover it.'**
+  String get pdfPasswordWarning;
+
+  /// No description provided for @pdfProtectSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF is signed. The protected copy won’t keep a valid signature.'**
+  String get pdfProtectSigned;
+
+  /// No description provided for @pdfProtectSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Protect PDF'**
+  String get pdfProtectSave;
+
+  /// No description provided for @pdfProtectSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypting the PDF…'**
+  String get pdfProtectSaving;
+
+  /// No description provided for @pdfProtectDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted with AES-256. It opens only with the password.'**
+  String get pdfProtectDone;
+
+  /// No description provided for @pdfProtectNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Protect another PDF'**
+  String get pdfProtectNew;
+
+  /// No description provided for @pdfProtectLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF is already protected or encrypted.'**
+  String get pdfProtectLocked;
+
+  /// No description provided for @pdfProtectTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'PDFs larger than {size} can’t be protected.'**
+  String pdfProtectTooBig(String size);
+
+  /// No description provided for @pdfProtectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The protected PDF couldn’t be saved.'**
+  String get pdfProtectFailed;
+
+  /// No description provided for @unlockPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock PDF'**
+  String get unlockPdf;
+
+  /// No description provided for @toolUnlockPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock PDF'**
+  String get toolUnlockPdf;
+
+  /// No description provided for @unlockPdfHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove a PDF\'s password'**
+  String get unlockPdfHint;
+
+  /// No description provided for @unlockPdfHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a protected PDF from Files and type its password. Toolix saves a copy that opens without a password and without printing or copying restrictions. Pages, text, links and bookmarks stay, and the original stays unchanged.'**
+  String get unlockPdfHelp;
+
+  /// No description provided for @unlockPdfWords.
+  ///
+  /// In en, this message translates to:
+  /// **'unlock remove password decrypt decryption unprotect open restrictions permissions print copy owner password'**
+  String get unlockPdfWords;
+
+  /// No description provided for @pdfUnlockNeedsPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens only with a password · {cipher}'**
+  String pdfUnlockNeedsPassword(String cipher);
+
+  /// No description provided for @pdfUnlockRestricted.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens without a password, with restrictions on printing, copying or editing · {cipher}'**
+  String pdfUnlockRestricted(String cipher);
+
+  /// No description provided for @pdfUnlockRc4.
+  ///
+  /// In en, this message translates to:
+  /// **'RC4 {bits}-bit'**
+  String pdfUnlockRc4(int bits);
+
+  /// No description provided for @pdfUnlockNoPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'No password is needed. The copy will open anywhere without printing, copying or editing restrictions.'**
+  String get pdfUnlockNoPassword;
+
+  /// No description provided for @pdfUnlockPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the password that opens this PDF. Its owner password also works.'**
+  String get pdfUnlockPasswordHint;
+
+  /// No description provided for @pdfUnlockWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'That password doesn’t open this PDF.'**
+  String get pdfUnlockWrong;
+
+  /// No description provided for @pdfUnlockSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF is signed. The unlocked copy won’t keep a valid signature.'**
+  String get pdfUnlockSigned;
+
+  /// No description provided for @pdfUnlockSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove password'**
+  String get pdfUnlockSave;
+
+  /// No description provided for @pdfUnlockSaveRestricted.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove restrictions'**
+  String get pdfUnlockSaveRestricted;
+
+  /// No description provided for @pdfUnlockSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrypting the PDF…'**
+  String get pdfUnlockSaving;
+
+  /// No description provided for @pdfUnlockDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved without a password or restrictions.'**
+  String get pdfUnlockDone;
+
+  /// No description provided for @pdfUnlockNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock another PDF'**
+  String get pdfUnlockNew;
+
+  /// No description provided for @pdfUnlockNotProtected.
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF isn’t protected, so there’s nothing to remove.'**
+  String get pdfUnlockNotProtected;
+
+  /// No description provided for @pdfUnlockUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF is damaged or protected in a way Toolix can’t open, such as with a certificate.'**
+  String get pdfUnlockUnsupported;
+
+  /// No description provided for @pdfUnlockTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'PDFs larger than {size} can’t be unlocked.'**
+  String pdfUnlockTooBig(String size);
+
+  /// No description provided for @pdfUnlockFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The unlocked PDF couldn’t be saved.'**
+  String get pdfUnlockFailed;
 }
 
 class _AppLocalizationsDelegate

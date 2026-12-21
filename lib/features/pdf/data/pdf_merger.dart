@@ -174,6 +174,54 @@ PdfString textString(String text) {
   return PdfString(Uint8List.fromList(latin1.encode(hex.toString())));
 }
 
+/// Writes [value] in PDF syntax to [out]. Streams are written by their
+/// owners, because only an indirect object can be a stream.
+void writePdfValue(PdfValue value, void Function(List<int> bytes) out) {
+  void text(String text) => out(latin1.encode(text));
+  switch (value) {
+    case PdfNumber(:final text):
+      out(latin1.encode(text));
+    case PdfName(:final value):
+      text(_name(value));
+    case PdfString(:final raw):
+      out(raw);
+    case PdfKeyword(:final word):
+      text(word);
+    case PdfRef(:final number):
+      text('$number 0 R');
+    case PdfArray(:final items):
+      text('[');
+      for (final (index, item) in items.indexed) {
+        if (index > 0) text(' ');
+        writePdfValue(item, out);
+      }
+      text(']');
+    case PdfDict(:final entries):
+      text('<<');
+      for (final MapEntry(:key, :value) in entries.entries) {
+        text(' ${_name(key)} ');
+        writePdfValue(value, out);
+      }
+      text(' >>');
+    case PdfStream():
+      throw StateError('A stream inside an object');
+  }
+}
+
+String _name(String name) {
+  final out = StringBuffer('/');
+  for (final unit in latin1.encode(name)) {
+    final plain =
+        unit > 0x20 && unit < 0x7f && !'()<>[]{}/%#'.codeUnits.contains(unit);
+    out.write(
+      plain
+          ? String.fromCharCode(unit)
+          : '#${unit.toRadixString(16).padLeft(2, '0').toUpperCase()}',
+    );
+  }
+  return out.toString();
+}
+
 final class _ObjectWriter {
   _ObjectWriter(File file) {
     // Like the codecs, never overwrite.
@@ -216,50 +264,7 @@ final class _ObjectWriter {
     _text('\nendobj\n');
   }
 
-  void _value(PdfValue value) {
-    switch (value) {
-      case PdfNumber(:final text):
-        _text(text);
-      case PdfName(:final value):
-        _text(_name(value));
-      case PdfString(:final raw):
-        _bytes(raw);
-      case PdfKeyword(:final word):
-        _text(word);
-      case PdfRef(:final number):
-        _text('$number 0 R');
-      case PdfArray(:final items):
-        _text('[');
-        for (final (index, item) in items.indexed) {
-          if (index > 0) _text(' ');
-          _value(item);
-        }
-        _text(']');
-      case PdfDict(:final entries):
-        _text('<<');
-        for (final MapEntry(:key, :value) in entries.entries) {
-          _text(' ${_name(key)} ');
-          _value(value);
-        }
-        _text(' >>');
-      case PdfStream():
-        throw StateError('A stream inside an object');
-    }
-  }
-
-  static String _name(String name) {
-    final out = StringBuffer('/');
-    for (final unit in latin1.encode(name)) {
-      final plain =
-          unit > 0x20 && unit < 0x7f && !'()<>[]{}/%#'.codeUnits.contains(unit);
-      out.write(
-        plain
-            ? String.fromCharCode(unit)
-            : '#${unit.toRadixString(16).padLeft(2, '0').toUpperCase()}',
-      );
-    }
-    return out.toString();
-  }
+  void _value(PdfValue value) => writePdfValue(value, _bytes);
 
   /// Writes the cross-reference table for objects 1 to [size] - 1, which
   /// must all have been written.

@@ -71,6 +71,42 @@ Open **PDF → Merge PDF** and choose up to 20 PDFs from Files, each up to 100 M
 
 Pages are copied as they are, so text stays sharp and selectable and nothing is re-compressed. The new PDF has one bookmark per file, named after the file. The files' own bookmarks, form-field data and links to named places are not carried over, though the pages look the same. Password-protected or damaged PDFs are refused when you add them, with a message. The merged PDF is kept in the app and can be shared, and the last five are listed. The originals are never changed, and the picker's copies are deleted when you leave the tool.
 
+## Compress a PDF
+
+Open **PDF → Compress PDF** and choose a PDF from Files, up to 100 MB. Toolix measures what the file is made of: how much of it is pictures, fonts, and text and structure, how many pictures it has, and how many are drawn sharper than 150 DPI on their pages. It then recommends a level, which you can change:
+
+| Level | What happens |
+| --- | --- |
+| Lossless | Every picture keeps every pixel. Streams are deflated again when that is smaller, identical streams are stored once, small objects are packed into compressed object streams, and unused objects, older revisions, page thumbnails and private editor data are removed |
+| Balanced | As Lossless, and photos are kept up to 150 DPI where they appear and saved as JPEG at quality 75. Recommended when pictures are a fifth of the file or more |
+| Strong | As Balanced, at 96 DPI and quality 60 |
+
+Text, fonts and vector drawings are never re-drawn, so they stay sharp and selectable. Flat pictures such as charts, screenshots and masks stay lossless, a picture is only replaced when its new version saves a tenth or more, and a picture is only made smaller when every place it is drawn was found. The title, author, bookmarks, links, forms and structure are kept. If the copy would not be smaller than the original, nothing is saved and the page says so, suggesting a stronger level. Signed PDFs are compressed with a warning, because the copy no longer carries a valid signature. Encrypted and damaged PDFs are refused with a message. The copy is kept in the app and can be shared, and the last five are listed. The original is never changed, and the picker's copy is deleted when you leave the tool.
+
+## Reorder PDF pages
+
+Open **PDF → Reorder PDF** and choose a PDF from Files, up to 100 MB and 500 pages. Every page appears as a thumbnail in a grid. Hold a page and drag it onto another page to move it there; the grid scrolls when you hold it near the top or bottom. Tap a page to turn it left or right, move it to the start or end or one place back or forward, or delete it. **Reverse** flips the whole order and **Reset** brings back the original pages. A moved page shows where it came from, for example "4 · was 1". Screen readers offer the same moves, turns and deletion as actions on each page.
+
+**Save new PDF** writes a new copy with the new order. Page content, pictures and fonts are copied byte for byte, so nothing is re-drawn. Turned pages add a quarter turn to their own rotation, and pages keep the size, crop and resources they inherited. Bookmarks, links, forms, the title and author are kept. Bookmarks that only led to deleted pages are removed and the rest follow their pages. A bookmark whose page was deleted but that still has bookmarks under it leads to the first of them. Page labels (such as i, ii, 1, 2) are dropped because they would no longer match. Older revisions hidden in the file are left out. Signed PDFs show a warning, because the copy no longer carries a valid signature. Encrypted and damaged PDFs are refused with a message. The copy is kept in the app and can be shared, and the last five are listed. The original is never changed, and the picker's copy is deleted when you leave the tool.
+
+## Extract pages from a PDF
+
+Open **PDF → Extract pages** and choose a PDF from Files, up to 100 MB and 500 pages. Every page appears as a thumbnail, none of them chosen. Tap pages to choose them, or type page numbers and ranges such as `1-3, 7, 10-` in the field above the grid, with Latin or Arabic digits. The field and the grid follow each other: tapping a page rewrites the field, and typing selects the pages it names. A range may run backwards or leave out an end (`10-` means page 10 to the last). Text that isn't pages, or names a page the PDF doesn't have, shows why under the field and keeps the last pages chosen. **Select all** and **Select none** work on the whole PDF.
+
+**Extract pages** saves the chosen pages, in their original order, as a new PDF. It is disabled until at least one page is chosen, and when every page is chosen, because that would only copy the file. Pages are copied as Reorder PDF copies them: byte for byte, with their size, crop, rotation and resources. Bookmarks and links that led only to pages left out are removed. Signed PDFs show a warning, and encrypted and damaged PDFs are refused with a message. The copy is kept in the app and can be shared, and the last five extracted PDFs are listed apart from reordered ones. The original is never changed, and the picker's copy is deleted when you leave the tool.
+
+## Protect a PDF with a password
+
+Open **PDF → Protect PDF** and choose a PDF from Files, up to 100 MB. Type a password of at least 6 characters twice. Letters in any language, digits, symbols and spaces all count, and the eye button shows or hides it. **Protect PDF** saves a copy encrypted with AES-256 (the PDF 2.0 standard) that opens only with that password, in Acrobat, Preview, iOS, Android viewers and browsers. Once open, it can be printed and copied as before. The same password also lets readers remove the protection. Pages, text, links, bookmarks, forms, the title and author are kept, and page content is copied unchanged before it is encrypted. The copy is checked with the password before it is saved.
+
+Toolix doesn't keep the password and can't recover it, so keep it safe. The password fields are emptied once the copy is saved. A PDF that is already protected is refused, and signed PDFs show a warning. The copy is kept in the app and can be shared, and the last five protected PDFs are listed. The original is never changed, and the picker's copy is deleted when you leave the tool.
+
+## Remove a PDF's password
+
+Open **PDF → Unlock PDF** and choose a protected PDF from Files, up to 100 MB. The card says whether it needs a password and how it is encrypted. Type the password that opens it. The owner password works too, and the eye button shows or hides it. **Remove password** saves a copy that opens anywhere without a password and with no printing, copying or editing restrictions. A wrong password is shown under the field, and you can try again.
+
+Some PDFs open without a password but restrict printing, copying or editing. For those no password is asked, and **Remove restrictions** saves a copy without them. Toolix opens RC4 (40 to 128-bit), AES-128 and AES-256 files from Acrobat, Word, Preview and other apps. Files protected with certificates are refused, and so are PDFs that aren't protected. Pages, text, links, bookmarks, forms, the title and author are kept, and the copy is read back and compared page by page before saving. Signed PDFs show a warning. The password is never saved and is emptied once the copy is saved. The copy is kept in the app and can be shared, and the last five unlocked PDFs are listed. The original is never changed, and the picker's copy is deleted when you leave the tool.
+
 ## Monitor the connection
 
 Open **Network → Connection monitor** and tap **Start monitoring**. Toolix checks the internet about every 2 seconds and shows whether it works, the latest latency, a chart of the last 5 minutes with missed checks marked, uptime, missed checks, average latency, jitter, the number of outages and the longest one. The timeline lists switches between Wi-Fi and mobile data, each outage with its cause (no connection, no answer, or a blocked or login page) and how long it lasted. Two missed checks in a row, or the system reporting no connection, count as an outage. One missed check only counts as a miss.

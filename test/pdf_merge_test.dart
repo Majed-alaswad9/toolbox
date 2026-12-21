@@ -743,6 +743,11 @@ void main() {
         Tool.imagesToPdf,
         Tool.pdfToImages,
         Tool.mergePdf,
+        Tool.compressPdf,
+        Tool.reorderPdf,
+        Tool.extractPdf,
+        Tool.protectPdf,
+        Tool.unlockPdf,
       ]);
       expect(Tool.mergePdf.path, '/pdf/merge');
     });
