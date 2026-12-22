@@ -3086,4 +3086,600 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get audioMergeSurround =>
       'لا يمكن دمج الصوت المحيطي. اختر ملفات أحادية أو ستيريو.';
+
+  @override
+  String get categoryDownloads => 'التنزيلات';
+
+  @override
+  String get fileDownloader => 'تنزيل الملفات المباشرة';
+
+  @override
+  String get toolFileDownloader => 'تنزيل ملف';
+
+  @override
+  String get fileDownloaderHint => 'احفظ ملفًا من رابطه المباشر';
+
+  @override
+  String get fileDownloaderWords =>
+      'downloader download file link url تحميل ملفات رابط حفظ';
+
+  @override
+  String get videoDownloader => 'تنزيل الفيديوهات المصرح بها';
+
+  @override
+  String get toolVideoDownloader => 'تنزيل فيديو';
+
+  @override
+  String get videoDownloaderHint => 'احفظ الفيديوهات المسموح لك بحفظها';
+
+  @override
+  String get videoDownloaderWords =>
+      'downloader download video mp4 webm تحميل فيديو مقطع رابط';
+
+  @override
+  String get dlLink => 'الرابط';
+
+  @override
+  String get dlPaste => 'لصق';
+
+  @override
+  String get dlPasteEmpty => 'لا يوجد نص للصقه.';
+
+  @override
+  String get dlCheckFile => 'فحص الرابط';
+
+  @override
+  String get dlCheckVideo => 'البحث عن الفيديوهات';
+
+  @override
+  String get dlCheckingFile => 'جارٍ فحص الرابط…';
+
+  @override
+  String get dlCheckingVideo => 'جارٍ البحث عن الفيديوهات…';
+
+  @override
+  String get dlHelpFile =>
+      'الصق رابطًا مباشرًا لملف. سترى اسمه وحجمه قبل حفظ أي شيء.';
+
+  @override
+  String get dlHelpVideo =>
+      'الصق رابط ملف فيديو، أو رابط صفحة تتيحه علنًا. لا يمكن حفظ الفيديوهات المحمية أو المتاحة بالبث فقط.';
+
+  @override
+  String get dlEmptyLink => 'أدخل رابطًا أو الصقه.';
+
+  @override
+  String get dlInvalidLink => 'لا يبدو هذا رابط ويب.';
+
+  @override
+  String get dlRestricted =>
+      'لا يسمح هذا الموقع بحفظ محتواه، لذلك لا ينزّل Toolix منه.';
+
+  @override
+  String get dlPermission => 'أملك هذه الفيديوهات أو لدي إذن بحفظها';
+
+  @override
+  String get dlDownload => 'تنزيل';
+
+  @override
+  String dlFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'وُجد $count فيديو',
+      few: 'وُجدت $count فيديوهات',
+      two: 'وُجد فيديوهان',
+      one: 'وُجد فيديو واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dlDownloadNamed(String name) {
+    return 'تنزيل $name';
+  }
+
+  @override
+  String get dlUnknownSize => 'الحجم غير معروف';
+
+  @override
+  String get dlActive => 'قيد التنزيل';
+
+  @override
+  String get dlRecent => 'آخر التنزيلات';
+
+  @override
+  String get dlWaiting => 'بانتظار البدء…';
+
+  @override
+  String get dlRunning => 'جارٍ التنزيل…';
+
+  @override
+  String get dlPaused => 'متوقف مؤقتًا';
+
+  @override
+  String get dlRetrying => 'انقطع الاتصال. ستُعاد المحاولة قريبًا…';
+
+  @override
+  String get dlSaving => 'جارٍ الحفظ…';
+
+  @override
+  String get dlPause => 'إيقاف مؤقت';
+
+  @override
+  String get dlResume => 'استئناف';
+
+  @override
+  String get dlDismiss => 'إزالة من القائمة';
+
+  @override
+  String dlOf(String done, String total) {
+    return '$done من $total';
+  }
+
+  @override
+  String dlSpeed(String size) {
+    return '$size/ث';
+  }
+
+  @override
+  String dlLeft(String time) {
+    return 'متبقٍ $time';
+  }
+
+  @override
+  String get dlNoResume =>
+      'لا يستطيع هذا الخادم متابعة تنزيل متوقف، لذلك لا يتوفر الإيقاف المؤقت.';
+
+  @override
+  String get dlSaveToDevice => 'حفظ في الجهاز';
+
+  @override
+  String get dlSavedToDevice => 'حُفظ الملف في المكان الذي اخترته.';
+
+  @override
+  String get dlSaveFailed => 'تعذّر حفظ هذا الملف في الجهاز.';
+
+  @override
+  String get dlShare => 'مشاركة الملف';
+
+  @override
+  String get dlPrivacy =>
+      'يتصل جهازك بموقع الرابط مباشرة وعبر HTTPS فقط. تستمر التنزيلات عند مغادرة Toolix. نزّل فقط ما تملكه أو لديك إذن بحفظه.';
+
+  @override
+  String get dlOffline =>
+      'تعذّر الوصول إلى هذا الموقع. تحقق من الرابط ومن اتصالك.';
+
+  @override
+  String get dlInsecure =>
+      'لا يوفر هذا الموقع اتصال HTTPS موثوقًا، لذلك لا ينزّل Toolix منه.';
+
+  @override
+  String get dlNotFound => 'لم يعد هناك شيء في هذا الرابط.';
+
+  @override
+  String get dlDenied =>
+      'رفض الموقع الطلب. قد يحتاج الرابط إلى تسجيل دخول أو تكون صلاحيته قد انتهت.';
+
+  @override
+  String get dlServer => 'واجه الموقع مشكلة. حاول لاحقًا.';
+
+  @override
+  String get dlWebPage =>
+      'يفتح هذا الرابط صفحة ويب وليس ملفًا. انسخ رابط زر التنزيل الخاص بالملف.';
+
+  @override
+  String get dlNoVideo => 'لم يُعثر على ملف فيديو متاح علنًا في هذه الصفحة.';
+
+  @override
+  String get dlStreaming => 'هذا الفيديو متاح بالبث فقط، ولا يمكن حفظه.';
+
+  @override
+  String get dlNotVideo => 'لا يؤدي هذا الرابط إلى فيديو مدعوم.';
+
+  @override
+  String get dlIncomplete =>
+      'لم يطابق الملف الحجم الذي أعلنه الموقع، لذلك لم يُحفظ.';
+
+  @override
+  String get dlFailed => 'لم ينجح هذا التنزيل. حاول مرة أخرى.';
+
+  @override
+  String get dlNoticeRunning => 'جارٍ التنزيل';
+
+  @override
+  String get dlNoticeComplete => 'اكتمل التنزيل';
+
+  @override
+  String get dlNoticeFailed => 'فشل التنزيل';
+
+  @override
+  String get dlNoticePaused => 'التنزيل متوقف مؤقتًا';
+
+  @override
+  String get categoryUtilities => 'أدوات مساعدة';
+
+  @override
+  String get passwordTool => 'مولّد كلمات المرور';
+
+  @override
+  String get toolPassword => 'كلمات المرور';
+
+  @override
+  String get passwordHint => 'كلمات مرور عشوائية آمنة';
+
+  @override
+  String get passwordWords =>
+      'كلمة مرور كلمه سر توليد إنشاء عشوائي قوية باسورد password generator';
+
+  @override
+  String get colorTool => 'منتقي الألوان';
+
+  @override
+  String get colorHint => 'رموز HEX وRGB وHSL';
+
+  @override
+  String get colorWords => 'لون ألوان كود hex rgb hsl color picker';
+
+  @override
+  String get dateTool => 'حاسبة التاريخ';
+
+  @override
+  String get dateHint => 'الفرق بين تاريخين';
+
+  @override
+  String get dateWords =>
+      'حساب فرق أيام أسابيع مدة تقويم هجري ميلادي تحويل date calculator';
+
+  @override
+  String get ageTool => 'حاسبة العمر';
+
+  @override
+  String get ageHint => 'هجري وميلادي مع يوم الولادة';
+
+  @override
+  String get ageWords => 'حساب عمر عمري ميلاد مواليد كم age calculator';
+
+  @override
+  String get uuidTool => 'مولّد UUID';
+
+  @override
+  String get uuidHint => 'إنشاء معرّفات فريدة';
+
+  @override
+  String get uuidWords => 'معرف فريد توليد uuid guid generator';
+
+  @override
+  String get pwNew => 'كلمة مرور جديدة';
+
+  @override
+  String get pwCopy => 'نسخ كلمة المرور';
+
+  @override
+  String get pwCopied => 'نُسخت كلمة المرور';
+
+  @override
+  String get pwCopyFailed => 'تعذّر نسخ كلمة المرور. حاول مرة أخرى.';
+
+  @override
+  String get pwYours => 'كلمة المرور';
+
+  @override
+  String pwLength(int count) {
+    return 'الطول: $count';
+  }
+
+  @override
+  String get pwLengthLabel => 'الطول';
+
+  @override
+  String get pwUpper => 'أحرف كبيرة (A–Z)';
+
+  @override
+  String get pwLower => 'أحرف صغيرة (a–z)';
+
+  @override
+  String get pwDigits => 'أرقام (0–9)';
+
+  @override
+  String get pwSymbols => 'رموز (مثل ! # %)';
+
+  @override
+  String get pwLookalikes => 'استبعاد المتشابهة مثل l و1 وO و0';
+
+  @override
+  String get pwWeak => 'ضعيفة';
+
+  @override
+  String get pwFair => 'متوسطة';
+
+  @override
+  String get pwStrong => 'قوية';
+
+  @override
+  String get pwExcellent => 'قوية جدًا';
+
+  @override
+  String pwStrength(String strength, int bits) {
+    return '$strength · عشوائية بمقدار $bits بت';
+  }
+
+  @override
+  String get pwLonger => 'زد الطول أو أضف أنواع أحرف.';
+
+  @override
+  String get pwPrivacy =>
+      'تُنشأ على جهازك بالمولّد الآمن في النظام. لا يحفظ Toolix كلمات المرور ولا يرسلها، فاحتفظ بها في مدير كلمات مرور.';
+
+  @override
+  String get uuidV4 => 'عشوائي (v4)';
+
+  @override
+  String get uuidV7 => 'زمني (v7)';
+
+  @override
+  String get uuidV4Hint => 'عشوائي بالكامل. الخيار المعتاد.';
+
+  @override
+  String get uuidV7Hint =>
+      'يُرتّب حسب وقت الإنشاء، فيناسب مفاتيح قواعد البيانات. يمكن لمن يملك المعرّف معرفة ذلك الوقت.';
+
+  @override
+  String get uuidCount => 'العدد';
+
+  @override
+  String get uuidUpper => 'أحرف كبيرة';
+
+  @override
+  String get uuidNew => 'إنشاء معرّفات جديدة';
+
+  @override
+  String get uuidCopyAll => 'نسخ الكل';
+
+  @override
+  String uuidCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'نُسخ $count معرّف',
+      many: 'نُسخ $count معرّفًا',
+      few: 'نُسخت $count معرّفات',
+      two: 'نُسخ معرّفان',
+      one: 'نُسخ المعرّف',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get uuidLocal => 'تُنشأ على جهازك. لا يُحفظ شيء ولا يُرسل.';
+
+  @override
+  String get colorField => 'رمز اللون';
+
+  @override
+  String get colorFieldHelp =>
+      'اكتب #404040 أو #444 أو rgb(64, 64, 64) أو hsl(0, 0%, 25%).';
+
+  @override
+  String get colorInvalid => 'ليس لونًا بصيغة HEX أو RGB أو HSL.';
+
+  @override
+  String get colorHueName => 'درجة اللون';
+
+  @override
+  String get colorSaturationName => 'التشبع';
+
+  @override
+  String get colorBrightnessName => 'السطوع';
+
+  @override
+  String colorNow(String code) {
+    return 'اللون المختار: $code';
+  }
+
+  @override
+  String get dateFrom => 'التاريخ الأول';
+
+  @override
+  String get dateTo => 'التاريخ الثاني';
+
+  @override
+  String get dateGregorian => 'ميلادي';
+
+  @override
+  String get dateHijri => 'هجري';
+
+  @override
+  String get dateDay => 'اليوم';
+
+  @override
+  String get dateMonth => 'الشهر';
+
+  @override
+  String get dateYear => 'السنة';
+
+  @override
+  String get dateToday => 'تاريخ اليوم';
+
+  @override
+  String dateYearRange(int first, int last) {
+    return 'أدخل سنة من $first إلى $last.';
+  }
+
+  @override
+  String get dateInclude => 'احتساب اليوم الأخير أيضًا';
+
+  @override
+  String get dateSwapped => 'التاريخ الأول هو الأحدث. الفرق نفسه في الاتجاهين.';
+
+  @override
+  String get dateDifference => 'الفرق';
+
+  @override
+  String get dateEmpty => 'أدخل التاريخين لعرض الفرق.';
+
+  @override
+  String dateYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سنة',
+      many: '$count سنة',
+      few: '$count سنوات',
+      two: 'سنتان',
+      one: 'سنة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dateMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شهر',
+      many: '$count شهرًا',
+      few: '$count أشهر',
+      two: 'شهران',
+      one: 'شهر واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dateWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أسبوع',
+      many: '$count أسبوعًا',
+      few: '$count أسابيع',
+      two: 'أسبوعان',
+      one: 'أسبوع واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dateDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dateJoin(String first, String second) {
+    return '$first و$second';
+  }
+
+  @override
+  String get dateInWeeks => 'بالأسابيع';
+
+  @override
+  String dateAh(String date) {
+    return '$date هـ';
+  }
+
+  @override
+  String get dateHijriNote =>
+      'التواريخ الهجرية حسب تقويم أم القرى، من 1300 إلى 1600 هـ. قد يختلف يومًا واحدًا عن رؤية الهلال في بلدك.';
+
+  @override
+  String get ageBirth => 'تاريخ الميلاد';
+
+  @override
+  String get ageEmpty => 'أدخل تاريخ الميلاد لعرض العمر.';
+
+  @override
+  String get ageFuture => 'هذا التاريخ في المستقبل.';
+
+  @override
+  String get ageNow => 'العمر';
+
+  @override
+  String get ageGregorian => 'العمر بالميلادي';
+
+  @override
+  String get ageHijri => 'العمر بالهجري';
+
+  @override
+  String ageBorn(String weekday) {
+    return 'يوم الولادة: $weekday';
+  }
+
+  @override
+  String get ageTotal => 'بالمجموع';
+
+  @override
+  String get ageNext => 'يوم الميلاد القادم';
+
+  @override
+  String get ageNextGregorian => 'بالميلادي';
+
+  @override
+  String get ageNextHijri => 'بالهجري';
+
+  @override
+  String get ageToday => 'اليوم هو يوم الميلاد!';
+
+  @override
+  String ageIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بعد $count يوم',
+      many: 'بعد $count يومًا',
+      few: 'بعد $count أيام',
+      two: 'بعد يومين',
+      one: 'غدًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ageLocal => 'يُحسب على جهازك. لا يُحفظ التاريخ.';
+
+  @override
+  String get hijriMonth1 => 'محرم';
+
+  @override
+  String get hijriMonth2 => 'صفر';
+
+  @override
+  String get hijriMonth3 => 'ربيع الأول';
+
+  @override
+  String get hijriMonth4 => 'ربيع الآخر';
+
+  @override
+  String get hijriMonth5 => 'جمادى الأولى';
+
+  @override
+  String get hijriMonth6 => 'جمادى الآخرة';
+
+  @override
+  String get hijriMonth7 => 'رجب';
+
+  @override
+  String get hijriMonth8 => 'شعبان';
+
+  @override
+  String get hijriMonth9 => 'رمضان';
+
+  @override
+  String get hijriMonth10 => 'شوال';
+
+  @override
+  String get hijriMonth11 => 'ذو القعدة';
+
+  @override
+  String get hijriMonth12 => 'ذو الحجة';
 }

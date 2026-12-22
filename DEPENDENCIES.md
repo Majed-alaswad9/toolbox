@@ -21,6 +21,18 @@ Network info adds no package. Native code uses Android's `ConnectivityManager`, 
 
 DNS lookup adds no package or permission. It uses `dart:io` `HttpClient` and its own DNS message codec, and the existing shared_preferences for recent names. Resolvers, over RFC 8484 POST: `cloudflare-dns.com/dns-query`, `dns.google/dns-query` and `unfiltered.adguard-dns.com/dns-query`. All three answered every record type in a live check. Quad9 (`dns.quad9.net`) answers HTTP/1.1 with 505 and needs HTTP/2. The owner chose AdGuard's unfiltered service over adding the http2 package. The chosen resolver receives the looked-up name and the device's IP address. Nothing else is sent.
 
+## Downloads
+
+The file and video downloaders add three packages. Downloads must go on when the app is closed, which needs each system's own transfer service, and Flutter has none.
+
+- [background_downloader](https://pub.dev/packages/background_downloader) 9.8.1 (BBFlight, BSD-3-Clause) runs transfers and their notifications. Android 14 and later use a [user-initiated data transfer job](https://developer.android.com/develop/background-work/background-tasks/uidt), earlier versions use WorkManager, and iOS uses a [background URLSession](https://developer.apple.com/documentation/foundation/downloading-files-in-the-background). It supports Android 6 (API 23) and iOS 14 and later. The version is pinned because it was only a few days old when added and its native storage was recently rewritten. Read the changelog and repeat the pause, restart and cancel checks before upgrading.
+- [html](https://pub.dev/packages/html) 0.15.x (Dart team, MIT) parses web pages to find the videos they publish. It runs no scripts and loads nothing.
+- [mime](https://pub.dev/packages/mime) 2.x (Dart team, BSD-3-Clause) matches file types and extensions. It was already included through other packages.
+
+Android permissions: `RUN_USER_INITIATED_JOBS` is granted at install, and `POST_NOTIFICATIONS` is asked for with the first download on Android 13 and later. The package's own libraries also bring `WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED` and `FOREGROUND_SERVICE`, granted at install. Toolix starts no foreground service for downloads, because Google Play asks apps to justify each type. iOS asks for notifications and needs no entry in `Info.plist`. No storage permission was added: the save dialogs grant access to one place.
+
+Privacy: the site in the link, and any site it redirects to, sees the device's IP address. Checking a link sends a `Toolix` user agent, and the transfer itself sends the system's. No cookies are kept and nothing is uploaded. Links are stored on the device only until their download is saved, cancelled or dismissed. The package then keeps an id, a status and a time. On Android it also keeps the link with the notification until that is tapped, or until the first launch after it is gone. The history keeps the downloaded file's name, which other tools replace with a general one.
+
 ## Images to PDF
 
 Images to PDF adds no package or permission. Its PDF writer and JPEG header reader are Dart code in `lib/features/pdf/data`, written for this tool so pages can be streamed to disk one at a time. Packages that build the whole document in memory, such as [pdf](https://pub.dev/packages/pdf), were not needed for one image per page. Photos are encoded by the existing system codecs through `PhotoTranscoder`, saved with the existing sqflite history and shared with share_plus as `application/pdf`. Nothing leaves the device unless the user shares it.
@@ -117,6 +129,9 @@ Video conversion explicitly links the existing Media3 Muxer 1.9.0 (AndroidX, Apa
 | [AndroidX HeifWriter](https://developer.android.com/jetpack/androidx/releases/heifwriter) | 1.2.0 | Apache-2.0 | HEIC output on Android |
 | [path_provider](https://pub.dev/packages/path_provider) | 2.1.6 | BSD-3-Clause | Flutter team, application documents and temporary directories |
 | [path](https://pub.dev/packages/path) | 1.9.1 | BSD-3-Clause | Dart team, safe path composition and relative paths |
+| [background_downloader](https://pub.dev/packages/background_downloader) | 9.8.1, pinned | BSD-3-Clause | BBFlight, background transfers with notifications for the download tools |
+| [html](https://pub.dev/packages/html) | 0.15.x | MIT | Dart team, HTML parsing for the video downloader |
+| [mime](https://pub.dev/packages/mime) | 2.x | BSD-3-Clause | Dart team, file types and extensions |
 | [pointycastle](https://pub.dev/packages/pointycastle) | 4.0.0 | MIT | Bouncy Castle team, pure Dart AES, RC4, MD5 and SHA-256/384/512 for Protect PDF and Unlock PDF |
 
 The Android SDK minimum is 24. The iOS project targets 15.0. The preferences and directory plugins document Android 24 and iOS 13 minimums. File selection supports both targets. image_picker requires Android 24 and iOS 15, share_plus Android 21 and iOS 13. No broad Android storage permission was added. iOS declares an add-only photo permission for Save Image in the share sheet. The library usage text remains because the linked image_picker code references that API. The app does not request library access. File type filters must be checked separately when a feature requests them.

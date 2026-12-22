@@ -5002,6 +5002,966 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Surround sound can’t be merged. Choose mono or stereo files.'**
   String get audioMergeSurround;
+
+  /// No description provided for @categoryDownloads.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads'**
+  String get categoryDownloads;
+
+  /// No description provided for @fileDownloader.
+  ///
+  /// In en, this message translates to:
+  /// **'File downloader'**
+  String get fileDownloader;
+
+  /// No description provided for @toolFileDownloader.
+  ///
+  /// In en, this message translates to:
+  /// **'Download file'**
+  String get toolFileDownloader;
+
+  /// No description provided for @fileDownloaderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a file from its direct link'**
+  String get fileDownloaderHint;
+
+  /// No description provided for @fileDownloaderWords.
+  ///
+  /// In en, this message translates to:
+  /// **'downloader save link url web zip'**
+  String get fileDownloaderWords;
+
+  /// No description provided for @videoDownloader.
+  ///
+  /// In en, this message translates to:
+  /// **'Video downloader'**
+  String get videoDownloader;
+
+  /// No description provided for @toolVideoDownloader.
+  ///
+  /// In en, this message translates to:
+  /// **'Download video'**
+  String get toolVideoDownloader;
+
+  /// No description provided for @videoDownloaderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save videos you have permission to keep'**
+  String get videoDownloaderHint;
+
+  /// No description provided for @videoDownloaderWords.
+  ///
+  /// In en, this message translates to:
+  /// **'downloader save clip movie link url web page mp4 webm'**
+  String get videoDownloaderWords;
+
+  /// No description provided for @dlLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get dlLink;
+
+  /// No description provided for @dlPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get dlPaste;
+
+  /// No description provided for @dlPasteEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no text to paste.'**
+  String get dlPasteEmpty;
+
+  /// No description provided for @dlCheckFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Check link'**
+  String get dlCheckFile;
+
+  /// No description provided for @dlCheckVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Find videos'**
+  String get dlCheckVideo;
+
+  /// No description provided for @dlCheckingFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the link…'**
+  String get dlCheckingFile;
+
+  /// No description provided for @dlCheckingVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for videos…'**
+  String get dlCheckingVideo;
+
+  /// No description provided for @dlHelpFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a direct link to a file. You see its name and size before anything is saved.'**
+  String get dlHelpFile;
+
+  /// No description provided for @dlHelpVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a link to a video file, or to a page that openly offers one. Protected and streaming-only videos can’t be saved.'**
+  String get dlHelpVideo;
+
+  /// No description provided for @dlEmptyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter or paste a link.'**
+  String get dlEmptyLink;
+
+  /// No description provided for @dlInvalidLink.
+  ///
+  /// In en, this message translates to:
+  /// **'This doesn’t look like a web link.'**
+  String get dlInvalidLink;
+
+  /// No description provided for @dlRestricted.
+  ///
+  /// In en, this message translates to:
+  /// **'This site doesn’t allow saving its content, so Toolix won’t download from it.'**
+  String get dlRestricted;
+
+  /// No description provided for @dlPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'I own these videos or have permission to save them'**
+  String get dlPermission;
+
+  /// No description provided for @dlDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get dlDownload;
+
+  /// No description provided for @dlFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 video found} other{{count} videos found}}'**
+  String dlFound(int count);
+
+  /// No description provided for @dlDownloadNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download {name}'**
+  String dlDownloadNamed(String name);
+
+  /// No description provided for @dlUnknownSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size unknown'**
+  String get dlUnknownSize;
+
+  /// No description provided for @dlActive.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get dlActive;
+
+  /// No description provided for @dlRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent downloads'**
+  String get dlRecent;
+
+  /// No description provided for @dlWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to start…'**
+  String get dlWaiting;
+
+  /// No description provided for @dlRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading…'**
+  String get dlRunning;
+
+  /// No description provided for @dlPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get dlPaused;
+
+  /// No description provided for @dlRetrying.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost. Trying again soon…'**
+  String get dlRetrying;
+
+  /// No description provided for @dlSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get dlSaving;
+
+  /// No description provided for @dlPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get dlPause;
+
+  /// No description provided for @dlResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get dlResume;
+
+  /// No description provided for @dlDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from list'**
+  String get dlDismiss;
+
+  /// No description provided for @dlOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String dlOf(String done, String total);
+
+  /// No description provided for @dlSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'{size}/s'**
+  String dlSpeed(String size);
+
+  /// No description provided for @dlLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} left'**
+  String dlLeft(String time);
+
+  /// No description provided for @dlNoResume.
+  ///
+  /// In en, this message translates to:
+  /// **'This server can’t continue a stopped download, so pausing isn’t available.'**
+  String get dlNoResume;
+
+  /// No description provided for @dlSaveToDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to device'**
+  String get dlSaveToDevice;
+
+  /// No description provided for @dlSavedToDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to the place you chose.'**
+  String get dlSavedToDevice;
+
+  /// No description provided for @dlSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save this file to the device.'**
+  String get dlSaveFailed;
+
+  /// No description provided for @dlShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share file'**
+  String get dlShare;
+
+  /// No description provided for @dlPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your device connects straight to the site in the link, only over HTTPS. Downloads continue when you leave Toolix. Download only what you own or have permission to save.'**
+  String get dlPrivacy;
+
+  /// No description provided for @dlOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t reach this site. Check the link and your connection.'**
+  String get dlOffline;
+
+  /// No description provided for @dlInsecure.
+  ///
+  /// In en, this message translates to:
+  /// **'This site has no trusted HTTPS connection, so Toolix won’t download from it.'**
+  String get dlInsecure;
+
+  /// No description provided for @dlNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing at this link anymore.'**
+  String get dlNotFound;
+
+  /// No description provided for @dlDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'This site refused. The link may need a sign-in or may have expired.'**
+  String get dlDenied;
+
+  /// No description provided for @dlServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The site had a problem. Try again later.'**
+  String get dlServer;
+
+  /// No description provided for @dlWebPage.
+  ///
+  /// In en, this message translates to:
+  /// **'This link opens a web page, not a file. Copy the link of the file’s own download button.'**
+  String get dlWebPage;
+
+  /// No description provided for @dlNoVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'No openly offered video file was found on this page.'**
+  String get dlNoVideo;
+
+  /// No description provided for @dlStreaming.
+  ///
+  /// In en, this message translates to:
+  /// **'This video is only offered as a stream, which can’t be saved.'**
+  String get dlStreaming;
+
+  /// No description provided for @dlNotVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'This link doesn’t lead to a supported video.'**
+  String get dlNotVideo;
+
+  /// No description provided for @dlIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'The file didn’t match the size the site announced, so it wasn’t saved.'**
+  String get dlIncomplete;
+
+  /// No description provided for @dlFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This download didn’t work. Try again.'**
+  String get dlFailed;
+
+  /// No description provided for @dlNoticeRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading'**
+  String get dlNoticeRunning;
+
+  /// No description provided for @dlNoticeComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Download finished'**
+  String get dlNoticeComplete;
+
+  /// No description provided for @dlNoticeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed'**
+  String get dlNoticeFailed;
+
+  /// No description provided for @dlNoticePaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Download paused'**
+  String get dlNoticePaused;
+
+  /// No description provided for @categoryUtilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities'**
+  String get categoryUtilities;
+
+  /// No description provided for @passwordTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Password generator'**
+  String get passwordTool;
+
+  /// No description provided for @toolPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords'**
+  String get toolPassword;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong random passwords'**
+  String get passwordHint;
+
+  /// No description provided for @passwordWords.
+  ///
+  /// In en, this message translates to:
+  /// **'password generator random secure strong passcode'**
+  String get passwordWords;
+
+  /// No description provided for @colorTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Color picker'**
+  String get colorTool;
+
+  /// No description provided for @colorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'HEX, RGB and HSL codes'**
+  String get colorHint;
+
+  /// No description provided for @colorWords.
+  ///
+  /// In en, this message translates to:
+  /// **'colour picker hex rgb hsl code css design'**
+  String get colorWords;
+
+  /// No description provided for @dateTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Date calculator'**
+  String get dateTool;
+
+  /// No description provided for @dateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Time between two dates'**
+  String get dateHint;
+
+  /// No description provided for @dateWords.
+  ///
+  /// In en, this message translates to:
+  /// **'calculator difference days weeks between duration count calendar hijri gregorian convert'**
+  String get dateWords;
+
+  /// No description provided for @ageTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Age calculator'**
+  String get ageTool;
+
+  /// No description provided for @ageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri and Gregorian, with the weekday of birth'**
+  String get ageHint;
+
+  /// No description provided for @ageWords.
+  ///
+  /// In en, this message translates to:
+  /// **'calculator birthday birth born old years hijri'**
+  String get ageWords;
+
+  /// No description provided for @uuidTool.
+  ///
+  /// In en, this message translates to:
+  /// **'UUID generator'**
+  String get uuidTool;
+
+  /// No description provided for @uuidHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Create unique IDs'**
+  String get uuidHint;
+
+  /// No description provided for @uuidWords.
+  ///
+  /// In en, this message translates to:
+  /// **'uuid guid unique identifier generator v4 v7'**
+  String get uuidWords;
+
+  /// No description provided for @pwNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get pwNew;
+
+  /// No description provided for @pwCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy password'**
+  String get pwCopy;
+
+  /// No description provided for @pwCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Password copied'**
+  String get pwCopied;
+
+  /// No description provided for @pwCopyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The password couldn’t be copied. Try again.'**
+  String get pwCopyFailed;
+
+  /// No description provided for @pwYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated password'**
+  String get pwYours;
+
+  /// No description provided for @pwLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length: {count}'**
+  String pwLength(int count);
+
+  /// No description provided for @pwLengthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get pwLengthLabel;
+
+  /// No description provided for @pwUpper.
+  ///
+  /// In en, this message translates to:
+  /// **'Capital letters (A–Z)'**
+  String get pwUpper;
+
+  /// No description provided for @pwLower.
+  ///
+  /// In en, this message translates to:
+  /// **'Small letters (a–z)'**
+  String get pwLower;
+
+  /// No description provided for @pwDigits.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers (0–9)'**
+  String get pwDigits;
+
+  /// No description provided for @pwSymbols.
+  ///
+  /// In en, this message translates to:
+  /// **'Symbols (such as ! # %)'**
+  String get pwSymbols;
+
+  /// No description provided for @pwLookalikes.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave out look-alikes such as l, 1, O and 0'**
+  String get pwLookalikes;
+
+  /// No description provided for @pwWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak'**
+  String get pwWeak;
+
+  /// No description provided for @pwFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get pwFair;
+
+  /// No description provided for @pwStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get pwStrong;
+
+  /// No description provided for @pwExcellent.
+  ///
+  /// In en, this message translates to:
+  /// **'Very strong'**
+  String get pwExcellent;
+
+  /// No description provided for @pwStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'{strength} · {bits} bits of randomness'**
+  String pwStrength(String strength, int bits);
+
+  /// No description provided for @pwLonger.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it longer or add character types.'**
+  String get pwLonger;
+
+  /// No description provided for @pwPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Made on your device by the system’s secure generator. Toolix doesn’t save or send passwords, so keep this one in a password manager.'**
+  String get pwPrivacy;
+
+  /// No description provided for @uuidV4.
+  ///
+  /// In en, this message translates to:
+  /// **'Random (v4)'**
+  String get uuidV4;
+
+  /// No description provided for @uuidV7.
+  ///
+  /// In en, this message translates to:
+  /// **'By time (v7)'**
+  String get uuidV7;
+
+  /// No description provided for @uuidV4Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully random. The usual choice.'**
+  String get uuidV4Hint;
+
+  /// No description provided for @uuidV7Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorts by creation time, which suits database keys. Anyone with the ID can read that time.'**
+  String get uuidV7Hint;
+
+  /// No description provided for @uuidCount.
+  ///
+  /// In en, this message translates to:
+  /// **'How many'**
+  String get uuidCount;
+
+  /// No description provided for @uuidUpper.
+  ///
+  /// In en, this message translates to:
+  /// **'Capital letters'**
+  String get uuidUpper;
+
+  /// No description provided for @uuidNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Create new IDs'**
+  String get uuidNew;
+
+  /// No description provided for @uuidCopyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all'**
+  String get uuidCopyAll;
+
+  /// No description provided for @uuidCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{ID copied} other{{count} IDs copied}}'**
+  String uuidCopied(int count);
+
+  /// No description provided for @uuidLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Made on your device. Nothing is saved or sent.'**
+  String get uuidLocal;
+
+  /// No description provided for @colorField.
+  ///
+  /// In en, this message translates to:
+  /// **'Color code'**
+  String get colorField;
+
+  /// No description provided for @colorFieldHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Type #404040, #444, rgb(64, 64, 64) or hsl(0, 0%, 25%).'**
+  String get colorFieldHelp;
+
+  /// No description provided for @colorInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a HEX, RGB or HSL color.'**
+  String get colorInvalid;
+
+  /// No description provided for @colorHueName.
+  ///
+  /// In en, this message translates to:
+  /// **'Hue'**
+  String get colorHueName;
+
+  /// No description provided for @colorSaturationName.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturation'**
+  String get colorSaturationName;
+
+  /// No description provided for @colorBrightnessName.
+  ///
+  /// In en, this message translates to:
+  /// **'Brightness'**
+  String get colorBrightnessName;
+
+  /// No description provided for @colorNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen color: {code}'**
+  String colorNow(String code);
+
+  /// No description provided for @dateFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'First date'**
+  String get dateFrom;
+
+  /// No description provided for @dateTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Second date'**
+  String get dateTo;
+
+  /// No description provided for @dateGregorian.
+  ///
+  /// In en, this message translates to:
+  /// **'Gregorian'**
+  String get dateGregorian;
+
+  /// No description provided for @dateHijri.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri'**
+  String get dateHijri;
+
+  /// No description provided for @dateDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get dateDay;
+
+  /// No description provided for @dateMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get dateMonth;
+
+  /// No description provided for @dateYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get dateYear;
+
+  /// No description provided for @dateToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get dateToday;
+
+  /// No description provided for @dateYearRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a year from {first} to {last}.'**
+  String dateYearRange(int first, int last);
+
+  /// No description provided for @dateInclude.
+  ///
+  /// In en, this message translates to:
+  /// **'Count the last day too'**
+  String get dateInclude;
+
+  /// No description provided for @dateSwapped.
+  ///
+  /// In en, this message translates to:
+  /// **'The first date is the later one. The difference is the same either way.'**
+  String get dateSwapped;
+
+  /// No description provided for @dateDifference.
+  ///
+  /// In en, this message translates to:
+  /// **'Difference'**
+  String get dateDifference;
+
+  /// No description provided for @dateEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter both dates to see the difference.'**
+  String get dateEmpty;
+
+  /// No description provided for @dateYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year} other{{count} years}}'**
+  String dateYears(int count);
+
+  /// No description provided for @dateMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 month} other{{count} months}}'**
+  String dateMonths(int count);
+
+  /// No description provided for @dateWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 week} other{{count} weeks}}'**
+  String dateWeeks(int count);
+
+  /// No description provided for @dateDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String dateDays(int count);
+
+  /// No description provided for @dateJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'{first}, {second}'**
+  String dateJoin(String first, String second);
+
+  /// No description provided for @dateInWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'In weeks'**
+  String get dateInWeeks;
+
+  /// No description provided for @dateAh.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} AH'**
+  String dateAh(String date);
+
+  /// No description provided for @dateHijriNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri dates follow the Umm al-Qura calendar, from 1300 to 1600 AH. A local moon sighting can differ by a day.'**
+  String get dateHijriNote;
+
+  /// No description provided for @ageBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get ageBirth;
+
+  /// No description provided for @ageEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the date of birth to see the age.'**
+  String get ageEmpty;
+
+  /// No description provided for @ageFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'This date is in the future.'**
+  String get ageFuture;
+
+  /// No description provided for @ageNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get ageNow;
+
+  /// No description provided for @ageGregorian.
+  ///
+  /// In en, this message translates to:
+  /// **'Gregorian age'**
+  String get ageGregorian;
+
+  /// No description provided for @ageHijri.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri age'**
+  String get ageHijri;
+
+  /// No description provided for @ageBorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Born on {weekday}'**
+  String ageBorn(String weekday);
+
+  /// No description provided for @ageTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'In total'**
+  String get ageTotal;
+
+  /// No description provided for @ageNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next birthday'**
+  String get ageNext;
+
+  /// No description provided for @ageNextGregorian.
+  ///
+  /// In en, this message translates to:
+  /// **'Gregorian'**
+  String get ageNextGregorian;
+
+  /// No description provided for @ageNextHijri.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri'**
+  String get ageNextHijri;
+
+  /// No description provided for @ageToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is the birthday!'**
+  String get ageToday;
+
+  /// No description provided for @ageIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Tomorrow} other{In {count} days}}'**
+  String ageIn(int count);
+
+  /// No description provided for @ageLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked out on your device. The date isn’t saved.'**
+  String get ageLocal;
+
+  /// No description provided for @hijriMonth1.
+  ///
+  /// In en, this message translates to:
+  /// **'Muharram'**
+  String get hijriMonth1;
+
+  /// No description provided for @hijriMonth2.
+  ///
+  /// In en, this message translates to:
+  /// **'Safar'**
+  String get hijriMonth2;
+
+  /// No description provided for @hijriMonth3.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabi I'**
+  String get hijriMonth3;
+
+  /// No description provided for @hijriMonth4.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabi II'**
+  String get hijriMonth4;
+
+  /// No description provided for @hijriMonth5.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumada I'**
+  String get hijriMonth5;
+
+  /// No description provided for @hijriMonth6.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumada II'**
+  String get hijriMonth6;
+
+  /// No description provided for @hijriMonth7.
+  ///
+  /// In en, this message translates to:
+  /// **'Rajab'**
+  String get hijriMonth7;
+
+  /// No description provided for @hijriMonth8.
+  ///
+  /// In en, this message translates to:
+  /// **'Shaban'**
+  String get hijriMonth8;
+
+  /// No description provided for @hijriMonth9.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan'**
+  String get hijriMonth9;
+
+  /// No description provided for @hijriMonth10.
+  ///
+  /// In en, this message translates to:
+  /// **'Shawwal'**
+  String get hijriMonth10;
+
+  /// No description provided for @hijriMonth11.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhu al-Qadah'**
+  String get hijriMonth11;
+
+  /// No description provided for @hijriMonth12.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhu al-Hijjah'**
+  String get hijriMonth12;
 }
 
 class _AppLocalizationsDelegate

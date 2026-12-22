@@ -24,6 +24,8 @@ abstract final class AppCategoryColors {
   static const audio = Color(0xff059669);
   static const network = Color(0xff0891b2);
   static const pdf = Color(0xffea580c);
+  static const downloads = Color(0xffa16207);
+  static const utilities = Color(0xff64748b);
 }
 
 /// The two directions of a speed test, legible on white and on black.
@@ -57,6 +59,9 @@ abstract final class AppSpacing {
   /// Widest a speed gauge is drawn.
   static const gauge = 300.0;
 
+  /// Height of the area that picks a color's saturation and brightness.
+  static const colorArea = 200.0;
+
   /// Widest a PDF page thumbnail cell is drawn.
   static const pageCell = 132.0;
 }
@@ -80,6 +85,13 @@ abstract final class AppDurations {
 abstract final class AppTypography {
   /// Bundled, so Arabic and Latin text look the same on every device offline.
   static const family = 'Tajawal';
+
+  /// The system's fixed-width font, for passwords and codes. It tells l, 1
+  /// and I apart.
+  static String get codeFamily => switch (defaultTargetPlatform) {
+    TargetPlatform.iOS || TargetPlatform.macOS => 'Menlo',
+    _ => 'monospace',
+  };
 
   /// Material's letter spacing is tuned for Roboto. It pulls joined Arabic
   /// letters apart and looks loose in Tajawal.

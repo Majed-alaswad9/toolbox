@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Buttons and channel of background_downloader notifications. -->
+<resources>
+    <string name="bg_downloader_cancel">إلغاء</string>
+    <string name="bg_downloader_pause">إيقاف مؤقت</string>
+    <string name="bg_downloader_resume">استئناف</string>
+    <string name="bg_downloader_notification_channel_name">التنزيلات</string>
+    <string name="bg_downloader_notification_channel_description">تقدّم التنزيلات التي تبدؤها</string>
+</resources>

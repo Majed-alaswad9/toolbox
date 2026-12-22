@@ -3063,4 +3063,583 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get audioMergeSurround =>
       'Surround sound can’t be merged. Choose mono or stereo files.';
+
+  @override
+  String get categoryDownloads => 'Downloads';
+
+  @override
+  String get fileDownloader => 'File downloader';
+
+  @override
+  String get toolFileDownloader => 'Download file';
+
+  @override
+  String get fileDownloaderHint => 'Save a file from its direct link';
+
+  @override
+  String get fileDownloaderWords => 'downloader save link url web zip';
+
+  @override
+  String get videoDownloader => 'Video downloader';
+
+  @override
+  String get toolVideoDownloader => 'Download video';
+
+  @override
+  String get videoDownloaderHint => 'Save videos you have permission to keep';
+
+  @override
+  String get videoDownloaderWords =>
+      'downloader save clip movie link url web page mp4 webm';
+
+  @override
+  String get dlLink => 'Link';
+
+  @override
+  String get dlPaste => 'Paste';
+
+  @override
+  String get dlPasteEmpty => 'There is no text to paste.';
+
+  @override
+  String get dlCheckFile => 'Check link';
+
+  @override
+  String get dlCheckVideo => 'Find videos';
+
+  @override
+  String get dlCheckingFile => 'Checking the link…';
+
+  @override
+  String get dlCheckingVideo => 'Looking for videos…';
+
+  @override
+  String get dlHelpFile =>
+      'Paste a direct link to a file. You see its name and size before anything is saved.';
+
+  @override
+  String get dlHelpVideo =>
+      'Paste a link to a video file, or to a page that openly offers one. Protected and streaming-only videos can’t be saved.';
+
+  @override
+  String get dlEmptyLink => 'Enter or paste a link.';
+
+  @override
+  String get dlInvalidLink => 'This doesn’t look like a web link.';
+
+  @override
+  String get dlRestricted =>
+      'This site doesn’t allow saving its content, so Toolix won’t download from it.';
+
+  @override
+  String get dlPermission =>
+      'I own these videos or have permission to save them';
+
+  @override
+  String get dlDownload => 'Download';
+
+  @override
+  String dlFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count videos found',
+      one: '1 video found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dlDownloadNamed(String name) {
+    return 'Download $name';
+  }
+
+  @override
+  String get dlUnknownSize => 'Size unknown';
+
+  @override
+  String get dlActive => 'In progress';
+
+  @override
+  String get dlRecent => 'Recent downloads';
+
+  @override
+  String get dlWaiting => 'Waiting to start…';
+
+  @override
+  String get dlRunning => 'Downloading…';
+
+  @override
+  String get dlPaused => 'Paused';
+
+  @override
+  String get dlRetrying => 'Connection lost. Trying again soon…';
+
+  @override
+  String get dlSaving => 'Saving…';
+
+  @override
+  String get dlPause => 'Pause';
+
+  @override
+  String get dlResume => 'Resume';
+
+  @override
+  String get dlDismiss => 'Remove from list';
+
+  @override
+  String dlOf(String done, String total) {
+    return '$done of $total';
+  }
+
+  @override
+  String dlSpeed(String size) {
+    return '$size/s';
+  }
+
+  @override
+  String dlLeft(String time) {
+    return '$time left';
+  }
+
+  @override
+  String get dlNoResume =>
+      'This server can’t continue a stopped download, so pausing isn’t available.';
+
+  @override
+  String get dlSaveToDevice => 'Save to device';
+
+  @override
+  String get dlSavedToDevice => 'Saved to the place you chose.';
+
+  @override
+  String get dlSaveFailed => 'Couldn’t save this file to the device.';
+
+  @override
+  String get dlShare => 'Share file';
+
+  @override
+  String get dlPrivacy =>
+      'Your device connects straight to the site in the link, only over HTTPS. Downloads continue when you leave Toolix. Download only what you own or have permission to save.';
+
+  @override
+  String get dlOffline =>
+      'Couldn’t reach this site. Check the link and your connection.';
+
+  @override
+  String get dlInsecure =>
+      'This site has no trusted HTTPS connection, so Toolix won’t download from it.';
+
+  @override
+  String get dlNotFound => 'There is nothing at this link anymore.';
+
+  @override
+  String get dlDenied =>
+      'This site refused. The link may need a sign-in or may have expired.';
+
+  @override
+  String get dlServer => 'The site had a problem. Try again later.';
+
+  @override
+  String get dlWebPage =>
+      'This link opens a web page, not a file. Copy the link of the file’s own download button.';
+
+  @override
+  String get dlNoVideo =>
+      'No openly offered video file was found on this page.';
+
+  @override
+  String get dlStreaming =>
+      'This video is only offered as a stream, which can’t be saved.';
+
+  @override
+  String get dlNotVideo => 'This link doesn’t lead to a supported video.';
+
+  @override
+  String get dlIncomplete =>
+      'The file didn’t match the size the site announced, so it wasn’t saved.';
+
+  @override
+  String get dlFailed => 'This download didn’t work. Try again.';
+
+  @override
+  String get dlNoticeRunning => 'Downloading';
+
+  @override
+  String get dlNoticeComplete => 'Download finished';
+
+  @override
+  String get dlNoticeFailed => 'Download failed';
+
+  @override
+  String get dlNoticePaused => 'Download paused';
+
+  @override
+  String get categoryUtilities => 'Utilities';
+
+  @override
+  String get passwordTool => 'Password generator';
+
+  @override
+  String get toolPassword => 'Passwords';
+
+  @override
+  String get passwordHint => 'Strong random passwords';
+
+  @override
+  String get passwordWords =>
+      'password generator random secure strong passcode';
+
+  @override
+  String get colorTool => 'Color picker';
+
+  @override
+  String get colorHint => 'HEX, RGB and HSL codes';
+
+  @override
+  String get colorWords => 'colour picker hex rgb hsl code css design';
+
+  @override
+  String get dateTool => 'Date calculator';
+
+  @override
+  String get dateHint => 'Time between two dates';
+
+  @override
+  String get dateWords =>
+      'calculator difference days weeks between duration count calendar hijri gregorian convert';
+
+  @override
+  String get ageTool => 'Age calculator';
+
+  @override
+  String get ageHint => 'Hijri and Gregorian, with the weekday of birth';
+
+  @override
+  String get ageWords => 'calculator birthday birth born old years hijri';
+
+  @override
+  String get uuidTool => 'UUID generator';
+
+  @override
+  String get uuidHint => 'Create unique IDs';
+
+  @override
+  String get uuidWords => 'uuid guid unique identifier generator v4 v7';
+
+  @override
+  String get pwNew => 'New password';
+
+  @override
+  String get pwCopy => 'Copy password';
+
+  @override
+  String get pwCopied => 'Password copied';
+
+  @override
+  String get pwCopyFailed => 'The password couldn’t be copied. Try again.';
+
+  @override
+  String get pwYours => 'Generated password';
+
+  @override
+  String pwLength(int count) {
+    return 'Length: $count';
+  }
+
+  @override
+  String get pwLengthLabel => 'Length';
+
+  @override
+  String get pwUpper => 'Capital letters (A–Z)';
+
+  @override
+  String get pwLower => 'Small letters (a–z)';
+
+  @override
+  String get pwDigits => 'Numbers (0–9)';
+
+  @override
+  String get pwSymbols => 'Symbols (such as ! # %)';
+
+  @override
+  String get pwLookalikes => 'Leave out look-alikes such as l, 1, O and 0';
+
+  @override
+  String get pwWeak => 'Weak';
+
+  @override
+  String get pwFair => 'Fair';
+
+  @override
+  String get pwStrong => 'Strong';
+
+  @override
+  String get pwExcellent => 'Very strong';
+
+  @override
+  String pwStrength(String strength, int bits) {
+    return '$strength · $bits bits of randomness';
+  }
+
+  @override
+  String get pwLonger => 'Make it longer or add character types.';
+
+  @override
+  String get pwPrivacy =>
+      'Made on your device by the system’s secure generator. Toolix doesn’t save or send passwords, so keep this one in a password manager.';
+
+  @override
+  String get uuidV4 => 'Random (v4)';
+
+  @override
+  String get uuidV7 => 'By time (v7)';
+
+  @override
+  String get uuidV4Hint => 'Fully random. The usual choice.';
+
+  @override
+  String get uuidV7Hint =>
+      'Sorts by creation time, which suits database keys. Anyone with the ID can read that time.';
+
+  @override
+  String get uuidCount => 'How many';
+
+  @override
+  String get uuidUpper => 'Capital letters';
+
+  @override
+  String get uuidNew => 'Create new IDs';
+
+  @override
+  String get uuidCopyAll => 'Copy all';
+
+  @override
+  String uuidCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count IDs copied',
+      one: 'ID copied',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get uuidLocal => 'Made on your device. Nothing is saved or sent.';
+
+  @override
+  String get colorField => 'Color code';
+
+  @override
+  String get colorFieldHelp =>
+      'Type #404040, #444, rgb(64, 64, 64) or hsl(0, 0%, 25%).';
+
+  @override
+  String get colorInvalid => 'Not a HEX, RGB or HSL color.';
+
+  @override
+  String get colorHueName => 'Hue';
+
+  @override
+  String get colorSaturationName => 'Saturation';
+
+  @override
+  String get colorBrightnessName => 'Brightness';
+
+  @override
+  String colorNow(String code) {
+    return 'Chosen color: $code';
+  }
+
+  @override
+  String get dateFrom => 'First date';
+
+  @override
+  String get dateTo => 'Second date';
+
+  @override
+  String get dateGregorian => 'Gregorian';
+
+  @override
+  String get dateHijri => 'Hijri';
+
+  @override
+  String get dateDay => 'Day';
+
+  @override
+  String get dateMonth => 'Month';
+
+  @override
+  String get dateYear => 'Year';
+
+  @override
+  String get dateToday => 'Today';
+
+  @override
+  String dateYearRange(int first, int last) {
+    return 'Enter a year from $first to $last.';
+  }
+
+  @override
+  String get dateInclude => 'Count the last day too';
+
+  @override
+  String get dateSwapped =>
+      'The first date is the later one. The difference is the same either way.';
+
+  @override
+  String get dateDifference => 'Difference';
+
+  @override
+  String get dateEmpty => 'Enter both dates to see the difference.';
+
+  @override
+  String dateYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '1 year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dateMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dateWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks',
+      one: '1 week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dateDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dateJoin(String first, String second) {
+    return '$first, $second';
+  }
+
+  @override
+  String get dateInWeeks => 'In weeks';
+
+  @override
+  String dateAh(String date) {
+    return '$date AH';
+  }
+
+  @override
+  String get dateHijriNote =>
+      'Hijri dates follow the Umm al-Qura calendar, from 1300 to 1600 AH. A local moon sighting can differ by a day.';
+
+  @override
+  String get ageBirth => 'Date of birth';
+
+  @override
+  String get ageEmpty => 'Enter the date of birth to see the age.';
+
+  @override
+  String get ageFuture => 'This date is in the future.';
+
+  @override
+  String get ageNow => 'Age';
+
+  @override
+  String get ageGregorian => 'Gregorian age';
+
+  @override
+  String get ageHijri => 'Hijri age';
+
+  @override
+  String ageBorn(String weekday) {
+    return 'Born on $weekday';
+  }
+
+  @override
+  String get ageTotal => 'In total';
+
+  @override
+  String get ageNext => 'Next birthday';
+
+  @override
+  String get ageNextGregorian => 'Gregorian';
+
+  @override
+  String get ageNextHijri => 'Hijri';
+
+  @override
+  String get ageToday => 'Today is the birthday!';
+
+  @override
+  String ageIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count days',
+      one: 'Tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ageLocal => 'Worked out on your device. The date isn’t saved.';
+
+  @override
+  String get hijriMonth1 => 'Muharram';
+
+  @override
+  String get hijriMonth2 => 'Safar';
+
+  @override
+  String get hijriMonth3 => 'Rabi I';
+
+  @override
+  String get hijriMonth4 => 'Rabi II';
+
+  @override
+  String get hijriMonth5 => 'Jumada I';
+
+  @override
+  String get hijriMonth6 => 'Jumada II';
+
+  @override
+  String get hijriMonth7 => 'Rajab';
+
+  @override
+  String get hijriMonth8 => 'Shaban';
+
+  @override
+  String get hijriMonth9 => 'Ramadan';
+
+  @override
+  String get hijriMonth10 => 'Shawwal';
+
+  @override
+  String get hijriMonth11 => 'Dhu al-Qadah';
+
+  @override
+  String get hijriMonth12 => 'Dhu al-Hijjah';
 }

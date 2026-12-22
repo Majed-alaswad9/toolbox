@@ -118,6 +118,34 @@ class LocalFiles {
     }
   }
 
+  /// Moves a finished [file] from the app's own storage into its saved files,
+  /// without a second copy on disk. The file stays in place on failure.
+  Future<File> adopt({required String operation, required File file}) async {
+    final root = await _paths.documents();
+    // Never the partial prefix: a sweep may run at the same time.
+    final folder = await root.createTemp('toolix-');
+    final output = File(p.join(folder.path, p.basename(file.path)));
+    try {
+      final bytes = await file.length();
+      await file.rename(output.path);
+      try {
+        await _history.record((
+          operation: operation,
+          output: p.relative(output.path, from: root.path),
+          bytes: bytes,
+          created: DateTime.now().toUtc(),
+        ));
+      } catch (_) {
+        await output.rename(file.path);
+        rethrow;
+      }
+      return output;
+    } catch (error) {
+      await _discard(folder);
+      throw AppFailure.from(error);
+    }
+  }
+
   /// Remove a picker's private copy. Anything outside the app's temporary
   /// directory could be an original and is left alone.
   Future<void> discardTemporary(String path) async {

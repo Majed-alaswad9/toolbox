@@ -9,6 +9,7 @@ import 'package:toolix/features/audio/presentation/convert_audio_cubit.dart';
 import 'package:toolix/features/audio/presentation/merge_audio_cubit.dart';
 import 'package:toolix/features/audio/presentation/trim_cubit.dart';
 import 'package:toolix/features/image_compression/presentation/compression_cubit.dart';
+import 'package:toolix/features/downloads/presentation/download_cubit.dart';
 import 'package:toolix/features/home/presentation/home_screen.dart';
 import 'package:toolix/features/image_convert/presentation/convert_cubit.dart';
 import 'package:toolix/features/image_crop/presentation/crop_cubit.dart';
@@ -34,6 +35,11 @@ import 'package:toolix/features/settings/presentation/settings_cubit.dart';
 import 'package:toolix/features/settings/presentation/settings_screen.dart';
 import 'package:toolix/features/showcase/presentation/gallery_screen.dart';
 
+import 'package:toolix/features/utilities/presentation/password_cubit.dart';
+import 'package:toolix/features/utilities/presentation/color_cubit.dart';
+import 'package:toolix/features/utilities/presentation/dates_cubit.dart';
+import 'package:toolix/features/utilities/presentation/age_cubit.dart';
+import 'package:toolix/features/utilities/presentation/uuid_cubit.dart';
 import 'package:toolix/features/videos/presentation/details_cubit.dart';
 import 'package:toolix/features/videos/presentation/merge_cubit.dart';
 import 'package:toolix/features/videos/presentation/video_cubit.dart';
@@ -65,6 +71,10 @@ Future<SettingsCubit> launch(
   TestAudio? audio,
   TestConverter? converter,
   TestMerger? merger,
+  TestInspector? inspector,
+  TestDownloads? downloads,
+  TestDevice? device,
+  TestClipboard? clipboard,
 }) async {
   final cubit = SettingsCubit(MemoryPreferences(initial));
   await cubit.restore();
@@ -72,6 +82,7 @@ Future<SettingsCubit> launch(
     ToolixApp(
       settings: cubit,
       galleryFiles: files,
+      downloads: downloads,
       tools: (
         video: () => VideoCubit(videos!),
         merge: () => VideoMergeCubit(videos!),
@@ -112,6 +123,17 @@ Future<SettingsCubit> launch(
         pdfExtract: () => ExtractPdfCubit(pdfExtract ?? TestPdfExtract()),
         pdfProtect: () => ProtectPdfCubit(pdfProtect ?? TestPdfProtect()),
         pdfUnlock: () => UnlockPdfCubit(pdfUnlock ?? TestPdfUnlock()),
+        download: (kind) => DownloadCubit(
+          inspector ?? TestInspector(),
+          downloads ?? TestDownloads(),
+          kind,
+        ),
+        password: () =>
+            PasswordCubit(device ?? TestDevice(), clipboard ?? TestClipboard()),
+        color: ColorCubit.new,
+        dates: () => DatesCubit(device ?? TestDevice()),
+        age: () => AgeCubit(device ?? TestDevice()),
+        uuid: () => UuidCubit(device ?? TestDevice()),
       ),
     ),
   );

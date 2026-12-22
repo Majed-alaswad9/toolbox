@@ -1819,5 +1819,303 @@
     }
   },
   "audioMergeTooLong": "The merged sound would be too long. Remove some files.",
-  "audioMergeSurround": "Surround sound can’t be merged. Choose mono or stereo files."
+  "audioMergeSurround": "Surround sound can’t be merged. Choose mono or stereo files.",
+  "categoryDownloads": "Downloads",
+  "fileDownloader": "File downloader",
+  "toolFileDownloader": "Download file",
+  "fileDownloaderHint": "Save a file from its direct link",
+  "fileDownloaderWords": "downloader save link url web zip",
+  "videoDownloader": "Video downloader",
+  "toolVideoDownloader": "Download video",
+  "videoDownloaderHint": "Save videos you have permission to keep",
+  "videoDownloaderWords": "downloader save clip movie link url web page mp4 webm",
+  "dlLink": "Link",
+  "dlPaste": "Paste",
+  "dlPasteEmpty": "There is no text to paste.",
+  "dlCheckFile": "Check link",
+  "dlCheckVideo": "Find videos",
+  "dlCheckingFile": "Checking the link…",
+  "dlCheckingVideo": "Looking for videos…",
+  "dlHelpFile": "Paste a direct link to a file. You see its name and size before anything is saved.",
+  "dlHelpVideo": "Paste a link to a video file, or to a page that openly offers one. Protected and streaming-only videos can’t be saved.",
+  "dlEmptyLink": "Enter or paste a link.",
+  "dlInvalidLink": "This doesn’t look like a web link.",
+  "dlRestricted": "This site doesn’t allow saving its content, so Toolix won’t download from it.",
+  "dlPermission": "I own these videos or have permission to save them",
+  "dlDownload": "Download",
+  "dlFound": "{count, plural, =1{1 video found} other{{count} videos found}}",
+  "@dlFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dlDownloadNamed": "Download {name}",
+  "@dlDownloadNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dlUnknownSize": "Size unknown",
+  "dlActive": "In progress",
+  "dlRecent": "Recent downloads",
+  "dlWaiting": "Waiting to start…",
+  "dlRunning": "Downloading…",
+  "dlPaused": "Paused",
+  "dlRetrying": "Connection lost. Trying again soon…",
+  "dlSaving": "Saving…",
+  "dlPause": "Pause",
+  "dlResume": "Resume",
+  "dlDismiss": "Remove from list",
+  "dlOf": "{done} of {total}",
+  "@dlOf": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "dlSpeed": "{size}/s",
+  "@dlSpeed": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "dlLeft": "{time} left",
+  "@dlLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dlNoResume": "This server can’t continue a stopped download, so pausing isn’t available.",
+  "dlSaveToDevice": "Save to device",
+  "dlSavedToDevice": "Saved to the place you chose.",
+  "dlSaveFailed": "Couldn’t save this file to the device.",
+  "dlShare": "Share file",
+  "dlPrivacy": "Your device connects straight to the site in the link, only over HTTPS. Downloads continue when you leave Toolix. Download only what you own or have permission to save.",
+  "dlOffline": "Couldn’t reach this site. Check the link and your connection.",
+  "dlInsecure": "This site has no trusted HTTPS connection, so Toolix won’t download from it.",
+  "dlNotFound": "There is nothing at this link anymore.",
+  "dlDenied": "This site refused. The link may need a sign-in or may have expired.",
+  "dlServer": "The site had a problem. Try again later.",
+  "dlWebPage": "This link opens a web page, not a file. Copy the link of the file’s own download button.",
+  "dlNoVideo": "No openly offered video file was found on this page.",
+  "dlStreaming": "This video is only offered as a stream, which can’t be saved.",
+  "dlNotVideo": "This link doesn’t lead to a supported video.",
+  "dlIncomplete": "The file didn’t match the size the site announced, so it wasn’t saved.",
+  "dlFailed": "This download didn’t work. Try again.",
+  "dlNoticeRunning": "Downloading",
+  "dlNoticeComplete": "Download finished",
+  "dlNoticeFailed": "Download failed",
+  "dlNoticePaused": "Download paused",
+  "categoryUtilities": "Utilities",
+  "passwordTool": "Password generator",
+  "toolPassword": "Passwords",
+  "passwordHint": "Strong random passwords",
+  "passwordWords": "password generator random secure strong passcode",
+  "colorTool": "Color picker",
+  "colorHint": "HEX, RGB and HSL codes",
+  "colorWords": "colour picker hex rgb hsl code css design",
+  "dateTool": "Date calculator",
+  "dateHint": "Time between two dates",
+  "dateWords": "calculator difference days weeks between duration count calendar hijri gregorian convert",
+  "ageTool": "Age calculator",
+  "ageHint": "Hijri and Gregorian, with the weekday of birth",
+  "ageWords": "calculator birthday birth born old years hijri",
+  "uuidTool": "UUID generator",
+  "uuidHint": "Create unique IDs",
+  "uuidWords": "uuid guid unique identifier generator v4 v7",
+  "pwNew": "New password",
+  "pwCopy": "Copy password",
+  "pwCopied": "Password copied",
+  "pwCopyFailed": "The password couldn’t be copied. Try again.",
+  "pwYours": "Generated password",
+  "pwLength": "Length: {count}",
+  "@pwLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pwLengthLabel": "Length",
+  "pwUpper": "Capital letters (A–Z)",
+  "pwLower": "Small letters (a–z)",
+  "pwDigits": "Numbers (0–9)",
+  "pwSymbols": "Symbols (such as ! # %)",
+  "pwLookalikes": "Leave out look-alikes such as l, 1, O and 0",
+  "pwWeak": "Weak",
+  "pwFair": "Fair",
+  "pwStrong": "Strong",
+  "pwExcellent": "Very strong",
+  "pwStrength": "{strength} · {bits} bits of randomness",
+  "@pwStrength": {
+    "placeholders": {
+      "strength": {
+        "type": "String"
+      },
+      "bits": {
+        "type": "int"
+      }
+    }
+  },
+  "pwLonger": "Make it longer or add character types.",
+  "pwPrivacy": "Made on your device by the system’s secure generator. Toolix doesn’t save or send passwords, so keep this one in a password manager.",
+  "uuidV4": "Random (v4)",
+  "uuidV7": "By time (v7)",
+  "uuidV4Hint": "Fully random. The usual choice.",
+  "uuidV7Hint": "Sorts by creation time, which suits database keys. Anyone with the ID can read that time.",
+  "uuidCount": "How many",
+  "uuidUpper": "Capital letters",
+  "uuidNew": "Create new IDs",
+  "uuidCopyAll": "Copy all",
+  "uuidCopied": "{count, plural, =1{ID copied} other{{count} IDs copied}}",
+  "@uuidCopied": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uuidLocal": "Made on your device. Nothing is saved or sent.",
+  "colorField": "Color code",
+  "colorFieldHelp": "Type #404040, #444, rgb(64, 64, 64) or hsl(0, 0%, 25%).",
+  "colorInvalid": "Not a HEX, RGB or HSL color.",
+  "colorHueName": "Hue",
+  "colorSaturationName": "Saturation",
+  "colorBrightnessName": "Brightness",
+  "colorNow": "Chosen color: {code}",
+  "@colorNow": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "dateFrom": "First date",
+  "dateTo": "Second date",
+  "dateGregorian": "Gregorian",
+  "dateHijri": "Hijri",
+  "dateDay": "Day",
+  "dateMonth": "Month",
+  "dateYear": "Year",
+  "dateToday": "Today",
+  "dateYearRange": "Enter a year from {first} to {last}.",
+  "@dateYearRange": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "last": {
+        "type": "int"
+      }
+    }
+  },
+  "dateInclude": "Count the last day too",
+  "dateSwapped": "The first date is the later one. The difference is the same either way.",
+  "dateDifference": "Difference",
+  "dateEmpty": "Enter both dates to see the difference.",
+  "dateYears": "{count, plural, =1{1 year} other{{count} years}}",
+  "@dateYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dateMonths": "{count, plural, =1{1 month} other{{count} months}}",
+  "@dateMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dateWeeks": "{count, plural, =1{1 week} other{{count} weeks}}",
+  "@dateWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dateDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@dateDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dateJoin": "{first}, {second}",
+  "@dateJoin": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "dateInWeeks": "In weeks",
+  "dateAh": "{date} AH",
+  "@dateAh": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dateHijriNote": "Hijri dates follow the Umm al-Qura calendar, from 1300 to 1600 AH. A local moon sighting can differ by a day.",
+  "ageBirth": "Date of birth",
+  "ageEmpty": "Enter the date of birth to see the age.",
+  "ageFuture": "This date is in the future.",
+  "ageNow": "Age",
+  "ageGregorian": "Gregorian age",
+  "ageHijri": "Hijri age",
+  "ageBorn": "Born on {weekday}",
+  "@ageBorn": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "ageTotal": "In total",
+  "ageNext": "Next birthday",
+  "ageNextGregorian": "Gregorian",
+  "ageNextHijri": "Hijri",
+  "ageToday": "Today is the birthday!",
+  "ageIn": "{count, plural, =1{Tomorrow} other{In {count} days}}",
+  "@ageIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ageLocal": "Worked out on your device. The date isn’t saved.",
+  "hijriMonth1": "Muharram",
+  "hijriMonth2": "Safar",
+  "hijriMonth3": "Rabi I",
+  "hijriMonth4": "Rabi II",
+  "hijriMonth5": "Jumada I",
+  "hijriMonth6": "Jumada II",
+  "hijriMonth7": "Rajab",
+  "hijriMonth8": "Shaban",
+  "hijriMonth9": "Ramadan",
+  "hijriMonth10": "Shawwal",
+  "hijriMonth11": "Dhu al-Qadah",
+  "hijriMonth12": "Dhu al-Hijjah"
 }

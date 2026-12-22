@@ -31,6 +31,13 @@ extension ToolText on AppLocalizations {
     Tool.extractPdf => extractPdf,
     Tool.protectPdf => protectPdf,
     Tool.unlockPdf => unlockPdf,
+    Tool.fileDownload => fileDownloader,
+    Tool.videoDownload => videoDownloader,
+    Tool.password => passwordTool,
+    Tool.color => colorTool,
+    Tool.dates => dateTool,
+    Tool.age => ageTool,
+    Tool.uuid => uuidTool,
     Tool.crop => imageCrop,
     Tool.rotate => imageRotate,
     Tool.watermark => imageWatermark,
@@ -65,6 +72,13 @@ extension ToolText on AppLocalizations {
     Tool.extractPdf => toolExtractPdf,
     Tool.protectPdf => toolProtectPdf,
     Tool.unlockPdf => toolUnlockPdf,
+    Tool.fileDownload => toolFileDownloader,
+    Tool.videoDownload => toolVideoDownloader,
+    Tool.password => toolPassword,
+    Tool.color => colorTool,
+    Tool.dates => dateTool,
+    Tool.age => ageTool,
+    Tool.uuid => uuidTool,
     Tool.crop => toolCrop,
     Tool.rotate => toolRotate,
     Tool.watermark => toolWatermark,
@@ -98,6 +112,13 @@ extension ToolText on AppLocalizations {
     Tool.extractPdf => extractPdfHint,
     Tool.protectPdf => protectPdfHint,
     Tool.unlockPdf => unlockPdfHint,
+    Tool.fileDownload => fileDownloaderHint,
+    Tool.videoDownload => videoDownloaderHint,
+    Tool.password => passwordHint,
+    Tool.color => colorHint,
+    Tool.dates => dateHint,
+    Tool.age => ageHint,
+    Tool.uuid => uuidHint,
     Tool.crop => cropHint,
     Tool.rotate => rotateHint,
     Tool.watermark => watermarkHint,
@@ -114,6 +135,8 @@ extension ToolText on AppLocalizations {
     ToolCategory.audio => categoryAudio,
     ToolCategory.network => categoryNetwork,
     ToolCategory.pdf => categoryPdf,
+    ToolCategory.downloads => categoryDownloads,
+    ToolCategory.utilities => categoryUtilities,
   };
 
   List<String> toolWords(Tool tool) => [
@@ -145,6 +168,13 @@ extension ToolText on AppLocalizations {
     if (tool == Tool.extractPdf) extractPdfWords,
     if (tool == Tool.protectPdf) protectPdfWords,
     if (tool == Tool.unlockPdf) unlockPdfWords,
+    if (tool == Tool.fileDownload) fileDownloaderWords,
+    if (tool == Tool.videoDownload) videoDownloaderWords,
+    if (tool == Tool.password) passwordWords,
+    if (tool == Tool.color) colorWords,
+    if (tool == Tool.dates) dateWords,
+    if (tool == Tool.age) ageWords,
+    if (tool == Tool.uuid) uuidWords,
   ];
 }
 
@@ -172,6 +202,13 @@ extension ToolIcons on Tool {
     Tool.extractPdf => Icons.content_cut_rounded,
     Tool.protectPdf => Icons.lock_outline_rounded,
     Tool.unlockPdf => Icons.lock_open_rounded,
+    Tool.fileDownload => Icons.file_download_outlined,
+    Tool.videoDownload => Icons.video_file_outlined,
+    Tool.password => Icons.password_rounded,
+    Tool.color => Icons.colorize_rounded,
+    Tool.dates => Icons.date_range_outlined,
+    Tool.age => Icons.cake_outlined,
+    Tool.uuid => Icons.fingerprint_rounded,
     Tool.crop => Icons.crop_rounded,
     Tool.rotate => Icons.rotate_right_rounded,
     Tool.watermark => Icons.branding_watermark_outlined,
@@ -190,6 +227,8 @@ extension CategoryLooks on ToolCategory {
     ToolCategory.audio => Icons.graphic_eq_rounded,
     ToolCategory.network => Icons.wifi_rounded,
     ToolCategory.pdf => Icons.picture_as_pdf_outlined,
+    ToolCategory.downloads => Icons.download_rounded,
+    ToolCategory.utilities => Icons.handyman_outlined,
   };
 
   Color get color => switch (this) {
@@ -198,6 +237,8 @@ extension CategoryLooks on ToolCategory {
     ToolCategory.audio => AppCategoryColors.audio,
     ToolCategory.network => AppCategoryColors.network,
     ToolCategory.pdf => AppCategoryColors.pdf,
+    ToolCategory.downloads => AppCategoryColors.downloads,
+    ToolCategory.utilities => AppCategoryColors.utilities,
   };
 }
 

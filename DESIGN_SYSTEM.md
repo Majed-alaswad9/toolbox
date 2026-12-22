@@ -5,7 +5,7 @@ Import `lib/core/design/design.dart`. The app uses Material 3. Raw values belong
 | Token | Use |
 | --- | --- |
 | AppColors | Primary #404040 with a monochrome scheme. Dark mode uses #E5E5E5 for primary text and icons, because #404040 is unreadable on black, and keeps #404040 for filled surfaces such as the logo tile. White and black backgrounds, outline lines, mint and pine success tones |
-| AppCategoryColors | Indigo for Images, rose for Video, cyan (#0891B2) for Network, orange (#EA580C) for PDF and green (#059669) for Audio, used on category icon tiles |
+| AppCategoryColors | Indigo for Images, rose for Video, cyan (#0891B2) for Network, orange (#EA580C) for PDF, green (#059669) for Audio and amber (#A16207) for Downloads, used on category icon tiles |
 | AppSpeedColors | Download cyan (#0891B2) and upload violet (#7C3AED). Both keep at least 3:1 contrast as graphics on white and on black |
 | AppEditorColors | Frame, guides and shade drawn over photos, the same in both modes |
 | AppTheme | Cached light and dark ThemeData, component defaults and semantic ColorScheme roles |
@@ -70,6 +70,12 @@ Convert audio follows the photo batches: a file card each with a remove button a
 Merge audio follows Merge videos: the count and total length, a reorderable card for each file with a remove button and a drag handle, then **Add files**, one options card and **Merge and save**. The options are the format and quality chips shared with Convert audio (`FormatChips`, `QualityChips` in `sound_views.dart`), chips for the silence and a switch for even volume. The expected size stands above the action and gives way to the reason when the merge is not possible yet. Handles disappear while files are being merged.
 
 Settings has an **Open-source licenses** card that opens Flutter's [showLicensePage](https://api.flutter.dev/flutter/material/showLicensePage.html).
+
+## Download tools
+
+File downloader and Video downloader share one page. The first card holds a hint, the **Link** field, which always reads left to right, a paste button inside it and one filled button. Problems with the link are the field's error. While it checks, the button gives way to a progress bar with **Cancel**. The result card shows a glyph, the name, and the size, format and site on one line, with a filled **Download** button for each file. The video card opens with a permission checkbox, and its buttons stay disabled until it is ticked.
+
+**In progress** lists one card per download: name, amount, speed and time left, a labeled bar with the percentage, then text buttons for **Cancel** and **Pause** or **Resume**. The bar moves without a percentage while the size is unknown, and a paused bar never moves. A failure replaces the bar with its reason in the error color, with **Retry** and **Remove from list**. **Recent downloads** has the last five files with **Save to device** and **Share file**. A privacy note closes the page.
 
 ## PDF tools
 

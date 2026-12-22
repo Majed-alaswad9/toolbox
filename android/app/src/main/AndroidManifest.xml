@@ -2,9 +2,13 @@
     xmlns:tools="http://schemas.android.com/tools">
     <!-- ImageCodec only calls HeifWriter on API 29 and later. -->
     <uses-sdk tools:overrideLibrary="androidx.heifwriter" />
-    <!-- Only the speed test and the public IP lookup connect, and only when
-         the user starts them. -->
+    <!-- Only the network and download tools connect, and only when the user
+         starts them. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Downloads the user starts keep running in the background, as a
+         user-initiated transfer with a notification on Android 14 and later. -->
+    <uses-permission android:name="android.permission.RUN_USER_INITIATED_JOBS" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Network info. These are granted at install without a prompt. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />

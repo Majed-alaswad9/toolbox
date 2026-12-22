@@ -1,5 +1,5 @@
 /// Only tools that exist are listed. A category appears with its first tool.
-enum ToolCategory { images, video, audio, network, pdf }
+enum ToolCategory { images, video, audio, network, pdf, downloads, utilities }
 
 enum Tool {
   crop(ToolCategory.images, '/images/crop'),
@@ -31,7 +31,14 @@ enum Tool {
   reorderPdf(ToolCategory.pdf, '/pdf/reorder'),
   extractPdf(ToolCategory.pdf, '/pdf/extract'),
   protectPdf(ToolCategory.pdf, '/pdf/protect'),
-  unlockPdf(ToolCategory.pdf, '/pdf/unlock');
+  unlockPdf(ToolCategory.pdf, '/pdf/unlock'),
+  fileDownload(ToolCategory.downloads, '/downloads/file'),
+  videoDownload(ToolCategory.downloads, '/downloads/video'),
+  password(ToolCategory.utilities, '/utilities/password'),
+  color(ToolCategory.utilities, '/utilities/color'),
+  dates(ToolCategory.utilities, '/utilities/dates'),
+  age(ToolCategory.utilities, '/utilities/age'),
+  uuid(ToolCategory.utilities, '/utilities/uuid');
 
   const Tool(this.category, this.path);
   final ToolCategory category;

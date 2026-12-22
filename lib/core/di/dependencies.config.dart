@@ -28,6 +28,13 @@ import 'package:toolix/features/audio/presentation/convert_audio_cubit.dart'
 import 'package:toolix/features/audio/presentation/merge_audio_cubit.dart'
     as _i636;
 import 'package:toolix/features/audio/presentation/trim_cubit.dart' as _i1032;
+import 'package:toolix/features/downloads/data/device_saver.dart' as _i678;
+import 'package:toolix/features/downloads/data/download_engine.dart' as _i827;
+import 'package:toolix/features/downloads/data/https_inspector.dart' as _i116;
+import 'package:toolix/features/downloads/data/local_downloads.dart' as _i914;
+import 'package:toolix/features/downloads/domain/download.dart' as _i596;
+import 'package:toolix/features/downloads/presentation/download_cubit.dart'
+    as _i442;
 import 'package:toolix/features/image_background/presentation/background_cubit.dart'
     as _i885;
 import 'package:toolix/features/image_compression/presentation/compression_cubit.dart'
@@ -103,6 +110,17 @@ import 'package:toolix/features/settings/data/local_preferences.dart' as _i845;
 import 'package:toolix/features/settings/domain/preferences.dart' as _i737;
 import 'package:toolix/features/settings/presentation/settings_cubit.dart'
     as _i66;
+import 'package:toolix/features/utilities/data/device_values.dart' as _i710;
+import 'package:toolix/features/utilities/data/secret_clipboard.dart' as _i930;
+import 'package:toolix/features/utilities/presentation/age_cubit.dart' as _i101;
+import 'package:toolix/features/utilities/presentation/color_cubit.dart'
+    as _i265;
+import 'package:toolix/features/utilities/presentation/dates_cubit.dart'
+    as _i733;
+import 'package:toolix/features/utilities/presentation/password_cubit.dart'
+    as _i117;
+import 'package:toolix/features/utilities/presentation/uuid_cubit.dart'
+    as _i341;
 import 'package:toolix/features/videos/data/local_videos.dart' as _i897;
 import 'package:toolix/features/videos/domain/video.dart' as _i140;
 import 'package:toolix/features/videos/presentation/details_cubit.dart'
@@ -119,8 +137,12 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final platformModule = _$PlatformModule();
     gh.factory<_i779.DatabaseFactory>(() => platformModule.database);
+    gh.factory<_i710.DeviceValues>(() => _i710.DeviceValues());
+    gh.factory<_i930.SecretClipboard>(() => _i930.SecretClipboard());
+    gh.factory<_i265.ColorCubit>(() => _i265.ColorCubit());
     gh.lazySingleton<_i88.FileSelection>(() => _i88.FileSelection());
     gh.lazySingleton<_i68.AppDirectories>(() => _i68.AppDirectories());
+    gh.lazySingleton<_i678.DeviceSaver>(() => _i678.DeviceSaver());
     gh.lazySingleton<_i467.ImageCodec>(() => _i467.ImageCodec());
     gh.lazySingleton<_i754.PhotoPicker>(() => _i754.PhotoPicker());
     gh.lazySingleton<_i679.PdfPageRenderer>(() => _i679.PdfPageRenderer());
@@ -130,6 +152,10 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i936.SpeedTester>(
       () => _i323.CloudflareSpeedTester.cloudflare(),
+    );
+    gh.lazySingleton<_i827.DownloadEngine>(
+      () => _i827.BackgroundEngine(),
+      dispose: _i827.closeEngine,
     );
     gh.lazySingleton<_i916.DnsHistory>(() => _i714.DnsHistoryStore());
     gh.factory<_i828.ConnectionProbe>(() => _i671.HttpsProbe.cloudflare());
@@ -148,6 +174,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i737.PreferencesRepository>(
       () => _i845.LocalPreferences(),
     );
+    gh.lazySingleton<_i596.LinkInspector>(() => _i116.HttpsInspector.secure());
+    gh.factory<_i117.PasswordCubit>(
+      () => _i117.PasswordCubit(
+        gh<_i710.DeviceValues>(),
+        gh<_i930.SecretClipboard>(),
+      ),
+    );
     gh.factory<_i780.MonitorCubit>(
       () => _i780.MonitorCubit(
         gh<_i828.ConnectionProbe>(),
@@ -157,6 +190,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i66.SettingsCubit>(
       () => _i66.SettingsCubit(gh<_i737.PreferencesRepository>()),
+    );
+    gh.factory<_i101.AgeCubit>(() => _i101.AgeCubit(gh<_i710.DeviceValues>()));
+    gh.factory<_i733.DatesCubit>(
+      () => _i733.DatesCubit(gh<_i710.DeviceValues>()),
+    );
+    gh.factory<_i341.UuidCubit>(
+      () => _i341.UuidCubit(gh<_i710.DeviceValues>()),
     );
     gh.factory<_i61.NetworkInfoCubit>(
       () => _i61.NetworkInfoCubit(gh<_i715.NetworkRepository>()),
@@ -318,6 +358,23 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i133.UnlockPdfCubit>(
       () => _i133.UnlockPdfCubit(gh<_i924.PdfUnlockRepository>()),
+    );
+    gh.lazySingleton<_i596.Downloads>(
+      () => _i914.LocalDownloads(
+        gh<_i827.DownloadEngine>(),
+        gh<_i68.LocalFiles>(),
+        gh<_i657.HistoryStore>(),
+        gh<_i68.AppDirectories>(),
+        gh<_i678.DeviceSaver>(),
+      ),
+      dispose: _i914.closeDownloads,
+    );
+    gh.factoryParam<_i442.DownloadCubit, _i596.DownloadKind, dynamic>(
+      (kind, _) => _i442.DownloadCubit(
+        gh<_i596.LinkInspector>(),
+        gh<_i596.Downloads>(),
+        kind,
+      ),
     );
     gh.factory<_i305.ExtractPdfCubit>(
       () => _i305.ExtractPdfCubit(gh<_i635.PdfExtractRepository>()),

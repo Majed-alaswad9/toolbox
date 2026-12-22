@@ -2,6 +2,13 @@
 
 ## Unreleased · 2026-12-22
 
+### Downloads
+
+- Added the **Downloads** category with **File downloader**: paste a direct HTTPS link, see the file's name and size, then download it with pause, resume and cancel.
+- Added **Video downloader**: paste a link to a video file or to a page that openly offers one, confirm you may save it, and pick the videos to download. Streaming-only, protected and social-network videos are refused with the reason.
+- Downloads go on in the background with a notification (with the percentage and time left on Android), survive closing the app, keep their notification after a restart, and are checked before they are saved. Finished files can be shared or saved to the device.
+- Added background_downloader 9.8.1, html and mime, and the Android notification and user-initiated job permissions.
+
 ### Merge audio
 
 - Added **Merge audio**: choose 2 to 20 sound files from Files, put them in order and save them as one MP3, M4A (AAC) or WAV. Formats, sample rates and mono or stereo can be mixed. Silence between files and even volume are optional.

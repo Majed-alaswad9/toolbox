@@ -32,7 +32,7 @@ class AppScaffold extends StatelessWidget {
   );
 }
 
-enum TextRole { display, headline, title, body, hint, label }
+enum TextRole { display, headline, title, body, hint, label, code }
 
 class AppText extends StatelessWidget {
   const AppText(
@@ -57,6 +57,10 @@ class AppText extends StatelessWidget {
       TextRole.title => type.titleMedium,
       TextRole.body || TextRole.hint => type.bodyMedium,
       TextRole.label => type.labelLarge,
+      TextRole.code => type.titleMedium?.copyWith(
+        fontFamily: AppTypography.codeFamily,
+        height: 1.5,
+      ),
     };
     return Text(
       text,

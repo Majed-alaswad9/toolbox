@@ -1,5 +1,7 @@
 import Flutter
 import UIKit
+import UserNotifications
+import background_downloader
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -7,7 +9,26 @@ import UIKit
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+    // Taps on download notifications reach the downloader through this.
+    UNUserNotificationCenter.current().delegate = self
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+
+  /// iOS can wake the app for a finished download before any scene, and so
+  /// any plugin, exists.
+  override func application(
+    _ application: UIApplication,
+    handleEventsForBackgroundURLSession identifier: String,
+    completionHandler: @escaping () -> Void
+  ) {
+    if BDPlugin.handleEventsForBackgroundURLSession(
+      identifier: identifier, completionHandler: completionHandler)
+    {
+      return
+    }
+    super.application(
+      application, handleEventsForBackgroundURLSession: identifier,
+      completionHandler: completionHandler)
   }
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
@@ -19,6 +40,8 @@ import UIKit
       AudioPreview.register(with: registrar.messenger())
       NetworkInfo.register(with: registrar.messenger())
       PdfPages.register(with: registrar.messenger())
+      FileExporter.register(with: registrar)
+      SecretClipboard.register(with: registrar.messenger())
     }
   }
 }

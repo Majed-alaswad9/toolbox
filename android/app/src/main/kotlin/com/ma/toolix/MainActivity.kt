@@ -12,6 +12,7 @@ class MainActivity : FlutterActivity() {
     private var network: NetworkInfo? = null
     private var pdf: MethodChannel? = null
     private var pages: PdfPages? = null
+    private var clipboard: SecretClipboard? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -23,6 +24,7 @@ class MainActivity : FlutterActivity() {
             messenger.makeBackgroundTaskQueue()
         ).apply { setMethodCallHandler(ImageCodec(applicationContext)) }
         network = NetworkInfo(this, messenger)
+        clipboard = SecretClipboard(applicationContext, messenger)
         pages = PdfPages()
         pdf = MethodChannel(
             messenger, "com.ma.toolix/pdf", StandardMethodCodec.INSTANCE,
@@ -49,6 +51,8 @@ class MainActivity : FlutterActivity() {
         images = null
         network?.dispose()
         network = null
+        clipboard?.dispose()
+        clipboard = null
         pdf?.setMethodCallHandler(null)
         pdf = null
         pages = null

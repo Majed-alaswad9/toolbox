@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:path/path.dart' as p;
 import 'package:toolix/core/services/local_files.dart';
 import 'package:toolix/features/audio/domain/audio_convert.dart';
@@ -11,6 +13,7 @@ import 'package:toolix/features/audio/domain/audio_trim.dart';
 import 'package:toolix/features/images/domain/metadata.dart';
 import 'package:toolix/features/images/domain/photo.dart';
 import 'package:toolix/core/services/file_selection.dart';
+import 'package:toolix/features/downloads/domain/download.dart';
 import 'package:toolix/features/network/domain/dns.dart';
 import 'package:toolix/features/network/domain/monitor.dart';
 import 'package:toolix/features/network/domain/network_info.dart';
@@ -24,6 +27,8 @@ import 'package:toolix/features/pdf/domain/pdf_protect.dart';
 import 'package:toolix/features/pdf/domain/pdf_unlock.dart';
 import 'package:toolix/features/pdf/domain/pdf_reorder.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
+import 'package:toolix/features/utilities/data/device_values.dart';
+import 'package:toolix/features/utilities/data/secret_clipboard.dart';
 
 class MemoryPreferences implements PreferencesRepository {
   MemoryPreferences([this.value = const Preferences()]);
@@ -1084,4 +1089,141 @@ class TestMerger implements AudioMerger {
 
   @override
   Future<void> discard(AudioFile file) async => discarded.add(file.name);
+}
+
+class TestInspector implements LinkInspector {
+  TestInspector([this.found = const []]);
+  List<RemoteFile> found;
+  DownloadFailure? error;
+  final asked = <DownloadLink>[];
+
+  /// Holds the answer back until completed.
+  Completer<void>? gate;
+
+  @override
+  Future<RemoteFile> file(DownloadLink link) async =>
+      (await videos(link)).single;
+
+  @override
+  Future<List<RemoteFile>> videos(DownloadLink link) async {
+    asked.add(link);
+    await gate?.future;
+    if (error case final error?) throw error;
+    return found;
+  }
+}
+
+/// Keeps downloads in memory. Tests move them along with [set] and [finish].
+class TestDownloads implements Downloads {
+  TestDownloads({Map<DownloadKind, List<SavedDownload>>? saved})
+    : saved = saved ?? {};
+  final Map<DownloadKind, List<SavedDownload>> saved;
+  final calls = <String>[];
+  final taps = StreamController<DownloadKind>.broadcast();
+  final _changes = StreamController<void>.broadcast();
+  final _finished = StreamController<DownloadKind>.broadcast();
+  DownloadNotices? notices;
+
+  /// Whether the notifications had texts before downloads were picked up.
+  bool? localizedFirst;
+  DownloadFailure? error;
+  bool? placed = true;
+
+  @override
+  List<Download> active = const [];
+  @override
+  Stream<void> get changes => _changes.stream;
+  @override
+  Stream<DownloadKind> get finished => _finished.stream;
+  @override
+  Stream<DownloadKind> get opened => taps.stream;
+
+  void set(List<Download> next) {
+    active = next;
+    _changes.add(null);
+  }
+
+  void finish(Download download, SavedDownload file) {
+    set([
+      for (final other in active)
+        if (other.id != download.id) other,
+    ]);
+    saved[download.kind] = [file, ...?saved[download.kind]];
+    _finished.add(download.kind);
+  }
+
+  @override
+  Future<void> localize(DownloadNotices notices) async =>
+      this.notices = notices;
+
+  @override
+  Future<void> initialize() async {
+    localizedFirst ??= notices != null;
+    if (error case final error?) throw error;
+  }
+
+  @override
+  Future<void> start(RemoteFile file, DownloadKind kind) async {
+    if (error case final error?) throw error;
+    calls.add('start ${file.name}');
+    set([
+      Download(
+        id: file.name,
+        kind: kind,
+        name: file.name,
+        bytes: file.bytes,
+        resumable: file.resumable,
+      ),
+      ...active,
+    ]);
+  }
+
+  @override
+  Future<void> pause(String id) async => calls.add('pause $id');
+  @override
+  Future<void> resume(String id) async => calls.add('resume $id');
+  @override
+  Future<void> cancel(String id) async {
+    calls.add('cancel $id');
+    set([
+      for (final other in active)
+        if (other.id != id) other,
+    ]);
+  }
+
+  @override
+  Future<List<SavedDownload>> recent(DownloadKind kind) async => [
+    ...?saved[kind],
+  ];
+  @override
+  Future<void> share(SavedDownload file, ShareOrigin origin) async =>
+      calls.add('share ${file.name}');
+  @override
+  Future<bool> saveToDevice(SavedDownload file) async {
+    calls.add('place ${file.name}');
+    return placed ?? (throw const FormatException());
+  }
+}
+
+/// A fixed day and repeatable random numbers.
+class TestDevice extends DeviceValues {
+  TestDevice([DateTime? time]) : time = time ?? DateTime(2026, 12, 22, 9);
+  DateTime time;
+
+  @override
+  final Random random = Random(7);
+
+  @override
+  DateTime now() => time;
+}
+
+class TestClipboard implements SecretClipboard {
+  final copied = <String>[];
+  bool fails = false;
+
+  @override
+  Future<void> copy(String secret) async {
+    if (fails) throw PlatformException(code: 'clipboard');
+    copied.add(secret);
+  }
 }

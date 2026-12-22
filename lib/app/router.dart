@@ -11,6 +11,9 @@ import '../features/audio/presentation/merge_audio_cubit.dart';
 import '../features/audio/presentation/merge_audio_screen.dart';
 import '../features/audio/presentation/trim_cubit.dart';
 import '../features/audio/presentation/trim_screen.dart';
+import '../features/downloads/domain/download.dart';
+import '../features/downloads/presentation/download_cubit.dart';
+import '../features/downloads/presentation/download_screen.dart';
 import '../features/home/domain/catalog.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/home/presentation/tools_screen.dart';
@@ -64,6 +67,16 @@ import '../features/videos/presentation/merge_cubit.dart';
 import '../features/videos/presentation/merge_screen.dart';
 import '../features/videos/presentation/video_cubit.dart';
 import '../features/videos/presentation/video_screen.dart';
+import '../features/utilities/presentation/password_cubit.dart';
+import '../features/utilities/presentation/password_screen.dart';
+import '../features/utilities/presentation/color_cubit.dart';
+import '../features/utilities/presentation/color_screen.dart';
+import '../features/utilities/presentation/dates_cubit.dart';
+import '../features/utilities/presentation/dates_screen.dart';
+import '../features/utilities/presentation/age_cubit.dart';
+import '../features/utilities/presentation/age_screen.dart';
+import '../features/utilities/presentation/uuid_cubit.dart';
+import '../features/utilities/presentation/uuid_screen.dart';
 import 'shell.dart';
 
 /// Creates one Cubit per visit to a tool.
@@ -97,6 +110,12 @@ typedef ToolFactories = ({
   ExtractPdfCubit Function() pdfExtract,
   ProtectPdfCubit Function() pdfProtect,
   UnlockPdfCubit Function() pdfUnlock,
+  DownloadCubit Function(DownloadKind kind) download,
+  PasswordCubit Function() password,
+  ColorCubit Function() color,
+  DatesCubit Function() dates,
+  AgeCubit Function() age,
+  UuidCubit Function() uuid,
 });
 
 /// Tabs keep their own stacks. Tools and categories open above the tabs and
@@ -215,6 +234,34 @@ GoRouter createRouter(FileSelection? galleryFiles, ToolFactories tools) {
           Tool.unlockPdf => () => BlocProvider(
             create: (_) => tools.pdfUnlock()..initialize(),
             child: const UnlockPdfScreen(),
+          ),
+          Tool.fileDownload || Tool.videoDownload => () => BlocProvider(
+            create: (_) => tools.download(
+              entry == Tool.videoDownload
+                  ? DownloadKind.video
+                  : DownloadKind.file,
+            )..initialize(),
+            child: const DownloadScreen(),
+          ),
+          Tool.password => () => BlocProvider(
+            create: (_) => tools.password(),
+            child: const PasswordScreen(),
+          ),
+          Tool.color => () => BlocProvider(
+            create: (_) => tools.color(),
+            child: const ColorScreen(),
+          ),
+          Tool.dates => () => BlocProvider(
+            create: (_) => tools.dates(),
+            child: const DatesScreen(),
+          ),
+          Tool.age => () => BlocProvider(
+            create: (_) => tools.age(),
+            child: const AgeScreen(),
+          ),
+          Tool.uuid => () => BlocProvider(
+            create: (_) => tools.uuid(),
+            child: const UuidScreen(),
           ),
           Tool.videoMerge => () => BlocProvider(
             create: (_) => tools.merge(),

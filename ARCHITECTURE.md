@@ -154,6 +154,20 @@ This adapts [Flutter's architecture recommendations](https://docs.flutter.dev/ap
 - **Names.** Output names are generated, so original names stay out of history and shares.
 - **Cancellation** is checked before and after encoding and between saved chunks. Leaving the screen requests cancellation immediately. A commit already in progress finishes. The active job keeps its temporary picker copy until the repository returns, then releases it in [Dart's finally block](https://dart.dev/language/error-handling#finally) on both success and failure. When idle, the Cubit releases its selection on close.
 
+## Download tools
+
+`/downloads/file` and `/downloads/video` share `DownloadScreen` and a route-scoped `DownloadCubit`, built for one `DownloadKind`. The domain (`download.dart`) holds `DownloadLink.parse`, the restricted sites, `RemoteFile`, `Download`, `DownloadFailure` and two contracts: `LinkInspector` looks at a link and `Downloads` runs transfers.
+
+- `HttpsInspector` asks for the first 4 KB with a `Range` header, so one request gives the name, size, type, content and whether the server can continue a file. It follows up to five redirects by hand and checks each hop, so none leaves HTTPS or reaches a restricted site. A page sent in full is used as it is, up to 4 MB. `readVideoPage` parses it with `html` in an isolate and runs no scripts. Up to 12 links are tried, four at a time, and only those whose first bytes are a video are offered.
+- `downloadName` takes the name from `Content-Disposition`, then the link, then the site. `safeName` removes folders, control and direction characters and leading dots, and limits it to 180 bytes.
+- `BackgroundEngine` is the only code that knows `background_downloader`. Android 14 and later run a [user-initiated data transfer job](https://developer.android.com/develop/background-work/background-tasks/uidt), earlier versions use WorkManager, and iOS uses a [background URLSession](https://developer.apple.com/documentation/foundation/downloading-files-in-the-background). Each job writes to `downloads/<id>/` in the app's support directory and keeps its expected size in the package's record.
+- `LocalDownloads` lives as long as the app and is the one source of active downloads. `ToolixApp` gives it the notification texts and then initializes it at launch, so a transfer that ended while the app was closed is saved then. News that arrives before the stored jobs are known is held back and applied after. A complete file must have the expected size, and a video must start like one, before `LocalFiles.adopt` moves it to the saved files.
+- The record, which holds the link, is deleted once a download is saved, cancelled or dismissed. The package writes a last record when it reports a cancellation, so late news about a dropped job deletes it again. On Android the package also stores the link with a notification, to answer a tap, and removes it on the tap or at the first launch after the notification is gone.
+- `Downloads.localize` sets the notification texts per tool group, before `initialize` and after a language change. A stored job comes back without its texts, and Android runs a job without a notification through WorkManager, which some manufacturers block in the background. On Android the running text has the percentage and the time left, before the name because names can be long. iOS leaves them out, since it can't update a notification.
+- At launch on Android, `clearPartials` deletes the engine's leftover partial files, only when no job is stored.
+- `DeviceSaver` copies a saved file to a place the user picks: `FileExporter.swift` on iOS through `com.ma.toolix/files`, and file_picker's streamed save on Android. Neither loads the file into memory.
+- A tapped notification opens its tool, unless it is already shown.
+
 ## Local I/O
 
 - `FileSelection` asks the platform for a single file. Cancellation returns null. Only the name and length are displayed. Future readers can stream bytes. The OS or provider may materialize its own copy.
@@ -161,6 +175,7 @@ This adapts [Flutter's architecture recommendations](https://docs.flutter.dev/ap
 - `save` accepts a single safe filename, writes chunks sequentially into a new `toolix-part-` documents subdirectory, closes the handle, renames the directory to mark it complete, then inserts history. It reports cumulative bytes and checks cancellation between chunks and before registration. Ordinary errors attempt to remove only that new directory. No original file is modified.
 - `HistoryStore` lazily opens `toolix.db` v1. The schema stores an operation key, relative output path, byte count and UTC creation time. Use non-sensitive operation identifiers. Recent entries are newest first. The database closes on container reset. See [Flutter SQLite guidance](https://docs.flutter.dev/cookbook/persistence/sqlite).
 - File and database operations are not one atomic transaction. The first workspace of each launch removes leftover `toolix-work-` and `toolix-part-` directories. A kill between the rename and the insert can still leave one complete but unlisted file. Such files are kept, because deleting unlisted outputs would destroy user files if the database were ever lost.
+- `adopt` moves a finished file from the app's own storage into a new saved folder and records it in history. If the history write fails, the file goes back.
 - `discardTemporary` deletes a picker's copy only when its resolved path is inside the app's temporary directory.
 
 ## Errors and privacy

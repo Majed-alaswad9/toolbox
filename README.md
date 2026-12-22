@@ -1,6 +1,6 @@
 # Toolix
 
-An offline-first Flutter app for Android and iOS. It currently offers images to PDF, PDF pages to images, PDF merging, a connection monitor, DNS lookup, network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, audio trimming and conversion, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
+An offline-first Flutter app for Android and iOS. It currently offers file and video downloads, images to PDF, PDF pages to images, PDF merging, a connection monitor, DNS lookup, network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, audio trimming and conversion, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
 
 ## Run locally
 
@@ -23,7 +23,7 @@ Home lists the tool categories, a few quick tools and a search field that matche
 
 Open **Network → Speed test** and tap **Start**. Toolix measures ping and jitter, then download, then upload, with a live dial and a line of the speed for each direction. A test takes about 25 seconds and can be stopped at any time. The result shows the data it used and which everyday uses the connection suits: browsing, HD and 4K video, video calls and online gaming. The last 10 results stay on the device.
 
-Only the network tools use the internet. The speed test talks to Cloudflare's speed test service over HTTPS, sends only random test data and uploads nothing from the device. Cloudflare sees the device's IP address, as for any website. One test uses at most 370 MB, so a fast connection ends on that budget rather than the 10-second limit for each direction.
+Only the network and download tools use the internet, and only after you start them. The speed test talks to Cloudflare's speed test service over HTTPS, sends only random test data and uploads nothing from the device. Cloudflare sees the device's IP address, as for any website. One test uses at most 370 MB, so a fast connection ends on that budget rather than the 10-second limit for each direction.
 
 ## See your network details
 
@@ -36,6 +36,20 @@ Three things need a tap. **Show public IP** asks Cloudflare which address it see
 Open **Network → DNS lookup**, enter a domain or paste a link, choose a record type (A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, SRV or PTR) and a resolver (Cloudflare, Google or AdGuard), and tap **Look up**. Each record shows its value, TTL and a copy button. MX and SRV records are listed by priority, a CNAME chain is shown in full, and DNSSEC-validated answers are marked. An IP address is looked up in reverse. Names in other scripts, such as Arabic domains, are converted to punycode. Changing the type or resolver repeats the lookup.
 
 Queries go over encrypted DNS-over-HTTPS to the chosen resolver, which sees the name and the device's IP address. The last 10 names and the chosen resolver stay on the device and can be cleared. Results are not saved.
+
+## Download a file
+
+Open **Downloads → Download file**, paste a direct link and tap **Check link**. Toolix shows the file's name, size and site before anything is saved. Tap **Download** to start. The card shows progress, speed and time left, with **Pause** when the server can continue a file, and **Cancel**. Up to three downloads run at once.
+
+Downloads go on when you leave Toolix, with a notification if you allow it. On Android it shows the percentage, the time left and a progress bar. The first download asks for that permission, and refusing it only hides the notifications. Finished files are kept in Toolix. **Save to device** opens the system's save dialog, and **Share file** opens the share sheet.
+
+Only HTTPS links work. A plain `http` link is tried over HTTPS. A link that opens a web page, needs a sign-in, or has expired is refused with the reason.
+
+## Download a video
+
+Open **Downloads → Download video** and paste a link to a video file, or to a page that openly offers one. Tap **Find videos**, confirm that you own the videos or have permission to save them, and pick the ones to download. The rest works like file downloads.
+
+Toolix reads the video files a page names in its video tags, sharing tags, structured data and links, up to 12 per page, and checks each one's content. It runs no scripts from the page. Protected videos and live or segmented streams (HLS, DASH) can't be saved. YouTube, TikTok, Instagram, Facebook, X and similar sites are refused, because their terms don't allow it.
 
 ## Turn photos into a PDF
 

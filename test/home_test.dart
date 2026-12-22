@@ -57,6 +57,7 @@ void main() {
     expect(findTools('كلمة مرور', arabic.toolWords), [
       Tool.protectPdf,
       Tool.unlockPdf,
+      Tool.password,
     ]);
     expect(findTools('remove password', english.toolWords), [Tool.unlockPdf]);
     expect(findTools('decrypt pdf', english.toolWords), [Tool.unlockPdf]);
@@ -83,7 +84,25 @@ void main() {
     expect(findTools('cut mp3', english.toolWords), [Tool.audioTrim]);
     expect(findTools('قلب', arabic.toolWords), [Tool.rotate]);
     expect(findTools('flip', english.toolWords), [Tool.rotate]);
-    expect(findTools('video', english.toolWords), ToolCategory.video.tools);
+    expect(findTools('video', english.toolWords), [
+      ...ToolCategory.video.tools,
+      Tool.videoDownload,
+    ]);
+    expect(findTools('file downloader', english.toolWords), [
+      Tool.fileDownload,
+    ]);
+    expect(findTools('video downloader', english.toolWords), [
+      Tool.videoDownload,
+    ]);
+    expect(findTools('download link', english.toolWords), [
+      Tool.fileDownload,
+      Tool.videoDownload,
+    ]);
+    expect(
+      findTools('تنزيل', arabic.toolWords),
+      containsAll([Tool.fileDownload, Tool.videoDownload]),
+    );
+    expect(findTools('تحميل فيديو', arabic.toolWords), [Tool.videoDownload]);
     expect(findTools('gif', english.toolWords), contains(Tool.videoGif));
     expect(findTools('animated gif', english.toolWords), [Tool.videoGif]);
     expect(findTools('متحركة', arabic.toolWords), [Tool.videoGif]);
@@ -124,6 +143,14 @@ void main() {
     expect(findTools('public ip', english.toolWords), [Tool.networkInfo]);
     expect(findTools('5g', english.toolWords), [Tool.networkInfo]);
     expect(findTools('عنوان ip', arabic.toolWords), [Tool.networkInfo]);
+    expect(findTools('password generator', english.toolWords), [Tool.password]);
+    expect(findTools('كلمة سر', arabic.toolWords), contains(Tool.password));
+    expect(findTools('hex', english.toolWords), [Tool.color]);
+    expect(findTools('ألوان', arabic.toolWords), contains(Tool.color));
+    expect(findTools('calculator', english.toolWords), [Tool.dates, Tool.age]);
+    expect(findTools('هجري', arabic.toolWords), [Tool.dates, Tool.age]);
+    expect(findTools('عمري', arabic.toolWords), [Tool.age]);
+    expect(findTools('guid', english.toolWords), [Tool.uuid]);
     for (final category in ToolCategory.values) {
       expect(category.tools, isNotEmpty);
     }
@@ -147,7 +174,7 @@ void main() {
             expect(find.text(strings.toolTitle(tool)), findsOneWidget);
           }
           // Only built tools are offered.
-          expect(find.byType(CategoryTile), findsNWidgets(5));
+          expect(find.byType(CategoryTile), findsNWidgets(7));
 
           await tapVisible(tester, find.text(strings.viewAll));
           expect(find.byType(ToolsScreen), findsOneWidget);
@@ -174,10 +201,16 @@ void main() {
           expect(find.byType(HomeScreen), findsOneWidget);
 
           final dark = appearance == Appearance.dark;
-          await tapVisible(
-            tester,
-            find.byTooltip(dark ? strings.switchToLight : strings.switchToDark),
+          final toggle = find.byTooltip(
+            dark ? strings.switchToLight : strings.switchToDark,
           );
+          // The header is above the categories.
+          await tester.scrollUntilVisible(
+            toggle,
+            -200,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await tapVisible(tester, toggle);
           expect(
             settings.state.preferences.appearance,
             dark ? Appearance.light : Appearance.dark,
@@ -204,9 +237,9 @@ void main() {
     expect(find.text('Resize and save'), findsNothing);
     await tester.pageBack();
     await tester.pumpAndSettle();
-    await tester.enterText(field, 'calculator');
+    await tester.enterText(field, 'zebra');
     await tester.pumpAndSettle();
-    expect(find.text('No tools match “calculator”.'), findsOneWidget);
+    expect(find.text('No tools match “zebra”.'), findsOneWidget);
     await tapVisible(tester, find.byTooltip('Clear'));
     expect(find.text('Categories'), findsOneWidget);
   });

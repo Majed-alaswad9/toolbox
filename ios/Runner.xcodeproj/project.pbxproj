@@ -24,6 +24,8 @@
 		B601E017ABCDDC5600515810 /* NetworkInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = B601E016ABCDDC5600515810 /* NetworkInfo.swift */; };
 		B601E01BABCDDC5600515810 /* PdfPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = B601E01AABCDDC5600515810 /* PdfPages.swift */; };
 		B601E01DABCDDC5600515810 /* AudioPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = B601E01CABCDDC5600515810 /* AudioPreview.swift */; };
+		B601E01FABCDDC5600515810 /* FileExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B601E01EABCDDC5600515810 /* FileExporter.swift */; };
+		B601E021ABCDDC5600515810 /* SecretClipboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B601E020ABCDDC5600515810 /* SecretClipboard.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -75,6 +77,8 @@
 		B601E016ABCDDC5600515810 /* NetworkInfo.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NetworkInfo.swift; sourceTree = "<group>"; };
 		B601E01AABCDDC5600515810 /* PdfPages.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PdfPages.swift; sourceTree = "<group>"; };
 		B601E01CABCDDC5600515810 /* AudioPreview.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AudioPreview.swift; sourceTree = "<group>"; };
+		B601E01EABCDDC5600515810 /* FileExporter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FileExporter.swift; sourceTree = "<group>"; };
+		B601E020ABCDDC5600515810 /* SecretClipboard.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SecretClipboard.swift; sourceTree = "<group>"; };
 		B601E018ABCDDC5600515810 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -147,6 +151,8 @@
 				B601E016ABCDDC5600515810 /* NetworkInfo.swift */,
 				B601E01AABCDDC5600515810 /* PdfPages.swift */,
 				B601E01CABCDDC5600515810 /* AudioPreview.swift */,
+				B601E01EABCDDC5600515810 /* FileExporter.swift */,
+				B601E020ABCDDC5600515810 /* SecretClipboard.swift */,
 				B601E018ABCDDC5600515810 /* Runner.entitlements */,
 				7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
@@ -318,6 +324,8 @@
 				B601E017ABCDDC5600515810 /* NetworkInfo.swift in Sources */,
 				B601E01BABCDDC5600515810 /* PdfPages.swift in Sources */,
 				B601E01DABCDDC5600515810 /* AudioPreview.swift in Sources */,
+				B601E01FABCDDC5600515810 /* FileExporter.swift in Sources */,
+				B601E021ABCDDC5600515810 /* SecretClipboard.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 				7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */,
 			);
