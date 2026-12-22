@@ -1,6 +1,22 @@
 # Changelog
 
-## Unreleased · 2026-12-21
+## Unreleased · 2026-12-22
+
+### Merge audio
+
+- Added **Merge audio**: choose 2 to 20 sound files from Files, put them in order and save them as one MP3, M4A (AAC) or WAV. Formats, sample rates and mono or stereo can be mixed. Silence between files and even volume are optional.
+- Fixed on iOS: sound decoded from an MP3 to WAV sometimes ended with about 12 to 24 ms of added silence.
+
+### Convert audio
+
+- Added **Convert audio**: choose up to 20 sound files from Files and save each as MP3, M4A (AAC) or WAV. Three quality levels show the expected size first. AAC can be copied into M4A without re-encoding. Each file gets its own result, and all copies can be shared together.
+- MP3 is encoded on the device with LAME 3.100, compiled from its official source as a separate library.
+- Added **Open-source licenses** to Settings.
+
+### Trim audio
+
+- Added the **Audio** category with **Trim audio**: choose a sound file from Files, pick the part to keep on its waveform with handles, 0.1-second buttons and zoom, listen to it, then save it as M4A or WAV. An MP3 can stay an MP3, cut without re-encoding.
+- The native sound export can save a part of a file. `LocalVideos` and `LocalAudio` share `native_media.dart`.
 
 ### Unlock PDF
 

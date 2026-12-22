@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 abstract final class AppColors {
@@ -21,6 +21,7 @@ abstract final class AppColors {
 abstract final class AppCategoryColors {
   static const video = Color(0xffdb4672);
   static const images = Color(0xff6366f1);
+  static const audio = Color(0xff059669);
   static const network = Color(0xff0891b2);
   static const pdf = Color(0xffea580c);
 }
@@ -49,6 +50,9 @@ abstract final class AppSpacing {
 
   /// Tallest a picture preview may be, so portrait results stay on screen.
   static const preview = 320.0;
+
+  /// Height of a sound's waveform.
+  static const waveform = 112.0;
 
   /// Widest a speed gauge is drawn.
   static const gauge = 300.0;

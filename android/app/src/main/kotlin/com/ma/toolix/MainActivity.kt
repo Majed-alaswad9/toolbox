@@ -7,6 +7,7 @@ import io.flutter.plugin.common.StandardMethodCodec
 
 class MainActivity : FlutterActivity() {
     private var video: VideoProcessor? = null
+    private var audio: AudioPreview? = null
     private var images: MethodChannel? = null
     private var network: NetworkInfo? = null
     private var pdf: MethodChannel? = null
@@ -16,6 +17,7 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
         video = VideoProcessor(applicationContext, messenger)
+        audio = AudioPreview(applicationContext, messenger)
         images = MethodChannel(
             messenger, "com.ma.toolix/images", StandardMethodCodec.INSTANCE,
             messenger.makeBackgroundTaskQueue()
@@ -41,6 +43,8 @@ class MainActivity : FlutterActivity() {
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         video?.dispose()
         video = null
+        audio?.dispose()
+        audio = null
         images?.setMethodCallHandler(null)
         images = null
         network?.dispose()

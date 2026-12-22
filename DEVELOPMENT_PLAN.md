@@ -16,7 +16,7 @@ Establish the project foundation, design system, shared local services and appli
 | 6 | Video tools | Compression, resizing, conversion and GIF implemented. Video to audio, Merge videos and Video info awaiting review. Other video tools require approval |
 | 7 | Network tools | Internet speed test, network info, DNS lookup and connection monitor awaiting review. Other network tools require approval |
 | 8 | PDF tools | Images to PDF, PDF to images, Merge PDF, Compress PDF, Reorder PDF, Extract pages, Protect PDF and Unlock PDF awaiting review. Other PDF tools require approval |
-| 9 | Audio tools | Planned |
+| 9 | Audio tools | Trim audio, Convert audio and Merge audio approved. None has run on an Android device yet. Other audio tools require approval |
 | 10 | File tools and authorized downloader | Planned |
 | 11 | Utility tools | Planned |
 | 12 | Text tools | Planned |

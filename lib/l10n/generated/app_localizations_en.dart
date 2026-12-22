@@ -2727,4 +2727,340 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pdfUnlockFailed => 'The unlocked PDF couldn’t be saved.';
+
+  @override
+  String get categoryAudio => 'Audio';
+
+  @override
+  String get audioTrim => 'Trim audio';
+
+  @override
+  String get audioTrimHint => 'Keep one part of a song or recording';
+
+  @override
+  String get audioTrimWords =>
+      'trim cut shorten split ringtone song music voice recording mp3 m4a wav aac';
+
+  @override
+  String get audioTrimHelp =>
+      'Choose a sound file from Files, then pick the part to keep. Your original stays unchanged.';
+
+  @override
+  String get audioPick => 'Choose audio file';
+
+  @override
+  String get audioPickAnother => 'Choose another file';
+
+  @override
+  String get audioReading => 'Reading the sound…';
+
+  @override
+  String get audioPart => 'Part to keep';
+
+  @override
+  String get audioStart => 'Start';
+
+  @override
+  String get audioEnd => 'End';
+
+  @override
+  String audioLength(String time) {
+    return 'Length: $time';
+  }
+
+  @override
+  String get audioStartEarlier => 'Start 0.1 s earlier';
+
+  @override
+  String get audioStartLater => 'Start 0.1 s later';
+
+  @override
+  String get audioEndEarlier => 'End 0.1 s earlier';
+
+  @override
+  String get audioEndLater => 'End 0.1 s later';
+
+  @override
+  String get audioPlay => 'Play this part';
+
+  @override
+  String get audioStop => 'Stop';
+
+  @override
+  String get audioZoomIn => 'Zoom in';
+
+  @override
+  String get audioZoomOut => 'Zoom out';
+
+  @override
+  String get audioWhole => 'Drag the start or end to choose a part.';
+
+  @override
+  String get audioTrimMp3Info =>
+      'The MP3 is cut without re-encoding, so quality is unchanged. The cut can be up to 0.1 s off.';
+
+  @override
+  String get audioTrimInfo =>
+      'Title, artist and cover aren’t copied. Keep this screen open until saving finishes.';
+
+  @override
+  String get audioTrimAction => 'Save this part';
+
+  @override
+  String get audioTrimming => 'Trimming audio…';
+
+  @override
+  String get audioTrimNew => 'Trim another file';
+
+  @override
+  String get audioShare => 'Share audio';
+
+  @override
+  String get audioRecent => 'Recent audio';
+
+  @override
+  String get audioTrimFailed =>
+      'This part couldn’t be saved. Try another format or file.';
+
+  @override
+  String get audioNoSound => 'This file has no sound. Choose another one.';
+
+  @override
+  String get audioTooShort => 'This file is too short to trim.';
+
+  @override
+  String get audioUnsupported =>
+      'This sound can’t be read. It may be damaged, protected or in a format this device doesn’t support.';
+
+  @override
+  String get audioPlayFailed => 'This part couldn’t be played.';
+
+  @override
+  String get audioReaderMissing =>
+      'The audio reader is missing from this build. Update and reopen the app.';
+
+  @override
+  String get audioConvert => 'Convert audio';
+
+  @override
+  String get audioConvertHint =>
+      'Change songs and recordings to MP3, M4A or WAV';
+
+  @override
+  String get audioConvertWords =>
+      'audio converter convert change format mp3 aac m4a wav flac ogg song music voice recording bitrate several files';
+
+  @override
+  String audioConvertHelp(int limit) {
+    return 'Choose up to $limit sound files from Files. Each one gets its own copy, and your originals stay unchanged.';
+  }
+
+  @override
+  String get audioPickMany => 'Choose audio files';
+
+  @override
+  String get audioAddMore => 'Add files';
+
+  @override
+  String get audioRemove => 'Remove this file';
+
+  @override
+  String audioCount(int count, int limit) {
+    return '$count of $limit files';
+  }
+
+  @override
+  String audioFull(int limit) {
+    return 'You can convert up to $limit files at a time.';
+  }
+
+  @override
+  String audioLimited(int limit) {
+    return 'Only the first $limit files were added.';
+  }
+
+  @override
+  String audioConvertSize(String format, String size) {
+    return '$format, about $size';
+  }
+
+  @override
+  String get audioConvertMp3Info =>
+      'MP3 plays almost everywhere. The sound is encoded again, so quality can drop slightly.';
+
+  @override
+  String get audioConvertM4aInfo =>
+      'M4A holds AAC sound, which sounds better than MP3 at the same size.';
+
+  @override
+  String get audioConvertWavInfo =>
+      'WAV is uncompressed 16-bit sound for editing apps. Files are large, and quality doesn’t improve.';
+
+  @override
+  String get audioKeepAac => 'Copy AAC sound without re-encoding';
+
+  @override
+  String get audioQuality => 'Quality';
+
+  @override
+  String get audioQualitySmall => 'Small file';
+
+  @override
+  String get audioQualityBalanced => 'Balanced';
+
+  @override
+  String get audioQualityHigh => 'High';
+
+  @override
+  String audioQualityInfo(int rate) {
+    return '$rate kbps for stereo and half that for mono. Sound with a low sample rate gets less.';
+  }
+
+  @override
+  String get audioConvertInfo =>
+      'Title, artist and cover aren’t copied. Keep this screen open until all files are done.';
+
+  @override
+  String get audioConvertAction => 'Convert and save';
+
+  @override
+  String audioConverting(int index, int total) {
+    return 'File $index of $total…';
+  }
+
+  @override
+  String get audioConvertingThis => 'Converting…';
+
+  @override
+  String get audioNotConverted => 'Not converted';
+
+  @override
+  String get audioConvertStopped =>
+      'Cancelled. The copies that finished were saved.';
+
+  @override
+  String get audioConvertNew => 'Convert other files';
+
+  @override
+  String get audioConvertFailed =>
+      'This file couldn’t be converted. Try another format.';
+
+  @override
+  String get audioConvertTooLarge =>
+      'This sound is too long for this format. Choose M4A.';
+
+  @override
+  String get audioConvertChannels =>
+      'MP3 holds mono or stereo only. Choose M4A or WAV for this file.';
+
+  @override
+  String get licenses => 'Open-source licenses';
+
+  @override
+  String get licensesHint =>
+      'The libraries inside Toolix, including the LAME MP3 encoder';
+
+  @override
+  String get audioConvertSurround => 'Surround sound may be saved as stereo.';
+
+  @override
+  String get audioMerge => 'Merge audio';
+
+  @override
+  String get audioMergeHint =>
+      'Join songs and recordings in the order you choose';
+
+  @override
+  String get audioMergeWords =>
+      'audio merger merge join combine stitch concatenate songs music voice recordings mp3 aac m4a wav';
+
+  @override
+  String audioMergeHelp(int limit) {
+    return 'Choose 2 to $limit sound files from Files to join them into one. They can have different formats. Your originals stay unchanged.';
+  }
+
+  @override
+  String audioMergeSummary(int count, String length) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files · $length',
+      one: '1 file · $length',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get audioMergeOrder =>
+      'Files play from top to bottom. Hold a file or drag its handle to move it.';
+
+  @override
+  String audioPosition(int index) {
+    return 'File $index';
+  }
+
+  @override
+  String audioMergeFull(int limit) {
+    return 'You can merge up to $limit files at a time.';
+  }
+
+  @override
+  String get audioMergeNeedMore => 'Add at least one more file to merge.';
+
+  @override
+  String get audioGap => 'Silence between files';
+
+  @override
+  String get audioGapNone => 'None';
+
+  @override
+  String audioGapSeconds(num seconds) {
+    final intl.NumberFormat secondsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String secondsString = secondsNumberFormat.format(seconds);
+
+    return '$secondsString s';
+  }
+
+  @override
+  String get audioLevel => 'Even out the volume';
+
+  @override
+  String get audioLevelInfo =>
+      'Brings quiet and loud files closer together without distortion. Merging takes longer.';
+
+  @override
+  String get audioMergeInfo =>
+      'The sound is encoded again. Titles, artists and covers aren’t copied. Keep this screen open until saving finishes.';
+
+  @override
+  String audioMergeSize(String size) {
+    return 'The merged file will be about $size.';
+  }
+
+  @override
+  String get audioMergeAction => 'Merge and save';
+
+  @override
+  String get audioMerging => 'Merging audio…';
+
+  @override
+  String get audioMergeNew => 'Merge other files';
+
+  @override
+  String get audioMergeFailed =>
+      'These files couldn’t be merged. Try another format or fewer files.';
+
+  @override
+  String audioMergeFileFailed(String name) {
+    return '“$name” couldn’t be read to the end. Remove it and try again.';
+  }
+
+  @override
+  String get audioMergeTooLong =>
+      'The merged sound would be too long. Remove some files.';
+
+  @override
+  String get audioMergeSurround =>
+      'Surround sound can’t be merged. Choose mono or stereo files.';
 }

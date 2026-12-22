@@ -3,6 +3,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 
 import 'app/toolix.dart';
+import 'features/audio/presentation/convert_audio_cubit.dart';
+import 'features/audio/presentation/merge_audio_cubit.dart';
+import 'features/audio/presentation/trim_cubit.dart';
 import 'features/videos/presentation/details_cubit.dart';
 import 'features/videos/presentation/merge_cubit.dart';
 import 'features/videos/presentation/video_cubit.dart';
@@ -56,6 +59,9 @@ Future<void> main() async {
         video: () => services<VideoCubit>(),
         merge: () => services<VideoMergeCubit>(),
         details: () => services<VideoDetailsCubit>(),
+        audioTrim: () => services<TrimCubit>(),
+        audioConvert: () => services<ConvertAudioCubit>(),
+        audioMerge: () => services<MergeAudioCubit>(),
         compression: () => services<CompressionCubit>(),
         convert: () => services<ConvertCubit>(),
         crop: () => services<CropCubit>(),

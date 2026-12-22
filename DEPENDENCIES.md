@@ -57,6 +57,25 @@ Unlock PDF adds no package or permission. It uses pointycastle's RC4 and MD5 as 
 
 Connection monitor adds no package or permission. It uses `dart:io` `HttpClient` against `https://speed.cloudflare.com/cdn-cgi/trace`, the existing sqflite for summaries and the existing network channel for connection changes. Cloudflare sees the device's IP address and the time of each check while monitoring runs. A measured check is about 970 bytes plus packet headers, about 2.1 MB an hour at one every 2 seconds.
 
+## Trim audio
+
+Trim audio adds no permission and no new library to the app. `media3-exoplayer` 1.9.0 (Apache 2.0) is now declared in `android/app/build.gradle.kts` because playback uses it directly. It was already included through Media3 Transformer. Android also uses [MediaCodec](https://developer.android.com/reference/android/media/MediaCodec), and iOS uses [AVAssetReader](https://developer.apple.com/documentation/avfoundation/avassetreader) and [AVPlayer](https://developer.apple.com/documentation/avfoundation/avplayer). MP3 is cut without an encoder.
+
+## Convert audio
+
+Neither Android nor iOS can encode MP3, so the owner approved adding LAME. Toolix uses [lame](https://pub.dev/packages/lame) 1.1.0 (publisher telosnex.com, first released 2026-11-07, MIT wrapper), which brings `kiln` 1.0.2 as its build helper. The package is new and has few users, so its version is pinned and its build hook, build script, C wrapper and Dart API were read before adding it. Most of `kiln` beyond its download and hook code was not read. The older `flutter_lame` and `dart_lame` have had no release since 2024 and 2022.
+
+- `native_build: source` under `hooks` in `pubspec.yaml` makes every build compile the official [LAME 3.100](https://lame.sourceforge.io/) source instead of downloading the package's ready-made binary. The first build on a machine downloads that source from Debian's server and checks its SHA-256. It needs Xcode for iOS and Android NDK 28.2.13676358 for Android. See Dart's [build hooks](https://dart.dev/tools/hooks).
+- LAME is under the GNU Library General Public License, version 2. It ships unchanged as a separate dynamic library (`liblame.so`, `lame.framework`), without its GPL-licensed MP3 decoder. The app names LAME, its website and its full license under **Settings → Open-source licenses**. The library adds about 247 KB for Android arm64 before compression.
+- Before publishing, the owner should confirm the license conditions, above all for the App Store, where people cannot replace a library inside an installed app. [LAME's own license page](https://lame.sourceforge.io/license.txt) explains its terms. This register is not legal advice.
+- The library has no network code. Nothing leaves the device unless the user shares a copy. No permission was added.
+
+AAC uses the system encoders: Media3 [AudioEncoderSettings](https://developer.android.com/reference/androidx/media3/transformer/AudioEncoderSettings) and [AVAssetWriter](https://developer.apple.com/documentation/avfoundation/avassetwriter).
+
+## Merge audio
+
+Merge audio adds no library, permission or native method. Resampling and loudness are written in Dart. The loudness measurement follows [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770) and is tested against tone levels from [EBU Tech 3341](https://tech.ebu.ch/publications/tech3341). Its work runs in a [Dart isolate](https://dart.dev/language/isolates), and the list uses Flutter's [ReorderableListView](https://api.flutter.dev/flutter/material/ReorderableListView-class.html).
+
 ## Native video processing
 
 Android uses [AndroidX Media3 Transformer](https://developer.android.com/media/media3/transformer/getting-started) and Effect 1.9.0 (Android Open Source Project, Apache 2.0 per Maven metadata), aligned with the project's Media3 libraries. H.264 targets are 0.5, 1.2 and 2.5 Mbps with short-side limits of 360, 540 and 720 pixels and AAC audio. Device encoders can adjust these settings. Review API changes when upgrading the unstable Transformer APIs.

@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 import 'dart:math' show max;
 
@@ -14,6 +13,7 @@ import '../domain/details.dart';
 import '../domain/merge.dart';
 import '../domain/video.dart';
 import 'gif_writer.dart';
+import 'native_media.dart';
 import 'video_container.dart';
 import 'wav_reader.dart';
 
@@ -21,7 +21,7 @@ import 'wav_reader.dart';
 class LocalVideos implements VideoRepository {
   LocalVideos(this._files);
   final LocalFiles _files;
-  static const _channel = MethodChannel('com.ma.toolix/video');
+  static const _channel = videoChannel;
 
   @override
   Future<VideoFile?> pick({bool fromFiles = false}) async {
@@ -82,45 +82,9 @@ class LocalVideos implements VideoRepository {
     ), Duration(milliseconds: duration));
   }
 
-  /// The first sound track, if any, and whether the file also has a picture.
-  Future<({AudioTrack? track, bool video})> _audioInfo(String path) async {
-    try {
-      final result = await _channel.invokeMapMethod<String, Object?>(
-        'audioInfo',
-        {'input': path},
-      );
-      if (result case {'audio': final bool audio, 'video': final bool video}) {
-        if (!audio) return (track: null, video: video);
-        if (result
-            case {
-              'duration': final int duration,
-              'aac': final bool aac,
-              'rate': final int rate,
-              'channels': final int channels,
-            }
-            when duration > 0 && rate > 0 && channels > 0) {
-          return (
-            track: (
-              duration: Duration(milliseconds: duration),
-              aac: aac,
-              sampleRate: rate,
-              channels: channels,
-            ),
-            video: video,
-          );
-        }
-      }
-    } on MissingPluginException {
-      throw VideoFailure.readerMissing;
-    } on PlatformException catch (e) {
-      if (e.code == 'ENOSPC') throw AppFailure.storageFull;
-    }
-    throw AppFailure.unsupported;
-  }
-
   @override
   Future<VideoAudio> audio(String path) async {
-    final info = await _audioInfo(path);
+    final info = await readSound(path);
     return VideoAudio(info.track ?? (throw VideoFailure.noAudio));
   }
 
@@ -195,7 +159,8 @@ class LocalVideos implements VideoRepository {
       await _gif(source.path, scratch, output, job, cancelled, progress);
     } else if (job is VideoAudio) {
       final wav = job.format == AudioFormat.wav;
-      await _encode(
+      await runNative(
+        _channel,
         'audio',
         {
           'input': source.path,
@@ -210,7 +175,8 @@ class LocalVideos implements VideoRepository {
         failure: VideoFailure.audio,
       );
     } else {
-      await _encode(
+      await runNative(
+        _channel,
         switch (job) {
           VideoResize() => 'resize',
           VideoConversion() => 'convert',
@@ -258,7 +224,7 @@ class LocalVideos implements VideoRepository {
           throw VideoFailure.audio;
         }
       case VideoAudio():
-        final info = await _audioInfo(output.path);
+        final info = await readSound(output.path);
         if (info.video ||
             info.track == null ||
             !_sameLength(info.track!.duration, job.track.duration) ||
@@ -385,7 +351,7 @@ class LocalVideos implements VideoRepository {
     final metadata = await _metadata(file.path);
     final duration = metadata['duration'] ?? 0;
     if (duration <= 0) throw AppFailure.unsupported;
-    final sound = await _audioInfo(file.path);
+    final sound = await readSound(file.path);
     return MergeClip(
       file,
       (width: metadata['width']!, height: metadata['height']!),
@@ -405,7 +371,8 @@ class LocalVideos implements VideoRepository {
     final output = File(p.join(scratch.path, 'export.mp4'));
     if (cancelled()) throw AppFailure.cancelled;
     final frame = job.frame;
-    await _encode(
+    await runNative(
+      _channel,
       'merge',
       {
         'inputs': [for (final clip in job.clips) clip.file.path],
@@ -430,7 +397,7 @@ class LocalVideos implements VideoRepository {
     if ((metadata['width'], metadata['height']) !=
             (frame.width, frame.height) ||
         (length - expected).abs() > slack ||
-        (job.audio && (await _audioInfo(output.path)).track == null) ||
+        (job.audio && (await readSound(output.path)).track == null) ||
         await videoContainer(output) != VideoFormat.mp4) {
       throw VideoFailure.merge;
     }
@@ -455,7 +422,8 @@ class LocalVideos implements VideoRepository {
   ) async {
     final frames = p.join(scratch.path, 'frames.rgb');
     final size = job.target;
-    final result = await _encode(
+    final result = await runNative(
+      _channel,
       'gif',
       {
         'input': input,
@@ -492,49 +460,6 @@ class LocalVideos implements VideoRepository {
       cancelled: cancelled,
       progress: (fraction) => progress(.5 + .4 * fraction),
     );
-  }
-
-  // Poll only during the native export. Await its terminal reply before
-  // releasing the workspace, even if the screen has been closed.
-  Future<Object?> _encode(
-    String method,
-    Map<String, Object?> arguments, {
-    required bool Function() cancelled,
-    required void Function(double?) progress,
-    required VideoFailure failure,
-    double share = .9,
-  }) async {
-    var polling = false;
-    final timer = Timer.periodic(const Duration(milliseconds: 250), (
-      timer,
-    ) async {
-      if (polling) return;
-      polling = true;
-      try {
-        if (cancelled()) {
-          await _channel.invokeMethod<void>('cancel');
-          timer.cancel();
-        } else {
-          final value = await _channel.invokeMethod<double>('progress');
-          if (timer.isActive && value != null) progress(share * value);
-        }
-      } on PlatformException {
-        // The export reply is authoritative.
-      } finally {
-        polling = false;
-      }
-    });
-    try {
-      return await _channel.invokeMethod<Object?>(method, arguments);
-    } on MissingPluginException {
-      throw VideoFailure.readerMissing;
-    } on PlatformException catch (e) {
-      if (cancelled()) throw AppFailure.cancelled;
-      if (e.code == 'ENOSPC') throw AppFailure.storageFull;
-      throw failure;
-    } finally {
-      timer.cancel();
-    }
   }
 
   @override

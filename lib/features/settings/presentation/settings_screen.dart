@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/design/design.dart';
@@ -19,34 +19,65 @@ class SettingsScreen extends StatelessWidget {
         padding: AppSpacing.gutter,
         children: [
           const PreferencesPanel(),
+          const SizedBox(height: AppSpacing.md),
+          _LinkCard(
+            icon: Icons.description_outlined,
+            title: strings.licenses,
+            hint: strings.licensesHint,
+            onTap: () => showLicensePage(
+              context: context,
+              applicationName: strings.appName,
+            ),
+          ),
           if (openGallery != null) ...[
             const SizedBox(height: AppSpacing.xl),
             AppText(strings.development, role: TextRole.title),
             const SizedBox(height: AppSpacing.md),
-            AppCard(
-              onTap: openGallery,
-              child: Row(
-                spacing: AppSpacing.md,
-                children: [
-                  const AppGlyph(Icons.dashboard_customize_outlined),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        AppText(strings.showcase, role: TextRole.title),
-                        AppText(strings.showcaseHint, role: TextRole.hint),
-                      ],
-                    ),
-                  ),
-                  const Icon(Icons.chevron_right_rounded),
-                ],
-              ),
+            _LinkCard(
+              icon: Icons.dashboard_customize_outlined,
+              title: strings.showcase,
+              hint: strings.showcaseHint,
+              onTap: openGallery!,
             ),
           ],
         ],
       ),
     );
   }
+}
+
+class _LinkCard extends StatelessWidget {
+  const _LinkCard({
+    required this.icon,
+    required this.title,
+    required this.hint,
+    required this.onTap,
+  });
+  final IconData icon;
+  final String title;
+  final String hint;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => AppCard(
+    onTap: onTap,
+    child: Row(
+      spacing: AppSpacing.md,
+      children: [
+        AppGlyph(icon),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppText(title, role: TextRole.title),
+              AppText(hint, role: TextRole.hint),
+            ],
+          ),
+        ),
+        const Icon(Icons.chevron_right_rounded),
+      ],
+    ),
+  );
 }
 
 class PreferencesPanel extends StatelessWidget {

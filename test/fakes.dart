@@ -5,6 +5,9 @@ import 'dart:typed_data';
 
 import 'package:path/path.dart' as p;
 import 'package:toolix/core/services/local_files.dart';
+import 'package:toolix/features/audio/domain/audio_convert.dart';
+import 'package:toolix/features/audio/domain/audio_merge.dart';
+import 'package:toolix/features/audio/domain/audio_trim.dart';
 import 'package:toolix/features/images/domain/metadata.dart';
 import 'package:toolix/features/images/domain/photo.dart';
 import 'package:toolix/core/services/file_selection.dart';
@@ -847,4 +850,238 @@ class TestPdfUnlock implements PdfUnlockRepository {
 
   @override
   Future<void> share(SavedPdf pdf, ShareOrigin origin) async => shared.add(pdf);
+}
+
+AudioSource testSound({
+  String name = 'song.mp3',
+  Duration duration = const Duration(seconds: 60),
+  SoundContainer container = SoundContainer.mp3,
+  bool aac = false,
+}) => AudioSource(
+  file: (name: name, path: '/picked/$name', bytes: 960000),
+  track: (duration: duration, aac: aac, sampleRate: 44100, channels: 2),
+  container: container,
+  waveform: Waveform(
+    Uint8List.fromList([
+      for (var i = 0; i < duration.inMilliseconds ~/ 50; i++) i % 200,
+    ]),
+  ),
+);
+
+const AudioFile testClip = (
+  name: 'toolix-1.mp3',
+  path: '/documents/toolix-1/toolix-1.mp3',
+  bytes: 160000,
+);
+
+typedef AudioCall = ({
+  bool Function() cancelled,
+  void Function(double? fraction) progress,
+  void Function() committing,
+});
+
+class TestAudio implements AudioRepository {
+  AudioSource source = testSound();
+  Future<AudioFile?> Function()? next;
+  Future<AudioSource> Function(AudioCall call)? reading;
+  Future<AudioFile> Function(AudioCall call) work = (_) async => testClip;
+  Future<void> Function() playing = () async {};
+  Future<List<AudioFile>> Function() history = () async => const [];
+  Duration? time = Duration.zero;
+  final trims = <AudioTrim>[];
+  final played = <AudioTrim>[];
+  final discarded = <AudioFile>[];
+  final shared = <AudioFile>[];
+  int stops = 0;
+
+  @override
+  Future<AudioFile?> pick() => next?.call() ?? Future.value(source.file);
+
+  @override
+  Future<AudioSource> open(
+    AudioFile file, {
+    required bool Function() cancelled,
+    required void Function(double? fraction) progress,
+  }) async =>
+      await reading?.call((
+        cancelled: cancelled,
+        progress: progress,
+        committing: () {},
+      )) ??
+      source;
+
+  @override
+  Future<AudioFile> trim(
+    AudioTrim job, {
+    required bool Function() cancelled,
+    required void Function(double? fraction) progress,
+    required void Function() committing,
+  }) {
+    trims.add(job);
+    return work((
+      cancelled: cancelled,
+      progress: progress,
+      committing: committing,
+    ));
+  }
+
+  @override
+  Future<void> play(AudioTrim part) {
+    played.add(part);
+    return playing();
+  }
+
+  @override
+  Future<Duration?> position() async => time;
+
+  @override
+  Future<void> stop() async => stops++;
+
+  @override
+  Future<List<AudioFile>> recent() => history();
+
+  @override
+  Future<void> share(AudioFile copy, ShareOrigin origin) async =>
+      shared.add(copy);
+
+  @override
+  Future<void> discard(AudioFile file) async => discarded.add(file);
+}
+
+ConvertSource testSong(
+  String name, {
+  SoundContainer container = SoundContainer.other,
+  bool aac = false,
+  int channels = 2,
+  int sampleRate = 44100,
+  Duration duration = const Duration(seconds: 60),
+}) => (
+  file: (name: name, path: '/picked/$name', bytes: 960000),
+  track: (
+    duration: duration,
+    aac: aac,
+    sampleRate: sampleRate,
+    channels: channels,
+  ),
+  container: container,
+);
+
+typedef ConvertCall = ({
+  ConvertSource source,
+  AudioConversion conversion,
+  bool Function() cancelled,
+  void Function(double? fraction) progress,
+});
+
+class TestConverter implements AudioConverter {
+  Future<ConvertSelection> Function() next = () async => (
+    sources: [testSong('a.flac'), testSong('b.flac')],
+    failed: 0,
+    failure: null,
+    limited: false,
+  );
+  Future<AudioFile> Function(ConvertCall call) work = (call) async {
+    final extension = call.conversion.format.extension;
+    final name = 'toolix-${call.source.file.name}.$extension';
+    return (name: name, path: '/documents/$name', bytes: 1440000);
+  };
+  Future<List<AudioFile>> Function() history = () async => const [];
+  final picks = <({int limit, Set<String> kept})>[];
+  final calls = <ConvertCall>[];
+  final shared = <List<AudioFile>>[];
+  final discarded = <String>[];
+
+  @override
+  Future<ConvertSelection> pick({
+    required int limit,
+    Set<String> kept = const {},
+  }) {
+    picks.add((limit: limit, kept: kept));
+    return next();
+  }
+
+  @override
+  Future<AudioFile> convert(
+    ConvertSource source,
+    AudioConversion conversion, {
+    required bool Function() cancelled,
+    required void Function(double? fraction) progress,
+  }) {
+    final call = (
+      source: source,
+      conversion: conversion,
+      cancelled: cancelled,
+      progress: progress,
+    );
+    calls.add(call);
+    return work(call);
+  }
+
+  @override
+  Future<List<AudioFile>> recent() => history();
+
+  @override
+  Future<void> share(List<AudioFile> copies, ShareOrigin origin) async =>
+      shared.add(copies);
+
+  @override
+  Future<void> discard(AudioFile file) async => discarded.add(file.name);
+}
+
+typedef MergeCall = ({
+  AudioMerge job,
+  bool Function() cancelled,
+  void Function(double? fraction) progress,
+  void Function() committing,
+});
+
+class TestMerger implements AudioMerger {
+  Future<ConvertSelection> Function() next = () async => (
+    sources: [testSong('a.flac'), testSong('b.mp3')],
+    failed: 0,
+    failure: null,
+    limited: false,
+  );
+  Future<AudioFile> Function(MergeCall call) work = (_) async => testClip;
+  Future<List<AudioFile>> Function() history = () async => const [];
+  final picks = <({int limit, Set<String> kept})>[];
+  final calls = <MergeCall>[];
+  final shared = <AudioFile>[];
+  final discarded = <String>[];
+
+  @override
+  Future<ConvertSelection> pick({
+    required int limit,
+    Set<String> kept = const {},
+  }) {
+    picks.add((limit: limit, kept: kept));
+    return next();
+  }
+
+  @override
+  Future<AudioFile> merge(
+    AudioMerge job, {
+    required bool Function() cancelled,
+    required void Function(double? fraction) progress,
+    required void Function() committing,
+  }) {
+    final call = (
+      job: job,
+      cancelled: cancelled,
+      progress: progress,
+      committing: committing,
+    );
+    calls.add(call);
+    return work(call);
+  }
+
+  @override
+  Future<List<AudioFile>> recent() => history();
+
+  @override
+  Future<void> share(AudioFile copy, ShareOrigin origin) async =>
+      shared.add(copy);
+
+  @override
+  Future<void> discard(AudioFile file) async => discarded.add(file.name);
 }

@@ -1,5 +1,5 @@
 /// Only tools that exist are listed. A category appears with its first tool.
-enum ToolCategory { images, video, network, pdf }
+enum ToolCategory { images, video, audio, network, pdf }
 
 enum Tool {
   crop(ToolCategory.images, '/images/crop'),
@@ -17,6 +17,9 @@ enum Tool {
   videoAudio(ToolCategory.video, '/video/audio'),
   videoMerge(ToolCategory.video, '/video/merge'),
   videoDetails(ToolCategory.video, '/video/info'),
+  audioTrim(ToolCategory.audio, '/audio/trim'),
+  audioConvert(ToolCategory.audio, '/audio/convert'),
+  audioMerge(ToolCategory.audio, '/audio/merge'),
   speedTest(ToolCategory.network, '/network/speed'),
   networkInfo(ToolCategory.network, '/network/info'),
   dnsLookup(ToolCategory.network, '/network/dns'),

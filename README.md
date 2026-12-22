@@ -1,6 +1,6 @@
 # Toolix
 
-An offline-first Flutter app for Android and iOS. It currently offers images to PDF, PDF pages to images, PDF merging, a connection monitor, DNS lookup, network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
+An offline-first Flutter app for Android and iOS. It currently offers images to PDF, PDF pages to images, PDF merging, a connection monitor, DNS lookup, network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, audio trimming and conversion, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
 
 ## Run locally
 
@@ -116,6 +116,41 @@ Monitoring runs only while the screen is open and pauses when Toolix goes to the
 ## See a video's details
 
 Open **Video → Video info** and choose a video from the library or Files. Toolix shows the file's format and size, then the duration, display resolution (with a name such as 1080p or 4K), average frame rate, picture codec, HDR, and average bitrate. It also shows the sound codec, sample rate and channels, or says the video has no sound. Values can be selected and copied. The details are read on the device. The private copy the picker makes is deleted right after reading, and nothing is saved to history.
+
+## Convert audio files
+
+Open **Audio → Convert audio** and choose up to 20 sound files from Files. Pick **MP3**, **M4A** or **WAV** for all of them. Each card shows the expected size. **Convert and save** works through the files one after another, and each gets its own copy or a reason. Originals stay unchanged.
+
+| Quality | MP3 | AAC in M4A |
+| --- | --- | --- |
+| Small file | 128 kbps | 96 kbps |
+| Balanced | 192 kbps | 160 kbps |
+| High | 320 kbps | 256 kbps |
+
+These are for stereo. Mono gets half, and sound with a low sample rate gets less. AAC sound can be copied into M4A without re-encoding. MP3 holds mono or stereo only, and surround sound may become stereo in M4A. Titles, artists and covers aren't copied. The readable input formats depend on the device.
+
+The first build downloads the LAME source and compiles it. It needs Xcode, or Android NDK 28.2.13676358.
+
+## Merge audio files
+
+Open **Audio → Merge audio** and choose 2 to 20 sound files from Files. They can have different formats, sample rates and channels. Hold a file or drag its handle to change the order. Pick **MP3**, **M4A** or **WAV** and a quality from the table above, then use **Merge and save**. The page shows the total length and the expected size.
+
+- **Silence between files** adds nothing, 0.5, 1 or 2 seconds.
+- **Even out the volume** brings the files to about the same loudness without distortion.
+
+The sound is encoded again. The result uses the highest sample rate among the files, up to 48 kHz, and is stereo when any file is. Files with more than two channels can't be merged. Titles, artists and covers aren't copied. Originals stay unchanged.
+
+## Trim an audio file
+
+Open **Audio → Trim audio** and choose a sound file from Files. Toolix reads it once and draws its waveform. Drag the two handles around the part to keep, or move the start and end by 0.1 seconds with the buttons. Zoom in on long files, use **Play this part** to listen, then **Save this part**. The shortest part is 0.5 seconds. The original stays unchanged.
+
+| Format | What you get |
+| --- | --- |
+| MP3 | Offered only when the chosen file is an MP3. Its frames are copied without re-encoding, so the cut can be up to about 0.1 seconds off. |
+| M4A | AAC sound. AAC files are copied without re-encoding. Other sound is encoded as AAC. |
+| WAV | Uncompressed 16-bit sound. Not offered when the part would pass the format's 4 GB limit. |
+
+Only the first sound track is saved, without title, artist or cover. Which other formats open, such as FLAC or Ogg, depends on the system decoders. Protected files are refused.
 
 ## Merge videos
 

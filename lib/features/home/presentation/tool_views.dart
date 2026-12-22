@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/design/design.dart';
@@ -16,6 +16,9 @@ extension ToolText on AppLocalizations {
     Tool.videoAudio => videoAudio,
     Tool.videoMerge => videoMerge,
     Tool.videoDetails => videoDetails,
+    Tool.audioTrim => audioTrim,
+    Tool.audioConvert => audioConvert,
+    Tool.audioMerge => audioMerge,
     Tool.speedTest => speedTest,
     Tool.networkInfo => networkInfo,
     Tool.dnsLookup => dnsLookup,
@@ -47,6 +50,9 @@ extension ToolText on AppLocalizations {
     Tool.videoAudio => videoAudio,
     Tool.videoMerge => videoMerge,
     Tool.videoDetails => videoDetails,
+    Tool.audioTrim => audioTrim,
+    Tool.audioConvert => audioConvert,
+    Tool.audioMerge => audioMerge,
     Tool.speedTest => toolSpeed,
     Tool.networkInfo => toolNetwork,
     Tool.dnsLookup => toolDns,
@@ -77,6 +83,9 @@ extension ToolText on AppLocalizations {
     Tool.videoAudio => videoAudioHint,
     Tool.videoMerge => videoMergeHint,
     Tool.videoDetails => videoDetailsHint,
+    Tool.audioTrim => audioTrimHint,
+    Tool.audioConvert => audioConvertHint,
+    Tool.audioMerge => audioMergeHint,
     Tool.speedTest => speedHint,
     Tool.networkInfo => networkHint,
     Tool.dnsLookup => dnsHint,
@@ -102,6 +111,7 @@ extension ToolText on AppLocalizations {
   String categoryName(ToolCategory category) => switch (category) {
     ToolCategory.video => categoryVideo,
     ToolCategory.images => categoryImages,
+    ToolCategory.audio => categoryAudio,
     ToolCategory.network => categoryNetwork,
     ToolCategory.pdf => categoryPdf,
   };
@@ -119,6 +129,9 @@ extension ToolText on AppLocalizations {
     if (tool == Tool.videoMerge) 'merge join combine stitch concatenate clips',
     if (tool == Tool.videoDetails)
       'metadata info properties codec fps resolution bitrate duration hdr',
+    if (tool == Tool.audioTrim) audioTrimWords,
+    if (tool == Tool.audioConvert) audioConvertWords,
+    if (tool == Tool.audioMerge) audioMergeWords,
     if (tool == Tool.metadata) metadataWords,
     if (tool == Tool.speedTest) speedWords,
     if (tool == Tool.networkInfo) networkWords,
@@ -144,6 +157,9 @@ extension ToolIcons on Tool {
     Tool.videoAudio => Icons.audio_file_outlined,
     Tool.videoMerge => Icons.video_collection_outlined,
     Tool.videoDetails => Icons.info_outline_rounded,
+    Tool.audioTrim => Icons.content_cut_rounded,
+    Tool.audioConvert => Icons.library_music_outlined,
+    Tool.audioMerge => Icons.queue_music_rounded,
     Tool.speedTest => Icons.speed_rounded,
     Tool.networkInfo => Icons.lan_outlined,
     Tool.dnsLookup => Icons.dns_outlined,
@@ -171,6 +187,7 @@ extension CategoryLooks on ToolCategory {
   IconData get icon => switch (this) {
     ToolCategory.video => Icons.video_library_outlined,
     ToolCategory.images => Icons.image_outlined,
+    ToolCategory.audio => Icons.graphic_eq_rounded,
     ToolCategory.network => Icons.wifi_rounded,
     ToolCategory.pdf => Icons.picture_as_pdf_outlined,
   };
@@ -178,6 +195,7 @@ extension CategoryLooks on ToolCategory {
   Color get color => switch (this) {
     ToolCategory.video => AppCategoryColors.video,
     ToolCategory.images => AppCategoryColors.images,
+    ToolCategory.audio => AppCategoryColors.audio,
     ToolCategory.network => AppCategoryColors.network,
     ToolCategory.pdf => AppCategoryColors.pdf,
   };

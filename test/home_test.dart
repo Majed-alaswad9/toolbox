@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toolix/features/home/domain/catalog.dart';
 import 'package:toolix/features/home/presentation/home_screen.dart';
@@ -75,17 +75,33 @@ void main() {
     expect(findTools('reorder pdf', english.toolWords), [Tool.reorderPdf]);
     expect(findTools('rearrange pages', english.toolWords), [Tool.reorderPdf]);
     expect(findTools('ترتيب صفحات', arabic.toolWords), [Tool.reorderPdf]);
-    expect(findTools('قص', arabic.toolWords), [Tool.crop]);
+    expect(findTools('قص', arabic.toolWords), [Tool.crop, Tool.audioTrim]);
+    expect(findTools('قص الصوت', arabic.toolWords), [Tool.audioTrim]);
+    expect(findTools('نغمة', arabic.toolWords), [Tool.audioTrim]);
+    expect(findTools('trim', english.toolWords), [Tool.audioTrim]);
+    expect(findTools('ringtone', english.toolWords), [Tool.audioTrim]);
+    expect(findTools('cut mp3', english.toolWords), [Tool.audioTrim]);
     expect(findTools('قلب', arabic.toolWords), [Tool.rotate]);
     expect(findTools('flip', english.toolWords), [Tool.rotate]);
     expect(findTools('video', english.toolWords), ToolCategory.video.tools);
     expect(findTools('gif', english.toolWords), contains(Tool.videoGif));
     expect(findTools('animated gif', english.toolWords), [Tool.videoGif]);
     expect(findTools('متحركة', arabic.toolWords), [Tool.videoGif]);
-    expect(findTools('wav', english.toolWords), [Tool.videoAudio]);
+    expect(findTools('wav', english.toolWords), [
+      Tool.videoAudio,
+      Tool.audioTrim,
+      Tool.audioConvert,
+      Tool.audioMerge,
+    ]);
+    expect(findTools('join songs', english.toolWords), [Tool.audioMerge]);
+    expect(findTools('دمج الصوت', arabic.toolWords), [Tool.audioMerge]);
+    expect(findTools('convert mp3', english.toolWords), [Tool.audioConvert]);
+    expect(findTools('flac', english.toolWords), [Tool.audioConvert]);
+    expect(findTools('تحويل الصوت', arabic.toolWords), [Tool.audioConvert]);
     expect(findTools('join clips', english.toolWords), [Tool.videoMerge]);
     expect(findTools('دمج', arabic.toolWords), [
       Tool.videoMerge,
+      Tool.audioMerge,
       Tool.mergePdf,
     ]);
     expect(findTools('fps', english.toolWords), [Tool.videoDetails]);
@@ -131,7 +147,7 @@ void main() {
             expect(find.text(strings.toolTitle(tool)), findsOneWidget);
           }
           // Only built tools are offered.
-          expect(find.byType(CategoryTile), findsNWidgets(4));
+          expect(find.byType(CategoryTile), findsNWidgets(5));
 
           await tapVisible(tester, find.text(strings.viewAll));
           expect(find.byType(ToolsScreen), findsOneWidget);

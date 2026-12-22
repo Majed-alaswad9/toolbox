@@ -17,6 +17,17 @@ import 'package:toolix/core/di/dependencies.dart' as _i316;
 import 'package:toolix/core/services/file_selection.dart' as _i88;
 import 'package:toolix/core/services/history.dart' as _i657;
 import 'package:toolix/core/services/local_files.dart' as _i68;
+import 'package:toolix/features/audio/data/local_audio.dart' as _i728;
+import 'package:toolix/features/audio/data/local_audio_convert.dart' as _i895;
+import 'package:toolix/features/audio/data/local_audio_merge.dart' as _i157;
+import 'package:toolix/features/audio/domain/audio_convert.dart' as _i131;
+import 'package:toolix/features/audio/domain/audio_merge.dart' as _i135;
+import 'package:toolix/features/audio/domain/audio_trim.dart' as _i887;
+import 'package:toolix/features/audio/presentation/convert_audio_cubit.dart'
+    as _i248;
+import 'package:toolix/features/audio/presentation/merge_audio_cubit.dart'
+    as _i636;
+import 'package:toolix/features/audio/presentation/trim_cubit.dart' as _i1032;
 import 'package:toolix/features/image_background/presentation/background_cubit.dart'
     as _i885;
 import 'package:toolix/features/image_compression/presentation/compression_cubit.dart'
@@ -253,11 +264,32 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i542.RotateCubit>(
       () => _i542.RotateCubit(gh<_i948.PhotoRepository>()),
     );
+    gh.lazySingleton<_i131.AudioConverter>(
+      () => _i895.LocalAudioConvert(
+        gh<_i68.LocalFiles>(),
+        gh<_i657.HistoryStore>(),
+        gh<_i68.AppDirectories>(),
+      ),
+    );
     gh.factory<_i1031.ReorderPdfCubit>(
       () => _i1031.ReorderPdfCubit(gh<_i986.PdfReorderRepository>()),
     );
     gh.lazySingleton<_i924.PdfUnlockRepository>(
       () => _i342.LocalPdfUnlock(
+        gh<_i68.LocalFiles>(),
+        gh<_i657.HistoryStore>(),
+        gh<_i68.AppDirectories>(),
+      ),
+    );
+    gh.lazySingleton<_i135.AudioMerger>(
+      () => _i157.LocalAudioMerge(
+        gh<_i68.LocalFiles>(),
+        gh<_i657.HistoryStore>(),
+        gh<_i68.AppDirectories>(),
+      ),
+    );
+    gh.lazySingleton<_i887.AudioRepository>(
+      () => _i728.LocalAudio(
         gh<_i68.LocalFiles>(),
         gh<_i657.HistoryStore>(),
         gh<_i68.AppDirectories>(),
@@ -301,6 +333,15 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i813.WatermarkCubit>(
       () => _i813.WatermarkCubit(gh<_i948.PhotoRepository>()),
+    );
+    gh.factory<_i636.MergeAudioCubit>(
+      () => _i636.MergeAudioCubit(gh<_i135.AudioMerger>()),
+    );
+    gh.factory<_i1032.TrimCubit>(
+      () => _i1032.TrimCubit(gh<_i887.AudioRepository>()),
+    );
+    gh.factory<_i248.ConvertAudioCubit>(
+      () => _i248.ConvertAudioCubit(gh<_i131.AudioConverter>()),
     );
     gh.factory<_i89.PdfToImagesCubit>(
       () => _i89.PdfToImagesCubit(

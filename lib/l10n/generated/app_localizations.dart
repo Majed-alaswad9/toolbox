@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
@@ -4462,6 +4462,546 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The unlocked PDF couldn’t be saved.'**
   String get pdfUnlockFailed;
+
+  /// No description provided for @categoryAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get categoryAudio;
+
+  /// No description provided for @audioTrim.
+  ///
+  /// In en, this message translates to:
+  /// **'Trim audio'**
+  String get audioTrim;
+
+  /// No description provided for @audioTrimHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep one part of a song or recording'**
+  String get audioTrimHint;
+
+  /// No description provided for @audioTrimWords.
+  ///
+  /// In en, this message translates to:
+  /// **'trim cut shorten split ringtone song music voice recording mp3 m4a wav aac'**
+  String get audioTrimWords;
+
+  /// No description provided for @audioTrimHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a sound file from Files, then pick the part to keep. Your original stays unchanged.'**
+  String get audioTrimHelp;
+
+  /// No description provided for @audioPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose audio file'**
+  String get audioPick;
+
+  /// No description provided for @audioPickAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another file'**
+  String get audioPickAnother;
+
+  /// No description provided for @audioReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the sound…'**
+  String get audioReading;
+
+  /// No description provided for @audioPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Part to keep'**
+  String get audioPart;
+
+  /// No description provided for @audioStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get audioStart;
+
+  /// No description provided for @audioEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get audioEnd;
+
+  /// No description provided for @audioLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length: {time}'**
+  String audioLength(String time);
+
+  /// No description provided for @audioStartEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Start 0.1 s earlier'**
+  String get audioStartEarlier;
+
+  /// No description provided for @audioStartLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Start 0.1 s later'**
+  String get audioStartLater;
+
+  /// No description provided for @audioEndEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'End 0.1 s earlier'**
+  String get audioEndEarlier;
+
+  /// No description provided for @audioEndLater.
+  ///
+  /// In en, this message translates to:
+  /// **'End 0.1 s later'**
+  String get audioEndLater;
+
+  /// No description provided for @audioPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play this part'**
+  String get audioPlay;
+
+  /// No description provided for @audioStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get audioStop;
+
+  /// No description provided for @audioZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get audioZoomIn;
+
+  /// No description provided for @audioZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get audioZoomOut;
+
+  /// No description provided for @audioWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the start or end to choose a part.'**
+  String get audioWhole;
+
+  /// No description provided for @audioTrimMp3Info.
+  ///
+  /// In en, this message translates to:
+  /// **'The MP3 is cut without re-encoding, so quality is unchanged. The cut can be up to 0.1 s off.'**
+  String get audioTrimMp3Info;
+
+  /// No description provided for @audioTrimInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Title, artist and cover aren’t copied. Keep this screen open until saving finishes.'**
+  String get audioTrimInfo;
+
+  /// No description provided for @audioTrimAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this part'**
+  String get audioTrimAction;
+
+  /// No description provided for @audioTrimming.
+  ///
+  /// In en, this message translates to:
+  /// **'Trimming audio…'**
+  String get audioTrimming;
+
+  /// No description provided for @audioTrimNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Trim another file'**
+  String get audioTrimNew;
+
+  /// No description provided for @audioShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share audio'**
+  String get audioShare;
+
+  /// No description provided for @audioRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent audio'**
+  String get audioRecent;
+
+  /// No description provided for @audioTrimFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This part couldn’t be saved. Try another format or file.'**
+  String get audioTrimFailed;
+
+  /// No description provided for @audioNoSound.
+  ///
+  /// In en, this message translates to:
+  /// **'This file has no sound. Choose another one.'**
+  String get audioNoSound;
+
+  /// No description provided for @audioTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is too short to trim.'**
+  String get audioTooShort;
+
+  /// No description provided for @audioUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This sound can’t be read. It may be damaged, protected or in a format this device doesn’t support.'**
+  String get audioUnsupported;
+
+  /// No description provided for @audioPlayFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This part couldn’t be played.'**
+  String get audioPlayFailed;
+
+  /// No description provided for @audioReaderMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The audio reader is missing from this build. Update and reopen the app.'**
+  String get audioReaderMissing;
+
+  /// No description provided for @audioConvert.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert audio'**
+  String get audioConvert;
+
+  /// No description provided for @audioConvertHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Change songs and recordings to MP3, M4A or WAV'**
+  String get audioConvertHint;
+
+  /// No description provided for @audioConvertWords.
+  ///
+  /// In en, this message translates to:
+  /// **'audio converter convert change format mp3 aac m4a wav flac ogg song music voice recording bitrate several files'**
+  String get audioConvertWords;
+
+  /// No description provided for @audioConvertHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose up to {limit} sound files from Files. Each one gets its own copy, and your originals stay unchanged.'**
+  String audioConvertHelp(int limit);
+
+  /// No description provided for @audioPickMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose audio files'**
+  String get audioPickMany;
+
+  /// No description provided for @audioAddMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add files'**
+  String get audioAddMore;
+
+  /// No description provided for @audioRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this file'**
+  String get audioRemove;
+
+  /// No description provided for @audioCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {limit} files'**
+  String audioCount(int count, int limit);
+
+  /// No description provided for @audioFull.
+  ///
+  /// In en, this message translates to:
+  /// **'You can convert up to {limit} files at a time.'**
+  String audioFull(int limit);
+
+  /// No description provided for @audioLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first {limit} files were added.'**
+  String audioLimited(int limit);
+
+  /// No description provided for @audioConvertSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{format}, about {size}'**
+  String audioConvertSize(String format, String size);
+
+  /// No description provided for @audioConvertMp3Info.
+  ///
+  /// In en, this message translates to:
+  /// **'MP3 plays almost everywhere. The sound is encoded again, so quality can drop slightly.'**
+  String get audioConvertMp3Info;
+
+  /// No description provided for @audioConvertM4aInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'M4A holds AAC sound, which sounds better than MP3 at the same size.'**
+  String get audioConvertM4aInfo;
+
+  /// No description provided for @audioConvertWavInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'WAV is uncompressed 16-bit sound for editing apps. Files are large, and quality doesn’t improve.'**
+  String get audioConvertWavInfo;
+
+  /// No description provided for @audioKeepAac.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy AAC sound without re-encoding'**
+  String get audioKeepAac;
+
+  /// No description provided for @audioQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality'**
+  String get audioQuality;
+
+  /// No description provided for @audioQualitySmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small file'**
+  String get audioQualitySmall;
+
+  /// No description provided for @audioQualityBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get audioQualityBalanced;
+
+  /// No description provided for @audioQualityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get audioQualityHigh;
+
+  /// No description provided for @audioQualityInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} kbps for stereo and half that for mono. Sound with a low sample rate gets less.'**
+  String audioQualityInfo(int rate);
+
+  /// No description provided for @audioConvertInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Title, artist and cover aren’t copied. Keep this screen open until all files are done.'**
+  String get audioConvertInfo;
+
+  /// No description provided for @audioConvertAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert and save'**
+  String get audioConvertAction;
+
+  /// No description provided for @audioConverting.
+  ///
+  /// In en, this message translates to:
+  /// **'File {index} of {total}…'**
+  String audioConverting(int index, int total);
+
+  /// No description provided for @audioConvertingThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Converting…'**
+  String get audioConvertingThis;
+
+  /// No description provided for @audioNotConverted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not converted'**
+  String get audioNotConverted;
+
+  /// No description provided for @audioConvertStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled. The copies that finished were saved.'**
+  String get audioConvertStopped;
+
+  /// No description provided for @audioConvertNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert other files'**
+  String get audioConvertNew;
+
+  /// No description provided for @audioConvertFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This file couldn’t be converted. Try another format.'**
+  String get audioConvertFailed;
+
+  /// No description provided for @audioConvertTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This sound is too long for this format. Choose M4A.'**
+  String get audioConvertTooLarge;
+
+  /// No description provided for @audioConvertChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'MP3 holds mono or stereo only. Choose M4A or WAV for this file.'**
+  String get audioConvertChannels;
+
+  /// No description provided for @licenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licenses'**
+  String get licenses;
+
+  /// No description provided for @licensesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The libraries inside Toolix, including the LAME MP3 encoder'**
+  String get licensesHint;
+
+  /// No description provided for @audioConvertSurround.
+  ///
+  /// In en, this message translates to:
+  /// **'Surround sound may be saved as stereo.'**
+  String get audioConvertSurround;
+
+  /// No description provided for @audioMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge audio'**
+  String get audioMerge;
+
+  /// No description provided for @audioMergeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Join songs and recordings in the order you choose'**
+  String get audioMergeHint;
+
+  /// No description provided for @audioMergeWords.
+  ///
+  /// In en, this message translates to:
+  /// **'audio merger merge join combine stitch concatenate songs music voice recordings mp3 aac m4a wav'**
+  String get audioMergeWords;
+
+  /// No description provided for @audioMergeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose 2 to {limit} sound files from Files to join them into one. They can have different formats. Your originals stay unchanged.'**
+  String audioMergeHelp(int limit);
+
+  /// No description provided for @audioMergeSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file · {length}} other{{count} files · {length}}}'**
+  String audioMergeSummary(int count, String length);
+
+  /// No description provided for @audioMergeOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Files play from top to bottom. Hold a file or drag its handle to move it.'**
+  String get audioMergeOrder;
+
+  /// No description provided for @audioPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'File {index}'**
+  String audioPosition(int index);
+
+  /// No description provided for @audioMergeFull.
+  ///
+  /// In en, this message translates to:
+  /// **'You can merge up to {limit} files at a time.'**
+  String audioMergeFull(int limit);
+
+  /// No description provided for @audioMergeNeedMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one more file to merge.'**
+  String get audioMergeNeedMore;
+
+  /// No description provided for @audioGap.
+  ///
+  /// In en, this message translates to:
+  /// **'Silence between files'**
+  String get audioGap;
+
+  /// No description provided for @audioGapNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get audioGapNone;
+
+  /// No description provided for @audioGapSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s'**
+  String audioGapSeconds(num seconds);
+
+  /// No description provided for @audioLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Even out the volume'**
+  String get audioLevel;
+
+  /// No description provided for @audioLevelInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Brings quiet and loud files closer together without distortion. Merging takes longer.'**
+  String get audioLevelInfo;
+
+  /// No description provided for @audioMergeInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'The sound is encoded again. Titles, artists and covers aren’t copied. Keep this screen open until saving finishes.'**
+  String get audioMergeInfo;
+
+  /// No description provided for @audioMergeSize.
+  ///
+  /// In en, this message translates to:
+  /// **'The merged file will be about {size}.'**
+  String audioMergeSize(String size);
+
+  /// No description provided for @audioMergeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge and save'**
+  String get audioMergeAction;
+
+  /// No description provided for @audioMerging.
+  ///
+  /// In en, this message translates to:
+  /// **'Merging audio…'**
+  String get audioMerging;
+
+  /// No description provided for @audioMergeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge other files'**
+  String get audioMergeNew;
+
+  /// No description provided for @audioMergeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'These files couldn’t be merged. Try another format or fewer files.'**
+  String get audioMergeFailed;
+
+  /// No description provided for @audioMergeFileFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” couldn’t be read to the end. Remove it and try again.'**
+  String audioMergeFileFailed(String name);
+
+  /// No description provided for @audioMergeTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The merged sound would be too long. Remove some files.'**
+  String get audioMergeTooLong;
+
+  /// No description provided for @audioMergeSurround.
+  ///
+  /// In en, this message translates to:
+  /// **'Surround sound can’t be merged. Choose mono or stereo files.'**
+  String get audioMergeSurround;
 }
 
 class _AppLocalizationsDelegate

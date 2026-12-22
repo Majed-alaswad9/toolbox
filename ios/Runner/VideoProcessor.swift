@@ -83,31 +83,36 @@ final class VideoProcessor {
       else {
         return result(FlutterError(code: "unsupported", message: nil, details: nil))
       }
-      let asset = AVURLAsset(url: URL(fileURLWithPath: path))
+      // The length of a raw AAC or variable-bitrate MP3 is otherwise a guess.
+      let asset = AVURLAsset(
+        url: URL(fileURLWithPath: path),
+        options: [AVURLAssetPreferPreciseDurationAndTimingKey: true])
+      guard let track = asset.tracks(withMediaType: .audio).first,
+        let range = Self.range(args, of: track)
+      else {
+        return result(FlutterError(code: "unsupported", message: nil, details: nil))
+      }
       if args["format"] as? String == "wav" {
         guard let target = args["wav"] as? String else {
           return result(FlutterError(code: "unsupported", message: nil, details: nil))
         }
         let wav = WavAudio()
-        job = wav
-        gifReader.async {
-          let outcome = wav.read(asset: asset, to: target)
-          DispatchQueue.main.async {
-            self.job = nil
-            switch outcome {
-            case .success: result(nil)
-            case .failure(let code): result(FlutterError(code: code.rawValue, message: nil, details: nil))
-            }
-          }
+        start(wav, result: result) { wav.read(asset: asset, range: range, to: target) }
+        return
+      }
+      // The export presets have one quality, so a chosen bitrate needs a writer.
+      if let bitrate = args["bitrate"] as? Int {
+        let aac = AacAudio()
+        start(aac, result: result) {
+          aac.encode(asset: asset, track: track, range: range, bitrate: bitrate, to: output)
         }
         return
       }
       // Only the first sound track goes into the M4A. AAC is copied as it is.
       let composition = AVMutableComposition()
-      guard let track = asset.tracks(withMediaType: .audio).first,
-        let added = composition.addMutableTrack(
+      guard let added = composition.addMutableTrack(
           withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid),
-        (try? added.insertTimeRange(track.timeRange, of: track, at: .zero)) != nil
+        (try? added.insertTimeRange(range, of: track, at: .zero)) != nil
       else {
         return result(FlutterError(code: "unsupported", message: nil, details: nil))
       }
@@ -217,6 +222,17 @@ final class VideoProcessor {
     default:
       result(FlutterMethodNotImplemented)
     }
+  }
+
+  /// The part of a sound track to save: all of it unless the call has times.
+  private static func range(_ args: [String: Any], of track: AVAssetTrack) -> CMTimeRange? {
+    guard let end = args["end"] as? Int else { return track.timeRange }
+    guard let start = args["start"] as? Int, end > start else { return nil }
+    let part = CMTimeRange(
+      start: CMTime(value: CMTimeValue(start), timescale: 1000),
+      end: CMTime(value: CMTimeValue(end), timescale: 1000)
+    ).intersection(track.timeRange)
+    return part.duration.seconds > 0 ? part : nil
   }
 
   private static func bounds(_ track: AVAssetTrack) -> CGRect {
@@ -341,6 +357,23 @@ final class VideoProcessor {
     return String(bytes: bytes, encoding: .macOSRoman) ?? String(code)
   }
 
+  private func start(
+    _ job: ReadingJob, result: @escaping FlutterResult,
+    work: @escaping () -> Result<Void, ReadingJob.Failure>
+  ) {
+    self.job = job
+    gifReader.async {
+      let outcome = work()
+      DispatchQueue.main.async {
+        self.job = nil
+        switch outcome {
+        case .success: result(nil)
+        case .failure(let code): result(FlutterError(code: code.rawValue, message: nil, details: nil))
+        }
+      }
+    }
+  }
+
   private static func audioInfo(_ asset: AVAsset) -> [String: Any] {
     let audio = asset.tracks(withMediaType: .audio).first
     var info: [String: Any] = ["audio": audio != nil, "video": !asset.tracks(withMediaType: .video).isEmpty]
@@ -378,7 +411,7 @@ final class VideoProcessor {
 }
 
 /// A native read that Dart polls for progress and may cancel.
-private class ReadingJob {
+class ReadingJob {
   enum Failure: String, Error { case unsupported, cancelled, full = "ENOSPC" }
 
   private let lock = NSLock()
@@ -495,10 +528,10 @@ private final class GifFrames: ReadingJob {
 
 }
 
-/// Decodes the first sound track to 16-bit little-endian PCM and writes it
-/// as a WAV file at the source rate and channel count.
+/// Decodes part of the first sound track to 16-bit little-endian PCM and
+/// writes it as a WAV file at the source rate and channel count.
 private final class WavAudio: ReadingJob {
-  func read(asset: AVAsset, to path: String) -> Result<Void, Failure> {
+  func read(asset: AVAsset, range: CMTimeRange, to path: String) -> Result<Void, Failure> {
     guard let track = asset.tracks(withMediaType: .audio).first,
       let reader = try? AVAssetReader(asset: asset)
     else { return .failure(.unsupported) }
@@ -511,14 +544,15 @@ private final class WavAudio: ReadingJob {
       ])
     guard reader.canAdd(output) else { return .failure(.unsupported) }
     reader.add(output)
+    reader.timeRange = range
     guard FileManager.default.createFile(atPath: path, contents: nil),
       let file = FileHandle(forWritingAtPath: path)
     else { return .failure(.unsupported) }
     defer { try? file.close() }
-    let range = track.timeRange
     var rate = 0
     var channels = 0
     var bytes = 0
+    var limit = Int.max
     do {
       try file.write(contentsOf: Data(count: 44))
       guard reader.startReading() else { return .failure(.unsupported) }
@@ -532,9 +566,14 @@ private final class WavAudio: ReadingJob {
         {
           rate = Int(format.mSampleRate.rounded())
           channels = Int(format.mChannelsPerFrame)
+          // The reader sometimes adds the MP3 decoder's delay, 529 frames of
+          // silence, after the range. It would be a gap between merged files.
+          let frames = (range.duration.seconds * Double(rate)).rounded()
+          if frames.isFinite { limit = Int(frames) * channels * 2 }
         }
         guard let block = CMSampleBufferGetDataBuffer(sample) else { continue }
-        let length = CMBlockBufferGetDataLength(block)
+        let length = min(CMBlockBufferGetDataLength(block), limit - bytes)
+        if length <= 0 { continue }
         var data = Data(count: length)
         let status = data.withUnsafeMutableBytes {
           CMBlockBufferCopyDataBytes(block, atOffset: 0, dataLength: length, destination: $0.baseAddress!)
@@ -574,5 +613,99 @@ private final class WavAudio: ReadingJob {
       reader.cancelReading()
       return .failure(Self.full(error) ? .full : .unsupported)
     }
+  }
+}
+
+/// Encodes one sound track as AAC in an M4A file at a chosen bitrate.
+private final class AacAudio: ReadingJob {
+  private static let rates = [8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000]
+
+  func encode(
+    asset: AVAsset, track: AVAssetTrack, range: CMTimeRange, bitrate: Int, to path: String
+  ) -> Result<Void, Failure> {
+    guard let description = track.formatDescriptions.first,
+      let format = CMAudioFormatDescriptionGetStreamBasicDescription(
+        description as! CMAudioFormatDescription)?.pointee,
+      let reader = try? AVAssetReader(asset: asset),
+      let writer = try? AVAssetWriter(outputURL: URL(fileURLWithPath: path), fileType: .m4a)
+    else { return .failure(.unsupported) }
+    let channels = Int(format.mChannelsPerFrame)
+    let source = Int(format.mSampleRate.rounded())
+    // AAC allows only these rates, and the encoder stops at 48 kHz.
+    let rate = Self.rates.first { $0 >= source } ?? 48000
+    guard let allowed = Self.bitrate(bitrate, rate: rate, channels: channels) else {
+      return .failure(.unsupported)
+    }
+    let output = AVAssetReaderTrackOutput(
+      track: track,
+      outputSettings: [
+        AVFormatIDKey: kAudioFormatLinearPCM, AVLinearPCMBitDepthKey: 16,
+        AVLinearPCMIsFloatKey: false, AVLinearPCMIsBigEndianKey: false,
+        AVLinearPCMIsNonInterleaved: false, AVSampleRateKey: rate,
+      ])
+    let settings: [String: Any] = [
+      AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: rate,
+      AVNumberOfChannelsKey: channels, AVEncoderBitRateKey: allowed,
+    ]
+    guard reader.canAdd(output), writer.canApply(outputSettings: settings, forMediaType: .audio) else {
+      return .failure(.unsupported)
+    }
+    reader.add(output)
+    reader.timeRange = range
+    let input = AVAssetWriterInput(mediaType: .audio, outputSettings: settings)
+    guard writer.canAdd(input) else { return .failure(.unsupported) }
+    writer.add(input)
+    guard reader.startReading(), writer.startWriting() else {
+      return stop(reader, writer, writer.error ?? reader.error)
+    }
+    var started = false
+    while let sample = output.copyNextSampleBuffer() {
+      let time = CMSampleBufferGetPresentationTimeStamp(sample)
+      if !started {
+        writer.startSession(atSourceTime: time)
+        started = true
+      }
+      while !input.isReadyForMoreMediaData, writer.status == .writing, !cancelled {
+        Thread.sleep(forTimeInterval: 0.002)
+      }
+      if cancelled { return stop(reader, writer, nil, .cancelled) }
+      guard writer.status == .writing, input.append(sample) else {
+        return stop(reader, writer, writer.error)
+      }
+      report((time - range.start).seconds / range.duration.seconds)
+    }
+    if cancelled { return stop(reader, writer, nil, .cancelled) }
+    guard started, reader.status == .completed else { return stop(reader, writer, reader.error) }
+    input.markAsFinished()
+    let done = DispatchSemaphore(value: 0)
+    writer.finishWriting { done.signal() }
+    done.wait()
+    if cancelled { return .failure(.cancelled) }
+    return writer.status == .completed
+      ? .success(()) : .failure(writer.error.map(Self.full) == true ? .full : .unsupported)
+  }
+
+  private func stop(
+    _ reader: AVAssetReader, _ writer: AVAssetWriter, _ error: Error?, _ failure: Failure = .unsupported
+  ) -> Result<Void, Failure> {
+    reader.cancelReading()
+    if writer.status == .writing { writer.cancelWriting() }
+    return .failure(error.map(Self.full) == true ? .full : failure)
+  }
+
+  /// The highest bitrate the encoder has that is not above [wanted]. A writer
+  /// raises an exception for any other.
+  private static func bitrate(_ wanted: Int, rate: Int, channels: Int) -> Int? {
+    guard
+      let pcm = AVAudioFormat(
+        commonFormat: .pcmFormatInt16, sampleRate: Double(rate),
+        channels: AVAudioChannelCount(channels), interleaved: true),
+      let aac = AVAudioFormat(settings: [
+        AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: rate, AVNumberOfChannelsKey: channels,
+      ]),
+      let rates = AVAudioConverter(from: pcm, to: aac)?.applicableEncodeBitRates?.map(\.intValue)
+        .filter({ $0 > 0 })
+    else { return nil }
+    return rates.filter { $0 <= wanted }.max() ?? rates.min()
   }
 }

@@ -1,7 +1,15 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-typedef WavInfo = ({int sampleRate, int channels, Duration duration});
+typedef WavInfo = ({
+  int sampleRate,
+  int channels,
+  Duration duration,
+
+  /// Where the samples start, and how many bytes of them there are.
+  int start,
+  int bytes,
+});
 
 /// Reads the format of a 16-bit PCM WAV file by walking its chunk headers.
 /// Returns null for anything else, including a data chunk that the file does
@@ -56,6 +64,8 @@ Future<WavInfo?> wavInfo(File file) async {
               microseconds:
                   frames * Duration.microsecondsPerSecond ~/ format.rate,
             ),
+            start: start,
+            bytes: frames * 2 * format.channels,
           );
       }
       // Chunks are padded to an even size.

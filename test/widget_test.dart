@@ -1,10 +1,13 @@
 import 'package:file_selector/file_selector.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:toolix/app/toolix.dart';
 import 'package:toolix/core/design/design.dart';
 import 'package:toolix/core/services/file_selection.dart';
+import 'package:toolix/features/audio/presentation/convert_audio_cubit.dart';
+import 'package:toolix/features/audio/presentation/merge_audio_cubit.dart';
+import 'package:toolix/features/audio/presentation/trim_cubit.dart';
 import 'package:toolix/features/image_compression/presentation/compression_cubit.dart';
 import 'package:toolix/features/home/presentation/home_screen.dart';
 import 'package:toolix/features/image_convert/presentation/convert_cubit.dart';
@@ -59,6 +62,9 @@ Future<SettingsCubit> launch(
   TestPdfExtract? pdfExtract,
   TestPdfProtect? pdfProtect,
   TestPdfUnlock? pdfUnlock,
+  TestAudio? audio,
+  TestConverter? converter,
+  TestMerger? merger,
 }) async {
   final cubit = SettingsCubit(MemoryPreferences(initial));
   await cubit.restore();
@@ -70,6 +76,9 @@ Future<SettingsCubit> launch(
         video: () => VideoCubit(videos!),
         merge: () => VideoMergeCubit(videos!),
         details: () => VideoDetailsCubit(videos!),
+        audioTrim: () => TrimCubit(audio ?? TestAudio()),
+        audioConvert: () => ConvertAudioCubit(converter ?? TestConverter()),
+        audioMerge: () => MergeAudioCubit(merger ?? TestMerger()),
         compression: () => CompressionCubit(photos ?? TestPhotos()),
         convert: () => ConvertCubit(photos ?? TestPhotos()),
         crop: () => CropCubit(photos ?? TestPhotos()),

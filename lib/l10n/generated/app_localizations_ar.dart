@@ -2751,4 +2751,339 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pdfUnlockFailed => 'تعذّر حفظ ملف PDF غير المحمي.';
+
+  @override
+  String get categoryAudio => 'الصوت';
+
+  @override
+  String get audioTrim => 'قص الصوت';
+
+  @override
+  String get audioTrimHint => 'احتفظ بجزء محدد من أغنية أو تسجيل';
+
+  @override
+  String get audioTrimWords =>
+      'trim cut shorten ringtone mp3 m4a wav aac قص الملفات الصوتية اقتطاع تقصير مقطع نغمة رنين أغنية موسيقى تسجيل صوتي';
+
+  @override
+  String get audioTrimHelp =>
+      'اختر ملفًا صوتيًا من الملفات، ثم حدّد الجزء الذي تريد الاحتفاظ به. يبقى الملف الأصلي دون تغيير.';
+
+  @override
+  String get audioPick => 'اختيار ملف صوتي';
+
+  @override
+  String get audioPickAnother => 'اختيار ملف آخر';
+
+  @override
+  String get audioReading => 'جارٍ قراءة الصوت…';
+
+  @override
+  String get audioPart => 'الجزء المحدد';
+
+  @override
+  String get audioStart => 'البداية';
+
+  @override
+  String get audioEnd => 'النهاية';
+
+  @override
+  String audioLength(String time) {
+    return 'المدة: $time';
+  }
+
+  @override
+  String get audioStartEarlier => 'تقديم البداية 0.1 ثانية';
+
+  @override
+  String get audioStartLater => 'تأخير البداية 0.1 ثانية';
+
+  @override
+  String get audioEndEarlier => 'تقديم النهاية 0.1 ثانية';
+
+  @override
+  String get audioEndLater => 'تأخير النهاية 0.1 ثانية';
+
+  @override
+  String get audioPlay => 'تشغيل هذا الجزء';
+
+  @override
+  String get audioStop => 'إيقاف';
+
+  @override
+  String get audioZoomIn => 'تكبير';
+
+  @override
+  String get audioZoomOut => 'تصغير';
+
+  @override
+  String get audioWhole => 'اسحب البداية أو النهاية لتحديد جزء.';
+
+  @override
+  String get audioTrimMp3Info =>
+      'يُقص ملف MP3 دون إعادة ترميز، فلا تتغيّر الجودة. قد يختلف موضع القص حتى 0.1 ثانية.';
+
+  @override
+  String get audioTrimInfo =>
+      'لا يُنسخ العنوان واسم الفنان والغلاف. أبقِ هذه الشاشة مفتوحة حتى انتهاء الحفظ.';
+
+  @override
+  String get audioTrimAction => 'حفظ هذا الجزء';
+
+  @override
+  String get audioTrimming => 'جارٍ قص الصوت…';
+
+  @override
+  String get audioTrimNew => 'قص ملف آخر';
+
+  @override
+  String get audioShare => 'مشاركة الصوت';
+
+  @override
+  String get audioRecent => 'المقاطع الصوتية الأخيرة';
+
+  @override
+  String get audioTrimFailed =>
+      'تعذّر حفظ هذا الجزء. جرّب صيغة أخرى أو ملفًا آخر.';
+
+  @override
+  String get audioNoSound => 'لا يحتوي هذا الملف على صوت. اختر ملفًا آخر.';
+
+  @override
+  String get audioTooShort => 'هذا الملف أقصر من أن يُقص.';
+
+  @override
+  String get audioUnsupported =>
+      'تعذّرت قراءة هذا الصوت. ربما يكون تالفًا أو محميًا أو بصيغة لا يدعمها جهازك.';
+
+  @override
+  String get audioPlayFailed => 'تعذّر تشغيل هذا الجزء.';
+
+  @override
+  String get audioReaderMissing =>
+      'قارئ الصوت غير متاح في هذه النسخة. حدّث التطبيق وأعد فتحه.';
+
+  @override
+  String get audioConvert => 'تحويل صيغة الصوت';
+
+  @override
+  String get audioConvertHint =>
+      'حوّل الأغاني والتسجيلات إلى MP3 أو M4A أو WAV';
+
+  @override
+  String get audioConvertWords =>
+      'audio converter mp3 aac m4a wav flac محول الصوت تحويل تغيير صيغة الملفات الصوتية أغنية موسيقى تسجيل صوتي عدة ملفات';
+
+  @override
+  String audioConvertHelp(int limit) {
+    return 'اختر حتى $limit ملفًا صوتيًا من الملفات. تُحفظ نسخة منفصلة لكل ملف، وتبقى الملفات الأصلية دون تغيير.';
+  }
+
+  @override
+  String get audioPickMany => 'اختيار ملفات صوتية';
+
+  @override
+  String get audioAddMore => 'إضافة ملفات';
+
+  @override
+  String get audioRemove => 'إزالة هذا الملف';
+
+  @override
+  String audioCount(int count, int limit) {
+    return '$count من $limit ملفًا';
+  }
+
+  @override
+  String audioFull(int limit) {
+    return 'يمكنك تحويل $limit ملفًا كحد أقصى في المرة الواحدة.';
+  }
+
+  @override
+  String audioLimited(int limit) {
+    return 'أُضيفت أول $limit ملفًا فقط.';
+  }
+
+  @override
+  String audioConvertSize(String format, String size) {
+    return '$format، نحو $size';
+  }
+
+  @override
+  String get audioConvertMp3Info =>
+      'يعمل MP3 على كل الأجهزة تقريبًا. يُعاد ترميز الصوت، فقد تنخفض الجودة قليلًا.';
+
+  @override
+  String get audioConvertM4aInfo =>
+      'يحفظ M4A الصوت بترميز AAC، وجودته أفضل من MP3 بالحجم نفسه.';
+
+  @override
+  String get audioConvertWavInfo =>
+      '‏WAV صوت غير مضغوط بدقة 16 بت لتطبيقات التحرير. ملفاته كبيرة، ولا تتحسّن الجودة.';
+
+  @override
+  String get audioKeepAac => 'نسخ صوت AAC دون إعادة ترميز';
+
+  @override
+  String get audioQuality => 'الجودة';
+
+  @override
+  String get audioQualitySmall => 'ملف صغير';
+
+  @override
+  String get audioQualityBalanced => 'متوازنة';
+
+  @override
+  String get audioQualityHigh => 'عالية';
+
+  @override
+  String audioQualityInfo(int rate) {
+    return '‏$rate كيلوبت/ث للستيريو ونصفها للأحادي، وأقل للصوت ذي معدل العينات المنخفض.';
+  }
+
+  @override
+  String get audioConvertInfo =>
+      'لا يُنسخ العنوان واسم الفنان والغلاف. أبقِ هذه الشاشة مفتوحة حتى تنتهي كل الملفات.';
+
+  @override
+  String get audioConvertAction => 'تحويل وحفظ';
+
+  @override
+  String audioConverting(int index, int total) {
+    return 'الملف $index من $total…';
+  }
+
+  @override
+  String get audioConvertingThis => 'جارٍ التحويل…';
+
+  @override
+  String get audioNotConverted => 'لم يُحوَّل';
+
+  @override
+  String get audioConvertStopped => 'أُلغي التحويل. حُفظت النسخ التي اكتملت.';
+
+  @override
+  String get audioConvertNew => 'تحويل ملفات أخرى';
+
+  @override
+  String get audioConvertFailed => 'تعذّر تحويل هذا الملف. جرّب صيغة أخرى.';
+
+  @override
+  String get audioConvertTooLarge =>
+      'هذا الصوت أطول مما تتيحه هذه الصيغة. اختر M4A.';
+
+  @override
+  String get audioConvertChannels =>
+      'يدعم MP3 الصوت الأحادي والستيريو فقط. اختر M4A أو WAV لهذا الملف.';
+
+  @override
+  String get licenses => 'تراخيص البرامج المفتوحة';
+
+  @override
+  String get licensesHint =>
+      'المكتبات المستخدمة في Toolix، ومنها مُرمِّز LAME لملفات MP3';
+
+  @override
+  String get audioConvertSurround => 'قد يُحفظ الصوت المحيطي بقناتين فقط.';
+
+  @override
+  String get audioMerge => 'دمج الملفات الصوتية';
+
+  @override
+  String get audioMergeHint => 'اجمع الأغاني والتسجيلات بالترتيب الذي تختاره';
+
+  @override
+  String get audioMergeWords =>
+      'audio merger merge join mp3 aac m4a wav دمج الصوت جمع ضم ربط الملفات الصوتية أغاني موسيقى تسجيلات';
+
+  @override
+  String audioMergeHelp(int limit) {
+    return 'اختر من ملفين إلى $limit ملفًا صوتيًا من الملفات لدمجها في ملف واحد. يمكن أن تختلف صيغها. تبقى الملفات الأصلية دون تغيير.';
+  }
+
+  @override
+  String audioMergeSummary(int count, String length) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ملفًا · $length',
+      few: '$count ملفات · $length',
+      two: 'ملفان · $length',
+      one: 'ملف واحد · $length',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get audioMergeOrder =>
+      'تُسمع الملفات من الأعلى إلى الأسفل. اضغط مطولًا على ملف أو اسحب مقبضه لنقله.';
+
+  @override
+  String audioPosition(int index) {
+    return 'الملف $index';
+  }
+
+  @override
+  String audioMergeFull(int limit) {
+    return 'يمكنك دمج $limit ملفًا كحد أقصى في المرة الواحدة.';
+  }
+
+  @override
+  String get audioMergeNeedMore => 'أضف ملفًا آخر على الأقل للدمج.';
+
+  @override
+  String get audioGap => 'الصمت بين الملفات';
+
+  @override
+  String get audioGapNone => 'بلا صمت';
+
+  @override
+  String audioGapSeconds(num seconds) {
+    final intl.NumberFormat secondsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String secondsString = secondsNumberFormat.format(seconds);
+
+    return '$secondsString ث';
+  }
+
+  @override
+  String get audioLevel => 'توحيد مستوى الصوت';
+
+  @override
+  String get audioLevelInfo =>
+      'يقرّب مستوى الملفات الهادئة والعالية دون تشويه. يستغرق الدمج وقتًا أطول.';
+
+  @override
+  String get audioMergeInfo =>
+      'يُعاد ترميز الصوت. لا تُنسخ العناوين وأسماء الفنانين والأغلفة. أبقِ هذه الشاشة مفتوحة حتى انتهاء الحفظ.';
+
+  @override
+  String audioMergeSize(String size) {
+    return 'حجم الملف المدمج نحو $size.';
+  }
+
+  @override
+  String get audioMergeAction => 'دمج وحفظ';
+
+  @override
+  String get audioMerging => 'جارٍ دمج الصوت…';
+
+  @override
+  String get audioMergeNew => 'دمج ملفات أخرى';
+
+  @override
+  String get audioMergeFailed =>
+      'تعذّر دمج هذه الملفات. جرّب صيغة أخرى أو ملفات أقل.';
+
+  @override
+  String audioMergeFileFailed(String name) {
+    return 'تعذّرت قراءة «$name» حتى نهايته. أزله وحاول مرة أخرى.';
+  }
+
+  @override
+  String get audioMergeTooLong =>
+      'سيكون الصوت المدمج أطول من الحد المسموح. أزل بعض الملفات.';
+
+  @override
+  String get audioMergeSurround =>
+      'لا يمكن دمج الصوت المحيطي. اختر ملفات أحادية أو ستيريو.';
 }

@@ -343,6 +343,8 @@ void main() {
       sampleRate: 8000,
       channels: 2,
       duration: const Duration(seconds: 1),
+      start: 56,
+      bytes: 32000,
     ));
     // A data chunk longer than the file is incomplete.
     await file.writeAsBytes(wav(8000, 2, 32000).sublist(0, 1000));

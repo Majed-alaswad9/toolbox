@@ -14,6 +14,7 @@ import androidx.media3.common.audio.SonicAudioProcessor
 import androidx.media3.common.audio.ToInt16PcmAudioProcessor
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
+import androidx.media3.common.util.Clock
 import androidx.media3.common.util.Size
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.common.GlTextureInfo
@@ -230,6 +231,18 @@ class VideoProcessor(private val context: Context, messenger: BinaryMessenger) {
             // The in-app MP4 muxer reserves about 400 KB for a front header,
             // which would dwarf a short sound file. MediaMuxer adds none.
             builder.setMuxerFactory(FrameworkMuxer.Factory())
+            if (call.hasArgument("end")) {
+                val decoders = DefaultDecoderFactory.Builder(context).build()
+                builder.setAssetLoaderFactory(
+                    ExoPlayerAssetLoader.Factory(context, decoders, Clock.DEFAULT, soundSources(context))
+                )
+            }
+            call.argument<Int>("bitrate")?.let { bitrate ->
+                val settings = AudioEncoderSettings.Builder().setBitrate(bitrate).build()
+                builder.setEncoderFactory(
+                    DefaultEncoderFactory.Builder(context).setRequestedAudioEncoderSettings(settings).build()
+                )
+            }
             val path = call.argument<String>("wav") ?: return
             val writer = WavWriter(path)
             wav = writer
@@ -284,15 +297,11 @@ class VideoProcessor(private val context: Context, messenger: BinaryMessenger) {
         if (call.method == "merge") return merge(call)
         val uri = Uri.fromFile(File(call.argument<String>("input")!!))
         val gif = call.method == "gif"
-        val source = if (!gif) MediaItem.fromUri(uri) else MediaItem.Builder()
-            .setUri(uri)
-            .setClippingConfiguration(
-                MediaItem.ClippingConfiguration.Builder()
-                    .setStartPositionMs(call.argument<Number>("start")!!.toLong())
-                    .setEndPositionMs(call.argument<Number>("end")!!.toLong())
-                    .build()
-            )
-            .build()
+        // A GIF, and sound that is trimmed, use only a part of the file.
+        val end = call.argument<Number>("end")
+        val source = if (end == null) MediaItem.fromUri(uri) else clippedItem(
+            call.argument<String>("input")!!, call.argument<Number>("start")!!.toLong(), end.toLong()
+        )
         val item = EditedMediaItem.Builder(source)
         val builder = Transformer.Builder(context)
             .setVideoMimeType(MimeTypes.VIDEO_H264)

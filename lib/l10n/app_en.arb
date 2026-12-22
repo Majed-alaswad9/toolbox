@@ -1611,5 +1611,213 @@
       }
     }
   },
-  "pdfUnlockFailed": "The unlocked PDF couldn’t be saved."
+  "pdfUnlockFailed": "The unlocked PDF couldn’t be saved.",
+  "categoryAudio": "Audio",
+  "audioTrim": "Trim audio",
+  "audioTrimHint": "Keep one part of a song or recording",
+  "audioTrimWords": "trim cut shorten split ringtone song music voice recording mp3 m4a wav aac",
+  "audioTrimHelp": "Choose a sound file from Files, then pick the part to keep. Your original stays unchanged.",
+  "audioPick": "Choose audio file",
+  "audioPickAnother": "Choose another file",
+  "audioReading": "Reading the sound…",
+  "audioPart": "Part to keep",
+  "audioStart": "Start",
+  "audioEnd": "End",
+  "audioLength": "Length: {time}",
+  "@audioLength": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "audioStartEarlier": "Start 0.1 s earlier",
+  "audioStartLater": "Start 0.1 s later",
+  "audioEndEarlier": "End 0.1 s earlier",
+  "audioEndLater": "End 0.1 s later",
+  "audioPlay": "Play this part",
+  "audioStop": "Stop",
+  "audioZoomIn": "Zoom in",
+  "audioZoomOut": "Zoom out",
+  "audioWhole": "Drag the start or end to choose a part.",
+  "audioTrimMp3Info": "The MP3 is cut without re-encoding, so quality is unchanged. The cut can be up to 0.1 s off.",
+  "audioTrimInfo": "Title, artist and cover aren’t copied. Keep this screen open until saving finishes.",
+  "audioTrimAction": "Save this part",
+  "audioTrimming": "Trimming audio…",
+  "audioTrimNew": "Trim another file",
+  "audioShare": "Share audio",
+  "audioRecent": "Recent audio",
+  "audioTrimFailed": "This part couldn’t be saved. Try another format or file.",
+  "audioNoSound": "This file has no sound. Choose another one.",
+  "audioTooShort": "This file is too short to trim.",
+  "audioUnsupported": "This sound can’t be read. It may be damaged, protected or in a format this device doesn’t support.",
+  "audioPlayFailed": "This part couldn’t be played.",
+  "audioReaderMissing": "The audio reader is missing from this build. Update and reopen the app.",
+  "audioConvert": "Convert audio",
+  "audioConvertHint": "Change songs and recordings to MP3, M4A or WAV",
+  "audioConvertWords": "audio converter convert change format mp3 aac m4a wav flac ogg song music voice recording bitrate several files",
+  "audioConvertHelp": "Choose up to {limit} sound files from Files. Each one gets its own copy, and your originals stay unchanged.",
+  "@audioConvertHelp": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "audioPickMany": "Choose audio files",
+  "audioAddMore": "Add files",
+  "audioRemove": "Remove this file",
+  "audioCount": "{count} of {limit} files",
+  "@audioCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "audioFull": "You can convert up to {limit} files at a time.",
+  "@audioFull": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "audioLimited": "Only the first {limit} files were added.",
+  "@audioLimited": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "audioConvertSize": "{format}, about {size}",
+  "@audioConvertSize": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "audioConvertMp3Info": "MP3 plays almost everywhere. The sound is encoded again, so quality can drop slightly.",
+  "audioConvertM4aInfo": "M4A holds AAC sound, which sounds better than MP3 at the same size.",
+  "audioConvertWavInfo": "WAV is uncompressed 16-bit sound for editing apps. Files are large, and quality doesn’t improve.",
+  "audioKeepAac": "Copy AAC sound without re-encoding",
+  "audioQuality": "Quality",
+  "audioQualitySmall": "Small file",
+  "audioQualityBalanced": "Balanced",
+  "audioQualityHigh": "High",
+  "audioQualityInfo": "{rate} kbps for stereo and half that for mono. Sound with a low sample rate gets less.",
+  "@audioQualityInfo": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "audioConvertInfo": "Title, artist and cover aren’t copied. Keep this screen open until all files are done.",
+  "audioConvertAction": "Convert and save",
+  "audioConverting": "File {index} of {total}…",
+  "@audioConverting": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "audioConvertingThis": "Converting…",
+  "audioNotConverted": "Not converted",
+  "audioConvertStopped": "Cancelled. The copies that finished were saved.",
+  "audioConvertNew": "Convert other files",
+  "audioConvertFailed": "This file couldn’t be converted. Try another format.",
+  "audioConvertTooLarge": "This sound is too long for this format. Choose M4A.",
+  "audioConvertChannels": "MP3 holds mono or stereo only. Choose M4A or WAV for this file.",
+  "licenses": "Open-source licenses",
+  "licensesHint": "The libraries inside Toolix, including the LAME MP3 encoder",
+  "audioConvertSurround": "Surround sound may be saved as stereo.",
+  "audioMerge": "Merge audio",
+  "audioMergeHint": "Join songs and recordings in the order you choose",
+  "audioMergeWords": "audio merger merge join combine stitch concatenate songs music voice recordings mp3 aac m4a wav",
+  "audioMergeHelp": "Choose 2 to {limit} sound files from Files to join them into one. They can have different formats. Your originals stay unchanged.",
+  "@audioMergeHelp": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "audioMergeSummary": "{count, plural, =1{1 file · {length}} other{{count} files · {length}}}",
+  "@audioMergeSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "audioMergeOrder": "Files play from top to bottom. Hold a file or drag its handle to move it.",
+  "audioPosition": "File {index}",
+  "@audioPosition": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "audioMergeFull": "You can merge up to {limit} files at a time.",
+  "@audioMergeFull": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "audioMergeNeedMore": "Add at least one more file to merge.",
+  "audioGap": "Silence between files",
+  "audioGapNone": "None",
+  "audioGapSeconds": "{seconds} s",
+  "@audioGapSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "audioLevel": "Even out the volume",
+  "audioLevelInfo": "Brings quiet and loud files closer together without distortion. Merging takes longer.",
+  "audioMergeInfo": "The sound is encoded again. Titles, artists and covers aren’t copied. Keep this screen open until saving finishes.",
+  "audioMergeSize": "The merged file will be about {size}.",
+  "@audioMergeSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "audioMergeAction": "Merge and save",
+  "audioMerging": "Merging audio…",
+  "audioMergeNew": "Merge other files",
+  "audioMergeFailed": "These files couldn’t be merged. Try another format or fewer files.",
+  "audioMergeFileFailed": "“{name}” couldn’t be read to the end. Remove it and try again.",
+  "@audioMergeFileFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "audioMergeTooLong": "The merged sound would be too long. Remove some files.",
+  "audioMergeSurround": "Surround sound can’t be merged. Choose mono or stereo files."
 }

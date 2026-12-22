@@ -1,10 +1,16 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/design/design.dart';
 import '../core/services/file_selection.dart';
+import '../features/audio/presentation/convert_audio_cubit.dart';
+import '../features/audio/presentation/convert_audio_screen.dart';
+import '../features/audio/presentation/merge_audio_cubit.dart';
+import '../features/audio/presentation/merge_audio_screen.dart';
+import '../features/audio/presentation/trim_cubit.dart';
+import '../features/audio/presentation/trim_screen.dart';
 import '../features/home/domain/catalog.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/home/presentation/tools_screen.dart';
@@ -65,6 +71,9 @@ typedef ToolFactories = ({
   VideoCubit Function() video,
   VideoMergeCubit Function() merge,
   VideoDetailsCubit Function() details,
+  TrimCubit Function() audioTrim,
+  ConvertAudioCubit Function() audioConvert,
+  MergeAudioCubit Function() audioMerge,
   CompressionCubit Function() compression,
   ConvertCubit Function() convert,
   RotateCubit Function() rotate,
@@ -146,6 +155,18 @@ GoRouter createRouter(FileSelection? galleryFiles, ToolFactories tools) {
           Tool.videoDetails => () => BlocProvider(
             create: (_) => tools.details(),
             child: const DetailsScreen(),
+          ),
+          Tool.audioTrim => () => BlocProvider(
+            create: (_) => tools.audioTrim()..initialize(),
+            child: const TrimScreen(),
+          ),
+          Tool.audioConvert => () => BlocProvider(
+            create: (_) => tools.audioConvert()..initialize(),
+            child: const ConvertAudioScreen(),
+          ),
+          Tool.audioMerge => () => BlocProvider(
+            create: (_) => tools.audioMerge()..initialize(),
+            child: const MergeAudioScreen(),
           ),
           Tool.speedTest => () => BlocProvider(
             create: (_) => tools.speed()..initialize(),

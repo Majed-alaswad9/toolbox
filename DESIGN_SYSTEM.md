@@ -5,7 +5,7 @@ Import `lib/core/design/design.dart`. The app uses Material 3. Raw values belong
 | Token | Use |
 | --- | --- |
 | AppColors | Primary #404040 with a monochrome scheme. Dark mode uses #E5E5E5 for primary text and icons, because #404040 is unreadable on black, and keeps #404040 for filled surfaces such as the logo tile. White and black backgrounds, outline lines, mint and pine success tones |
-| AppCategoryColors | Indigo for Images, rose for Video, cyan (#0891B2) for Network and orange (#EA580C) for PDF, used on category icon tiles |
+| AppCategoryColors | Indigo for Images, rose for Video, cyan (#0891B2) for Network, orange (#EA580C) for PDF and green (#059669) for Audio, used on category icon tiles |
 | AppSpeedColors | Download cyan (#0891B2) and upload violet (#7C3AED). Both keep at least 3:1 contrast as graphics on white and on black |
 | AppEditorColors | Frame, guides and shade drawn over photos, the same in both modes |
 | AppTheme | Cached light and dark ThemeData, component defaults and semantic ColorScheme roles |
@@ -60,6 +60,16 @@ Network info opens with a connection card: the connection's icon in a soft cyan 
 DNS lookup puts the field, record type chips, resolver chips and the **Look up** button in one card. Domains and values stay left to right in Arabic. Recent names follow as chips with **Clear**. The answer card shows the name, the record count, time and resolver, a success-colored DNSSEC mark, then one row per record: a tinted type badge, the value, the owner name when it differs (in a CNAME chain), the TTL in its largest unit and a copy button. `AppTextField` is now its own semantics container, so nearby labels no longer join the field's name. It also takes `onSubmitted`, `keyboardType`, `autocorrect` and `textDirection`.
 
 Connection monitor opens with a status card: an icon in a soft ring tinted success, error or neutral, the state in `TextRole.headline` with the same color, the connection and monitored time below, the latest latency in `TextRole.display`, and **Start** or **Stop**. The card is a live region. The latency chart draws each run of answers as a cyan line over a fading fill, with missed checks as error-tinted bars. Newest checks sit on the right in both languages, like a time axis. The screen reader gets a summary of answered and missed checks. Six stats follow in a two-column `TileGrid`, then the timeline (newest first, with tinted icons for lost and restored) and previous sessions with **Delete all**. Times use Western digits in Arabic like every other figure.
+
+## Audio tools
+
+Trim audio shows the file card, then a **Part to keep** card with the waveform (`AppSpacing.waveform`), the start, end and length, 0.1-second buttons, zoom and **Play this part**. The kept part uses the primary color and the rest is muted. The waveform and times stay left to right in Arabic. Every drag has a button that does the same, for screen readers and small corrections. Format chips, progress and result cards follow Video to audio.
+
+Convert audio follows the photo batches: a file card each with a remove button and one status line (expected size, already in this format, why it cannot be converted, then the result in the success color), then **Add files**, one options card and **Convert and save**. The options are format chips, a switch to copy AAC when the list has any, and quality chips. The quality disappears when nothing would be encoded. The summary with **Share all copies** takes the top of the page when the run ends. Format names stay in one piece inside Arabic text.
+
+Merge audio follows Merge videos: the count and total length, a reorderable card for each file with a remove button and a drag handle, then **Add files**, one options card and **Merge and save**. The options are the format and quality chips shared with Convert audio (`FormatChips`, `QualityChips` in `sound_views.dart`), chips for the silence and a switch for even volume. The expected size stands above the action and gives way to the reason when the merge is not possible yet. Handles disappear while files are being merged.
+
+Settings has an **Open-source licenses** card that opens Flutter's [showLicensePage](https://api.flutter.dev/flutter/material/showLicensePage.html).
 
 ## PDF tools
 
