@@ -51,7 +51,12 @@ Future<ConvertSelection> pickSounds(
     }
     try {
       final source = await _read(name, File(path));
-      if (refuse?.call(source) case final reason?) throw reason;
+      if (refuse?.call(source) case final reason?) {
+        failed++;
+        failure ??= reason;
+        await files.discardPicked(path);
+        continue;
+      }
       sources.add(source);
     } catch (error) {
       failed++;

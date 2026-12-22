@@ -1208,7 +1208,7 @@ abstract class AppLocalizations {
   /// No description provided for @savedInApp.
   ///
   /// In en, this message translates to:
-  /// **'Saved in Toolix'**
+  /// **'Saved in My files'**
   String get savedInApp;
 
   /// No description provided for @savedBytes.
@@ -5962,6 +5962,624 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dhu al-Hijjah'**
   String get hijriMonth12;
+
+  /// No description provided for @categoryText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get categoryText;
+
+  /// No description provided for @imageText.
+  ///
+  /// In en, this message translates to:
+  /// **'Image to text'**
+  String get imageText;
+
+  /// No description provided for @imageTextHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the words out of a photo'**
+  String get imageTextHint;
+
+  /// No description provided for @imageTextWords.
+  ///
+  /// In en, this message translates to:
+  /// **'ocr text recognition scan scanner read extract words document receipt'**
+  String get imageTextWords;
+
+  /// No description provided for @imageTextHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose or take a photo with printed Arabic or English text. Toolix reads it on your device.'**
+  String get imageTextHelp;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get takePhoto;
+
+  /// No description provided for @imageTextRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the text'**
+  String get imageTextRead;
+
+  /// No description provided for @imageTextReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the text…'**
+  String get imageTextReading;
+
+  /// No description provided for @imageTextFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Text found'**
+  String get imageTextFound;
+
+  /// No description provided for @imageTextLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get imageTextLabel;
+
+  /// No description provided for @imageTextCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the text against the photo. Names, numbers and small print can be misread.'**
+  String get imageTextCheck;
+
+  /// No description provided for @imageTextCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy text'**
+  String get imageTextCopy;
+
+  /// No description provided for @imageTextCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Text copied'**
+  String get imageTextCopied;
+
+  /// No description provided for @imageTextShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share text'**
+  String get imageTextShare;
+
+  /// No description provided for @imageTextSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as a text file'**
+  String get imageTextSave;
+
+  /// No description provided for @imageTextRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved text files'**
+  String get imageTextRecent;
+
+  /// No description provided for @ocrNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'No readable text found. Try a sharper, closer photo of printed text.'**
+  String get ocrNoText;
+
+  /// No description provided for @noCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t use the camera. Allow camera access in system settings, or choose a photo instead.'**
+  String get noCamera;
+
+  /// No description provided for @speech.
+  ///
+  /// In en, this message translates to:
+  /// **'Text to speech'**
+  String get speech;
+
+  /// No description provided for @speechHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to a text or save it as audio'**
+  String get speechHint;
+
+  /// No description provided for @speechWords.
+  ///
+  /// In en, this message translates to:
+  /// **'tts text to speech read aloud voice speak narrate listen audio mp3'**
+  String get speechWords;
+
+  /// No description provided for @speechText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text to read'**
+  String get speechText;
+
+  /// No description provided for @speechCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {limit} characters'**
+  String speechCount(int count, int limit);
+
+  /// No description provided for @speechTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'This text is too long. Shorten it to {limit} characters.'**
+  String speechTooLong(int limit);
+
+  /// No description provided for @speechLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice language'**
+  String get speechLanguage;
+
+  /// No description provided for @speechAutomatic.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get speechAutomatic;
+
+  /// No description provided for @speechAutomaticInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows the text: {language}'**
+  String speechAutomaticInfo(String language);
+
+  /// No description provided for @speechVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice'**
+  String get speechVoice;
+
+  /// No description provided for @speechVoiceNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice {number}'**
+  String speechVoiceNumber(int number);
+
+  /// No description provided for @speechMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'This voice may skip the Arabic words. Choose Automatic or an Arabic voice.'**
+  String get speechMismatch;
+
+  /// No description provided for @speechMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No voice for this language is installed on your device.'**
+  String get speechMissing;
+
+  /// No description provided for @speechMissingAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the system’s speech settings, install its voice data, then come back.'**
+  String get speechMissingAndroid;
+
+  /// No description provided for @speechMissingIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one in Settings → Accessibility, under the spoken content voices, then come back.'**
+  String get speechMissingIos;
+
+  /// No description provided for @speechSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open speech settings'**
+  String get speechSettings;
+
+  /// No description provided for @speechNoSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t open speech settings. Find text-to-speech in system settings.'**
+  String get speechNoSettings;
+
+  /// No description provided for @speechSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get speechSpeed;
+
+  /// No description provided for @speechSpeedValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{speed}×'**
+  String speechSpeedValue(String speed);
+
+  /// No description provided for @speechPitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitch'**
+  String get speechPitch;
+
+  /// No description provided for @speechPitchLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower'**
+  String get speechPitchLow;
+
+  /// No description provided for @speechPitchNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get speechPitchNormal;
+
+  /// No description provided for @speechPitchHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher'**
+  String get speechPitchHigh;
+
+  /// No description provided for @speechCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get speechCreate;
+
+  /// No description provided for @speechCreating.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating the speech…'**
+  String get speechCreating;
+
+  /// No description provided for @speechReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech ready'**
+  String get speechReady;
+
+  /// No description provided for @speechPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get speechPlay;
+
+  /// No description provided for @speechPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get speechPause;
+
+  /// No description provided for @speechPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Position'**
+  String get speechPosition;
+
+  /// No description provided for @speechSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save audio'**
+  String get speechSave;
+
+  /// No description provided for @speechSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving the audio…'**
+  String get speechSaving;
+
+  /// No description provided for @speechVoicesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t read the voices on this device. Try again.'**
+  String get speechVoicesFailed;
+
+  /// No description provided for @speechUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'This voice can’t read this text. Choose a voice in the text’s language.'**
+  String get speechUnreadable;
+
+  /// No description provided for @speechFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t create the speech. Try again or choose another voice.'**
+  String get speechFailed;
+
+  /// No description provided for @speechFailedAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'This voice couldn’t read the text. Its data may be incomplete: download it again in the speech settings, or choose another voice.'**
+  String get speechFailedAndroid;
+
+  /// No description provided for @speechPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'The voices come from your device and work offline. Your text isn’t uploaded.'**
+  String get speechPrivacy;
+
+  /// No description provided for @transcript.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech to text'**
+  String get transcript;
+
+  /// No description provided for @transcriptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn a recording into written words'**
+  String get transcriptHint;
+
+  /// No description provided for @transcriptWords.
+  ///
+  /// In en, this message translates to:
+  /// **'stt speech to text transcribe transcription dictation dictate voice note recording microphone audio to text'**
+  String get transcriptWords;
+
+  /// No description provided for @transcriptLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Spoken language'**
+  String get transcriptLanguage;
+
+  /// No description provided for @transcriptArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic'**
+  String get transcriptArabic;
+
+  /// No description provided for @transcriptEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get transcriptEnglish;
+
+  /// No description provided for @transcriptHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Record yourself or choose an audio file. Toolix writes down the words on your device. The sound isn’t uploaded.'**
+  String get transcriptHelp;
+
+  /// No description provided for @transcriptRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get transcriptRecord;
+
+  /// No description provided for @transcriptChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an audio file'**
+  String get transcriptChoose;
+
+  /// No description provided for @transcriptRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording…'**
+  String get transcriptRecording;
+
+  /// No description provided for @transcriptRecordingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak clearly, close to the microphone. Leaving the app ends the recording.'**
+  String get transcriptRecordingHint;
+
+  /// No description provided for @transcriptFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop and write it down'**
+  String get transcriptFinish;
+
+  /// No description provided for @transcriptYourRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recording'**
+  String get transcriptYourRecording;
+
+  /// No description provided for @transcriptListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing down the words…'**
+  String get transcriptListening;
+
+  /// No description provided for @transcriptStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Write it down'**
+  String get transcriptStart;
+
+  /// No description provided for @transcriptAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Another recording or file'**
+  String get transcriptAnother;
+
+  /// No description provided for @transcriptRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong language? Try {language}'**
+  String transcriptRetry(String language);
+
+  /// No description provided for @transcriptCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the text against the sound. Names, numbers and dialects are often misheard.'**
+  String get transcriptCheck;
+
+  /// No description provided for @transcriptCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled. No text was saved.'**
+  String get transcriptCancelled;
+
+  /// No description provided for @transcriptNoSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'No clear speech was found. Check the spoken language or try a clearer recording.'**
+  String get transcriptNoSpeech;
+
+  /// No description provided for @transcriptTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'This sound is too long. Choose one of up to {minutes} minutes, or trim it first.'**
+  String transcriptTooLong(int minutes);
+
+  /// No description provided for @transcriptTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'The recording was too short. Try again.'**
+  String get transcriptTooShort;
+
+  /// No description provided for @transcriptDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Toolix needs the microphone to record. You can still choose an audio file.'**
+  String get transcriptDenied;
+
+  /// No description provided for @transcriptBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone is turned off for Toolix. Allow it in Settings, or choose an audio file.'**
+  String get transcriptBlocked;
+
+  /// No description provided for @transcriptRecordFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t record. Another app may be using the microphone.'**
+  String get transcriptRecordFailed;
+
+  /// No description provided for @transcriptFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t write down this sound. Try again or choose another file.'**
+  String get transcriptFailed;
+
+  /// No description provided for @navFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'My files'**
+  String get navFiles;
+
+  /// No description provided for @filesSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file · {size}} other{{count} files · {size}}}'**
+  String filesSummary(int count, String size);
+
+  /// No description provided for @filesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet. Copies you save with a tool and files you download appear here.'**
+  String get filesEmpty;
+
+  /// No description provided for @filesBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse tools'**
+  String get filesBrowse;
+
+  /// No description provided for @filesAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filesAll;
+
+  /// No description provided for @filesOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get filesOther;
+
+  /// No description provided for @filesSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get filesSort;
+
+  /// No description provided for @filesNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get filesNewest;
+
+  /// No description provided for @filesLargest.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest first'**
+  String get filesLargest;
+
+  /// No description provided for @filesSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select files'**
+  String get filesSelect;
+
+  /// No description provided for @filesSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get filesSelectAll;
+
+  /// No description provided for @filesSelectStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop selecting'**
+  String get filesSelectStop;
+
+  /// No description provided for @filesSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} selected}}'**
+  String filesSelected(int count);
+
+  /// No description provided for @filesOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get filesOpen;
+
+  /// No description provided for @filesShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get filesShare;
+
+  /// No description provided for @filesDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get filesDelete;
+
+  /// No description provided for @filesDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Delete this file?} other{Delete {count} files?}}'**
+  String filesDeleteTitle(int count);
+
+  /// No description provided for @filesDeleteInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'This can’t be undone. Originals and copies you shared or saved elsewhere stay.'**
+  String get filesDeleteInfo;
+
+  /// No description provided for @filesDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{File deleted.} other{{count} files deleted.}}'**
+  String filesDeleted(int count);
+
+  /// No description provided for @filesDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{A file couldn’t be deleted. Try again.} other{{count} files couldn’t be deleted. Try again.}}'**
+  String filesDeleteFailed(int count);
+
+  /// No description provided for @filesNoApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on this device can open this file. Try sharing it.'**
+  String get filesNoApp;
+
+  /// No description provided for @filesOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open this file.'**
+  String get filesOpenFailed;
+
+  /// No description provided for @filesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your files.'**
+  String get filesLoadFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -32,6 +32,7 @@ class LocalPhotos implements PhotoRepository {
   Future<Photo?> pick({
     bool recover = false,
     bool fromFiles = false,
+    bool fromCamera = false,
     bool anyFormat = false,
   }) async {
     PickedPhoto? picked;
@@ -40,6 +41,8 @@ class LocalPhotos implements PhotoRepository {
           ? _picker.recover()
           : fromFiles
           ? _picker.pickFile()
+          : fromCamera
+          ? _picker.capture()
           : _picker.pick());
       return picked == null ? null : await _prepare(picked, anyFormat);
     } catch (error) {

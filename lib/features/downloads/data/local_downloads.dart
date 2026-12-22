@@ -9,12 +9,12 @@ import 'package:path/path.dart' as p;
 import 'package:share_plus/share_plus.dart';
 
 import '../../../core/services/errors.dart';
+import '../../../core/services/device_saver.dart';
 import '../../../core/services/history.dart';
 import '../../../core/services/local_files.dart';
 import '../../images/domain/photo.dart' show ShareOrigin;
 import '../../videos/data/video_container.dart';
 import '../domain/download.dart';
-import 'device_saver.dart';
 import 'download_engine.dart';
 
 /// Follows the engine's transfers, checks each finished file and moves it to

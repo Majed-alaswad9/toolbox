@@ -600,10 +600,16 @@ void main() {
         }
       }
       final en = lookupAppLocalizations(const Locale('en'));
-      expect(findTools('scan', en.toolWords), [Tool.imagesToPdf]);
+      expect(findTools('scan', en.toolWords), [
+        Tool.imagesToPdf,
+        Tool.imageText,
+      ]);
       final ar = lookupAppLocalizations(const Locale('ar'));
       expect(findTools('صور', ar.toolWords), contains(Tool.imagesToPdf));
-      expect(findTools('مستند', ar.toolWords), [Tool.imagesToPdf]);
+      expect(findTools('مستند', ar.toolWords), [
+        Tool.imagesToPdf,
+        Tool.imageText,
+      ]);
     });
 
     for (final language in [AppLanguage.en, AppLanguage.ar]) {

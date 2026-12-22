@@ -116,7 +116,10 @@ void main() {
     expect(findTools('دمج الصوت', arabic.toolWords), [Tool.audioMerge]);
     expect(findTools('convert mp3', english.toolWords), [Tool.audioConvert]);
     expect(findTools('flac', english.toolWords), [Tool.audioConvert]);
-    expect(findTools('تحويل الصوت', arabic.toolWords), [Tool.audioConvert]);
+    expect(findTools('تحويل الصوت', arabic.toolWords), [
+      Tool.audioConvert,
+      Tool.transcript,
+    ]);
     expect(findTools('join clips', english.toolWords), [Tool.videoMerge]);
     expect(findTools('دمج', arabic.toolWords), [
       Tool.videoMerge,
@@ -151,6 +154,18 @@ void main() {
     expect(findTools('هجري', arabic.toolWords), [Tool.dates, Tool.age]);
     expect(findTools('عمري', arabic.toolWords), [Tool.age]);
     expect(findTools('guid', english.toolWords), [Tool.uuid]);
+    expect(findTools('ocr', english.toolWords), [Tool.imageText]);
+    expect(findTools('scan text', english.toolWords), [Tool.imageText]);
+    expect(findTools('ocr', arabic.toolWords), [Tool.imageText]);
+    expect(findTools('استخراج النص', arabic.toolWords), [Tool.imageText]);
+    expect(findTools('tts', english.toolWords), [Tool.speech]);
+    expect(findTools('read aloud', english.toolWords), [Tool.speech]);
+    expect(findTools('نطق', arabic.toolWords), [Tool.speech]);
+    expect(findTools('stt', english.toolWords), [Tool.transcript]);
+    expect(findTools('transcribe', english.toolWords), [Tool.transcript]);
+    expect(findTools('voice note', english.toolWords), [Tool.transcript]);
+    expect(findTools('تفريغ', arabic.toolWords), [Tool.transcript]);
+    expect(findTools('كلام إلى نص', arabic.toolWords), [Tool.transcript]);
     for (final category in ToolCategory.values) {
       expect(category.tools, isNotEmpty);
     }
@@ -174,7 +189,7 @@ void main() {
             expect(find.text(strings.toolTitle(tool)), findsOneWidget);
           }
           // Only built tools are offered.
-          expect(find.byType(CategoryTile), findsNWidgets(7));
+          expect(find.byType(CategoryTile), findsNWidgets(8));
 
           await tapVisible(tester, find.text(strings.viewAll));
           expect(find.byType(ToolsScreen), findsOneWidget);

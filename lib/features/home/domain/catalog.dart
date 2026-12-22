@@ -1,5 +1,14 @@
 /// Only tools that exist are listed. A category appears with its first tool.
-enum ToolCategory { images, video, audio, network, pdf, downloads, utilities }
+enum ToolCategory {
+  images,
+  video,
+  audio,
+  network,
+  pdf,
+  text,
+  downloads,
+  utilities,
+}
 
 enum Tool {
   crop(ToolCategory.images, '/images/crop'),
@@ -32,6 +41,9 @@ enum Tool {
   extractPdf(ToolCategory.pdf, '/pdf/extract'),
   protectPdf(ToolCategory.pdf, '/pdf/protect'),
   unlockPdf(ToolCategory.pdf, '/pdf/unlock'),
+  imageText(ToolCategory.text, '/text/image'),
+  speech(ToolCategory.text, '/text/speech'),
+  transcript(ToolCategory.text, '/text/transcript'),
   fileDownload(ToolCategory.downloads, '/downloads/file'),
   videoDownload(ToolCategory.downloads, '/downloads/video'),
   password(ToolCategory.utilities, '/utilities/password'),

@@ -21,6 +21,61 @@ Network info adds no package. Native code uses Android's `ConnectivityManager`, 
 
 DNS lookup adds no package or permission. It uses `dart:io` `HttpClient` and its own DNS message codec, and the existing shared_preferences for recent names. Resolvers, over RFC 8484 POST: `cloudflare-dns.com/dns-query`, `dns.google/dns-query` and `unfiltered.adguard-dns.com/dns-query`. All three answered every record type in a live check. Quad9 (`dns.quad9.net`) answers HTTP/1.1 with 505 and needs HTTP/2. The owner chose AdGuard's unfiltered service over adding the http2 package. The chosen resolver receives the looked-up name and the device's IP address. Nothing else is sent.
 
+## Image to text
+
+No package was added. The tool runs three [PP-OCRv5](https://github.com/PaddlePaddle/PaddleOCR) models (PaddlePaddle Authors, Apache-2.0) on the ONNX Runtime already used for background removal. They are the unchanged official ONNX exports from Hugging Face:
+
+| File in `assets/models` | Source and revision | Bytes | SHA-256 |
+| --- | --- | --- | --- |
+| `ppocrv5_det.onnx` | [PP-OCRv5_mobile_det_onnx](https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx), `e6f4fa85f00e168c862bc462aebca69eef9b3d3d` | 4,826,518 | `a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d` |
+| `ppocrv5_arabic.onnx` | [arabic_PP-OCRv5_mobile_rec_onnx](https://huggingface.co/PaddlePaddle/arabic_PP-OCRv5_mobile_rec_onnx), `14aaedcd75825982689ecf5cd64ab33ee083215a` | 7,998,947 | `799113ebf267fbe742deb99eb36e8d42c9ddc5291ceacf92add41b4d52a59110` |
+| `ppocrv5_latin.onnx` | [latin_PP-OCRv5_mobile_rec_onnx](https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec_onnx), `89d3a50e2c27e2e7cceeab0e944c25c807d5db4f` | 8,042,023 | `7888113072263cb471b93f66dd5e2ad70548dc526fa1ace760d0d973dd121498` |
+
+`ppocrv5_arabic.txt` and `ppocrv5_latin.txt` hold each model's characters, one per line, copied from `character_dict` in its `inference.yml`. A model's classes are a blank, those lines and a space, so replace a model and its list together. The license is bundled as `PADDLEOCR_LICENSE.txt` and shown under open-source licenses in Settings.
+
+Other engines considered: [ML Kit text recognition v2](https://developers.google.com/ml-kit/vision/text-recognition/v2/languages) does not list Arabic. Apple Vision reads Arabic only in newer system versions than iOS 15, and Android would still need another engine. Tesseract has small Arabic data but would add a native library on both platforms. PaddlePaddle publishes 81.27% exact-line accuracy for the Arabic model on its own test set.
+
+iOS declares `NSCameraUsageDescription` for this tool. Android opens the system camera app through image_picker and needs no camera permission. Nothing leaves the device unless the user shares it.
+
+## Text to speech
+
+No package was added. The tool uses the voices of the system through `TextToSpeech` on Android and `AVSpeechSynthesizer` on iOS. Android 11 and later need a [`<queries>` entry for `TTS_SERVICE`](https://developer.android.com/reference/android/speech/tts/TextToSpeech) to see the engines. No permission is needed.
+
+Other choices considered: [flutter_tts](https://pub.dev/packages/flutter_tts) 4.2.5 (MIT) lists no progress for writing a file, and the native part needed here is small. [ML Kit GenAI](https://developers.google.com/ml-kit/genai) speech is an early release for some Pixel and Samsung devices. A bundled neural voice would add tens of megabytes per language.
+
+**Unsettled: commercial use of saved speech.** The parts of the [iOS 26 license](https://www.apple.com/legal/sla/) that were read limit Personal Voice to personal, non-commercial use and don't mention the ordinary system voices. No official Apple answer about exporting them was found. Terms of the Android engines were not reviewed and differ by maker. The tool leaves Personal Voice out, and the README tells users to check. Get legal advice before advertising commercial use.
+
+## Speech to text
+
+No package was added. The tool runs two [Moonshine](https://github.com/moonshine-ai/moonshine) Streaming Tiny models (Moonshine AI, 27 million parameters each) on the ONNX Runtime already used for background removal. They are the makers' own int8 files, unchanged but renamed, from `https://download.moonshine.ai/model/tiny-streaming-ar/quantized_26_08_24/` and `https://download.moonshine.ai/model/tiny-streaming-en/quantized_26_11_02/`, downloaded on 2026-12-22:
+
+| File in `assets/models` | Original name | Bytes | SHA-256 |
+| --- | --- | --- | --- |
+| `moonshine_ar_frontend.model.ort` | `frontend.model.ort` | 23,176 | `04c552e66efe3f7206d0a69779864f93bf3cfaf2fa595c9ce5101c8e3854a414` |
+| `moonshine_ar_frontend.weights.ort` | `frontend.weights.ort` | 2,093,280 | `6cc4d70efffe757452996574d11065e7dac6a7ff0a9be3e2fec1d0266b062b0e` |
+| `moonshine_ar_encoder.ort` | `encoder.ort` | 7,772,792 | `6785ca9932d59265375249a8f3bc62f8333fb4dee6ab7db8dfd6f1daef66f59e` |
+| `moonshine_ar_adapter.ort` | `adapter.ort` | 1,318,472 | `9c1278a338b4ff268fc5741be01446d56ca9cba9ff5f4a75c5e1b2c2e2739361` |
+| `moonshine_ar_cross_kv.ort` | `cross_kv.ort` | 1,288,120 | `e317af289233894f49da429d4561150c2f61ca86c1b9ca91c6edd3fb4fdeecb5` |
+| `moonshine_ar_decoder_kv.ort` | `decoder_kv.ort` | 19,717,336 | `5c9a2bf2d9fc543fd4596b3ab4ab8d09f791aac5682eb1379fd8d59e34237db0` |
+| `moonshine_ar_words.bin` | `tokenizer.bin` | 135,726 | `3acea39a89cdf44fa11f10bfdd7d05d9015d901999f8c8fa18988f19dcc6b267` |
+| `moonshine_en_frontend.model.ort` | `frontend.model.ort` | 23,392 | `5662679f0e5758646d8eade3bc4b5d9ebda875feb6e696c0cc5f1a08fea2219e` |
+| `moonshine_en_frontend.weights.ort` | `frontend.weights.ort` | 2,093,416 | `55c91d7efab9f7506d7d753131cba72145ff016be3447319fe414a31e13f25b4` |
+| `moonshine_en_encoder.ort` | `encoder.ort` | 7,675,392 | `617e403b2aae48f2474e0b148bf835deb9510bc8692efeabfe27203959a3256e` |
+| `moonshine_en_adapter.ort` | `adapter.ort` | 1,319,616 | `c5f9f7cc98c27a965d8e200816f7e5c07b892712bb30cf07444bbde4ffd38199` |
+| `moonshine_en_cross_kv.ort` | `cross_kv.ort` | 1,287,504 | `5f68900da4ea20f40fbe67bbec36399f0d47faedbd7198b29abd9dc5f472ef9f` |
+| `moonshine_en_decoder_kv.ort` | `decoder_kv.ort` | 32,748,720 | `6564f2c9a19de44195a53e336e07d05108f14babab57105d623bb68b79572d75` |
+| `moonshine_en_words.bin` | `tokenizer.bin` | 249,974 | `6884b35fd6377d4c4d32336a0bc152f36b64d1e45b6503683cdc238250a8472d` |
+
+The makers publish no checksums, so these only pin what was downloaded. The six Arabic graphs match the hashes that [a third-party mirror](https://huggingface.co/Drmoyassine/moonshine-streaming-tiny-ar-ort) lists. Replace a language's seven files together.
+
+The repository's `LICENSE` puts the code and all streaming models under MIT. It is bundled as `MOONSHINE_LICENSE.txt` and shown under open-source licenses in Settings. Moonshine's older, non-streaming models for other languages have a non-commercial license: don't swap them in.
+
+Android declares `RECORD_AUDIO`, asked for with the first recording, and marks the microphone as not required, so devices without one can still install the app. iOS declares `NSMicrophoneUsageDescription`. Recordings and texts stay on the device unless the user shares them.
+
+Other engines considered: Apple's on-device recognition did not support Arabic on the test Mac, and Android's depends on the maker's service. Whisper small is about 250 MB, with about a third of Arabic words wrong on FLEURS. NVIDIA's Arabic FastConformer (CC-BY-4.0) would take about 130 MB and has no official ONNX export. Moonshine Base Arabic is non-commercial.
+
+Accuracy was measured on part of [FLEURS](https://huggingface.co/datasets/google/fleurs) (Google, CC-BY-4.0). The recordings are not in the project.
+
 ## Downloads
 
 The file and video downloaders add three packages. Downloads must go on when the app is closed, which needs each system's own transfer service, and Flutter has none.
@@ -32,6 +87,10 @@ The file and video downloaders add three packages. Downloads must go on when the
 Android permissions: `RUN_USER_INITIATED_JOBS` is granted at install, and `POST_NOTIFICATIONS` is asked for with the first download on Android 13 and later. The package's own libraries also bring `WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED` and `FOREGROUND_SERVICE`, granted at install. Toolix starts no foreground service for downloads, because Google Play asks apps to justify each type. iOS asks for notifications and needs no entry in `Info.plist`. No storage permission was added: the save dialogs grant access to one place.
 
 Privacy: the site in the link, and any site it redirects to, sees the device's IP address. Checking a link sends a `Toolix` user agent, and the transfer itself sends the system's. No cookies are kept and nothing is uploaded. Links are stored on the device only until their download is saved, cancelled or dismissed. The package then keeps an id, a status and a time. On Android it also keeps the link with the notification until that is tapped, or until the first launch after it is gone. The history keeps the downloaded file's name, which other tools replace with a general one.
+
+## My files
+
+No package was added. iOS opens files with [Quick Look](https://developer.apple.com/documentation/quicklook/qlpreviewcontroller). Android uses `FileProvider` from AndroidX Core, which was already in the app. background_downloader can open files too, but its provider doesn't cover the folder of saved copies. No new permission.
 
 ## Images to PDF
 
@@ -120,7 +179,7 @@ Video conversion explicitly links the existing Media3 Muxer 1.9.0 (AndroidX, Apa
 | [shared_preferences](https://pub.dev/packages/shared_preferences) | 2.5.6 | BSD-3-Clause | Flutter team, non-critical settings via SharedPreferencesAsync |
 | [sqflite](https://pub.dev/packages/sqflite) | 2.4.7 | BSD-2-Clause | Tekartik, native SQLite history |
 | [file_selector](https://pub.dev/packages/file_selector) | 1.1.0 | BSD-3-Clause | Flutter team, native single-document selection |
-| [image_picker](https://pub.dev/packages/image_picker) | 1.2.4 | BSD-3-Clause, with Apache-2.0 parts on Android | Flutter team, Android photo picker for one or several photos, and recovery after process loss. Not called on iOS because it re-encodes photos |
+| [image_picker](https://pub.dev/packages/image_picker) | 1.2.4 | BSD-3-Clause, with Apache-2.0 parts on Android | Flutter team, Android photo picker for one or several photos, and recovery after process loss. On iOS it is called only for the camera, because it re-encodes photos from the library |
 | [share_plus](https://pub.dev/packages/share_plus) | 13.3.1 | BSD-3-Clause | Flutter Community, system share sheet for saved copies |
 | [file_picker](https://pub.dev/packages/file_picker) | 13.6.3 | MIT | Opens one or several images from the system file picker. file_selector returns whole files as bytes on Android, so conversion does not use it |
 | [image](https://pub.dev/packages/image) | 4.13.1 | MIT | Pure Dart TIFF decoding, PNG, GIF and WebP encoding, and scaling |

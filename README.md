@@ -1,6 +1,6 @@
 # Toolix
 
-An offline-first Flutter app for Android and iOS. It currently offers file and video downloads, images to PDF, PDF pages to images, PDF merging, a connection monitor, DNS lookup, network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, audio trimming and conversion, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
+An offline-first Flutter app for Android and iOS. It currently offers reading text from photos, turning speech into text and text into speech, file and video downloads, images to PDF, PDF pages to images, PDF merging, a connection monitor, DNS lookup, network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, audio trimming and conversion, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
 
 ## Run locally
 
@@ -17,7 +17,13 @@ The generated localization and injection sources belong with the app. Regenerate
 
 ## Find a tool
 
-Home lists the tool categories, a few quick tools and a search field that matches tool names in the current language. **Tools** lists every tool by category, and **Settings** holds appearance and language. Categories and tools appear only once they work.
+Home lists the tool categories, a few quick tools and a search field that matches tool names in the current language. **Tools** lists every tool by category, **My files** holds the copies you saved, and **Settings** holds appearance and language. Categories and tools appear only once they work.
+
+## Find and delete saved files
+
+**My files** lists every copy a tool saved and every finished download, with its size, tool and time. Show one kind of file, or sort by date or size. Tap a file to open it, share it, save it to the device or delete it. Hold a file, or tap **Select files**, to share or delete several at once.
+
+Deleting asks first and can't be undone. It removes only the copy inside Toolix. Originals, and copies you shared or saved elsewhere, stay. iOS opens files in its own preview. Android hands them to an app you choose, which may only read that one file.
 
 ## Test your internet speed
 
@@ -36,6 +42,32 @@ Three things need a tap. **Show public IP** asks Cloudflare which address it see
 Open **Network → DNS lookup**, enter a domain or paste a link, choose a record type (A, AAAA, CNAME, MX, TXT, NS, SOA, CAA, SRV or PTR) and a resolver (Cloudflare, Google or AdGuard), and tap **Look up**. Each record shows its value, TTL and a copy button. MX and SRV records are listed by priority, a CNAME chain is shown in full, and DNSSEC-validated answers are marked. An IP address is looked up in reverse. Names in other scripts, such as Arabic domains, are converted to punycode. Changing the type or resolver repeats the lookup.
 
 Queries go over encrypted DNS-over-HTTPS to the chosen resolver, which sees the name and the device's IP address. The last 10 names and the chosen resolver stay on the device and can be cleared. Results are not saved.
+
+## Read the text in a photo
+
+Open **Text → Image to text**, then choose a photo from the library or Files, or take one with the camera. Toolix reads printed Arabic, English and other Latin-script text on the device and puts it in a field you can correct. Then use **Copy text**, **Share text** or **Save as a text file**. The photo is not changed or uploaded.
+
+Photos turned on their side or upside down are read too. For the best result, fill the frame with the text, hold the phone level and avoid shadows. Always check names and numbers against the photo.
+
+- Arabic vowel marks are often left out. Small print and similar-looking digits can be misread.
+- Pages with several columns are read across, line by line.
+- Handwriting is not supported.
+
+## Turn text into speech
+
+Open **Text → Text to speech**, type or paste up to 20,000 characters and tap **Listen**. The voice follows the text: any Arabic letter picks an Arabic voice, which reads Latin words too. You can choose another language and voice, a speed from 0.75× to 2× and a lower or higher pitch. Pause, move to any point, then save the speech as MP3, M4A or WAV and share it.
+
+The voices are the ones installed on the device. They work offline, and the text isn't uploaded. If a language has no voice, Android can open its speech settings from the page. On iOS, add one under **Settings → Accessibility**. Check the terms of your device's voices before using saved speech commercially.
+
+## Turn speech into text
+
+Open **Text → Speech to text** and choose the spoken language, Arabic or English. Tap **Record** and speak, or **Choose an audio file** of up to an hour. Toolix writes down the words on the device while you watch, and puts them in a field you can correct. Then use **Copy text**, **Share text** or **Save as a text file**. If you chose the wrong language, the other one is one tap away.
+
+The sound isn't uploaded. Toolix asks for the microphone only when you tap **Record**, records only while the page shows it, and deletes the recording when you leave the page or start another one. Leaving the app ends the recording and keeps what was said.
+
+- Always check the text. On test recordings of people reading single sentences aloud, about one word in eight was wrong in Arabic and one in six in English. That was 3.5% and 8.4% of the letters. Quiet speakers next to loud ones do worse.
+- Names, numbers, dialects, noise, music and several people at once make it worse. Speak close to the microphone.
+- Speech that mixes both languages is written in the chosen one.
 
 ## Download a file
 

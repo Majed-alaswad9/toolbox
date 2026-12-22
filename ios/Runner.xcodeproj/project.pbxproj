@@ -23,6 +23,10 @@
 		B501E015ABCDDC5600515810 /* VideoProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B501E014ABCDDC5600515810 /* VideoProcessor.swift */; };
 		B601E017ABCDDC5600515810 /* NetworkInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = B601E016ABCDDC5600515810 /* NetworkInfo.swift */; };
 		B601E01BABCDDC5600515810 /* PdfPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = B601E01AABCDDC5600515810 /* PdfPages.swift */; };
+		B601E07BABCDDC5600515810 /* TextModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B601E07AABCDDC5600515810 /* TextModels.swift */; };
+		6E7521CE72B84A5698422C76 /* SpokenWords.swift in Sources */ = {isa = PBXBuildFile; fileRef = B813C5BCD1154662BB965B4B /* SpokenWords.swift */; };
+		7CD34234F7EA40B286C486D3 /* SoundRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BBD461D55704882B8168967 /* SoundRecorder.swift */; };
+		B601E07DABCDDC5600515810 /* Speech.swift in Sources */ = {isa = PBXBuildFile; fileRef = B601E07CABCDDC5600515810 /* Speech.swift */; };
 		B601E01DABCDDC5600515810 /* AudioPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = B601E01CABCDDC5600515810 /* AudioPreview.swift */; };
 		B601E01FABCDDC5600515810 /* FileExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B601E01EABCDDC5600515810 /* FileExporter.swift */; };
 		B601E021ABCDDC5600515810 /* SecretClipboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B601E020ABCDDC5600515810 /* SecretClipboard.swift */; };
@@ -76,6 +80,10 @@
 		B501E014ABCDDC5600515810 /* VideoProcessor.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VideoProcessor.swift; sourceTree = "<group>"; };
 		B601E016ABCDDC5600515810 /* NetworkInfo.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NetworkInfo.swift; sourceTree = "<group>"; };
 		B601E01AABCDDC5600515810 /* PdfPages.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PdfPages.swift; sourceTree = "<group>"; };
+		B601E07AABCDDC5600515810 /* TextModels.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TextModels.swift; sourceTree = "<group>"; };
+		B813C5BCD1154662BB965B4B /* SpokenWords.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SpokenWords.swift; sourceTree = "<group>"; };
+		5BBD461D55704882B8168967 /* SoundRecorder.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SoundRecorder.swift; sourceTree = "<group>"; };
+		B601E07CABCDDC5600515810 /* Speech.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Speech.swift; sourceTree = "<group>"; };
 		B601E01CABCDDC5600515810 /* AudioPreview.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AudioPreview.swift; sourceTree = "<group>"; };
 		B601E01EABCDDC5600515810 /* FileExporter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FileExporter.swift; sourceTree = "<group>"; };
 		B601E020ABCDDC5600515810 /* SecretClipboard.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SecretClipboard.swift; sourceTree = "<group>"; };
@@ -150,6 +158,10 @@
 				B501E014ABCDDC5600515810 /* VideoProcessor.swift */,
 				B601E016ABCDDC5600515810 /* NetworkInfo.swift */,
 				B601E01AABCDDC5600515810 /* PdfPages.swift */,
+				B601E07AABCDDC5600515810 /* TextModels.swift */,
+				B813C5BCD1154662BB965B4B /* SpokenWords.swift */,
+				5BBD461D55704882B8168967 /* SoundRecorder.swift */,
+				B601E07CABCDDC5600515810 /* Speech.swift */,
 				B601E01CABCDDC5600515810 /* AudioPreview.swift */,
 				B601E01EABCDDC5600515810 /* FileExporter.swift */,
 				B601E020ABCDDC5600515810 /* SecretClipboard.swift */,
@@ -323,6 +335,10 @@
 				B501E015ABCDDC5600515810 /* VideoProcessor.swift in Sources */,
 				B601E017ABCDDC5600515810 /* NetworkInfo.swift in Sources */,
 				B601E01BABCDDC5600515810 /* PdfPages.swift in Sources */,
+				B601E07BABCDDC5600515810 /* TextModels.swift in Sources */,
+				6E7521CE72B84A5698422C76 /* SpokenWords.swift in Sources */,
+				7CD34234F7EA40B286C486D3 /* SoundRecorder.swift in Sources */,
+				B601E07DABCDDC5600515810 /* Speech.swift in Sources */,
 				B601E01DABCDDC5600515810 /* AudioPreview.swift in Sources */,
 				B601E01FABCDDC5600515810 /* FileExporter.swift in Sources */,
 				B601E021ABCDDC5600515810 /* SecretClipboard.swift in Sources */,

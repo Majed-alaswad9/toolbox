@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- path_provider's documents folder, next to the files folder. -->
+<paths>
+    <files-path name="saved" path="../app_flutter/" />
+</paths>

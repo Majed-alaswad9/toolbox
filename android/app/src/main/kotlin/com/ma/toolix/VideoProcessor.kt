@@ -3,6 +3,7 @@ package com.ma.toolix
 import android.content.Context
 import android.graphics.Matrix
 import android.media.MediaExtractor
+import android.media.metrics.LogSessionId
 import android.media.MediaFormat
 import android.media.MediaMetadataRetriever
 import android.net.Uri
@@ -12,6 +13,7 @@ import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.audio.BaseAudioProcessor
 import androidx.media3.common.audio.SonicAudioProcessor
 import androidx.media3.common.audio.ToInt16PcmAudioProcessor
+import androidx.media3.common.Format
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.Clock
@@ -38,6 +40,7 @@ import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.floor
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
@@ -231,11 +234,14 @@ class VideoProcessor(private val context: Context, messenger: BinaryMessenger) {
             // The in-app MP4 muxer reserves about 400 KB for a front header,
             // which would dwarf a short sound file. MediaMuxer adds none.
             builder.setMuxerFactory(FrameworkMuxer.Factory())
-            if (call.hasArgument("end")) {
-                val decoders = DefaultDecoderFactory.Builder(context).build()
+            val decoders = DefaultDecoderFactory.Builder(context).build()
+            val decodedOnly = if (call.hasArgument("end")) {
                 builder.setAssetLoaderFactory(
                     ExoPlayerAssetLoader.Factory(context, decoders, Clock.DEFAULT, soundSources(context))
                 )
+                null
+            } else DecodedOnly(decoders).also {
+                builder.setAssetLoaderFactory(DefaultAssetLoaderFactory(context, it, Clock.DEFAULT, null))
             }
             call.argument<Int>("bitrate")?.let { bitrate ->
                 val settings = AudioEncoderSettings.Builder().setBitrate(bitrate).build()
@@ -243,11 +249,11 @@ class VideoProcessor(private val context: Context, messenger: BinaryMessenger) {
                     DefaultEncoderFactory.Builder(context).setRequestedAudioEncoderSettings(settings).build()
                 )
             }
-            val path = call.argument<String>("wav") ?: return
-            val writer = WavWriter(path)
-            wav = writer
+            wav = call.argument<String>("wav")?.let(::WavWriter)
+            // An effect would force AAC that is only copied to be encoded again.
+            if (copiesAac(call)) return
             // Decoders may give float samples. WAV here is 16-bit PCM.
-            item.setEffects(Effects(listOf(ToInt16PcmAudioProcessor(), writer), emptyList()))
+            item.setEffects(Effects(listOfNotNull(decodedOnly, ToInt16PcmAudioProcessor(), wav), emptyList()))
             return
         }
         if (call.method == "gif") {
@@ -293,6 +299,9 @@ class VideoProcessor(private val context: Context, messenger: BinaryMessenger) {
         builder.setEncoderFactory(encoder)
     }
 
+    private fun copiesAac(call: MethodCall) =
+        call.argument<String>("format") == "m4a" && call.argument<Boolean>("aac") == true
+
     private fun start(call: MethodCall) {
         if (call.method == "merge") return merge(call)
         val uri = Uri.fromFile(File(call.argument<String>("input")!!))
@@ -319,9 +328,8 @@ class VideoProcessor(private val context: Context, messenger: BinaryMessenger) {
             transformer.start(composition, output)
         } else if (call.method == "audio") {
             // Copy AAC as it is into M4A. Other sound, and WAV capture, is decoded.
-            val copy = call.argument<String>("format") == "m4a" && call.argument<Boolean>("aac") == true
             val composition = Composition.Builder(EditedMediaItemSequence.Builder(item.build()).build())
-                .setTransmuxAudio(copy)
+                .setTransmuxAudio(copiesAac(call))
                 .build()
             transformer.start(composition, output)
         } else {
@@ -521,6 +529,48 @@ class VideoProcessor(private val context: Context, messenger: BinaryMessenger) {
                 }
             }
             return failure
+        }
+    }
+
+    /**
+     * Passes on only what the decoder gave. Decoders remove the silence that
+     * MP3 and AAC encoders add around a sound. Transformer then finds less
+     * sound than the file states and fills the rest with silence at the end,
+     * which made copies longer and left a gap in joined files.
+     */
+    private class DecodedOnly(private val decoders: Codec.DecoderFactory) :
+        BaseAudioProcessor(), Codec.DecoderFactory by decoders {
+        /** Null while nothing is decoded, so nothing can be counted. */
+        @Volatile
+        private var decoded: AtomicLong? = null
+        private var passed = 0L
+
+        override fun createForAudioDecoding(format: Format, logSessionId: LogSessionId?): Codec {
+            val count = AtomicLong()
+            val codec = decoders.createForAudioDecoding(format, logSessionId)
+            decoded = count
+            return object : Codec by codec {
+                // Called before the samples go on to the processors.
+                override fun releaseOutputBuffer(render: Boolean) {
+                    codec.outputBufferInfo?.let { count.addAndGet(it.size.toLong()) }
+                    codec.releaseOutputBuffer(render)
+                }
+            }
+        }
+
+        override fun onConfigure(inputAudioFormat: AudioProcessor.AudioFormat) = inputAudioFormat
+
+        override fun queueInput(inputBuffer: ByteBuffer) {
+            val end = inputBuffer.limit()
+            val left = decoded?.let { it.get() - passed } ?: Long.MAX_VALUE
+            val size = minOf(left, inputBuffer.remaining().toLong()).toInt()
+            if (size > 0) {
+                inputBuffer.limit(inputBuffer.position() + size)
+                replaceOutputBuffer(size).put(inputBuffer).flip()
+                passed += size
+                inputBuffer.limit(end)
+            }
+            inputBuffer.position(end)
         }
     }
 

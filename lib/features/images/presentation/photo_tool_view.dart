@@ -453,6 +453,8 @@ String photoFailureMessage(AppLocalizations strings, PhotoFailure failure) =>
       PhotoFailure.read => strings.fileFailed,
       PhotoFailure.process => strings.photoProcessFailed,
       PhotoFailure.noSubject => strings.noSubject,
+      PhotoFailure.noText => strings.ocrNoText,
+      PhotoFailure.noCamera => strings.noCamera,
       PhotoFailure.history => strings.photoHistoryFailed,
     };
 

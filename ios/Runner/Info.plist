@@ -4,6 +4,10 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Toolix uses the camera only when you take a photo to read its text. The photo stays on this device.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Toolix uses the microphone only while you record speech to turn it into text. The recording stays on this device.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Toolix uses your location only to read the name of the Wi-Fi network you are connected to, when you ask for it. Your location is not stored or sent.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

@@ -8,3 +8,6 @@ String clock(Duration time) {
   final rest = '${two(seconds)}.${tenths % 10}';
   return hours > 0 ? '$hours:${two(minutes)}:$rest' : '$minutes:$rest';
 }
+
+/// Without the tenths, for a time that keeps running.
+String wholeClock(Duration time) => clock(time).split('.').first;

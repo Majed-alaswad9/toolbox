@@ -12,14 +12,14 @@ Establish the project foundation, design system, shared local services and appli
 | 2 | Global design system | Implemented |
 | 3 | Global services | Phase 0 primitives implemented |
 | 4 | Application shell | Preferences and development gallery implemented |
-| 5 | Image tools | Compression, resizing, conversion, rotation/flip and watermarking approved. Cropping, background removal, metadata removal and batches awaiting review |
-| 6 | Video tools | Compression, resizing, conversion and GIF implemented. Video to audio, Merge videos and Video info awaiting review. Other video tools require approval |
-| 7 | Network tools | Internet speed test, network info, DNS lookup and connection monitor awaiting review. Other network tools require approval |
-| 8 | PDF tools | Images to PDF, PDF to images, Merge PDF, Compress PDF, Reorder PDF, Extract pages, Protect PDF and Unlock PDF awaiting review. Other PDF tools require approval |
-| 9 | Audio tools | Trim audio, Convert audio and Merge audio approved. None has run on an Android device yet. Other audio tools require approval |
-| 10 | File tools and authorized downloader | File downloader and Video downloader awaiting review. Both ran on an Android 16 phone in a debug build. File tools are planned and require approval |
+| 5 | Image tools | Compression, resizing, conversion, rotation/flip, watermarking, cropping, background removal, metadata removal and batches approved |
+| 6 | Video tools | Compression, resizing, conversion, GIF, Video to audio, Merge videos and Video info approved. Other video tools require approval |
+| 7 | Network tools | Internet speed test, network info, DNS lookup and connection monitor approved. Other network tools require approval |
+| 8 | PDF tools | Images to PDF, PDF to images, Merge PDF, Compress PDF, Reorder PDF, Extract pages, Protect PDF and Unlock PDF approved. Other PDF tools require approval |
+| 9 | Audio tools | Trim audio, Convert audio and Merge audio approved. All audio tests passed on an Android 16 phone after a fix to the length of decoded sound. Other audio tools require approval |
+| 10 | File tools and authorized downloader | File downloader and Video downloader approved. Both ran on an Android 16 phone in a debug build. File tools are planned and require approval |
 | 11 | Utility tools | Planned |
-| 12 | Text tools | Planned |
+| 12 | Text tools | Image to text (OCR), Text to speech and Speech to text approved. Speech to text ran on the simulator and an Android 16 phone with sound files. Recording with a real microphone still has to be tried by hand. Text to speech ran on an Android 16 phone in English only, because the phone's Arabic voice data is incomplete. Other text tools require approval |
 | 13 | Device tools | Planned |
 | 14 | Production readiness | Planned |
 
@@ -27,7 +27,7 @@ Establish the project foundation, design system, shared local services and appli
 
 Compress one photo to JPEG with adjustable quality, then compare, share and list recent copies. The second tool resizes one photo in proportion. The third converts one image between JPEG, PNG, HEIC, GIF, WebP, AVIF, SVG, BMP and TIFF. The fourth crops one photo. The fifth rotates one photo in quarter turns with fine adjustment from −45° to +45° in 0.1° steps. The same editor can flip the photo horizontally and vertically. The sixth adds a text or photo watermark to one image. The seventh isolates the most prominent subject in one photo and saves a transparent PNG on the device. The eighth removes metadata from up to 20 images of all nine formats without re-encoding. Compression, resizing and conversion also process up to 20 photos with one setting. Batches for cropping, rotation, watermarking and background removal, and other image tools, need separate approval.
 
-The home screen follows the owner's design: categories, quick tools, search and a bottom bar. Categories and tools are added to the catalog only when they work. A **My Files** tab for every saved copy was deferred as a separate feature.
+The home screen follows the owner's design: categories, quick tools, search and a bottom bar. Categories and tools are added to the catalog only when they work. The **My files** tab lists every saved copy with ways to open, share, save and delete it. It awaits review.
 
 The supplied instructions define category order only. Use the detailed feature plan when available to select the next image tool. Do not infer a feature list from gallery samples.
 

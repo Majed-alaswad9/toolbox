@@ -242,6 +242,8 @@ enum PhotoFailure implements Exception {
   cancelled,
   noReduction,
   noSubject,
+  noText,
+  noCamera,
   read,
   process,
   history,
@@ -249,9 +251,11 @@ enum PhotoFailure implements Exception {
 
 abstract interface class PhotoRepository {
   /// [anyFormat] accepts every [PhotoFormat] instead of only native ones.
+  /// [fromCamera] opens the system camera instead of the library.
   Future<Photo?> pick({
     bool recover = false,
     bool fromFiles = false,
+    bool fromCamera = false,
     bool anyFormat = false,
   });
 

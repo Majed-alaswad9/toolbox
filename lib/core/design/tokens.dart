@@ -24,6 +24,7 @@ abstract final class AppCategoryColors {
   static const audio = Color(0xff059669);
   static const network = Color(0xff0891b2);
   static const pdf = Color(0xffea580c);
+  static const text = Color(0xff9333ea);
   static const downloads = Color(0xffa16207);
   static const utilities = Color(0xff64748b);
 }

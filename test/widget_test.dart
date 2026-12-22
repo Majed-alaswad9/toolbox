@@ -8,6 +8,7 @@ import 'package:toolix/core/services/file_selection.dart';
 import 'package:toolix/features/audio/presentation/convert_audio_cubit.dart';
 import 'package:toolix/features/audio/presentation/merge_audio_cubit.dart';
 import 'package:toolix/features/audio/presentation/trim_cubit.dart';
+import 'package:toolix/features/files/presentation/files_cubit.dart';
 import 'package:toolix/features/image_compression/presentation/compression_cubit.dart';
 import 'package:toolix/features/downloads/presentation/download_cubit.dart';
 import 'package:toolix/features/home/presentation/home_screen.dart';
@@ -35,6 +36,9 @@ import 'package:toolix/features/settings/presentation/settings_cubit.dart';
 import 'package:toolix/features/settings/presentation/settings_screen.dart';
 import 'package:toolix/features/showcase/presentation/gallery_screen.dart';
 
+import 'package:toolix/features/text/presentation/image_text_cubit.dart';
+import 'package:toolix/features/text/presentation/speech_cubit.dart';
+import 'package:toolix/features/text/presentation/transcript_cubit.dart';
 import 'package:toolix/features/utilities/presentation/password_cubit.dart';
 import 'package:toolix/features/utilities/presentation/color_cubit.dart';
 import 'package:toolix/features/utilities/presentation/dates_cubit.dart';
@@ -73,6 +77,11 @@ Future<SettingsCubit> launch(
   TestMerger? merger,
   TestInspector? inspector,
   TestDownloads? downloads,
+  TestImageTexts? texts,
+  TestSpeeches? speeches,
+  TestTranscripts? transcripts,
+  TestRecorder? recorder,
+  TestSavedFiles? saved,
   TestDevice? device,
   TestClipboard? clipboard,
 }) async {
@@ -123,6 +132,14 @@ Future<SettingsCubit> launch(
         pdfExtract: () => ExtractPdfCubit(pdfExtract ?? TestPdfExtract()),
         pdfProtect: () => ProtectPdfCubit(pdfProtect ?? TestPdfProtect()),
         pdfUnlock: () => UnlockPdfCubit(pdfUnlock ?? TestPdfUnlock()),
+        imageText: () =>
+            ImageTextCubit(photos ?? TestPhotos(), texts ?? TestImageTexts()),
+        speech: () =>
+            SpeechCubit(speeches ?? TestSpeeches(), audio ?? TestAudio()),
+        transcript: () => TranscriptCubit(
+          transcripts ?? TestTranscripts(),
+          recorder ?? TestRecorder(),
+        ),
         download: (kind) => DownloadCubit(
           inspector ?? TestInspector(),
           downloads ?? TestDownloads(),
@@ -134,6 +151,7 @@ Future<SettingsCubit> launch(
         dates: () => DatesCubit(device ?? TestDevice()),
         age: () => AgeCubit(device ?? TestDevice()),
         uuid: () => UuidCubit(device ?? TestDevice()),
+        files: () => FilesCubit(saved ?? TestSavedFiles()),
       ),
     ),
   );

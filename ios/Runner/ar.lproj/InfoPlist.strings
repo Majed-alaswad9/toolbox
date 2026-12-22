@@ -1,3 +1,5 @@
 "NSPhotoLibraryAddUsageDescription" = "يضيف Toolix النسخة التي أنشأتها إلى صورك عندما تختار حفظ الصورة.";
 "NSPhotoLibraryUsageDescription" = "يستخدم Toolix الصورة التي تختارها لإنشاء نسخة جديدة على هذا الجهاز.";
 "NSLocationWhenInUseUsageDescription" = "يستخدم Toolix موقعك فقط لقراءة اسم شبكة Wi-Fi المتصل بها عندما تطلب ذلك. لا يُحفظ موقعك ولا يُرسَل.";
+"NSCameraUsageDescription" = "يستخدم Toolix الكاميرا فقط عندما تلتقط صورة لقراءة نصها. تبقى الصورة على هذا الجهاز.";
+"NSMicrophoneUsageDescription" = "يستخدم Toolix الميكروفون فقط أثناء تسجيل كلامك لتحويله إلى نص. يبقى التسجيل على هذا الجهاز.";

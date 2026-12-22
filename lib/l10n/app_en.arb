@@ -332,7 +332,7 @@
   "finishingPhoto": "Recording result…",
   "cancellingPhoto": "Finishing the current step before cancelling…",
   "cancelledPhoto": "Cancelled. No copy was saved.",
-  "savedInApp": "Saved in Toolix",
+  "savedInApp": "Saved in My files",
   "savedBytes": "Saved {size}",
   "anotherPhoto": "Choose another photo",
   "shareCopy": "Share copy",
@@ -2117,5 +2117,202 @@
   "hijriMonth9": "Ramadan",
   "hijriMonth10": "Shawwal",
   "hijriMonth11": "Dhu al-Qadah",
-  "hijriMonth12": "Dhu al-Hijjah"
+  "hijriMonth12": "Dhu al-Hijjah",
+  "categoryText": "Text",
+  "imageText": "Image to text",
+  "imageTextHint": "Copy the words out of a photo",
+  "imageTextWords": "ocr text recognition scan scanner read extract words document receipt",
+  "imageTextHelp": "Choose or take a photo with printed Arabic or English text. Toolix reads it on your device.",
+  "takePhoto": "Take a photo",
+  "imageTextRead": "Read the text",
+  "imageTextReading": "Reading the text…",
+  "imageTextFound": "Text found",
+  "imageTextLabel": "Text",
+  "imageTextCheck": "Check the text against the photo. Names, numbers and small print can be misread.",
+  "imageTextCopy": "Copy text",
+  "imageTextCopied": "Text copied",
+  "imageTextShare": "Share text",
+  "imageTextSave": "Save as a text file",
+  "imageTextRecent": "Saved text files",
+  "ocrNoText": "No readable text found. Try a sharper, closer photo of printed text.",
+  "noCamera": "Can’t use the camera. Allow camera access in system settings, or choose a photo instead.",
+  "speech": "Text to speech",
+  "speechHint": "Listen to a text or save it as audio",
+  "speechWords": "tts text to speech read aloud voice speak narrate listen audio mp3",
+  "speechText": "Text to read",
+  "speechCount": "{count} of {limit} characters",
+  "@speechCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "limit": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "speechTooLong": "This text is too long. Shorten it to {limit} characters.",
+  "@speechTooLong": {
+    "placeholders": {
+      "limit": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "speechLanguage": "Voice language",
+  "speechAutomatic": "Automatic",
+  "speechAutomaticInfo": "Follows the text: {language}",
+  "@speechAutomaticInfo": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "speechVoice": "Voice",
+  "speechVoiceNumber": "Voice {number}",
+  "@speechVoiceNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "speechMismatch": "This voice may skip the Arabic words. Choose Automatic or an Arabic voice.",
+  "speechMissing": "No voice for this language is installed on your device.",
+  "speechMissingAndroid": "Open the system’s speech settings, install its voice data, then come back.",
+  "speechMissingIos": "Add one in Settings → Accessibility, under the spoken content voices, then come back.",
+  "speechSettings": "Open speech settings",
+  "speechNoSettings": "Can’t open speech settings. Find text-to-speech in system settings.",
+  "speechSpeed": "Speed",
+  "speechSpeedValue": "{speed}×",
+  "@speechSpeedValue": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "speechPitch": "Pitch",
+  "speechPitchLow": "Lower",
+  "speechPitchNormal": "Normal",
+  "speechPitchHigh": "Higher",
+  "speechCreate": "Listen",
+  "speechCreating": "Creating the speech…",
+  "speechReady": "Speech ready",
+  "speechPlay": "Play",
+  "speechPause": "Pause",
+  "speechPosition": "Position",
+  "speechSave": "Save audio",
+  "speechSaving": "Saving the audio…",
+  "speechVoicesFailed": "Can’t read the voices on this device. Try again.",
+  "speechUnreadable": "This voice can’t read this text. Choose a voice in the text’s language.",
+  "speechFailed": "Couldn’t create the speech. Try again or choose another voice.",
+  "speechFailedAndroid": "This voice couldn’t read the text. Its data may be incomplete: download it again in the speech settings, or choose another voice.",
+  "speechPrivacy": "The voices come from your device and work offline. Your text isn’t uploaded.",
+  "transcript": "Speech to text",
+  "transcriptHint": "Turn a recording into written words",
+  "transcriptWords": "stt speech to text transcribe transcription dictation dictate voice note recording microphone audio to text",
+  "transcriptLanguage": "Spoken language",
+  "transcriptArabic": "Arabic",
+  "transcriptEnglish": "English",
+  "transcriptHelp": "Record yourself or choose an audio file. Toolix writes down the words on your device. The sound isn’t uploaded.",
+  "transcriptRecord": "Record",
+  "transcriptChoose": "Choose an audio file",
+  "transcriptRecording": "Recording…",
+  "transcriptRecordingHint": "Speak clearly, close to the microphone. Leaving the app ends the recording.",
+  "transcriptFinish": "Stop and write it down",
+  "transcriptYourRecording": "Your recording",
+  "transcriptListening": "Writing down the words…",
+  "transcriptStart": "Write it down",
+  "transcriptAnother": "Another recording or file",
+  "transcriptRetry": "Wrong language? Try {language}",
+  "@transcriptRetry": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "transcriptCheck": "Check the text against the sound. Names, numbers and dialects are often misheard.",
+  "transcriptCancelled": "Cancelled. No text was saved.",
+  "transcriptNoSpeech": "No clear speech was found. Check the spoken language or try a clearer recording.",
+  "transcriptTooLong": "This sound is too long. Choose one of up to {minutes} minutes, or trim it first.",
+  "@transcriptTooLong": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "transcriptTooShort": "The recording was too short. Try again.",
+  "transcriptDenied": "Toolix needs the microphone to record. You can still choose an audio file.",
+  "transcriptBlocked": "The microphone is turned off for Toolix. Allow it in Settings, or choose an audio file.",
+  "transcriptRecordFailed": "Couldn’t record. Another app may be using the microphone.",
+  "transcriptFailed": "Couldn’t write down this sound. Try again or choose another file.",
+  "navFiles": "My files",
+  "filesSummary": "{count, plural, =1{1 file · {size}} other{{count} files · {size}}}",
+  "@filesSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "filesEmpty": "Nothing saved yet. Copies you save with a tool and files you download appear here.",
+  "filesBrowse": "Browse tools",
+  "filesAll": "All",
+  "filesOther": "Other",
+  "filesSort": "Sort",
+  "filesNewest": "Newest first",
+  "filesLargest": "Largest first",
+  "filesSelect": "Select files",
+  "filesSelectAll": "Select all",
+  "filesSelectStop": "Stop selecting",
+  "filesSelected": "{count, plural, other{{count} selected}}",
+  "@filesSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesOpen": "Open",
+  "filesShare": "Share",
+  "filesDelete": "Delete",
+  "filesDeleteTitle": "{count, plural, =1{Delete this file?} other{Delete {count} files?}}",
+  "@filesDeleteTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesDeleteInfo": "This can’t be undone. Originals and copies you shared or saved elsewhere stay.",
+  "filesDeleted": "{count, plural, =1{File deleted.} other{{count} files deleted.}}",
+  "@filesDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesDeleteFailed": "{count, plural, =1{A file couldn’t be deleted. Try again.} other{{count} files couldn’t be deleted. Try again.}}",
+  "@filesDeleteFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesNoApp": "Nothing on this device can open this file. Try sharing it.",
+  "filesOpenFailed": "Couldn’t open this file.",
+  "filesLoadFailed": "Couldn’t load your files."
 }

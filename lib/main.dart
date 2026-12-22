@@ -15,6 +15,7 @@ import 'core/services/errors.dart';
 import 'core/services/file_selection.dart';
 import 'features/downloads/domain/download.dart';
 import 'features/downloads/presentation/download_cubit.dart';
+import 'features/files/presentation/files_cubit.dart';
 import 'features/image_compression/presentation/compression_cubit.dart';
 import 'features/image_convert/presentation/convert_cubit.dart';
 import 'features/image_crop/presentation/crop_cubit.dart';
@@ -36,6 +37,9 @@ import 'features/pdf/presentation/pdf_to_images_cubit.dart';
 import 'features/pdf/presentation/reorder_pdf_cubit.dart';
 import 'features/pdf/presentation/images_to_pdf_cubit.dart';
 import 'features/settings/presentation/settings_cubit.dart';
+import 'features/text/presentation/image_text_cubit.dart';
+import 'features/text/presentation/speech_cubit.dart';
+import 'features/text/presentation/transcript_cubit.dart';
 import 'features/utilities/presentation/password_cubit.dart';
 import 'features/utilities/presentation/color_cubit.dart';
 import 'features/utilities/presentation/dates_cubit.dart';
@@ -50,6 +54,12 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks(const [
       'U²-Net (Xuebin Qin et al.)',
     ], await rootBundle.loadString('assets/models/U2NET_LICENSE.txt'));
+    yield LicenseEntryWithLineBreaks(const [
+      'PP-OCRv5 (PaddlePaddle Authors)',
+    ], await rootBundle.loadString('assets/models/PADDLEOCR_LICENSE.txt'));
+    yield LicenseEntryWithLineBreaks(const [
+      'Moonshine (Moonshine AI)',
+    ], await rootBundle.loadString('assets/models/MOONSHINE_LICENSE.txt'));
     for (final file in ['ORT_LICENSE', 'ORT_NOTICES']) {
       yield LicenseEntryWithLineBreaks(const [
         'ONNX Runtime',
@@ -92,12 +102,16 @@ Future<void> main() async {
         pdfExtract: () => services<ExtractPdfCubit>(),
         pdfProtect: () => services<ProtectPdfCubit>(),
         pdfUnlock: () => services<UnlockPdfCubit>(),
+        imageText: () => services<ImageTextCubit>(),
+        speech: () => services<SpeechCubit>(),
+        transcript: () => services<TranscriptCubit>(),
         download: (kind) => services<DownloadCubit>(param1: kind),
         password: () => services<PasswordCubit>(),
         color: () => services<ColorCubit>(),
         dates: () => services<DatesCubit>(),
         age: () => services<AgeCubit>(),
         uuid: () => services<UuidCubit>(),
+        files: () => services<FilesCubit>(),
       ),
       downloads: services<Downloads>(),
       galleryFiles: kDebugMode ? services<FileSelection>() : null,

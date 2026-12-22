@@ -65,6 +65,8 @@ class _Picker implements PhotoPicker {
   @override
   Future<PickedPhoto?> pickFile() => next();
   @override
+  Future<PickedPhoto?> capture() => next();
+  @override
   Future<PickedPhoto?> recover() async => null;
   List<PickedPhoto?> many = [];
   final limits = <int>[];

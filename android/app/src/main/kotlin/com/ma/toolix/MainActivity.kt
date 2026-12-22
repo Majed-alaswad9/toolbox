@@ -13,6 +13,10 @@ class MainActivity : FlutterActivity() {
     private var pdf: MethodChannel? = null
     private var pages: PdfPages? = null
     private var clipboard: SecretClipboard? = null
+    private var text: MethodChannel? = null
+    private var speech: Speech? = null
+    private var recorder: SoundRecorder? = null
+    private var files: FileOpener? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -30,6 +34,13 @@ class MainActivity : FlutterActivity() {
             messenger, "com.ma.toolix/pdf", StandardMethodCodec.INSTANCE,
             messenger.makeBackgroundTaskQueue()
         ).apply { setMethodCallHandler(pages) }
+        text = MethodChannel(
+            messenger, "com.ma.toolix/text", StandardMethodCodec.INSTANCE,
+            messenger.makeBackgroundTaskQueue()
+        ).apply { setMethodCallHandler(TextModels(applicationContext)) }
+        speech = Speech(applicationContext, messenger)
+        recorder = SoundRecorder(this, messenger)
+        files = FileOpener(this, messenger)
     }
 
     override fun onRequestPermissionsResult(
@@ -37,7 +48,9 @@ class MainActivity : FlutterActivity() {
         permissions: Array<out String>,
         grantResults: IntArray,
     ) {
-        if (network?.onPermissionResult(requestCode) != true) {
+        if (network?.onPermissionResult(requestCode) != true &&
+            recorder?.onPermissionResult(requestCode) != true
+        ) {
             super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         }
     }
@@ -56,6 +69,14 @@ class MainActivity : FlutterActivity() {
         pdf?.setMethodCallHandler(null)
         pdf = null
         pages = null
+        text?.setMethodCallHandler(null)
+        text = null
+        speech?.dispose()
+        speech = null
+        recorder?.dispose()
+        recorder = null
+        files?.dispose()
+        files = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 }

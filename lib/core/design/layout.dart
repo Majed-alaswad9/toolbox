@@ -81,10 +81,12 @@ class AppCard extends StatelessWidget {
     super.key,
     required this.child,
     this.onTap,
+    this.onLongPress,
     this.padding = AppSpacing.gutter,
   });
   final Widget child;
   final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
   final EdgeInsetsGeometry padding;
   @override
   Widget build(BuildContext context) {
@@ -92,7 +94,9 @@ class AppCard extends StatelessWidget {
     // Outlined by the card theme, flat in both modes.
     return Card(
       clipBehavior: onTap == null ? Clip.none : Clip.antiAlias,
-      child: onTap == null ? content : InkWell(onTap: onTap, child: content),
+      child: onTap == null
+          ? content
+          : InkWell(onTap: onTap, onLongPress: onLongPress, child: content),
     );
   }
 }

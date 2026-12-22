@@ -116,7 +116,7 @@ Before saving, Dart checks that the copy holds sound only, in the expected conta
 
 `lib/main.dart` initializes Flutter, installs framework and asynchronous error handlers, builds a fresh GetIt container and restores preferences before rendering. SharedPreferences failures fall back to system defaults with a visible warning. Preloading avoids a wrong-theme first frame at the cost of a small startup read.
 
-- `lib/app` owns the GoRouter lifetime and MaterialApp. A [StatefulShellRoute](https://pub.dev/documentation/go_router/latest/go_router/StatefulShellRoute-class.html) holds the Home, Tools and Settings tabs, each with its own stack. Categories (`/categories/images`) and tools (`/images/crop` and the others) open above the tabs with `push`, so back returns to wherever they were opened. Only a debug build with the file service receives the `/gallery` route. Unknown paths offer navigation home.
+- `lib/app` owns the GoRouter lifetime and MaterialApp. A [StatefulShellRoute](https://pub.dev/documentation/go_router/latest/go_router/StatefulShellRoute-class.html) holds the Home, Tools, My files and Settings tabs, each with its own stack. Categories (`/categories/images`) and tools (`/images/crop` and the others) open above the tabs with `push`, so back returns to wherever they were opened. Only a debug build with the file service receives the `/gallery` route. Unknown paths offer navigation home.
 - `lib/features/home` turns the `Tool` and `ToolCategory` enums into the home, tools and category pages. The catalog lists only working tools, so the pages never offer a dead control. Search matches every typed word against the localized names. The home screen owns only its search controller.
 - `lib/features/settings/domain` defines immutable preferences and a repository contract. The data implementation stores enum names together under one versioned key. The presentation Cubit applies changes immediately, queues saves, ignores stale failures and provides retry for the current failed write. A pending write can be lost on abrupt termination.
 - `lib/features/showcase/presentation` exercises real components. Its route-scoped Cubit keeps file metadata separate from local control samples. No additional repository is needed for transient demo interactions.
@@ -154,6 +154,46 @@ This adapts [Flutter's architecture recommendations](https://docs.flutter.dev/ap
 - **Names.** Output names are generated, so original names stay out of history and shares.
 - **Cancellation** is checked before and after encoding and between saved chunks. Leaving the screen requests cancellation immediately. A commit already in progress finishes. The active job keeps its temporary picker copy until the repository returns, then releases it in [Dart's finally block](https://dart.dev/language/error-handling#finally) on both success and failure. When idle, the Cubit releases its selection on close.
 
+## Text tools
+
+`/text/image` has a route-scoped `ImageTextCubit` and `ImageTextScreen` in `lib/features/text`. The domain (`image_text.dart`) holds `ImageTextRepository`, `SavedText` and the rules for script and reading direction. The cubit picks a photo, reads it at once, and owns progress, cancelling and saving. The result field owns the corrected text, and every action uses what the field shows.
+
+`LocalImageText` picks through `PhotoRepository` and keeps the heavy work inside `LocalFiles.withWorkspace`:
+
+1. `PhotoTranscoder.flatten` gives upright pixels on white, at most 2,560 on the longer side, for every readable format.
+2. A worker isolate runs `TextReader`. `findBoxes` turns the detector's map into tilted rectangles around lines. The longest lines are read in all four page orientations, and the most confident one wins.
+3. Each line is cut out straight and read by the Arabic and Latin models. The Arabic model skips numbers and Latin words inside a line, so the line is also cut at likely spaces and around ink nobody read, and doubtful words are read again alone.
+4. `text_order.dart` turns the visual order the models return into the logical order that text fields expect, mirrors brackets, and lays lines out as paragraphs.
+
+Native code only runs models. `TextModels.kt` and `TextModels.swift` answer the `com.ma.toolix/text` channel: `run` takes a model name, 32-bit floats and a shape and returns the output, and `close` frees the sessions. They use the ONNX Runtime that background removal already includes. Calls arrive on a [background task queue](https://docs.flutter.dev/platform-integration/platform-channels#executing-channel-handlers-on-background-threads), and the worker reaches the channel through [`BackgroundIsolateBinaryMessenger`](https://api.flutter.dev/flutter/services/BackgroundIsolateBinaryMessenger-class.html). Cancelling kills the worker, and `close` waits behind the model that is still running.
+
+The camera is reached only through `PhotoPicker.capture`. On iOS its copy moves from the plugin's folder to the app's caches, so `discardPicked` can remove it.
+
+`/text/speech` has a route-scoped `SpeechCubit` and `SpeechScreen`. The domain (`speech.dart`) holds `Voice`, `SpeechRequest`, `SpeechRepository` and `suggestVoice`. The voice is derived from the text until the user picks one. What is heard is what is saved: any change to the text, voice, speed or pitch deletes the sound.
+
+`LocalSpeech` makes the sound:
+
+1. `speechPieces` cuts the text at paragraphs, then at sentence ends, pauses and spaces, into pieces of at most 500 characters. This gives progress and quick cancelling, and stays below every engine's limit.
+2. The `com.ma.toolix/speech` channel writes each piece to a 16-bit WAV file, with [`TextToSpeech.synthesizeToFile`](https://developer.android.com/reference/android/speech/tts/TextToSpeech) in `Speech.kt` and [`AVSpeechSynthesizer.write`](https://developer.apple.com/documentation/avfaudio/avspeechsynthesizer) in `Speech.swift`. It also lists the installed voices, leaving out Android voices that need a network and Apple's Personal Voice and novelty voices.
+3. A voice skips letters it doesn't know without an error. So each piece must hold at least 5 ms of audible sound per letter, or the tool reports that the voice can't read the text. Pieces without letters may be silent.
+4. `SoundJoiner` joins the pieces with 250 ms between them and pads a lone short word to 600 ms.
+
+The WAV draft stays in its own `toolix-work-` folder until it is discarded, and the sweep at the next launch removes it after a kill. `AudioRepository` plays it. `exportSound` in `sound_export.dart`, shared with Convert audio, saves it under the operation `text.speech`. The Android engine starts on first use and shuts down with the page. Voices are read again when the app comes back to the front. Android can list a voice whose data is incomplete, and only speaking reveals it, so that failure offers the speech settings.
+
+`/text/transcript` has a route-scoped `TranscriptCubit` and `TranscriptScreen`. The domain (`transcript.dart`) holds `TranscriptRepository`, `SpeechRecorder`, `SpokenSound` and `SpokenLanguage`. The spoken language starts as the app's. A picked file or a finished recording is written down at once. The sound stays until the page is left or another one is chosen, so it can be read again in the other language.
+
+`LocalTranscripts` keeps the work inside `LocalFiles.withWorkspace`:
+
+1. The system decodes the sound to WAV through the audio tools' `decodeSound`, unless it already is a WAV. `SoundJoiner` makes it 16 kHz mono.
+2. A worker isolate runs `transcribe`. `SpeechLevels` measures every 20 ms, and `speechParts` finds speech and cuts it at pauses into pieces of at most 15 s. Loudness is judged within 4 s on either side, because one threshold for a whole file dropped quiet speakers. Silence and steady noise never reach the model, which would make up words for them.
+3. The channel's `listen` method runs one piece through Moonshine in `SpokenWords.kt` and `SpokenWords.swift` and returns word-piece numbers. `WordPieces` spells them, and `withoutEchoes` cuts phrases that a lost model repeats.
+
+Only the graphs run natively: features, encoder, adapter, then a decoder that picks the likeliest piece until it ends. Its limit is 6.5 pieces per second of sound. One language is loaded at a time, and `close` frees it.
+
+`LocalRecorder` reaches the microphone through `com.ma.toolix/recorder` (`SoundRecorder.kt` and `SoundRecorder.swift`), which writes 16 kHz mono WAV straight to a folder from `LocalFiles.createDraft`. The page asks for time and level ten times a second. A call or another app ends the recording and keeps it. The screen stays on while recording.
+
+`text_files.dart` and `text_views.dart` hold what Image to text and Speech to text share: saving, history, sharing, the result field and the list of saved files.
+
 ## Download tools
 
 `/downloads/file` and `/downloads/video` share `DownloadScreen` and a route-scoped `DownloadCubit`, built for one `DownloadKind`. The domain (`download.dart`) holds `DownloadLink.parse`, the restricted sites, `RemoteFile`, `Download`, `DownloadFailure` and two contracts: `LinkInspector` looks at a link and `Downloads` runs transfers.
@@ -165,15 +205,25 @@ This adapts [Flutter's architecture recommendations](https://docs.flutter.dev/ap
 - The record, which holds the link, is deleted once a download is saved, cancelled or dismissed. The package writes a last record when it reports a cancellation, so late news about a dropped job deletes it again. On Android the package also stores the link with a notification, to answer a tap, and removes it on the tap or at the first launch after the notification is gone.
 - `Downloads.localize` sets the notification texts per tool group, before `initialize` and after a language change. A stored job comes back without its texts, and Android runs a job without a notification through WorkManager, which some manufacturers block in the background. On Android the running text has the percentage and the time left, before the name because names can be long. iOS leaves them out, since it can't update a notification.
 - At launch on Android, `clearPartials` deletes the engine's leftover partial files, only when no job is stored.
-- `DeviceSaver` copies a saved file to a place the user picks: `FileExporter.swift` on iOS through `com.ma.toolix/files`, and file_picker's streamed save on Android. Neither loads the file into memory.
+- `DeviceSaver` in `lib/core/services`, shared with My files, copies a saved file to a place the user picks: `FileExporter.swift` on iOS through `com.ma.toolix/files`, and file_picker's streamed save on Android. Neither loads the file into memory.
 - A tapped notification opens its tool, unless it is already shown.
+
+## My files
+
+`/files` is a tab with `FilesScreen` and `FilesCubit`, which lives as long as the tab. The domain (`saved_file.dart`) holds `SavedFile`, `FileKind`, read from the name's extension, and the `SavedFiles` contract. `LocalSavedFiles` implements it.
+
+- History is the list. An entry whose file is gone is left out, and nothing on disk is searched. `HistoryStore.changes` fires after each added or removed entry, so the kept tab reads again when a tool or a background download saves. Calls during a read share one more read.
+- The state keeps the files, the shown kind, the order and the chosen paths, and derives the rest. A choice is always cut down to what is shown, so a hidden file can't be deleted.
+- `LocalFiles.remove` accepts only `toolix-<id>/<name>` and refuses work and partial folders and any other path. It first renames the folder to a `toolix-part-` name, which the next launch sweeps if the app is killed, then deletes it and its entry. A file that can't be renamed stays listed.
+- `com.ma.toolix/files` opens a file. iOS presents a `QLPreviewController` from `FileExporter.swift` and replies once it is on screen, because UIKit can hold it back while the app becomes active. Android's `FileOpener` sends `ACTION_VIEW` with a read-only grant through its own [FileProvider](https://developer.android.com/reference/androidx/core/content/FileProvider), whose only path is `app_flutter`, where saved copies live.
+- `file_views.dart` maps each history operation to its tool. A test reads the operations from the source, so a new one without a tool fails.
 
 ## Local I/O
 
 - `FileSelection` asks the platform for a single file. Cancellation returns null. Only the name and length are displayed. Future readers can stream bytes. The OS or provider may materialize its own copy.
 - `LocalFiles.withWorkspace` admits one heavy operation per app container, rejects overlap and disposes its own temporary directory in a finally block. Future workers should call `save` inside this scope. The low-level save API itself does not schedule workers.
 - `save` accepts a single safe filename, writes chunks sequentially into a new `toolix-part-` documents subdirectory, closes the handle, renames the directory to mark it complete, then inserts history. It reports cumulative bytes and checks cancellation between chunks and before registration. Ordinary errors attempt to remove only that new directory. No original file is modified.
-- `HistoryStore` lazily opens `toolix.db` v1. The schema stores an operation key, relative output path, byte count and UTC creation time. Use non-sensitive operation identifiers. Recent entries are newest first. The database closes on container reset. See [Flutter SQLite guidance](https://docs.flutter.dev/cookbook/persistence/sqlite).
+- `HistoryStore` lazily opens `toolix.db` v1. The schema stores an operation key, relative output path, byte count and UTC creation time. Use non-sensitive operation identifiers. Entries are newest first. `changes` tells listeners about each added or removed entry. The database closes on container reset. See [Flutter SQLite guidance](https://docs.flutter.dev/cookbook/persistence/sqlite).
 - File and database operations are not one atomic transaction. The first workspace of each launch removes leftover `toolix-work-` and `toolix-part-` directories. A kill between the rename and the insert can still leave one complete but unlisted file. Such files are kept, because deleting unlisted outputs would destroy user files if the database were ever lost.
 - `adopt` moves a finished file from the app's own storage into a new saved folder and records it in history. If the history write fails, the file goes back.
 - `discardTemporary` deletes a picker's copy only when its resolved path is inside the app's temporary directory.

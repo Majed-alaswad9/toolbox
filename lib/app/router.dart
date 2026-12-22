@@ -14,6 +14,8 @@ import '../features/audio/presentation/trim_screen.dart';
 import '../features/downloads/domain/download.dart';
 import '../features/downloads/presentation/download_cubit.dart';
 import '../features/downloads/presentation/download_screen.dart';
+import '../features/files/presentation/files_cubit.dart';
+import '../features/files/presentation/files_screen.dart';
 import '../features/home/domain/catalog.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/home/presentation/tools_screen.dart';
@@ -60,6 +62,13 @@ import '../features/pdf/presentation/images_to_pdf_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/showcase/presentation/gallery_screen.dart';
 import '../l10n/l10n.dart';
+import '../features/text/presentation/image_text_cubit.dart';
+import '../features/text/presentation/image_text_screen.dart';
+import '../features/text/presentation/speech_cubit.dart';
+import '../features/text/presentation/speech_screen.dart';
+import '../features/text/domain/transcript.dart';
+import '../features/text/presentation/transcript_cubit.dart';
+import '../features/text/presentation/transcript_screen.dart';
 import '../features/videos/domain/video.dart';
 import '../features/videos/presentation/details_cubit.dart';
 import '../features/videos/presentation/details_screen.dart';
@@ -110,12 +119,16 @@ typedef ToolFactories = ({
   ExtractPdfCubit Function() pdfExtract,
   ProtectPdfCubit Function() pdfProtect,
   UnlockPdfCubit Function() pdfUnlock,
+  ImageTextCubit Function() imageText,
+  SpeechCubit Function() speech,
+  TranscriptCubit Function() transcript,
   DownloadCubit Function(DownloadKind kind) download,
   PasswordCubit Function() password,
   ColorCubit Function() color,
   DatesCubit Function() dates,
   AgeCubit Function() age,
   UuidCubit Function() uuid,
+  FilesCubit Function() files,
 });
 
 /// Tabs keep their own stacks. Tools and categories open above the tabs and
@@ -136,6 +149,17 @@ GoRouter createRouter(FileSelection? galleryFiles, ToolFactories tools) {
           StatefulShellBranch(
             routes: [
               GoRoute(path: '/tools', builder: (_, _) => const ToolsScreen()),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/files',
+                builder: (_, _) => BlocProvider(
+                  create: (_) => tools.files()..initialize(),
+                  child: const FilesScreen(),
+                ),
+              ),
             ],
           ),
           StatefulShellBranch(
@@ -234,6 +258,34 @@ GoRouter createRouter(FileSelection? galleryFiles, ToolFactories tools) {
           Tool.unlockPdf => () => BlocProvider(
             create: (_) => tools.pdfUnlock()..initialize(),
             child: const UnlockPdfScreen(),
+          ),
+          Tool.imageText => () => BlocProvider(
+            create: (_) => tools.imageText()..initialize(),
+            child: const ImageTextScreen(),
+          ),
+          Tool.speech => () => Builder(
+            builder: (context) {
+              // Voices are listed with language names the user can read.
+              final language = Localizations.localeOf(context).languageCode;
+              return BlocProvider(
+                create: (_) => tools.speech()..initialize(language),
+                child: const SpeechScreen(),
+              );
+            },
+          ),
+          Tool.transcript => () => Builder(
+            builder: (context) {
+              // People mostly record the language they use the app in.
+              final arabic =
+                  Localizations.localeOf(context).languageCode == 'ar';
+              return BlocProvider(
+                create: (_) => tools.transcript()
+                  ..initialize(
+                    arabic ? SpokenLanguage.arabic : SpokenLanguage.english,
+                  ),
+                child: const TranscriptScreen(),
+              );
+            },
           ),
           Tool.fileDownload || Tool.videoDownload => () => BlocProvider(
             create: (_) => tools.download(

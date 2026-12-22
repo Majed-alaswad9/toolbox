@@ -194,6 +194,87 @@ void main() {
     expect(await original.exists(), isTrue);
   });
 
+  test('a draft survives the first job but not the next launch', () async {
+    final draft = await files.createDraft();
+    await File('${draft.path}/recording.wav').writeAsString('sound');
+    await files.withWorkspace((_) async {});
+    expect(await draft.exists(), isTrue);
+    await LocalFiles(TestPaths(root), history).withWorkspace((_) async {});
+    expect(await draft.exists(), isFalse);
+  });
+
+  group('deleting', () {
+    Future<File> save(String name) => files.save(
+      operation: 'image.compress',
+      name: name,
+      chunks: Stream.value([1, 2, 3]),
+    );
+    String output(File file) => p.relative(file.path, from: root.path);
+
+    test('removes one copy with its preview and entry', () async {
+      final kept = await save('kept.jpg');
+      final gone = await save('gone.jpg');
+      await File('${gone.path}.preview.png').writeAsBytes([1]);
+      var changes = 0;
+      final watch = history.changes.listen((_) => changes++);
+      await files.remove(output(gone));
+      await pumpEventQueue();
+      await watch.cancel();
+      expect(changes, 1);
+      expect(await gone.parent.exists(), isFalse);
+      expect(await kept.readAsBytes(), [1, 2, 3]);
+      expect((await history.all()).single.output, output(kept));
+      expect(root.listSync().whereType<Directory>().map((e) => e.path), [
+        kept.parent.path,
+      ]);
+    });
+
+    test('forgets a copy whose file is gone already', () async {
+      final gone = await save('gone.jpg');
+      await gone.parent.delete(recursive: true);
+      await files.remove(output(gone));
+      expect(await history.all(), isEmpty);
+    });
+
+    test('touches nothing but saved copies', () async {
+      final other = await File(p.join(root.path, 'other', 'a.txt'))
+          .create(recursive: true);
+      for (final path in [
+        'other/a.txt',
+        'a.txt',
+        '',
+        'toolix-x/..',
+        'toolix-x/y/a.txt',
+        '../toolix-x/a.txt',
+        '/toolix-x/a.txt',
+        'toolix-work-x/a.txt',
+      ]) {
+        await expectLater(
+          files.remove(path),
+          throwsA(AppFailure.unsupported),
+          reason: path,
+        );
+      }
+      expect(await other.exists(), isTrue);
+    });
+
+    test('a copy that cannot be removed stays listed', () async {
+      final file = await save('kept.jpg');
+      // Renaming needs a writable parent.
+      await Process.run('chmod', ['500', root.path]);
+      try {
+        await expectLater(
+          files.remove(output(file)),
+          throwsA(isA<AppFailure>()),
+        );
+      } finally {
+        await Process.run('chmod', ['700', root.path]);
+      }
+      expect(await file.exists(), isTrue);
+      expect(await history.all(), hasLength(1));
+    });
+  });
+
   test('history filters by operation', () async {
     for (final operation in ['a', 'b']) {
       await files.save(

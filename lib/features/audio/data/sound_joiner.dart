@@ -55,6 +55,19 @@ final class SoundJoiner {
         );
   }
 
+  /// Adds silence until the file is at least [length] long.
+  Future<void> pad(Duration length) async {
+    final missing =
+        length.inMicroseconds * sampleRate ~/ Duration.microsecondsPerSecond -
+        _frames;
+    if (_frames == 0 || missing <= 0) return;
+    await file.writeAsBytes(
+      Uint8List(missing * channels * 2),
+      mode: FileMode.append,
+    );
+    _frames += missing;
+  }
+
   /// Writes the header, whose sizes are only known now.
   Future<void> finish() async {
     final size = _frames * channels * 2;

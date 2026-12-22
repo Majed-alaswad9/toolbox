@@ -64,6 +64,8 @@ class AppTextField extends StatelessWidget {
     this.textDirection,
     this.enabled = true,
     this.obscure = false,
+    this.minLines,
+    this.maxLines = 1,
   });
   final String label;
   final TextEditingController? controller;
@@ -82,6 +84,10 @@ class AppTextField extends StatelessWidget {
 
   /// Hides the text, for passwords. Suggestions and correction stay off.
   final bool obscure;
+
+  /// Null [maxLines] grows with the text.
+  final int? minLines;
+  final int? maxLines;
   // A container keeps neighbouring text out of the field's label.
   @override
   Widget build(BuildContext context) =>
@@ -93,6 +99,8 @@ class AppTextField extends StatelessWidget {
     onSubmitted: onSubmitted,
     enabled: enabled,
     obscureText: obscure,
+    minLines: minLines,
+    maxLines: maxLines,
     textInputAction: action,
     keyboardType: keyboardType,
     autocorrect: autocorrect && !obscure,
@@ -244,6 +252,7 @@ class AppSlider extends StatelessWidget {
     required this.label,
     required this.value,
     required this.onChanged,
+    this.onChangeEnd,
     this.min = 0,
     this.max = 1,
     this.divisions,
@@ -256,6 +265,7 @@ class AppSlider extends StatelessWidget {
   final int? divisions;
   final SemanticFormatterCallback? semanticFormatterCallback;
   final ValueChanged<double>? onChanged;
+  final ValueChanged<double>? onChangeEnd;
   @override
   Widget build(BuildContext context) => Semantics(
     label: label,
@@ -264,6 +274,7 @@ class AppSlider extends StatelessWidget {
       min: min,
       max: max,
       onChanged: onChanged,
+      onChangeEnd: onChangeEnd,
       divisions: divisions,
       semanticFormatterCallback: semanticFormatterCallback,
     ),
@@ -312,6 +323,8 @@ abstract final class AppBottomSheet {
   static Future<T?> show<T>(BuildContext context, WidgetBuilder builder) =>
       showModalBottomSheet<T>(
         context: context,
+        // Above the tabs and their messages, like a dialog.
+        useRootNavigator: true,
         showDragHandle: true,
         useSafeArea: true,
         isScrollControlled: true,

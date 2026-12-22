@@ -14,6 +14,7 @@ import 'package:toolix/features/images/domain/metadata.dart';
 import 'package:toolix/features/images/domain/photo.dart';
 import 'package:toolix/core/services/file_selection.dart';
 import 'package:toolix/features/downloads/domain/download.dart';
+import 'package:toolix/features/files/domain/saved_file.dart';
 import 'package:toolix/features/network/domain/dns.dart';
 import 'package:toolix/features/network/domain/monitor.dart';
 import 'package:toolix/features/network/domain/network_info.dart';
@@ -27,6 +28,9 @@ import 'package:toolix/features/pdf/domain/pdf_protect.dart';
 import 'package:toolix/features/pdf/domain/pdf_unlock.dart';
 import 'package:toolix/features/pdf/domain/pdf_reorder.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
+import 'package:toolix/features/text/domain/image_text.dart';
+import 'package:toolix/features/text/domain/speech.dart';
+import 'package:toolix/features/text/domain/transcript.dart';
 import 'package:toolix/features/utilities/data/device_values.dart';
 import 'package:toolix/features/utilities/data/secret_clipboard.dart';
 
@@ -114,6 +118,7 @@ class TestPhotos implements PhotoRepository {
     MetadataKind.location,
   };
   final picks = <({bool fromFiles, bool anyFormat})>[];
+  var captures = 0;
   final limits = <int>[];
   final discarded = <String>[];
   final shared = <SavedPhoto>[];
@@ -122,8 +127,10 @@ class TestPhotos implements PhotoRepository {
   Future<Photo?> pick({
     bool recover = false,
     bool fromFiles = false,
+    bool fromCamera = false,
     bool anyFormat = false,
   }) {
+    if (fromCamera) captures++;
     if (!recover) picks.add((fromFiles: fromFiles, anyFormat: anyFormat));
     return recover ? recovered() : next();
   }
@@ -1225,5 +1232,321 @@ class TestClipboard implements SecretClipboard {
   Future<void> copy(String secret) async {
     if (fails) throw PlatformException(code: 'clipboard');
     copied.add(secret);
+  }
+}
+
+typedef ReadCall = ({
+  Photo photo,
+  bool Function() cancelled,
+  void Function(double fraction) progress,
+});
+
+class TestImageTexts implements ImageTextRepository {
+  Future<String> Function(ReadCall call) work = (_) async => 'مرحبا\nHello';
+  Future<List<SavedText>> Function() history = () async => const [];
+  Object? saveError;
+  final saved = <String>[];
+  final shared = <SavedText>[];
+  final sharedTexts = <String>[];
+
+  @override
+  Future<String> read(
+    Photo photo, {
+    required bool Function() cancelled,
+    required void Function(double fraction) progress,
+  }) => work((photo: photo, cancelled: cancelled, progress: progress));
+
+  @override
+  Future<SavedText> save(String text) async {
+    if (saveError case final error?) throw error;
+    saved.add(text);
+    final name = 'toolix-${saved.length}.txt';
+    return (name: name, path: '/documents/$name', bytes: text.length);
+  }
+
+  @override
+  Future<List<SavedText>> recent() => history();
+
+  @override
+  Future<void> share(SavedText file, ShareOrigin origin) async =>
+      shared.add(file);
+
+  @override
+  Future<void> shareText(String text, ShareOrigin origin) async =>
+      sharedTexts.add(text);
+}
+
+const majed = Voice(
+  id: 'majed',
+  language: 'ar-001',
+  languageName: 'Arabic',
+  name: 'Majed',
+  quality: 1,
+);
+const samantha = Voice(
+  id: 'samantha',
+  language: 'en-US',
+  languageName: 'English (United States)',
+  name: 'Samantha',
+  quality: 1,
+);
+
+/// Named only by a code, as on Android.
+const coded = Voice(
+  id: 'en-us-x-iob-local',
+  language: 'en-US',
+  languageName: 'English (United States)',
+  quality: 1,
+);
+
+typedef SpeakCall = ({
+  SpeechRequest request,
+  bool Function() cancelled,
+  void Function(double fraction) progress,
+});
+
+class TestSpeeches implements SpeechRepository {
+  Future<List<Voice>> Function() installed = () async => const [
+    majed,
+    samantha,
+    coded,
+  ];
+  Future<AudioSource> Function(SpeakCall call) work = (_) async => testSound(
+    name: 'speech.wav',
+    duration: const Duration(seconds: 10),
+    container: SoundContainer.wav,
+  );
+  Future<AudioFile> Function(ClipFormat format) saving = (format) async => (
+    name: 'toolix-1.${format.extension}',
+    path: '/documents/toolix-1/toolix-1.${format.extension}',
+    bytes: 160000,
+  );
+  Future<List<AudioFile>> Function() history = () async => const [];
+  bool settingsOpen = true;
+  final requests = <SpeechRequest>[];
+  final discarded = <AudioSource>[];
+  final shared = <AudioFile>[];
+  int settings = 0;
+  int releases = 0;
+
+  @override
+  bool hasVoiceSettings = true;
+
+  @override
+  Future<List<Voice>> voices(String language) => installed();
+
+  @override
+  Future<AudioSource> speak(
+    SpeechRequest request, {
+    required bool Function() cancelled,
+    required void Function(double fraction) progress,
+  }) {
+    requests.add(request);
+    return work((request: request, cancelled: cancelled, progress: progress));
+  }
+
+  @override
+  Future<AudioFile> save(
+    AudioSource speech,
+    ClipFormat format, {
+    required bool Function() cancelled,
+    required void Function(double? fraction) progress,
+  }) => saving(format);
+
+  @override
+  Future<void> discard(AudioSource speech) async => discarded.add(speech);
+
+  @override
+  Future<List<AudioFile>> recent() => history();
+
+  @override
+  Future<void> share(AudioFile copy, ShareOrigin origin) async =>
+      shared.add(copy);
+
+  @override
+  Future<bool> openVoiceSettings() async {
+    settings++;
+    return settingsOpen;
+  }
+
+  @override
+  Future<void> release() async => releases++;
+}
+
+SpokenSound spoken({
+  String name = 'note.m4a',
+  Duration duration = const Duration(seconds: 65),
+  bool recorded = false,
+}) => (
+  name: name,
+  path: '/picked/$name',
+  bytes: 480000,
+  duration: duration,
+  recorded: recorded,
+);
+
+typedef ListenCall = ({
+  SpokenSound sound,
+  SpokenLanguage language,
+  bool Function() cancelled,
+  void Function(double fraction) progress,
+  void Function(String text) heard,
+});
+
+class TestTranscripts implements TranscriptRepository {
+  Future<SpokenSound?> Function() next = () async => spoken();
+  Future<String> Function(ListenCall call) work = (call) async =>
+      call.language == SpokenLanguage.arabic ? 'مرحبا بكم' : 'Hello there';
+  Future<List<SavedText>> Function() history = () async => const [];
+  Object? saveError;
+  final heard = <(SpokenSound, SpokenLanguage)>[];
+  final discarded = <SpokenSound>[];
+  final saved = <String>[];
+  final shared = <SavedText>[];
+  final sharedTexts = <String>[];
+
+  @override
+  Future<SpokenSound?> pick() => next();
+
+  @override
+  Future<String> listen(
+    SpokenSound sound,
+    SpokenLanguage language, {
+    required bool Function() cancelled,
+    required void Function(double fraction) progress,
+    required void Function(String text) heard,
+  }) {
+    this.heard.add((sound, language));
+    return work((
+      sound: sound,
+      language: language,
+      cancelled: cancelled,
+      progress: progress,
+      heard: heard,
+    ));
+  }
+
+  @override
+  Future<void> discard(SpokenSound sound) async => discarded.add(sound);
+
+  @override
+  Future<SavedText> save(String text) async {
+    if (saveError case final error?) throw error;
+    saved.add(text);
+    final name = 'toolix-${saved.length}.txt';
+    return (name: name, path: '/documents/$name', bytes: text.length);
+  }
+
+  @override
+  Future<List<SavedText>> recent() => history();
+
+  @override
+  Future<void> share(SavedText file, ShareOrigin origin) async =>
+      shared.add(file);
+
+  @override
+  Future<void> shareText(String text, ShareOrigin origin) async =>
+      sharedTexts.add(text);
+}
+
+class TestRecorder implements SpeechRecorder {
+  Future<void> Function() starting = () async {};
+  ({Duration time, double level})? now = (
+    time: const Duration(seconds: 3),
+    level: .5,
+  );
+  Object? stopError;
+  int starts = 0, stops = 0, cancels = 0, settings = 0;
+
+  @override
+  Future<void> start() {
+    starts++;
+    return starting();
+  }
+
+  @override
+  Future<({Duration time, double level})?> status() async => now;
+
+  @override
+  Future<SpokenSound> stop() async {
+    stops++;
+    if (stopError case final error?) throw error;
+    return spoken(
+      name: '',
+      duration: const Duration(seconds: 3),
+      recorded: true,
+    );
+  }
+
+  @override
+  Future<void> cancel() async => cancels++;
+
+  @override
+  Future<void> openSettings() async => settings++;
+}
+
+SavedFile savedFile(
+  String name, {
+  String operation = 'image.compress',
+  int bytes = 1000,
+  DateTime? created,
+}) => (
+  operation: operation,
+  name: name,
+  path: '/documents/toolix-$name/$name',
+  preview: null,
+  bytes: bytes,
+  created: created ?? DateTime.utc(2026, 12, 23, 10, 30),
+);
+
+class TestSavedFiles implements SavedFiles {
+  TestSavedFiles([List<SavedFile> files = const []]) : files = [...files];
+  final List<SavedFile> files;
+  final _changes = StreamController<void>.broadcast();
+  final stuck = <String>{};
+  final opened = <SavedFile>[];
+  final shared = <List<SavedFile>>[];
+  final exported = <SavedFile>[];
+  Object? loadError;
+  Object? openError;
+  bool places = true;
+  int reads = 0;
+
+  void add(SavedFile file) {
+    files.insert(0, file);
+    _changes.add(null);
+  }
+
+  @override
+  Stream<void> get changes => _changes.stream;
+
+  @override
+  Future<List<SavedFile>> all() async {
+    reads++;
+    if (loadError case final error?) throw error;
+    return List.unmodifiable(files);
+  }
+
+  @override
+  Future<void> open(SavedFile file) async {
+    if (openError case final error?) throw error;
+    opened.add(file);
+  }
+
+  @override
+  Future<void> share(List<SavedFile> files, ShareOrigin origin) async =>
+      shared.add(files);
+
+  @override
+  Future<bool> saveToDevice(SavedFile file) async {
+    exported.add(file);
+    return places;
+  }
+
+  @override
+  Future<void> delete(SavedFile file) async {
+    if (stuck.contains(file.name)) throw StateError('stuck');
+    files.remove(file);
+    _changes.add(null);
   }
 }

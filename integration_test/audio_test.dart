@@ -40,8 +40,12 @@ Uint8List _raw(Uint8List m4a) {
   final data = ByteData.sublistView(m4a);
   final text = latin1.decode(m4a);
   final sizes = text.indexOf('stsz') + 4;
-  final offsets = text.indexOf('stco') + 4;
-  var at = data.getUint32(offsets + 8);
+  // iOS writes 32-bit offsets and Android 64-bit ones. The only track's
+  // frames follow each other from the first offset.
+  final wide = text.indexOf('co64');
+  var at = wide < 0
+      ? data.getUint32(text.indexOf('stco') + 12)
+      : data.getUint64(wide + 12);
   return join([
     for (var i = 0; i < data.getUint32(sizes + 8); i++)
       () {
@@ -321,6 +325,50 @@ void main() {
     expect(picked.failure, isNull);
     return picked.sources;
   }
+
+  testWidgets('decoding adds no silence', (tester) async {
+    // Half a second of silence, one second of sound, half a second of silence.
+    for (final rate in [44100, 48000, 22050]) {
+      final bytes = toneWav([440, 440], rate: rate);
+      final samples = Int16List.sublistView(bytes, 44);
+      samples.fillRange(0, rate, 0);
+      samples.fillRange(rate * 3, samples.length, 0);
+      final file = File('${folder.path}/$rate.wav');
+      await file.writeAsBytes(bytes);
+      for (final format in [ClipFormat.mp3, ClipFormat.m4a]) {
+        converter.choose = () async => [(name: 'sound', path: file.path)];
+        Future<AudioFile> run(ClipFormat format) async => converter.convert(
+          (await converter.pick(limit: 1)).sources.single,
+          AudioConversion(format: format),
+          cancelled: () => false,
+          progress: (_) {},
+        );
+        final coded = await run(format);
+        converter.choose = () async => [(name: 'sound', path: coded.path)];
+        final decoded = await File((await run(ClipFormat.wav)).path)
+            .readAsBytes();
+        final sound = Int16List.sublistView(
+          decoded,
+          latin1.decode(decoded).indexOf('data') + 8,
+        );
+        double time(int sample) => sample / 2 / rate * 1000;
+        final from = time(sound.indexWhere((s) => s.abs() > 3000));
+        final to = time(sound.lastIndexWhere((s) => s.abs() > 3000));
+        debugPrint(
+          '$rate ${format.label} sound $from to $to of ${time(sound.length)}',
+        );
+        // Android's AAC encoder states a delay of 1600 frames where 2048 are
+        // there, so its M4A files keep 448 frames of silence at the start.
+        final late = Platform.isAndroid && format == ClipFormat.m4a
+            ? 448 / rate * 1000
+            : 0;
+        expect(from, closeTo(500 + late, 3));
+        expect(to, closeTo(1500 + late, 3));
+        // They don't state how much of the last block is silence either.
+        expect(time(sound.length), closeTo(2000, late + 1024 / rate * 1000));
+      }
+    }
+  });
 
   testWidgets('merge every format into every format', (tester) async {
     Future<String> tone(String name, int hertz, int rate, int channels) async {

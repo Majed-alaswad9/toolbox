@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../l10n/l10n.dart';
 
-/// Home, tools and settings, each keeping its own navigation stack.
+/// Home, tools, saved files and settings, each keeping its own navigation stack.
 class AppShell extends StatelessWidget {
   const AppShell(this.shell, {super.key});
   final StatefulNavigationShell shell;
@@ -38,6 +38,11 @@ class AppShell extends StatelessWidget {
               icon: const Icon(Icons.grid_view_outlined),
               selectedIcon: const Icon(Icons.grid_view_rounded),
               label: strings.navTools,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.folder_outlined),
+              selectedIcon: const Icon(Icons.folder_rounded),
+              label: strings.navFiles,
             ),
             NavigationDestination(
               icon: const Icon(Icons.settings_outlined),

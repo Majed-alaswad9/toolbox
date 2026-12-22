@@ -40,6 +40,9 @@ import background_downloader
       AudioPreview.register(with: registrar.messenger())
       NetworkInfo.register(with: registrar.messenger())
       PdfPages.register(with: registrar.messenger())
+      TextModels.register(with: registrar.messenger())
+      Speech.register(with: registrar.messenger())
+      SoundRecorder.register(with: registrar.messenger())
       FileExporter.register(with: registrar)
       SecretClipboard.register(with: registrar.messenger())
     }

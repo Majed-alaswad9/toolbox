@@ -707,7 +707,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cancelledPhoto => 'أُلغيت العملية ولم تُحفظ أي نسخة.';
 
   @override
-  String get savedInApp => 'تم الحفظ في Toolix';
+  String get savedInApp => 'تم الحفظ في ملفاتي';
 
   @override
   String savedBytes(String size) {
@@ -3682,4 +3682,420 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hijriMonth12 => 'ذو الحجة';
+
+  @override
+  String get categoryText => 'النصوص';
+
+  @override
+  String get imageText => 'صورة إلى نص';
+
+  @override
+  String get imageTextHint => 'انسخ الكلمات من الصورة';
+
+  @override
+  String get imageTextWords =>
+      'استخراج النص من الصورة التعرف على النصوص قراءة مسح ضوئي مستند فاتورة نسخ ocr';
+
+  @override
+  String get imageTextHelp =>
+      'اختر أو التقط صورة فيها نص مطبوع بالعربية أو الإنجليزية. يقرؤها Toolix على جهازك.';
+
+  @override
+  String get takePhoto => 'التقاط صورة';
+
+  @override
+  String get imageTextRead => 'قراءة النص';
+
+  @override
+  String get imageTextReading => 'جارٍ قراءة النص…';
+
+  @override
+  String get imageTextFound => 'تم العثور على نص';
+
+  @override
+  String get imageTextLabel => 'النص';
+
+  @override
+  String get imageTextCheck =>
+      'راجع النص مع الصورة. قد تُقرأ الأسماء والأرقام والخطوط الصغيرة بشكل خاطئ.';
+
+  @override
+  String get imageTextCopy => 'نسخ النص';
+
+  @override
+  String get imageTextCopied => 'تم نسخ النص';
+
+  @override
+  String get imageTextShare => 'مشاركة النص';
+
+  @override
+  String get imageTextSave => 'حفظ كملف نصي';
+
+  @override
+  String get imageTextRecent => 'الملفات النصية المحفوظة';
+
+  @override
+  String get ocrNoText =>
+      'لم يُعثر على نص مقروء. جرّب صورة أوضح وأقرب لنص مطبوع.';
+
+  @override
+  String get noCamera =>
+      'تعذّر استخدام الكاميرا. اسمح بالوصول إليها من إعدادات النظام، أو اختر صورة بدلًا من ذلك.';
+
+  @override
+  String get speech => 'تحويل النص إلى صوت';
+
+  @override
+  String get speechHint => 'استمع إلى النص أو احفظه كملف صوتي';
+
+  @override
+  String get speechWords =>
+      'نص إلى صوت قراءة النص بصوت عالٍ نطق ناطق قارئ استماع تعليق صوتي tts mp3';
+
+  @override
+  String get speechText => 'النص المراد قراءته';
+
+  @override
+  String speechCount(int count, int limit) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat limitNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String limitString = limitNumberFormat.format(limit);
+
+    return '$countString من $limitString حرف';
+  }
+
+  @override
+  String speechTooLong(int limit) {
+    final intl.NumberFormat limitNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String limitString = limitNumberFormat.format(limit);
+
+    return 'النص طويل جدًا. اختصره إلى $limitString حرف.';
+  }
+
+  @override
+  String get speechLanguage => 'لغة الصوت';
+
+  @override
+  String get speechAutomatic => 'تلقائي';
+
+  @override
+  String speechAutomaticInfo(String language) {
+    return 'حسب النص: $language';
+  }
+
+  @override
+  String get speechVoice => 'الصوت';
+
+  @override
+  String speechVoiceNumber(int number) {
+    final intl.NumberFormat numberNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numberString = numberNumberFormat.format(number);
+
+    return 'الصوت $numberString';
+  }
+
+  @override
+  String get speechMismatch =>
+      'قد يتجاوز هذا الصوت الكلمات العربية. اختر «تلقائي» أو صوتًا عربيًا.';
+
+  @override
+  String get speechMissing => 'لا يوجد على جهازك صوت مثبّت لهذه اللغة.';
+
+  @override
+  String get speechMissingAndroid =>
+      'افتح إعدادات النطق في النظام وثبّت بيانات الصوت، ثم عُد.';
+
+  @override
+  String get speechMissingIos =>
+      'أضف صوتًا من الإعدادات ← تسهيلات الاستخدام، ضمن أصوات المحتوى المنطوق، ثم عُد.';
+
+  @override
+  String get speechSettings => 'فتح إعدادات النطق';
+
+  @override
+  String get speechNoSettings =>
+      'تعذّر فتح إعدادات النطق. ابحث عن «تحويل النص إلى كلام» في إعدادات النظام.';
+
+  @override
+  String get speechSpeed => 'السرعة';
+
+  @override
+  String speechSpeedValue(String speed) {
+    return '‎$speed×';
+  }
+
+  @override
+  String get speechPitch => 'طبقة الصوت';
+
+  @override
+  String get speechPitchLow => 'منخفضة';
+
+  @override
+  String get speechPitchNormal => 'عادية';
+
+  @override
+  String get speechPitchHigh => 'مرتفعة';
+
+  @override
+  String get speechCreate => 'استماع';
+
+  @override
+  String get speechCreating => 'جارٍ إنشاء الصوت…';
+
+  @override
+  String get speechReady => 'الصوت جاهز';
+
+  @override
+  String get speechPlay => 'تشغيل';
+
+  @override
+  String get speechPause => 'إيقاف مؤقت';
+
+  @override
+  String get speechPosition => 'الموضع';
+
+  @override
+  String get speechSave => 'حفظ الصوت';
+
+  @override
+  String get speechSaving => 'جارٍ حفظ الصوت…';
+
+  @override
+  String get speechVoicesFailed =>
+      'تعذّرت قراءة الأصوات على هذا الجهاز. أعد المحاولة.';
+
+  @override
+  String get speechUnreadable =>
+      'لا يستطيع هذا الصوت قراءة هذا النص. اختر صوتًا بلغة النص.';
+
+  @override
+  String get speechFailed =>
+      'تعذّر إنشاء الصوت. أعد المحاولة أو اختر صوتًا آخر.';
+
+  @override
+  String get speechFailedAndroid =>
+      'تعذّر على هذا الصوت قراءة النص. قد تكون بياناته ناقصة: نزّلها من جديد من إعدادات النطق، أو اختر صوتًا آخر.';
+
+  @override
+  String get speechPrivacy =>
+      'الأصوات من جهازك وتعمل دون إنترنت، ولا يُرفع نصك إلى أي مكان.';
+
+  @override
+  String get transcript => 'تحويل الكلام إلى نص';
+
+  @override
+  String get transcriptHint => 'حوّل التسجيل الصوتي إلى كلمات مكتوبة';
+
+  @override
+  String get transcriptWords =>
+      'كلام إلى نص صوت إلى نص تفريغ صوتي تفريغ التسجيل كتابة بالصوت إملاء ملاحظة صوتية ميكروفون stt';
+
+  @override
+  String get transcriptLanguage => 'لغة الكلام';
+
+  @override
+  String get transcriptArabic => 'العربية';
+
+  @override
+  String get transcriptEnglish => 'الإنجليزية';
+
+  @override
+  String get transcriptHelp =>
+      'سجّل كلامك أو اختر ملفًا صوتيًا. يكتب Toolix الكلمات على جهازك دون رفع الصوت.';
+
+  @override
+  String get transcriptRecord => 'تسجيل';
+
+  @override
+  String get transcriptChoose => 'اختيار ملف صوتي';
+
+  @override
+  String get transcriptRecording => 'جارٍ التسجيل…';
+
+  @override
+  String get transcriptRecordingHint =>
+      'تحدّث بوضوح وبالقرب من الميكروفون. مغادرة التطبيق تنهي التسجيل.';
+
+  @override
+  String get transcriptFinish => 'إيقاف وكتابة النص';
+
+  @override
+  String get transcriptYourRecording => 'تسجيلك';
+
+  @override
+  String get transcriptListening => 'جارٍ كتابة الكلمات…';
+
+  @override
+  String get transcriptStart => 'كتابة النص';
+
+  @override
+  String get transcriptAnother => 'تسجيل أو ملف آخر';
+
+  @override
+  String transcriptRetry(String language) {
+    return 'اللغة غير صحيحة؟ جرّب $language';
+  }
+
+  @override
+  String get transcriptCheck =>
+      'راجع النص مع الصوت. كثيرًا ما تُسمع الأسماء والأرقام واللهجات بشكل خاطئ.';
+
+  @override
+  String get transcriptCancelled => 'أُلغيت العملية ولم يُحفظ أي نص.';
+
+  @override
+  String get transcriptNoSpeech =>
+      'لم يُعثر على كلام واضح. تحقّق من لغة الكلام أو جرّب تسجيلًا أوضح.';
+
+  @override
+  String transcriptTooLong(int minutes) {
+    return 'هذا الصوت طويل جدًا. اختر ملفًا لا يتجاوز $minutes دقيقة، أو قصّه أولًا.';
+  }
+
+  @override
+  String get transcriptTooShort => 'التسجيل قصير جدًا. أعد المحاولة.';
+
+  @override
+  String get transcriptDenied =>
+      'يحتاج Toolix إلى الميكروفون للتسجيل. ما زال بإمكانك اختيار ملف صوتي.';
+
+  @override
+  String get transcriptBlocked =>
+      'الميكروفون متوقف لتطبيق Toolix. اسمح به من الإعدادات، أو اختر ملفًا صوتيًا.';
+
+  @override
+  String get transcriptRecordFailed =>
+      'تعذّر التسجيل. ربما يستخدم تطبيق آخر الميكروفون.';
+
+  @override
+  String get transcriptFailed =>
+      'تعذّرت كتابة هذا الصوت. أعد المحاولة أو اختر ملفًا آخر.';
+
+  @override
+  String get navFiles => 'ملفاتي';
+
+  @override
+  String filesSummary(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ملف · $size',
+      many: '$count ملفًا · $size',
+      few: '$count ملفات · $size',
+      two: 'ملفان · $size',
+      one: 'ملف واحد · $size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filesEmpty =>
+      'لا ملفات محفوظة بعد. تظهر هنا النسخ التي تحفظها بالأدوات والملفات التي تنزّلها.';
+
+  @override
+  String get filesBrowse => 'تصفّح الأدوات';
+
+  @override
+  String get filesAll => 'الكل';
+
+  @override
+  String get filesOther => 'أخرى';
+
+  @override
+  String get filesSort => 'ترتيب';
+
+  @override
+  String get filesNewest => 'الأحدث أولًا';
+
+  @override
+  String get filesLargest => 'الأكبر أولًا';
+
+  @override
+  String get filesSelect => 'تحديد ملفات';
+
+  @override
+  String get filesSelectAll => 'تحديد الكل';
+
+  @override
+  String get filesSelectStop => 'إنهاء التحديد';
+
+  @override
+  String filesSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'المحدَّد: $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filesOpen => 'فتح';
+
+  @override
+  String get filesShare => 'مشاركة';
+
+  @override
+  String get filesDelete => 'حذف';
+
+  @override
+  String filesDeleteTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حذف $count ملف؟',
+      many: 'حذف $count ملفًا؟',
+      few: 'حذف $count ملفات؟',
+      two: 'حذف ملفين؟',
+      one: 'حذف هذا الملف؟',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filesDeleteInfo =>
+      'لا يمكن التراجع عن الحذف. تبقى الملفات الأصلية والنسخ التي شاركتها أو حفظتها في مكان آخر.';
+
+  @override
+  String filesDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حُذف $count ملف.',
+      many: 'حُذف $count ملفًا.',
+      few: 'حُذفت $count ملفات.',
+      two: 'حُذف ملفان.',
+      one: 'حُذف الملف.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String filesDeleteFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تعذّر حذف $count ملف. أعد المحاولة.',
+      many: 'تعذّر حذف $count ملفًا. أعد المحاولة.',
+      few: 'تعذّر حذف $count ملفات. أعد المحاولة.',
+      two: 'تعذّر حذف ملفين. أعد المحاولة.',
+      one: 'تعذّر حذف ملف. أعد المحاولة.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filesNoApp =>
+      'لا يوجد في هذا الجهاز ما يفتح هذا الملف. جرّب مشاركته.';
+
+  @override
+  String get filesOpenFailed => 'تعذّر فتح هذا الملف.';
+
+  @override
+  String get filesLoadFailed => 'تعذّر تحميل ملفاتك.';
 }

@@ -7,6 +7,8 @@ import 'package:injectable/injectable.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../domain/photo.dart';
+
 typedef PickedPhoto = ({String path, String? name});
 
 /// Hands over a private copy of the file the platform delivers.
@@ -16,12 +18,12 @@ typedef PickedPhoto = ({String path, String? name});
 @lazySingleton
 class PhotoPicker {
   static const _channel = MethodChannel('com.ma.toolix/photos');
-  final _android = ImagePicker();
+  final _plugin = ImagePicker();
 
   Future<PickedPhoto?> pick() async {
     if (Platform.isAndroid) {
       return _picked(
-        await _android.pickImage(
+        await _plugin.pickImage(
           source: ImageSource.gallery,
           requestFullMetadata: false,
         ),
@@ -29,6 +31,27 @@ class PhotoPicker {
     }
     final reply = await _channel.invokeMapMethod<String, String?>('pick');
     return reply == null ? null : (path: reply['path']!, name: reply['name']);
+  }
+
+  /// Takes a new photo with the system camera. The plugin's encoding is fine
+  /// here, because there is no original to preserve.
+  Future<PickedPhoto?> capture() async {
+    final XFile? file;
+    try {
+      file = await _plugin.pickImage(
+        source: ImageSource.camera,
+        requestFullMetadata: false,
+      );
+    } on PlatformException catch (error) {
+      throw switch (error.code) {
+        'camera_access_denied' ||
+        'camera_access_restricted' ||
+        'no_available_camera' => PhotoFailure.noCamera,
+        _ => PhotoFailure.read,
+      };
+    }
+    if (file == null || !Platform.isIOS) return _picked(file);
+    return (path: (await _claim(File(file.path), 0)).path, name: null);
   }
 
   /// Reaches formats the photo library does not hold, such as SVG and TIFF.
@@ -41,7 +64,7 @@ class PhotoPicker {
   /// entry is a photo the system could not hand over.
   Future<List<PickedPhoto?>> pickMany(int limit) async {
     if (Platform.isAndroid) {
-      final files = await _android.pickMultiImage(
+      final files = await _plugin.pickMultiImage(
         limit: limit,
         requestFullMetadata: false,
       );
@@ -71,20 +94,12 @@ class PhotoPicker {
       picked.add((path: path, name: file.name));
     }
     if (!Platform.isIOS) return picked;
-    // The plugin's folder is outside the directory we clean. The native
-    // picker's prefix also covers a copy left behind by a killed process.
-    final caches = await getTemporaryDirectory();
     final moved = <PickedPhoto>[];
     final folders = <Directory>{};
     for (final (index, item) in picked.indexed) {
       final copy = File(item.path);
       folders.add(copy.parent);
-      final target = await copy.rename(
-        p.join(
-          caches.path,
-          'toolix-pick-${DateTime.now().microsecondsSinceEpoch}-$index',
-        ),
-      );
+      final target = await _claim(copy, index);
       moved.add((path: target.path, name: item.name));
     }
     for (final folder in folders) {
@@ -97,12 +112,24 @@ class PhotoPicker {
     return moved;
   }
 
+  /// iOS plugins leave their files outside the directory we clean. The native
+  /// picker's prefix also covers a copy left behind by a killed process.
+  static Future<File> _claim(File copy, int index) async {
+    final caches = await getTemporaryDirectory();
+    return copy.rename(
+      p.join(
+        caches.path,
+        'toolix-pick-${DateTime.now().microsecondsSinceEpoch}-$index',
+      ),
+    );
+  }
+
   /// Android can end the app while its picker is open.
   Future<PickedPhoto?> recover() async => (await recoverMany()).firstOrNull;
 
   Future<List<PickedPhoto>> recoverMany() async {
     if (!Platform.isAndroid) return const [];
-    final lost = await _android.retrieveLostData();
+    final lost = await _plugin.retrieveLostData();
     if (lost.exception case final error?) throw error;
     return [
       for (final file in lost.files ?? [?lost.file]) _picked(file)!,

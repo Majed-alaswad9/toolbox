@@ -14,6 +14,7 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:sqflite/sqflite.dart' as _i779;
 import 'package:toolix/core/di/dependencies.dart' as _i316;
+import 'package:toolix/core/services/device_saver.dart' as _i46;
 import 'package:toolix/core/services/file_selection.dart' as _i88;
 import 'package:toolix/core/services/history.dart' as _i657;
 import 'package:toolix/core/services/local_files.dart' as _i68;
@@ -28,13 +29,15 @@ import 'package:toolix/features/audio/presentation/convert_audio_cubit.dart'
 import 'package:toolix/features/audio/presentation/merge_audio_cubit.dart'
     as _i636;
 import 'package:toolix/features/audio/presentation/trim_cubit.dart' as _i1032;
-import 'package:toolix/features/downloads/data/device_saver.dart' as _i678;
 import 'package:toolix/features/downloads/data/download_engine.dart' as _i827;
 import 'package:toolix/features/downloads/data/https_inspector.dart' as _i116;
-import 'package:toolix/features/downloads/data/local_downloads.dart' as _i914;
+import 'package:toolix/features/downloads/data/local_downloads.dart' as _i915;
 import 'package:toolix/features/downloads/domain/download.dart' as _i596;
 import 'package:toolix/features/downloads/presentation/download_cubit.dart'
     as _i442;
+import 'package:toolix/features/files/data/local_saved_files.dart' as _i914;
+import 'package:toolix/features/files/domain/saved_file.dart' as _i1029;
+import 'package:toolix/features/files/presentation/files_cubit.dart' as _i993;
 import 'package:toolix/features/image_background/presentation/background_cubit.dart'
     as _i885;
 import 'package:toolix/features/image_compression/presentation/compression_cubit.dart'
@@ -110,6 +113,18 @@ import 'package:toolix/features/settings/data/local_preferences.dart' as _i845;
 import 'package:toolix/features/settings/domain/preferences.dart' as _i737;
 import 'package:toolix/features/settings/presentation/settings_cubit.dart'
     as _i66;
+import 'package:toolix/features/text/data/local_image_text.dart' as _i142;
+import 'package:toolix/features/text/data/local_recorder.dart' as _i929;
+import 'package:toolix/features/text/data/local_speech.dart' as _i291;
+import 'package:toolix/features/text/data/local_transcripts.dart' as _i447;
+import 'package:toolix/features/text/domain/image_text.dart' as _i161;
+import 'package:toolix/features/text/domain/speech.dart' as _i427;
+import 'package:toolix/features/text/domain/transcript.dart' as _i846;
+import 'package:toolix/features/text/presentation/image_text_cubit.dart'
+    as _i856;
+import 'package:toolix/features/text/presentation/speech_cubit.dart' as _i1000;
+import 'package:toolix/features/text/presentation/transcript_cubit.dart'
+    as _i556;
 import 'package:toolix/features/utilities/data/device_values.dart' as _i710;
 import 'package:toolix/features/utilities/data/secret_clipboard.dart' as _i930;
 import 'package:toolix/features/utilities/presentation/age_cubit.dart' as _i101;
@@ -140,9 +155,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i710.DeviceValues>(() => _i710.DeviceValues());
     gh.factory<_i930.SecretClipboard>(() => _i930.SecretClipboard());
     gh.factory<_i265.ColorCubit>(() => _i265.ColorCubit());
+    gh.lazySingleton<_i46.DeviceSaver>(() => _i46.DeviceSaver());
     gh.lazySingleton<_i88.FileSelection>(() => _i88.FileSelection());
     gh.lazySingleton<_i68.AppDirectories>(() => _i68.AppDirectories());
-    gh.lazySingleton<_i678.DeviceSaver>(() => _i678.DeviceSaver());
     gh.lazySingleton<_i467.ImageCodec>(() => _i467.ImageCodec());
     gh.lazySingleton<_i754.PhotoPicker>(() => _i754.PhotoPicker());
     gh.lazySingleton<_i679.PdfPageRenderer>(() => _i679.PdfPageRenderer());
@@ -217,6 +232,14 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i68.LocalFiles(gh<_i68.AppDirectories>(), gh<_i657.HistoryStore>()),
     );
+    gh.lazySingleton<_i1029.SavedFiles>(
+      () => _i914.LocalSavedFiles(
+        gh<_i68.LocalFiles>(),
+        gh<_i657.HistoryStore>(),
+        gh<_i68.AppDirectories>(),
+        gh<_i46.DeviceSaver>(),
+      ),
+    );
     gh.lazySingleton<_i140.VideoRepository>(
       () => _i897.LocalVideos(gh<_i68.LocalFiles>()),
     );
@@ -237,6 +260,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1065.PhotoTranscoder>(),
       ),
     );
+    gh.factory<_i993.FilesCubit>(
+      () => _i993.FilesCubit(gh<_i1029.SavedFiles>()),
+    );
     gh.factory<_i374.VideoDetailsCubit>(
       () => _i374.VideoDetailsCubit(gh<_i140.VideoRepository>()),
     );
@@ -252,6 +278,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i677.PdfRepository>(),
       ),
     );
+    gh.lazySingleton<_i427.SpeechRepository>(
+      () => _i291.LocalSpeech(
+        gh<_i68.LocalFiles>(),
+        gh<_i657.HistoryStore>(),
+        gh<_i68.AppDirectories>(),
+      ),
+    );
     gh.lazySingleton<_i299.PdfCompressRepository>(
       () => _i34.LocalPdfCompress(
         gh<_i68.LocalFiles>(),
@@ -261,6 +294,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i788.PdfMergeRepository>(
       () => _i801.LocalPdfMerge(
+        gh<_i68.LocalFiles>(),
+        gh<_i657.HistoryStore>(),
+        gh<_i68.AppDirectories>(),
+      ),
+    );
+    gh.lazySingleton<_i846.TranscriptRepository>(
+      () => _i447.LocalTranscripts(
         gh<_i68.LocalFiles>(),
         gh<_i657.HistoryStore>(),
         gh<_i68.AppDirectories>(),
@@ -328,6 +368,16 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i68.AppDirectories>(),
       ),
     );
+    gh.lazySingleton<_i596.Downloads>(
+      () => _i915.LocalDownloads(
+        gh<_i827.DownloadEngine>(),
+        gh<_i68.LocalFiles>(),
+        gh<_i657.HistoryStore>(),
+        gh<_i68.AppDirectories>(),
+        gh<_i46.DeviceSaver>(),
+      ),
+      dispose: _i915.closeDownloads,
+    );
     gh.lazySingleton<_i887.AudioRepository>(
       () => _i728.LocalAudio(
         gh<_i68.LocalFiles>(),
@@ -348,6 +398,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i679.PdfPageRenderer>(),
       ),
     );
+    gh.lazySingleton<_i161.ImageTextRepository>(
+      () => _i142.LocalImageText(
+        gh<_i68.LocalFiles>(),
+        gh<_i657.HistoryStore>(),
+        gh<_i68.AppDirectories>(),
+        gh<_i1065.PhotoTranscoder>(),
+      ),
+    );
     gh.lazySingleton<_i635.PdfExtractRepository>(
       () => _i202.LocalPdfExtract(
         gh<_i68.LocalFiles>(),
@@ -359,15 +417,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i133.UnlockPdfCubit>(
       () => _i133.UnlockPdfCubit(gh<_i924.PdfUnlockRepository>()),
     );
-    gh.lazySingleton<_i596.Downloads>(
-      () => _i914.LocalDownloads(
-        gh<_i827.DownloadEngine>(),
-        gh<_i68.LocalFiles>(),
-        gh<_i657.HistoryStore>(),
-        gh<_i68.AppDirectories>(),
-        gh<_i678.DeviceSaver>(),
+    gh.factory<_i1000.SpeechCubit>(
+      () => _i1000.SpeechCubit(
+        gh<_i427.SpeechRepository>(),
+        gh<_i887.AudioRepository>(),
       ),
-      dispose: _i914.closeDownloads,
+    );
+    gh.lazySingleton<_i846.SpeechRecorder>(
+      () => _i929.LocalRecorder(gh<_i68.LocalFiles>()),
     );
     gh.factoryParam<_i442.DownloadCubit, _i596.DownloadKind, dynamic>(
       (kind, _) => _i442.DownloadCubit(
@@ -394,11 +451,23 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i636.MergeAudioCubit>(
       () => _i636.MergeAudioCubit(gh<_i135.AudioMerger>()),
     );
+    gh.factory<_i856.ImageTextCubit>(
+      () => _i856.ImageTextCubit(
+        gh<_i948.PhotoRepository>(),
+        gh<_i161.ImageTextRepository>(),
+      ),
+    );
     gh.factory<_i1032.TrimCubit>(
       () => _i1032.TrimCubit(gh<_i887.AudioRepository>()),
     );
     gh.factory<_i248.ConvertAudioCubit>(
       () => _i248.ConvertAudioCubit(gh<_i131.AudioConverter>()),
+    );
+    gh.factory<_i556.TranscriptCubit>(
+      () => _i556.TranscriptCubit(
+        gh<_i846.TranscriptRepository>(),
+        gh<_i846.SpeechRecorder>(),
+      ),
     );
     gh.factory<_i89.PdfToImagesCubit>(
       () => _i89.PdfToImagesCubit(

@@ -19,17 +19,17 @@ Import `lib/core/design/design.dart`. The app uses Material 3. Raw values belong
 
 | Group | Public components | Contract |
 | --- | --- | --- |
-| Structure | AppScaffold, AppBar, AppCard, AppText, AppGlyph | Cards are flat and outlined in both modes. Safe, width-constrained layout. Material AppBar is themed and re-exported. Use text roles and directional alignment |
+| Structure | AppScaffold, AppBar, AppCard, AppText, AppGlyph | Cards are flat and outlined in both modes. AppCard takes `onTap` and `onLongPress`. Safe, width-constrained layout. Material AppBar is themed and re-exported. Use text roles and directional alignment |
 | Actions | AppButton, AppIconButton, AppTextButton | Nullable callbacks disable actions. Supply localized icon tooltips |
-| Forms | AppTextField, AppNumberField, AppSearchField, AppDropdown, AppSlider, AppCheckbox, AppSwitch | Controlled values. The caller owns supplied controllers. AppNumberField converts Arabic and Persian digits, and selects its number on focus so typing replaces it. Dropdown choices map stable values to translated labels. Slider values run from 0 to 1 unless a range is given, with optional divisions and a spoken value formatter |
-| Overlays | AppDialog, AppBottomSheet, AppSnackbar | Use the shared show methods. Sheets respect keyboard insets and safe areas |
+| Forms | AppTextField, AppNumberField, AppSearchField, AppDropdown, AppSlider, AppCheckbox, AppSwitch | Controlled values. The caller owns supplied controllers. AppTextField takes `minLines` and `maxLines` for longer text. AppNumberField converts Arabic and Persian digits, and selects its number on focus so typing replaces it. Dropdown choices map stable values to translated labels. Slider values run from 0 to 1 unless a range is given, with optional divisions and a spoken value formatter |
+| Overlays | AppDialog, AppBottomSheet, AppSnackbar | Use the shared show methods. Sheets and dialogs open above the tabs and their snackbars. Sheets respect keyboard insets and safe areas |
 | Feedback | AppLoading, AppEmptyView, AppErrorView, AppProgressIndicator | Status semantics, centered messages, optional actions and retry. A null progress value is indeterminate |
 | Files | AppFilePicker, AppFileCard, AppFilePreview | The caller provides a real selection callback and metadata. Sizes use the localized `fileSize` extension in decimal KB and MB. An optional detail, such as dimensions, follows the size. Removal clears selection only. An optional thumbnail may replace the file glyph |
 | Processing | ProcessingProgress, ProcessingResultView, BeforeAfterPreview, AppPicturePreview | Supply progress and optional cancellation, result content and actions, or two equal-sized preview widgets. AppPicturePreview shows a saved file at its own proportions and plays animated GIFs. Comparison clips from the reading direction and retains the preview subtrees |
 
 ## Navigation and home
 
-A bottom NavigationBar switches between Home, Tools and Settings. Its selected item uses the primary color without an indicator pill. Home has a header with the logo tile, tagline and a light/dark button, then the search field, a three-column grid of category tiles and a list of quick tools. `TileGrid` lays tiles in rows of equal width and height, so long or enlarged labels stay aligned. The Tools tab and category pages show each category's tools in one outlined card, as `ToolGrid`.
+A bottom NavigationBar switches between Home, Tools, My files and Settings. Its selected item uses the primary color without an indicator pill. Home has a header with the logo tile, tagline and a light/dark button, then the search field, a three-column grid of category tiles and a list of quick tools. `TileGrid` lays tiles in rows of equal width and height, so long or enlarged labels stay aligned. The Tools tab and category pages show each category's tools in one outlined card, as `ToolGrid`.
 
 ## Image tools
 
@@ -71,6 +71,16 @@ Merge audio follows Merge videos: the count and total length, a reorderable card
 
 Settings has an **Open-source licenses** card that opens Flutter's [showLicensePage](https://api.flutter.dev/flutter/material/showLicensePage.html).
 
+## Text tools
+
+Image to text opens with one card: a glyph, a hint, a filled **Choose a photo** button, and text buttons for **Take a photo** and **Choose from Files**. Saved text files follow it. After picking, the photo stays above a progress card with **Cancel**. The result card has the photo, a reminder to check the text, a multi-line field that follows the direction of the text it found, a filled **Copy text** button, and text buttons for sharing, saving and choosing another photo. The actions turn off when the field is empty. When no text is found, the only button is **Choose another photo**, because reading the same photo again gives the same answer.
+
+Text to speech has the text field with a character count and **Clear**, one card for the voice, then one filled button, **Listen**. The card holds a language menu that starts on **Automatic**, a voice menu only when the language has several voices, and chips for speed and pitch. Below the language it says which one the text asked for. A missing voice is explained in the same card, with a button to the system's speech settings on Android. The button gives way to progress with **Cancel**, then to a result card that starts playing: play or pause, a position slider with the time below it, format chips and **Save audio**, which becomes **Share audio**. While saving, only that button turns into progress, so the page does not jump. The player runs left to right in both languages.
+
+Speech to text opens with two chips for the spoken language and one card: a glyph, a hint, a filled **Record** button and a text button for **Choose an audio file**. While recording, the page shows only the recording card: the time, a level bar, a filled **Stop and write it down** and **Cancel**. The level is hidden from screen readers. The words then appear under the progress as they are found. The result card is the one of Image to text (`FoundText`), with a text button that tries the other language. A microphone turned off in the system is explained with a button to the settings.
+
+The Text category uses `AppCategoryColors.text`.
+
 ## Download tools
 
 File downloader and Video downloader share one page. The first card holds a hint, the **Link** field, which always reads left to right, a paste button inside it and one filled button. Problems with the link are the field's error. While it checks, the button gives way to a progress bar with **Cancel**. The result card shows a glyph, the name, and the size, format and site on one line, with a filled **Download** button for each file. The video card opens with a permission checkbox, and its buttons stay disabled until it is ticked.
@@ -94,6 +104,13 @@ Extract pages shows the chosen file as an `AppFilePreview` card with a signed wa
 Protect PDF shows the chosen file as an `AppFilePreview` card with a signed warning in the error color and **Choose another PDF**. The password card has two hidden `AppTextField`s, **Password** and **Type the password again**, the first with an eye button that shows or hides both. Problems appear as field errors: too short under the first field once typing starts, a mismatch under the second once it is typed. A hint states the rules, and a label-style warning says a lost password can't be recovered. **Protect PDF** with a lock icon is disabled until the password can be used. Progress, the saved result with a lock glyph, "Encrypted with AES-256" as a hint, **Share PDF** and **Protect another PDF**, and errors take its place. Recent copies use the lock glyph.
 
 Unlock PDF shows the chosen file as an `AppFilePreview` card with a lock glyph, a hint saying whether it needs a password and its cipher ("AES-256", "AES-128" or "RC4 128-bit"), a signed warning in the error color when known, and **Choose another PDF**. Files that need a password get a card with one hidden **Password** `AppTextField`, an eye button, and a hint that the owner password works too. A wrong password is the field's error. Restriction-only files get a card that says no password is needed instead. The button reads **Remove password** or **Remove restrictions** with an open lock, and is disabled until a password is typed or after a wrong one. Progress, the saved result with an open lock glyph, **Share PDF** and **Unlock another PDF**, and errors take its place. Recent copies use the open lock glyph.
+
+## My files
+
+- Kinds are choice chips above the list, shown only for kinds that exist and only when there are two or more. A quiet line gives the count and size of what is shown.
+- Each file is an AppCard with an AppFilePreview: a small picture for images and a glyph for the rest, then size, tool and time. Isolate the tool's name and the time, or a Latin word in an Arabic title moves the day beside it.
+- Actions are in a bottom sheet with the file's name. While selecting, each card ends in a checkbox and the app bar holds select all, share, delete and close.
+- Deleting always asks in a dialog that says it can't be undone. The result is a snackbar with the number of files.
 
 ## Preview checklist
 

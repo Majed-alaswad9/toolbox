@@ -16,7 +16,7 @@ import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:toolix/core/services/history.dart';
 import 'package:toolix/core/services/local_files.dart';
-import 'package:toolix/features/downloads/data/device_saver.dart';
+import 'package:toolix/core/services/device_saver.dart';
 import 'package:toolix/features/downloads/data/download_engine.dart';
 import 'package:toolix/features/downloads/data/file_names.dart';
 import 'package:toolix/features/downloads/data/https_inspector.dart';

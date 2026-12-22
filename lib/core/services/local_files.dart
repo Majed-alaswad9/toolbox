@@ -20,7 +20,7 @@ class LocalFiles {
   final AppDirectories _paths;
   final HistoryStore _history;
   bool _busy = false;
-  bool _swept = false;
+  Future<void>? _swept;
 
   // Only these prefixes are ever swept. Finished outputs never carry them.
   static const _scratch = 'toolix-work-';
@@ -33,11 +33,7 @@ class LocalFiles {
     _busy = true;
     try {
       final temporary = await _paths.temporary();
-      if (!_swept) {
-        _swept = true;
-        await _sweep(temporary, _scratch);
-        await _sweep(await _paths.documents(), _partial);
-      }
+      await (_swept ??= _clean(temporary));
       final scratch = await temporary.createTemp(_scratch);
       try {
         return await operation(scratch);
@@ -49,6 +45,15 @@ class LocalFiles {
     } finally {
       _busy = false;
     }
+  }
+
+  /// A folder for work that outlives one job, such as a recording. Its owner
+  /// deletes it. The next launch removes it if the app is killed.
+  Future<Directory> createDraft() async {
+    final temporary = await _paths.temporary();
+    // Later, the first job would remove this folder too.
+    await (_swept ??= _clean(temporary));
+    return temporary.createTemp(_scratch);
   }
 
   /// A unique parent prevents name collisions. Store only a relative path
@@ -146,6 +151,33 @@ class LocalFiles {
     }
   }
 
+  /// Deletes a saved copy and its history entry. [output] is the relative
+  /// path that history holds.
+  Future<void> remove(String output) async {
+    final parts = p.split(output);
+    // Every copy has a folder of its own. Nothing else is ever deleted.
+    if (parts.length != 2 ||
+        !parts.first.startsWith('toolix-') ||
+        parts.first.startsWith(_scratch) ||
+        parts.last == '..' ||
+        parts.last == '.') {
+      throw AppFailure.unsupported;
+    }
+    final root = await _paths.documents();
+    final folder = Directory(p.join(root.path, parts.first));
+    try {
+      if (await folder.exists()) {
+        // Renaming hides all of it at once. If the app is killed now, the
+        // next launch sweeps the rest.
+        final name = parts.first.replaceFirst('toolix-', _partial);
+        await _discard(await folder.rename(p.join(root.path, name)));
+      }
+      await _history.remove(output);
+    } catch (error) {
+      throw AppFailure.from(error);
+    }
+  }
+
   /// Remove a picker's private copy. Anything outside the app's temporary
   /// directory could be an original and is left alone.
   Future<void> discardTemporary(String path) async {
@@ -178,6 +210,11 @@ class LocalFiles {
   }
 
   /// Clear what a killed process left behind, once, before the first job.
+  Future<void> _clean(Directory temporary) async {
+    await _sweep(temporary, _scratch);
+    await _sweep(await _paths.documents(), _partial);
+  }
+
   Future<void> _sweep(Directory root, String prefix) async {
     try {
       await for (final entry in root.list(followLinks: false)) {

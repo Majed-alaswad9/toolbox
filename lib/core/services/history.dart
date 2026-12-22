@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:injectable/injectable.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
@@ -14,6 +16,10 @@ class HistoryStore {
   HistoryStore(this._factory);
   final DatabaseFactory _factory;
   Future<Database>? _opening;
+  final _changes = StreamController<void>.broadcast();
+
+  /// Fires after an entry was added or removed.
+  Stream<void> get changes => _changes.stream;
 
   Future<Database> get _database => _opening ??= _open();
 
@@ -48,10 +54,32 @@ class HistoryStore {
       'bytes': entry.bytes,
       'created_ms': entry.created.millisecondsSinceEpoch,
     });
+    _notify();
   }
+
+  /// Forgets the entry of [output]. The file is the caller's to delete.
+  Future<void> remove(String output) async {
+    await (await _database).delete(
+      'history',
+      where: 'output = ?',
+      whereArgs: [output],
+    );
+    _notify();
+  }
+
+  void _notify() {
+    if (!_changes.isClosed) _changes.add(null);
+  }
+
+  /// Every entry, newest first.
+  Future<List<HistoryEntry>> all() => _read();
 
   Future<List<HistoryEntry>> recent({int limit = 50, String? operation}) async {
     if (limit < 1) throw ArgumentError.value(limit, 'limit');
+    return _read(limit: limit, operation: operation);
+  }
+
+  Future<List<HistoryEntry>> _read({int? limit, String? operation}) async {
     final rows = await (await _database).query(
       'history',
       where: operation == null ? null : 'operation = ?',
@@ -76,6 +104,7 @@ class HistoryStore {
 
   @disposeMethod
   Future<void> close() async {
+    await _changes.close();
     final database = await _opening;
     _opening = null;
     await database?.close();

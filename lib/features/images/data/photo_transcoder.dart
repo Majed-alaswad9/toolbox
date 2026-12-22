@@ -56,6 +56,49 @@ class PhotoTranscoder {
     return (size: picture.source, format: format, frames: picture.count);
   }
 
+  /// The photo's upright pixels on white, for reading what it shows. [edge]
+  /// bounds the longer side.
+  Future<Raster> flatten(
+    Photo source, {
+    required int edge,
+    required Directory scratch,
+    required bool Function() cancelled,
+  }) async {
+    // Drawings have no pixels of their own, so small ones can be enlarged.
+    final size = source.format == PhotoFormat.svg
+        ? source.size.scaled(edge / source.size.longest)
+        : source.size.within(edge);
+    if (!source.format.native) {
+      final raster = await _load(source, size, scratch, cancelled);
+      final rgba = await _onWhite(raster.frames.first.rgba);
+      return Raster(size, [(rgba: rgba, duration: Duration.zero)]);
+    }
+    // JPEG has no transparency and is much faster to write than PNG.
+    final still = p.join(scratch.path, 'flat');
+    await _native.encode(
+      source: source.path,
+      target: still,
+      size: size,
+      format: PhotoFormat.jpeg,
+      quality: 95,
+    );
+    if (cancelled()) throw PhotoFailure.cancelled;
+    return (await _read(still, PhotoFormat.jpeg, size: size)).raster;
+  }
+
+  static Future<Uint8List> _onWhite(Uint8List rgba) => Isolate.run(() {
+    final flat = Uint8List.fromList(rgba);
+    for (var i = 0; i < flat.length; i += 4) {
+      final alpha = flat[i + 3];
+      if (alpha == 255) continue;
+      for (var c = i; c < i + 3; c++) {
+        flat[c] = (flat[c] * alpha + 255 * (255 - alpha)) ~/ 255;
+      }
+      flat[i + 3] = 255;
+    }
+    return flat;
+  });
+
   /// What a copy without metadata would leave out.
   Future<Set<MetadataKind>> metadata(Photo source) =>
       _scan(source.path, source.format);

@@ -1,6 +1,36 @@
 # Changelog
 
-## Unreleased · 2026-12-22
+## Unreleased · 2026-12-23
+
+### My files
+
+- Added the **My files** tab: every saved copy and finished download in one list, by kind and by date or size. Open, share, save to the device or delete a file, or share and delete several at once.
+- Saved copies can now be deleted in the app. It asks first and never touches originals.
+- Result pages now say "Saved in My files".
+- Fixed: bottom sheets opened below the tab bar's messages, which could cover their last action.
+- No new package and no new permission.
+
+### Speech to text
+
+- Added **Speech to text** to the **Text** category: record yourself or choose an audio file of up to an hour, and get the words in Arabic or English in a field to correct. Then copy, share or save them as a text file. Works offline.
+- Added two Moonshine models, one per language (74 MB). No new package. New permission: the microphone, asked for with the first recording.
+- Fixed: a file that a tool refused for being too long got a general error instead of the reason.
+
+### Text to speech
+
+- Added **Text to speech** to the **Text** category: listen to up to 20,000 characters with the voices installed on the device, then save the speech as MP3, M4A or WAV and share it. Works offline.
+- The voice follows the text's language. Language, voice, speed and pitch can be changed.
+- No new package and no new permission. Android declares that it looks for speech engines.
+
+### Audio on Android
+
+- Fixed: merged and converted sound from MP3 and AAC files ended with a short added silence, so merged files were too long.
+
+### Image to text
+
+- Added the **Text** category with **Image to text**: read printed Arabic, English and other Latin-script text from a photo on the device, correct it, then copy it, share it or save it as a text file.
+- Photos come from the library, Files or the camera. Sideways, upside-down and tilted photos are read.
+- Added three PP-OCRv5 models (20.9 MB) and the iOS camera usage text. No new package and no new Android permission.
 
 ### Downloads
 
