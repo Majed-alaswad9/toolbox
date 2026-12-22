@@ -62,6 +62,8 @@ import '../features/pdf/presentation/images_to_pdf_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/showcase/presentation/gallery_screen.dart';
 import '../l10n/l10n.dart';
+import '../features/text/presentation/counter_cubit.dart';
+import '../features/text/presentation/counter_screen.dart';
 import '../features/text/presentation/image_text_cubit.dart';
 import '../features/text/presentation/image_text_screen.dart';
 import '../features/text/presentation/speech_cubit.dart';
@@ -84,6 +86,12 @@ import '../features/utilities/presentation/dates_cubit.dart';
 import '../features/utilities/presentation/dates_screen.dart';
 import '../features/utilities/presentation/age_cubit.dart';
 import '../features/utilities/presentation/age_screen.dart';
+import '../features/utilities/presentation/base64_cubit.dart';
+import '../features/utilities/presentation/base64_screen.dart';
+import '../features/utilities/presentation/json_cubit.dart';
+import '../features/utilities/presentation/json_screen.dart';
+import '../features/utilities/presentation/url_cubit.dart';
+import '../features/utilities/presentation/url_screen.dart';
 import '../features/utilities/presentation/uuid_cubit.dart';
 import '../features/utilities/presentation/uuid_screen.dart';
 import 'shell.dart';
@@ -122,12 +130,16 @@ typedef ToolFactories = ({
   ImageTextCubit Function() imageText,
   SpeechCubit Function() speech,
   TranscriptCubit Function() transcript,
+  CounterCubit Function() counter,
   DownloadCubit Function(DownloadKind kind) download,
   PasswordCubit Function() password,
   ColorCubit Function() color,
   DatesCubit Function() dates,
   AgeCubit Function() age,
   UuidCubit Function() uuid,
+  Base64Cubit Function() base64,
+  UrlCubit Function() url,
+  JsonCubit Function() json,
   FilesCubit Function() files,
 });
 
@@ -287,6 +299,10 @@ GoRouter createRouter(FileSelection? galleryFiles, ToolFactories tools) {
               );
             },
           ),
+          Tool.wordCounter => () => BlocProvider(
+            create: (_) => tools.counter(),
+            child: const CounterScreen(),
+          ),
           Tool.fileDownload || Tool.videoDownload => () => BlocProvider(
             create: (_) => tools.download(
               entry == Tool.videoDownload
@@ -310,6 +326,18 @@ GoRouter createRouter(FileSelection? galleryFiles, ToolFactories tools) {
           Tool.age => () => BlocProvider(
             create: (_) => tools.age(),
             child: const AgeScreen(),
+          ),
+          Tool.url => () => BlocProvider(
+            create: (_) => tools.url(),
+            child: const UrlScreen(),
+          ),
+          Tool.json => () => BlocProvider(
+            create: (_) => tools.json(),
+            child: const JsonScreen(),
+          ),
+          Tool.base64 => () => BlocProvider(
+            create: (_) => tools.base64(),
+            child: const Base64Screen(),
           ),
           Tool.uuid => () => BlocProvider(
             create: (_) => tools.uuid(),

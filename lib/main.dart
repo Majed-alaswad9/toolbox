@@ -37,6 +37,7 @@ import 'features/pdf/presentation/pdf_to_images_cubit.dart';
 import 'features/pdf/presentation/reorder_pdf_cubit.dart';
 import 'features/pdf/presentation/images_to_pdf_cubit.dart';
 import 'features/settings/presentation/settings_cubit.dart';
+import 'features/text/presentation/counter_cubit.dart';
 import 'features/text/presentation/image_text_cubit.dart';
 import 'features/text/presentation/speech_cubit.dart';
 import 'features/text/presentation/transcript_cubit.dart';
@@ -44,6 +45,9 @@ import 'features/utilities/presentation/password_cubit.dart';
 import 'features/utilities/presentation/color_cubit.dart';
 import 'features/utilities/presentation/dates_cubit.dart';
 import 'features/utilities/presentation/age_cubit.dart';
+import 'features/utilities/presentation/base64_cubit.dart';
+import 'features/utilities/presentation/json_cubit.dart';
+import 'features/utilities/presentation/url_cubit.dart';
 import 'features/utilities/presentation/uuid_cubit.dart';
 
 Future<void> main() async {
@@ -105,12 +109,16 @@ Future<void> main() async {
         imageText: () => services<ImageTextCubit>(),
         speech: () => services<SpeechCubit>(),
         transcript: () => services<TranscriptCubit>(),
+        counter: () => services<CounterCubit>(),
         download: (kind) => services<DownloadCubit>(param1: kind),
         password: () => services<PasswordCubit>(),
         color: () => services<ColorCubit>(),
         dates: () => services<DatesCubit>(),
         age: () => services<AgeCubit>(),
         uuid: () => services<UuidCubit>(),
+        base64: () => services<Base64Cubit>(),
+        url: () => services<UrlCubit>(),
+        json: () => services<JsonCubit>(),
         files: () => services<FilesCubit>(),
       ),
       downloads: services<Downloads>(),

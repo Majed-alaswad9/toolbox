@@ -4098,4 +4098,218 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get filesLoadFailed => 'تعذّر تحميل ملفاتك.';
+
+  @override
+  String get wordCounter => 'عدّاد الكلمات';
+
+  @override
+  String get wordCounterHint => 'عدّ الكلمات والأحرف والأسطر';
+
+  @override
+  String get wordCounterWords =>
+      'عدد الكلمات عدد الأحرف عدد الحروف عدد الأسطر عداد طول النص مقال word count';
+
+  @override
+  String get countText => 'النص';
+
+  @override
+  String get countWords => 'الكلمات';
+
+  @override
+  String get countCharacters => 'الأحرف';
+
+  @override
+  String get countLines => 'الأسطر';
+
+  @override
+  String countVisible(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString دون مسافات';
+  }
+
+  @override
+  String countFilled(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString فيها نص';
+  }
+
+  @override
+  String get countRules =>
+      'يُحسب الحرف مع حركاته حرفًا واحدًا، وكذلك الرمز التعبيري. ينتهي السطر حيث تضغط Enter، لا حيث يلتفّ على الشاشة.';
+
+  @override
+  String get countLocal => 'يجري العدّ على جهازك. لا يُحفظ النص ولا يُرسل.';
+
+  @override
+  String get base64Tool => 'Base64';
+
+  @override
+  String get base64Hint => 'ترميز النص إلى Base64 أو فكّ ترميزه';
+
+  @override
+  String get base64Words => 'ترميز النص فك الترميز تكويد base64 encode decode';
+
+  @override
+  String get base64Encode => 'ترميز';
+
+  @override
+  String get base64Decode => 'فكّ الترميز';
+
+  @override
+  String get base64Code => 'Base64';
+
+  @override
+  String get base64Decoded => 'النص بعد فكّ الترميز';
+
+  @override
+  String get base64Url => 'للروابط وأسماء الملفات';
+
+  @override
+  String get base64Character => 'توجد رموز لا يستخدمها Base64.';
+
+  @override
+  String get base64Damaged => 'هذا الرمز ناقص أو تغيّر.';
+
+  @override
+  String get base64NotText =>
+      'هذا ترميز ملف أو نص بترميز آخر، فلا يمكن عرضه كنص.';
+
+  @override
+  String get base64Long => 'تظهر البداية فقط. النسخ يشمل النتيجة كاملة.';
+
+  @override
+  String get base64Copy => 'نسخ النتيجة';
+
+  @override
+  String get base64Copied => 'نُسخت النتيجة.';
+
+  @override
+  String get base64ThenDecode => 'فكّ ترميز هذه النتيجة';
+
+  @override
+  String get base64ThenEncode => 'ترميز هذه النتيجة';
+
+  @override
+  String get base64Open =>
+      'Base64 ليس تشفيرًا. يستطيع أي شخص فكّه، فلا تستخدمه لإخفاء كلمات المرور.';
+
+  @override
+  String get base64Local => 'يجري التحويل على جهازك. لا يُحفظ شيء ولا يُرسل.';
+
+  @override
+  String get urlTool => 'ترميز الروابط';
+
+  @override
+  String get urlHint => 'ترميز النص للروابط أو فكّ ترميزه';
+
+  @override
+  String get urlWords => 'رابط روابط ترميز فك الترميز عنوان url encode decode';
+
+  @override
+  String get urlCode => 'النص المرمّز';
+
+  @override
+  String get urlWhole => 'رابط كامل';
+
+  @override
+  String get urlPlus => 'قراءة + كمسافة';
+
+  @override
+  String get urlPercent => 'يجب أن يتبع % رقمان أو حرفان من A إلى F.';
+
+  @override
+  String get urlNotText => 'الجزء المرمّز ليس نصًا بترميز UTF-8، أو أنه مقطوع.';
+
+  @override
+  String get urlRules =>
+      'رمّز القيمة الواحدة كما هي. فعّل «رابط كامل» للإبقاء على رموز مثل / ? & التي تكوّن الرابط.';
+
+  @override
+  String get jsonTool => 'منسّق JSON';
+
+  @override
+  String get jsonHint => 'تنسيق JSON وتصغيره والتحقق منه';
+
+  @override
+  String get jsonWords => 'تنسيق json تصغير json تحقق فحص json مدقق';
+
+  @override
+  String get jsonTwo => 'مسافتان';
+
+  @override
+  String get jsonFour => '4 مسافات';
+
+  @override
+  String get jsonMinify => 'تصغير';
+
+  @override
+  String get jsonValid => 'JSON صحيح';
+
+  @override
+  String get jsonShow => 'عرض موضع الخطأ';
+
+  @override
+  String get jsonRules =>
+      'لا يتغير إلا المسافات وفواصل الأسطر. تبقى الأسماء وترتيبها والأرقام والنصوص كما كُتبت.';
+
+  @override
+  String get jsonEarly => 'ينتهي قبل أن يكتمل. تنقصه قيمة أو قوس إغلاق.';
+
+  @override
+  String get jsonTrailingComma => 'احذف هذه الفاصلة، فلا شيء بعدها.';
+
+  @override
+  String get jsonMissingComma => 'تنقص فاصلة قبل هذا الموضع.';
+
+  @override
+  String get jsonMissingColon => 'تنقص النقطتان الرأسيتان بعد الاسم.';
+
+  @override
+  String get jsonQuotes =>
+      'تحتاج الأسماء والنصوص إلى علامتي اقتباس مستقيمتين (\"). وحدها true وfalse وnull تُكتب دونهما.';
+
+  @override
+  String get jsonOpenText =>
+      'هذا النص غير مغلق، أو فيه سطر جديد أو Tab. اكتبهما \\n و\\t.';
+
+  @override
+  String get jsonEscape =>
+      'الشرطة المائلة هنا غير صحيحة. اكتب \\\\ للشرطة نفسها.';
+
+  @override
+  String get jsonNumber =>
+      'هذا ليس رقمًا في JSON. لا يبدأ بـ + أو بصفر زائد، ولا ينتهي بنقطة.';
+
+  @override
+  String get jsonComment => 'لا تعليقات في JSON.';
+
+  @override
+  String get jsonBracket => 'هذا القوس لا يطابق القوس المفتوح.';
+
+  @override
+  String get jsonExtra => 'يوجد نص زائد بعد النهاية. يحتوي JSON قيمة واحدة.';
+
+  @override
+  String get jsonSign => 'هذا الرمز في غير مكانه.';
+
+  @override
+  String jsonDeep(int depth) {
+    return 'التداخل عميق جدًا. يقرأ Toolix حتى $depth مستوى.';
+  }
+
+  @override
+  String jsonSizes(String before, String after) {
+    return 'كان $before، وأصبح $after';
+  }
+
+  @override
+  String jsonProblem(int line, int column, String problem) {
+    return 'السطر $line، العمود $column: $problem';
+  }
 }

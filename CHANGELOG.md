@@ -2,6 +2,20 @@
 
 ## Unreleased · 2026-12-23
 
+### JSON formatter and URL encoder
+
+- Added **JSON formatter** to the **Utilities** category: indent by 2 or 4 spaces, minify, and check as you type, with the line and column of a problem. Values stay as written.
+- Added **URL encoder** to the same category: encode a value or a whole link, and decode links, also with Arabic letters in them. Both work offline and save nothing.
+- Fields for codes no longer turn straight quotes and dashes into curly ones on iOS.
+
+### Base64
+
+- Added **Base64** to the **Utilities** category: encode text or decode it as you type, with the alphabet for links, and the reason when a code can't be read. Works offline and saves nothing.
+
+### Word counter
+
+- Added **Word counter** to the **Text** category: words, characters and lines as you type or paste, with characters without spaces and lines with text. Works offline and saves nothing.
+
 ### My files
 
 - Added the **My files** tab: every saved copy and finished download in one list, by kind and by date or size. Open, share, save to the device or delete a file, or share and delete several at once.

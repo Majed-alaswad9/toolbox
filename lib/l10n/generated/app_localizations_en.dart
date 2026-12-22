@@ -4047,4 +4047,226 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get filesLoadFailed => 'Couldn’t load your files.';
+
+  @override
+  String get wordCounter => 'Word counter';
+
+  @override
+  String get wordCounterHint => 'Count words, characters and lines';
+
+  @override
+  String get wordCounterWords =>
+      'word count words characters letters lines counter length essay';
+
+  @override
+  String get countText => 'Your text';
+
+  @override
+  String get countWords => 'Words';
+
+  @override
+  String get countCharacters => 'Characters';
+
+  @override
+  String get countLines => 'Lines';
+
+  @override
+  String countVisible(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString without spaces';
+  }
+
+  @override
+  String countFilled(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString with text';
+  }
+
+  @override
+  String get countRules =>
+      'A letter with its vowel marks is one character, and so is an emoji. Lines end where you press Enter, not where the screen wraps them.';
+
+  @override
+  String get countLocal =>
+      'Counted on your device. The text isn’t saved or sent.';
+
+  @override
+  String get base64Tool => 'Base64';
+
+  @override
+  String get base64Hint => 'Encode text to Base64 or decode it';
+
+  @override
+  String get base64Words =>
+      'base64 b64 encode encoder encoding decode decoder decoding data url';
+
+  @override
+  String get base64Encode => 'Encode';
+
+  @override
+  String get base64Decode => 'Decode';
+
+  @override
+  String get base64Code => 'Base64';
+
+  @override
+  String get base64Decoded => 'Decoded text';
+
+  @override
+  String get base64Url => 'For links and file names';
+
+  @override
+  String get base64Character => 'This has signs that Base64 doesn’t use.';
+
+  @override
+  String get base64Damaged => 'This code is incomplete or was changed.';
+
+  @override
+  String get base64NotText =>
+      'This is Base64 of a file or of text in another encoding. It can’t be shown as text.';
+
+  @override
+  String get base64Long => 'Only the start is shown. Copying takes all of it.';
+
+  @override
+  String get base64Copy => 'Copy result';
+
+  @override
+  String get base64Copied => 'Result copied.';
+
+  @override
+  String get base64ThenDecode => 'Decode this result';
+
+  @override
+  String get base64ThenEncode => 'Encode this result';
+
+  @override
+  String get base64Open =>
+      'Base64 is not encryption. Anyone can decode it, so don’t use it to hide passwords.';
+
+  @override
+  String get base64Local =>
+      'Converted on your device. Nothing is saved or sent.';
+
+  @override
+  String get urlTool => 'URL encoder';
+
+  @override
+  String get urlHint => 'Encode text for links or decode it';
+
+  @override
+  String get urlWords =>
+      'url uri link percent encode encoder encoding decode decoder decoding %20';
+
+  @override
+  String get urlCode => 'Encoded text';
+
+  @override
+  String get urlWhole => 'Whole link';
+
+  @override
+  String get urlPlus => 'Read + as a space';
+
+  @override
+  String get urlPercent =>
+      'A % must be followed by two digits or letters from A to F.';
+
+  @override
+  String get urlNotText =>
+      'The escaped part isn’t text in UTF-8, or it was cut off.';
+
+  @override
+  String get urlRules =>
+      'Encode a single value as it is. Turn on “Whole link” to keep signs such as / ? & that build the link.';
+
+  @override
+  String get jsonTool => 'JSON formatter';
+
+  @override
+  String get jsonHint => 'Format, minify and check JSON';
+
+  @override
+  String get jsonWords =>
+      'json format formatter pretty print beautify minify validate validator lint';
+
+  @override
+  String get jsonTwo => '2 spaces';
+
+  @override
+  String get jsonFour => '4 spaces';
+
+  @override
+  String get jsonMinify => 'Minify';
+
+  @override
+  String get jsonValid => 'Valid JSON';
+
+  @override
+  String get jsonShow => 'Show the error';
+
+  @override
+  String get jsonRules =>
+      'Only spaces and line breaks change. Names, their order, numbers and texts stay as written.';
+
+  @override
+  String get jsonEarly =>
+      'It ends too early. A value or a closing bracket is missing.';
+
+  @override
+  String get jsonTrailingComma => 'Remove this comma. Nothing follows it.';
+
+  @override
+  String get jsonMissingComma => 'A comma is missing before this.';
+
+  @override
+  String get jsonMissingColon => 'A colon is missing after the name.';
+
+  @override
+  String get jsonQuotes =>
+      'Names and texts need straight double quotes (\"). Only true, false and null go without.';
+
+  @override
+  String get jsonOpenText =>
+      'This text isn’t closed, or holds a line break or tab. Write those as \\n and \\t.';
+
+  @override
+  String get jsonEscape =>
+      'This backslash is wrong here. Write \\\\ for a backslash.';
+
+  @override
+  String get jsonNumber =>
+      'This isn’t a JSON number. It can’t start with + or an extra 0, or end with a point.';
+
+  @override
+  String get jsonComment => 'JSON has no comments.';
+
+  @override
+  String get jsonBracket => 'This bracket doesn’t match the open one.';
+
+  @override
+  String get jsonExtra => 'There is more after the end. JSON holds one value.';
+
+  @override
+  String get jsonSign => 'This sign doesn’t belong here.';
+
+  @override
+  String jsonDeep(int depth) {
+    return 'Nested too deeply. Toolix reads up to $depth levels.';
+  }
+
+  @override
+  String jsonSizes(String before, String after) {
+    return '$before before, $after now';
+  }
+
+  @override
+  String jsonProblem(int line, int column, String problem) {
+    return 'Line $line, column $column: $problem';
+  }
 }

@@ -120,6 +120,7 @@ import 'package:toolix/features/text/data/local_transcripts.dart' as _i447;
 import 'package:toolix/features/text/domain/image_text.dart' as _i161;
 import 'package:toolix/features/text/domain/speech.dart' as _i427;
 import 'package:toolix/features/text/domain/transcript.dart' as _i846;
+import 'package:toolix/features/text/presentation/counter_cubit.dart' as _i470;
 import 'package:toolix/features/text/presentation/image_text_cubit.dart'
     as _i856;
 import 'package:toolix/features/text/presentation/speech_cubit.dart' as _i1000;
@@ -128,12 +129,16 @@ import 'package:toolix/features/text/presentation/transcript_cubit.dart'
 import 'package:toolix/features/utilities/data/device_values.dart' as _i710;
 import 'package:toolix/features/utilities/data/secret_clipboard.dart' as _i930;
 import 'package:toolix/features/utilities/presentation/age_cubit.dart' as _i101;
+import 'package:toolix/features/utilities/presentation/base64_cubit.dart'
+    as _i1014;
 import 'package:toolix/features/utilities/presentation/color_cubit.dart'
     as _i265;
 import 'package:toolix/features/utilities/presentation/dates_cubit.dart'
     as _i733;
+import 'package:toolix/features/utilities/presentation/json_cubit.dart' as _i19;
 import 'package:toolix/features/utilities/presentation/password_cubit.dart'
     as _i117;
+import 'package:toolix/features/utilities/presentation/url_cubit.dart' as _i43;
 import 'package:toolix/features/utilities/presentation/uuid_cubit.dart'
     as _i341;
 import 'package:toolix/features/videos/data/local_videos.dart' as _i897;
@@ -152,9 +157,13 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final platformModule = _$PlatformModule();
     gh.factory<_i779.DatabaseFactory>(() => platformModule.database);
+    gh.factory<_i470.CounterCubit>(() => _i470.CounterCubit());
     gh.factory<_i710.DeviceValues>(() => _i710.DeviceValues());
     gh.factory<_i930.SecretClipboard>(() => _i930.SecretClipboard());
+    gh.factory<_i1014.Base64Cubit>(() => _i1014.Base64Cubit());
     gh.factory<_i265.ColorCubit>(() => _i265.ColorCubit());
+    gh.factory<_i19.JsonCubit>(() => _i19.JsonCubit());
+    gh.factory<_i43.UrlCubit>(() => _i43.UrlCubit());
     gh.lazySingleton<_i46.DeviceSaver>(() => _i46.DeviceSaver());
     gh.lazySingleton<_i88.FileSelection>(() => _i88.FileSelection());
     gh.lazySingleton<_i68.AppDirectories>(() => _i68.AppDirectories());

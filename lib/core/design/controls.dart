@@ -53,6 +53,7 @@ class AppTextField extends StatelessWidget {
     super.key,
     required this.label,
     this.controller,
+    this.focusNode,
     this.onChanged,
     this.error,
     this.leading,
@@ -69,6 +70,7 @@ class AppTextField extends StatelessWidget {
   });
   final String label;
   final TextEditingController? controller;
+  final FocusNode? focusNode;
   final ValueChanged<String>? onChanged;
   final String? error;
   final Widget? leading;
@@ -76,6 +78,8 @@ class AppTextField extends StatelessWidget {
   final TextInputAction? action;
   final ValueChanged<String>? onSubmitted;
   final TextInputType? keyboardType;
+
+  /// Off for codes and names. Keyboards then keep straight quotes and dashes.
   final bool autocorrect;
 
   /// For text that reads left to right in any language, such as addresses.
@@ -95,6 +99,7 @@ class AppTextField extends StatelessWidget {
 
   Widget _field() => TextField(
     controller: controller,
+    focusNode: focusNode,
     onChanged: onChanged,
     onSubmitted: onSubmitted,
     enabled: enabled,
@@ -105,10 +110,13 @@ class AppTextField extends StatelessWidget {
     keyboardType: keyboardType,
     autocorrect: autocorrect && !obscure,
     enableSuggestions: autocorrect && !obscure,
+    smartQuotesType: autocorrect ? null : SmartQuotesType.disabled,
+    smartDashesType: autocorrect ? null : SmartDashesType.disabled,
     textDirection: textDirection,
     decoration: InputDecoration(
       labelText: label,
       errorText: error,
+      errorMaxLines: 3,
       prefixIcon: leading,
       suffixIcon: trailing,
     ),

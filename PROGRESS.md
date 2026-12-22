@@ -2,6 +2,40 @@
 
 On 2026-12-23 the owner approved all features built so far, including those that were awaiting review. What each entry lists as not verified is still open.
 
+## 2026-12-23 · JSON formatter and URL encoder, awaiting review
+
+- Added **JSON formatter** at `/utilities/json` and **URL encoder** at `/utilities/url`, also in Tools and search ("json", "minify", "url encode", "تنسيق json", "ترميز رابط"). No new package, no permission and no native code.
+- JSON: 2 or 4 spaces or minified, sizes before and after, and a check while typing. 13 kinds of problems have their own message with line and column, and **Show the error** selects the place. Names, their order, repeated names, numbers and escapes stay as written.
+- Links: encode one value or a whole link, without escaping twice what is escaped already. Decode with letters that aren't escaped, and with + as a space if asked.
+- Base64 and URL encoder now share one page and one Cubit. Code fields keep straight quotes and dashes on iOS.
+- Found by tests: **Show the error** did not scroll to a place outside the field while the field had the focus. Fixed. Found on review: it selected only half of an emoji. Fixed.
+- All 842 host tests passed. One compares the JSON check with Dart's decoder on 40,000 randomly changed texts, with no difference. 794,000 characters were formatted in about 50 ms in a host test in debug mode. `dart format` changed nothing. `flutter analyze` shows only the known info in `layout.dart`. The iOS simulator app and the Android debug APK built.
+- By hand on the simulator in Arabic dark: a missing comma found and selected, a valid text formatted, and a link with Arabic letters encoded as a whole link. The emoji fix came after that and is covered by tests only.
+- Not verified: a phone, very long texts on a device, typing quotes on the iOS keyboard and screen readers by hand.
+- Limits: JSON up to 200 levels, no files, no sorting and no repair of errors. Links in UTF-8 only, and names of sites with Arabic letters are escaped, not turned into Punycode.
+
+## 2026-12-23 · Base64, awaiting review
+
+- Added **Base64** at `/utilities/base64`, also in Tools and search ("base64", "decode", "فك الترميز"). It encodes text and decodes it while typing, copies the result and turns it back with one tap.
+- Decoding takes both alphabets, line breaks, missing padding, direction marks and `data:` links. Foreign signs, a damaged code and Base64 of a file each have their own message.
+- The page says that Base64 is not encryption. No new package, no permission and no native code.
+- The paste field of Word counter moved to `PasteField`, which both tools use.
+- All 825 host tests passed, with the examples of RFC 4648 and codes written by Python. `dart format` changed nothing. `flutter analyze` shows only the known info in `layout.dart`. The iOS simulator app and the Android debug APK built.
+- By hand on the simulator in Arabic dark: Arabic with an emoji encoded to the same code as Python's, and decoded back.
+- Not verified: a phone, very long texts on a device and screen readers by hand.
+- Limits: text in UTF-8 only. No files or pictures, and text in older encodings such as Windows-1256 is refused.
+
+## 2026-12-23 · Word counter, awaiting review
+
+- Added **Word counter** at `/text/counter`, also in Tools and search ("word count", "characters", "عدد الكلمات"). It counts words, characters and lines while typing, plus characters without spaces and lines with text, with **Paste** and **Clear**. The text is neither saved nor sent.
+- Rules: a word needs a letter or digit, a letter with its vowel marks is one character, and lines are those of an editor. The page explains the last two.
+- `characters`, which Flutter already includes, is now a direct dependency. No new permission and no native code.
+- Speed in a host test in debug mode: 4 ms for 10,000 characters, 24 ms for 100,000 and 225 ms for a million. Over 20,000 the count waits until typing rests.
+- All 816 host tests passed. `dart format` changed nothing. `flutter analyze` shows only the known info in `layout.dart`. The iOS simulator app and the Android debug APK built.
+- By hand on the simulator in Arabic dark: a pasted text in two languages with vowel marks, a blank line and an emoji gave the figures counted by hand.
+- Not verified: a phone, very long texts on a device and screen readers by hand.
+- Limits: Thai and other scripts without spaces, apart from Chinese and Japanese, count a run as one word. No counting of text files, and no sentences or reading time.
+
 ## 2026-12-23 · My files, awaiting review
 
 - Added the **My files** tab at `/files`, between Tools and Settings. It lists every saved copy and finished download with its size, tool and time, by kind and by date or size. Open, share, save to the device or delete a file. Hold a file or tap **Select files** to share or delete several.

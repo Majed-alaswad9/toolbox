@@ -76,6 +76,10 @@ Other engines considered: Apple's on-device recognition did not support Arabic o
 
 Accuracy was measured on part of [FLEURS](https://huggingface.co/datasets/google/fleurs) (Google, CC-BY-4.0). The recordings are not in the project.
 
+## Word counter
+
+[characters](https://pub.dev/packages/characters) 1.4.x (Dart team, BSD-3-Clause) finds what a reader sees as one character. Flutter already includes it, so the app doesn't grow. It is now listed as a direct dependency because the counter uses it outside widgets.
+
 ## Downloads
 
 The file and video downloaders add three packages. Downloads must go on when the app is closed, which needs each system's own transfer service, and Flutter has none.

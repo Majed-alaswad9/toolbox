@@ -36,6 +36,7 @@ import 'package:toolix/features/settings/presentation/settings_cubit.dart';
 import 'package:toolix/features/settings/presentation/settings_screen.dart';
 import 'package:toolix/features/showcase/presentation/gallery_screen.dart';
 
+import 'package:toolix/features/text/presentation/counter_cubit.dart';
 import 'package:toolix/features/text/presentation/image_text_cubit.dart';
 import 'package:toolix/features/text/presentation/speech_cubit.dart';
 import 'package:toolix/features/text/presentation/transcript_cubit.dart';
@@ -43,6 +44,9 @@ import 'package:toolix/features/utilities/presentation/password_cubit.dart';
 import 'package:toolix/features/utilities/presentation/color_cubit.dart';
 import 'package:toolix/features/utilities/presentation/dates_cubit.dart';
 import 'package:toolix/features/utilities/presentation/age_cubit.dart';
+import 'package:toolix/features/utilities/presentation/base64_cubit.dart';
+import 'package:toolix/features/utilities/presentation/json_cubit.dart';
+import 'package:toolix/features/utilities/presentation/url_cubit.dart';
 import 'package:toolix/features/utilities/presentation/uuid_cubit.dart';
 import 'package:toolix/features/videos/presentation/details_cubit.dart';
 import 'package:toolix/features/videos/presentation/merge_cubit.dart';
@@ -136,6 +140,7 @@ Future<SettingsCubit> launch(
             ImageTextCubit(photos ?? TestPhotos(), texts ?? TestImageTexts()),
         speech: () =>
             SpeechCubit(speeches ?? TestSpeeches(), audio ?? TestAudio()),
+        counter: CounterCubit.new,
         transcript: () => TranscriptCubit(
           transcripts ?? TestTranscripts(),
           recorder ?? TestRecorder(),
@@ -150,6 +155,9 @@ Future<SettingsCubit> launch(
         color: ColorCubit.new,
         dates: () => DatesCubit(device ?? TestDevice()),
         age: () => AgeCubit(device ?? TestDevice()),
+        base64: Base64Cubit.new,
+        url: UrlCubit.new,
+        json: JsonCubit.new,
         uuid: () => UuidCubit(device ?? TestDevice()),
         files: () => FilesCubit(saved ?? TestSavedFiles()),
       ),

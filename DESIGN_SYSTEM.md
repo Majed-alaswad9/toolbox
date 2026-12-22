@@ -81,6 +81,12 @@ Speech to text opens with two chips for the spoken language and one card: a glyp
 
 The Text category uses `AppCategoryColors.text`.
 
+Word counter shows its three figures above the field, where the keyboard can't cover them. Each has its label, a headline number that shrinks rather than breaks, and a quiet second figure whose line stays reserved. With text above 130% they stack. **Paste** gives way to **Clear** once there is text.
+
+Use `PasteField` for longer texts in tools without files. It holds **Paste** and **Clear**. Turn `autocorrect` off for codes, which also keeps quotes and dashes straight.
+
+Tools that encode and decode use `CodePage`: mode chips, the field, one switch for the mode's option, then the result with a filled **Copy** button and a text button that turns it back. Codes run from left to right in both languages, and decoded text by its own letters. `CodeResult` also shows formatted JSON, whose lines scroll sideways instead of breaking. A problem in JSON is the field's error, with a button below that selects its place.
+
 ## Download tools
 
 File downloader and Video downloader share one page. The first card holds a hint, the **Link** field, which always reads left to right, a paste button inside it and one filled button. Problems with the link are the field's error. While it checks, the button gives way to a progress bar with **Cancel**. The result card shows a glyph, the name, and the size, format and site on one line, with a filled **Download** button for each file. The video card opens with a permission checkbox, and its buttons stay disabled until it is ticked.

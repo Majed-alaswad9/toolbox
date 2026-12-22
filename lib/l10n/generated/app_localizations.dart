@@ -6580,6 +6580,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t load your files.'**
   String get filesLoadFailed;
+
+  /// No description provided for @wordCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Word counter'**
+  String get wordCounter;
+
+  /// No description provided for @wordCounterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Count words, characters and lines'**
+  String get wordCounterHint;
+
+  /// No description provided for @wordCounterWords.
+  ///
+  /// In en, this message translates to:
+  /// **'word count words characters letters lines counter length essay'**
+  String get wordCounterWords;
+
+  /// No description provided for @countText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your text'**
+  String get countText;
+
+  /// No description provided for @countWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get countWords;
+
+  /// No description provided for @countCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Characters'**
+  String get countCharacters;
+
+  /// No description provided for @countLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines'**
+  String get countLines;
+
+  /// No description provided for @countVisible.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} without spaces'**
+  String countVisible(int count);
+
+  /// No description provided for @countFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} with text'**
+  String countFilled(int count);
+
+  /// No description provided for @countRules.
+  ///
+  /// In en, this message translates to:
+  /// **'A letter with its vowel marks is one character, and so is an emoji. Lines end where you press Enter, not where the screen wraps them.'**
+  String get countRules;
+
+  /// No description provided for @countLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted on your device. The text isn’t saved or sent.'**
+  String get countLocal;
+
+  /// No description provided for @base64Tool.
+  ///
+  /// In en, this message translates to:
+  /// **'Base64'**
+  String get base64Tool;
+
+  /// No description provided for @base64Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Encode text to Base64 or decode it'**
+  String get base64Hint;
+
+  /// No description provided for @base64Words.
+  ///
+  /// In en, this message translates to:
+  /// **'base64 b64 encode encoder encoding decode decoder decoding data url'**
+  String get base64Words;
+
+  /// No description provided for @base64Encode.
+  ///
+  /// In en, this message translates to:
+  /// **'Encode'**
+  String get base64Encode;
+
+  /// No description provided for @base64Decode.
+  ///
+  /// In en, this message translates to:
+  /// **'Decode'**
+  String get base64Decode;
+
+  /// No description provided for @base64Code.
+  ///
+  /// In en, this message translates to:
+  /// **'Base64'**
+  String get base64Code;
+
+  /// No description provided for @base64Decoded.
+  ///
+  /// In en, this message translates to:
+  /// **'Decoded text'**
+  String get base64Decoded;
+
+  /// No description provided for @base64Url.
+  ///
+  /// In en, this message translates to:
+  /// **'For links and file names'**
+  String get base64Url;
+
+  /// No description provided for @base64Character.
+  ///
+  /// In en, this message translates to:
+  /// **'This has signs that Base64 doesn’t use.'**
+  String get base64Character;
+
+  /// No description provided for @base64Damaged.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is incomplete or was changed.'**
+  String get base64Damaged;
+
+  /// No description provided for @base64NotText.
+  ///
+  /// In en, this message translates to:
+  /// **'This is Base64 of a file or of text in another encoding. It can’t be shown as text.'**
+  String get base64NotText;
+
+  /// No description provided for @base64Long.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the start is shown. Copying takes all of it.'**
+  String get base64Long;
+
+  /// No description provided for @base64Copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy result'**
+  String get base64Copy;
+
+  /// No description provided for @base64Copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Result copied.'**
+  String get base64Copied;
+
+  /// No description provided for @base64ThenDecode.
+  ///
+  /// In en, this message translates to:
+  /// **'Decode this result'**
+  String get base64ThenDecode;
+
+  /// No description provided for @base64ThenEncode.
+  ///
+  /// In en, this message translates to:
+  /// **'Encode this result'**
+  String get base64ThenEncode;
+
+  /// No description provided for @base64Open.
+  ///
+  /// In en, this message translates to:
+  /// **'Base64 is not encryption. Anyone can decode it, so don’t use it to hide passwords.'**
+  String get base64Open;
+
+  /// No description provided for @base64Local.
+  ///
+  /// In en, this message translates to:
+  /// **'Converted on your device. Nothing is saved or sent.'**
+  String get base64Local;
+
+  /// No description provided for @urlTool.
+  ///
+  /// In en, this message translates to:
+  /// **'URL encoder'**
+  String get urlTool;
+
+  /// No description provided for @urlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Encode text for links or decode it'**
+  String get urlHint;
+
+  /// No description provided for @urlWords.
+  ///
+  /// In en, this message translates to:
+  /// **'url uri link percent encode encoder encoding decode decoder decoding %20'**
+  String get urlWords;
+
+  /// No description provided for @urlCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Encoded text'**
+  String get urlCode;
+
+  /// No description provided for @urlWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole link'**
+  String get urlWhole;
+
+  /// No description provided for @urlPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Read + as a space'**
+  String get urlPlus;
+
+  /// No description provided for @urlPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'A % must be followed by two digits or letters from A to F.'**
+  String get urlPercent;
+
+  /// No description provided for @urlNotText.
+  ///
+  /// In en, this message translates to:
+  /// **'The escaped part isn’t text in UTF-8, or it was cut off.'**
+  String get urlNotText;
+
+  /// No description provided for @urlRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Encode a single value as it is. Turn on “Whole link” to keep signs such as / ? & that build the link.'**
+  String get urlRules;
+
+  /// No description provided for @jsonTool.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON formatter'**
+  String get jsonTool;
+
+  /// No description provided for @jsonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Format, minify and check JSON'**
+  String get jsonHint;
+
+  /// No description provided for @jsonWords.
+  ///
+  /// In en, this message translates to:
+  /// **'json format formatter pretty print beautify minify validate validator lint'**
+  String get jsonWords;
+
+  /// No description provided for @jsonTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'2 spaces'**
+  String get jsonTwo;
+
+  /// No description provided for @jsonFour.
+  ///
+  /// In en, this message translates to:
+  /// **'4 spaces'**
+  String get jsonFour;
+
+  /// No description provided for @jsonMinify.
+  ///
+  /// In en, this message translates to:
+  /// **'Minify'**
+  String get jsonMinify;
+
+  /// No description provided for @jsonValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid JSON'**
+  String get jsonValid;
+
+  /// No description provided for @jsonShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the error'**
+  String get jsonShow;
+
+  /// No description provided for @jsonRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Only spaces and line breaks change. Names, their order, numbers and texts stay as written.'**
+  String get jsonRules;
+
+  /// No description provided for @jsonEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'It ends too early. A value or a closing bracket is missing.'**
+  String get jsonEarly;
+
+  /// No description provided for @jsonTrailingComma.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this comma. Nothing follows it.'**
+  String get jsonTrailingComma;
+
+  /// No description provided for @jsonMissingComma.
+  ///
+  /// In en, this message translates to:
+  /// **'A comma is missing before this.'**
+  String get jsonMissingComma;
+
+  /// No description provided for @jsonMissingColon.
+  ///
+  /// In en, this message translates to:
+  /// **'A colon is missing after the name.'**
+  String get jsonMissingColon;
+
+  /// No description provided for @jsonQuotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Names and texts need straight double quotes (\"). Only true, false and null go without.'**
+  String get jsonQuotes;
+
+  /// No description provided for @jsonOpenText.
+  ///
+  /// In en, this message translates to:
+  /// **'This text isn’t closed, or holds a line break or tab. Write those as \\n and \\t.'**
+  String get jsonOpenText;
+
+  /// No description provided for @jsonEscape.
+  ///
+  /// In en, this message translates to:
+  /// **'This backslash is wrong here. Write \\\\ for a backslash.'**
+  String get jsonEscape;
+
+  /// No description provided for @jsonNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'This isn’t a JSON number. It can’t start with + or an extra 0, or end with a point.'**
+  String get jsonNumber;
+
+  /// No description provided for @jsonComment.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON has no comments.'**
+  String get jsonComment;
+
+  /// No description provided for @jsonBracket.
+  ///
+  /// In en, this message translates to:
+  /// **'This bracket doesn’t match the open one.'**
+  String get jsonBracket;
+
+  /// No description provided for @jsonExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'There is more after the end. JSON holds one value.'**
+  String get jsonExtra;
+
+  /// No description provided for @jsonSign.
+  ///
+  /// In en, this message translates to:
+  /// **'This sign doesn’t belong here.'**
+  String get jsonSign;
+
+  /// No description provided for @jsonDeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Nested too deeply. Toolix reads up to {depth} levels.'**
+  String jsonDeep(int depth);
+
+  /// No description provided for @jsonSizes.
+  ///
+  /// In en, this message translates to:
+  /// **'{before} before, {after} now'**
+  String jsonSizes(String before, String after);
+
+  /// No description provided for @jsonProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Line {line}, column {column}: {problem}'**
+  String jsonProblem(int line, int column, String problem);
 }
 
 class _AppLocalizationsDelegate

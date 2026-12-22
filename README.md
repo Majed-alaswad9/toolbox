@@ -1,6 +1,6 @@
 # Toolix
 
-An offline-first Flutter app for Android and iOS. It currently offers reading text from photos, turning speech into text and text into speech, file and video downloads, images to PDF, PDF pages to images, PDF merging, a connection monitor, DNS lookup, network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, audio trimming and conversion, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
+An offline-first Flutter app for Android and iOS. It currently offers reading text from photos, turning speech into text and text into speech, counting words, formatting and checking JSON, encoding and decoding links and Base64, file and video downloads, images to PDF, PDF pages to images, PDF merging, a connection monitor, DNS lookup, network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, audio trimming and conversion, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
 
 ## Run locally
 
@@ -68,6 +68,30 @@ The sound isn't uploaded. Toolix asks for the microphone only when you tap **Rec
 - Always check the text. On test recordings of people reading single sentences aloud, about one word in eight was wrong in Arabic and one in six in English. That was 3.5% and 8.4% of the letters. Quiet speakers next to loud ones do worse.
 - Names, numbers, dialects, noise, music and several people at once make it worse. Speak close to the microphone.
 - Speech that mixes both languages is written in the chosen one.
+
+## Count words
+
+Open **Text → Word counter** and type or paste. Words, characters and lines are counted as you type, along with characters without spaces and lines with text. Works offline, and the text is neither saved nor sent.
+
+A word needs a letter or a digit, so a dash or an emoji alone is none. A letter with its vowel marks is one character, and so is an emoji. Line breaks are not characters. Lines end where you press Enter, not where the screen wraps them. Other apps may count differently.
+
+## Encode or decode Base64
+
+Open **Utilities → Base64**, choose **Encode** or **Decode**, then type or paste. The result appears at once, ready to copy or to turn back the other way. **For links and file names** uses the alphabet that links don't escape. Decoding takes both alphabets, line breaks, missing padding and `data:` links, and says why a code can't be read.
+
+It works on text in UTF-8, not on files. Base64 is not encryption: anyone can decode it. Works offline, and nothing is saved.
+
+## Encode or decode links
+
+Open **Utilities → URL encoder**, choose **Encode** or **Decode**, then type or paste. Encoding takes the text as one value, so `/`, `?` and `&` are escaped too. Turn on **Whole link** to keep the signs that build a link, and what is escaped already. Decoding takes links with letters that aren't escaped, such as Arabic ones. **Read + as a space** is for text from web forms. A broken code is refused with the reason.
+
+It never opens a link. Works offline, and nothing is saved.
+
+## Format, minify or check JSON
+
+Open **Utilities → JSON formatter** and type or paste. Valid JSON appears indented by 2 or 4 spaces, or in one line with **Minify**, with its size before and after. Otherwise Toolix names the problem with its line and column, and **Show the error** selects the place.
+
+Only spaces and line breaks change. Names, their order, repeated names, numbers and escapes stay as written. The check follows RFC 8259, so comments, trailing commas and single quotes are errors. Up to 200 levels. It works on text, not on files. Works offline, and nothing is saved.
 
 ## Download a file
 

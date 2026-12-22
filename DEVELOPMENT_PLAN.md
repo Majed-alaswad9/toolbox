@@ -18,8 +18,8 @@ Establish the project foundation, design system, shared local services and appli
 | 8 | PDF tools | Images to PDF, PDF to images, Merge PDF, Compress PDF, Reorder PDF, Extract pages, Protect PDF and Unlock PDF approved. Other PDF tools require approval |
 | 9 | Audio tools | Trim audio, Convert audio and Merge audio approved. All audio tests passed on an Android 16 phone after a fix to the length of decoded sound. Other audio tools require approval |
 | 10 | File tools and authorized downloader | File downloader and Video downloader approved. Both ran on an Android 16 phone in a debug build. File tools are planned and require approval |
-| 11 | Utility tools | Planned |
-| 12 | Text tools | Image to text (OCR), Text to speech and Speech to text approved. Speech to text ran on the simulator and an Android 16 phone with sound files. Recording with a real microphone still has to be tried by hand. Text to speech ran on an Android 16 phone in English only, because the phone's Arabic voice data is incomplete. Other text tools require approval |
+| 11 | Utility tools | Password generator, color picker, date and age calculators and UUID generator approved. Base64, JSON formatter and URL encoder await review. Other utility tools require approval |
+| 12 | Text tools | Image to text (OCR), Text to speech and Speech to text approved. Word counter awaits review. Speech to text ran on the simulator and an Android 16 phone with sound files. Recording with a real microphone still has to be tried by hand. Text to speech ran on an Android 16 phone in English only, because the phone's Arabic voice data is incomplete. Other text tools require approval |
 | 13 | Device tools | Planned |
 | 14 | Production readiness | Planned |
 

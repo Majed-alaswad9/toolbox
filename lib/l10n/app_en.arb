@@ -2314,5 +2314,113 @@
   },
   "filesNoApp": "Nothing on this device can open this file. Try sharing it.",
   "filesOpenFailed": "Couldn’t open this file.",
-  "filesLoadFailed": "Couldn’t load your files."
+  "filesLoadFailed": "Couldn’t load your files.",
+  "wordCounter": "Word counter",
+  "wordCounterHint": "Count words, characters and lines",
+  "wordCounterWords": "word count words characters letters lines counter length essay",
+  "countText": "Your text",
+  "countWords": "Words",
+  "countCharacters": "Characters",
+  "countLines": "Lines",
+  "countVisible": "{count} without spaces",
+  "@countVisible": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "countFilled": "{count} with text",
+  "@countFilled": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "countRules": "A letter with its vowel marks is one character, and so is an emoji. Lines end where you press Enter, not where the screen wraps them.",
+  "countLocal": "Counted on your device. The text isn’t saved or sent.",
+  "base64Tool": "Base64",
+  "base64Hint": "Encode text to Base64 or decode it",
+  "base64Words": "base64 b64 encode encoder encoding decode decoder decoding data url",
+  "base64Encode": "Encode",
+  "base64Decode": "Decode",
+  "base64Code": "Base64",
+  "base64Decoded": "Decoded text",
+  "base64Url": "For links and file names",
+  "base64Character": "This has signs that Base64 doesn’t use.",
+  "base64Damaged": "This code is incomplete or was changed.",
+  "base64NotText": "This is Base64 of a file or of text in another encoding. It can’t be shown as text.",
+  "base64Long": "Only the start is shown. Copying takes all of it.",
+  "base64Copy": "Copy result",
+  "base64Copied": "Result copied.",
+  "base64ThenDecode": "Decode this result",
+  "base64ThenEncode": "Encode this result",
+  "base64Open": "Base64 is not encryption. Anyone can decode it, so don’t use it to hide passwords.",
+  "base64Local": "Converted on your device. Nothing is saved or sent.",
+  "urlTool": "URL encoder",
+  "urlHint": "Encode text for links or decode it",
+  "urlWords": "url uri link percent encode encoder encoding decode decoder decoding %20",
+  "urlCode": "Encoded text",
+  "urlWhole": "Whole link",
+  "urlPlus": "Read + as a space",
+  "urlPercent": "A % must be followed by two digits or letters from A to F.",
+  "urlNotText": "The escaped part isn’t text in UTF-8, or it was cut off.",
+  "urlRules": "Encode a single value as it is. Turn on “Whole link” to keep signs such as / ? & that build the link.",
+  "jsonTool": "JSON formatter",
+  "jsonHint": "Format, minify and check JSON",
+  "jsonWords": "json format formatter pretty print beautify minify validate validator lint",
+  "jsonTwo": "2 spaces",
+  "jsonFour": "4 spaces",
+  "jsonMinify": "Minify",
+  "jsonValid": "Valid JSON",
+  "jsonShow": "Show the error",
+  "jsonRules": "Only spaces and line breaks change. Names, their order, numbers and texts stay as written.",
+  "jsonEarly": "It ends too early. A value or a closing bracket is missing.",
+  "jsonTrailingComma": "Remove this comma. Nothing follows it.",
+  "jsonMissingComma": "A comma is missing before this.",
+  "jsonMissingColon": "A colon is missing after the name.",
+  "jsonQuotes": "Names and texts need straight double quotes (\"). Only true, false and null go without.",
+  "jsonOpenText": "This text isn’t closed, or holds a line break or tab. Write those as \\n and \\t.",
+  "jsonEscape": "This backslash is wrong here. Write \\\\ for a backslash.",
+  "jsonNumber": "This isn’t a JSON number. It can’t start with + or an extra 0, or end with a point.",
+  "jsonComment": "JSON has no comments.",
+  "jsonBracket": "This bracket doesn’t match the open one.",
+  "jsonExtra": "There is more after the end. JSON holds one value.",
+  "jsonSign": "This sign doesn’t belong here.",
+  "jsonDeep": "Nested too deeply. Toolix reads up to {depth} levels.",
+  "@jsonDeep": {
+    "placeholders": {
+      "depth": {
+        "type": "int"
+      }
+    }
+  },
+  "jsonSizes": "{before} before, {after} now",
+  "@jsonSizes": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "jsonProblem": "Line {line}, column {column}: {problem}",
+  "@jsonProblem": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "problem": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -83,6 +83,87 @@ Future<void> copyText(BuildContext context, String text, String message) async {
   if (context.mounted) AppSnackbar.show(context, message);
 }
 
+/// A field for a longer text. Paste gives way to Clear once there is text.
+class PasteField extends StatelessWidget {
+  const PasteField({
+    super.key,
+    required this.label,
+    required this.controller,
+    required this.onChanged,
+    this.focusNode,
+    this.textDirection,
+    this.error,
+    this.autocorrect = true,
+    this.minLines = 5,
+    this.maxLines = 10,
+  });
+  final String label;
+
+  /// Owned by the caller.
+  final TextEditingController controller;
+
+  final FocusNode? focusNode;
+
+  /// Called for typing, pasting and clearing.
+  final ValueChanged<String> onChanged;
+  final TextDirection? textDirection;
+  final String? error;
+  final bool autocorrect;
+  final int minLines;
+  final int maxLines;
+
+  void _set(String text) {
+    controller.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    onChanged(text);
+  }
+
+  /// Reads the clipboard only on a tap.
+  Future<void> _paste(BuildContext context) async {
+    final text = (await Clipboard.getData(Clipboard.kTextPlain))?.text;
+    if (!context.mounted) return;
+    if (text == null || text.isEmpty) {
+      AppSnackbar.show(context, context.l10n.dlPasteEmpty);
+    } else {
+      _set(text);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.xs,
+      children: [
+        AppTextField(
+          label: label,
+          controller: controller,
+          focusNode: focusNode,
+          onChanged: onChanged,
+          error: error,
+          keyboardType: TextInputType.multiline,
+          autocorrect: autocorrect,
+          textDirection: textDirection,
+          minLines: minLines,
+          maxLines: maxLines,
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: ValueListenableBuilder(
+            valueListenable: controller,
+            builder: (context, value, _) => value.text.isEmpty
+                ? AppTextButton(s.dlPaste, onPressed: () => _paste(context))
+                : AppTextButton(s.clear, onPressed: () => _set('')),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// A label with its value below, read together.
 class FactRow extends StatelessWidget {
   const FactRow(this.label, this.values, {super.key});

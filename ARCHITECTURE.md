@@ -194,6 +194,23 @@ Only the graphs run natively: features, encoder, adapter, then a decoder that pi
 
 `text_files.dart` and `text_views.dart` hold what Image to text and Speech to text share: saving, history, sharing, the result field and the list of saved files.
 
+### Word counter
+
+`/text/counter` has `CounterScreen` and a route-scoped `CounterCubit`. `TextCounts.of` is a pure function: words by a Unicode pattern, characters as grapheme clusters from `characters`, lines at every kind of line break. Chinese and Japanese signs count one by one. Direction marks and other signs without a width don't count, because copied Arabic text often holds them. The field owns the text and the state holds only the figures and the direction. Up to 20,000 characters are counted on each change, longer texts 300 ms after the last one. Nothing is stored.
+
+## Encoders
+
+`/utilities/base64` and `/utilities/url` share `CodePage` and `CodeCubit`. A tool gives only `convert`, its labels, one option per mode and its failure messages. The state holds the input, because swapping puts the result there, and the field follows it.
+
+- `base64_text.dart` holds two pure functions over `dart:convert`: `encodeBase64`, and `decodeBase64`, which cleans a pasted code and throws a `Base64Failure` for foreign signs, a damaged code, or bytes that are no text.
+- `url_text.dart` has `encodeUrl` for a value or a whole link, and `decodeUrl`, which decodes only runs of `%XX` as strict UTF-8. `Uri.decodeComponent` throws on letters that aren't escaped, so it is not used.
+
+`CodeResult` lays out at most 2,000 characters of a result and copies all of it. `PasteField` in `utility_views.dart` is shared with Word counter.
+
+## JSON formatter
+
+`/utilities/json` has `JsonScreen` and a route-scoped `JsonCubit`. `formatJson` is one strict pass over the text without recursion, which checks it against RFC 8259 and copies names, numbers and texts as they are. Decoding and encoding again would change large numbers, drop repeated names and rewrite escapes. A `JsonProblem` holds the fault and its offset, and `place` gives line and column. A test compares its verdicts with `jsonDecode` on 40,000 changed texts. Nesting stops at 200 levels, because indentation grows with depth. It runs on each change without a delay, on the main isolate.
+
 ## Download tools
 
 `/downloads/file` and `/downloads/video` share `DownloadScreen` and a route-scoped `DownloadCubit`, built for one `DownloadKind`. The domain (`download.dart`) holds `DownloadLink.parse`, the restricted sites, `RemoteFile`, `Download`, `DownloadFailure` and two contracts: `LinkInspector` looks at a link and `Downloads` runs transfers.

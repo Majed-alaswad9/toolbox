@@ -166,6 +166,18 @@ void main() {
     expect(findTools('voice note', english.toolWords), [Tool.transcript]);
     expect(findTools('تفريغ', arabic.toolWords), [Tool.transcript]);
     expect(findTools('كلام إلى نص', arabic.toolWords), [Tool.transcript]);
+    expect(findTools('base64', english.toolWords), [Tool.base64]);
+    expect(findTools('decode', english.toolWords), [Tool.base64, Tool.url]);
+    expect(findTools('فك الترميز', arabic.toolWords), [Tool.base64, Tool.url]);
+    expect(findTools('url encode', english.toolWords), contains(Tool.url));
+    expect(findTools('ترميز رابط', arabic.toolWords), [Tool.url]);
+    expect(findTools('json', english.toolWords), [Tool.json]);
+    expect(findTools('minify', english.toolWords), [Tool.json]);
+    expect(findTools('تنسيق json', arabic.toolWords), [Tool.json]);
+    expect(findTools('word count', english.toolWords), [Tool.wordCounter]);
+    expect(findTools('characters', english.toolWords), [Tool.wordCounter]);
+    expect(findTools('عدد الكلمات', arabic.toolWords), [Tool.wordCounter]);
+    expect(findTools('أسطر', arabic.toolWords), [Tool.wordCounter]);
     for (final category in ToolCategory.values) {
       expect(category.tools, isNotEmpty);
     }

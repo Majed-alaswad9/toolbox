@@ -44,13 +44,17 @@ enum Tool {
   imageText(ToolCategory.text, '/text/image'),
   speech(ToolCategory.text, '/text/speech'),
   transcript(ToolCategory.text, '/text/transcript'),
+  wordCounter(ToolCategory.text, '/text/counter'),
   fileDownload(ToolCategory.downloads, '/downloads/file'),
   videoDownload(ToolCategory.downloads, '/downloads/video'),
   password(ToolCategory.utilities, '/utilities/password'),
   color(ToolCategory.utilities, '/utilities/color'),
   dates(ToolCategory.utilities, '/utilities/dates'),
   age(ToolCategory.utilities, '/utilities/age'),
-  uuid(ToolCategory.utilities, '/utilities/uuid');
+  uuid(ToolCategory.utilities, '/utilities/uuid'),
+  base64(ToolCategory.utilities, '/utilities/base64'),
+  url(ToolCategory.utilities, '/utilities/url'),
+  json(ToolCategory.utilities, '/utilities/json');
 
   const Tool(this.category, this.path);
   final ToolCategory category;
