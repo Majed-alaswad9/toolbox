@@ -45,6 +45,7 @@ import background_downloader
       SoundRecorder.register(with: registrar.messenger())
       FileExporter.register(with: registrar)
       SecretClipboard.register(with: registrar.messenger())
+      DeviceDetails.register(with: registrar.messenger())
     }
   }
 }

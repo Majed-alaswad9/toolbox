@@ -14,6 +14,8 @@ class AppShell extends StatelessWidget {
     return Scaffold(
       body: shell,
       bottomNavigationBar: DecoratedBox(
+        // The bar is opaque and would cover a line drawn behind it.
+        position: DecorationPosition.foreground,
         decoration: BoxDecoration(
           border: BorderDirectional(
             top: BorderSide(

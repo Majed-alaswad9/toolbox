@@ -99,6 +99,7 @@ class _Age extends StatelessWidget {
                         AppText(
                           s.ageBorn(s.weekdayName(state.birth.date!.weekday)),
                           role: TextRole.title,
+                          heading: false,
                         ),
                         for (final age in [?gregorian, ?hijri])
                           AppText(s.dateText(age.birth), role: TextRole.hint),

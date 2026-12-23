@@ -85,6 +85,14 @@ class PhotoToolView extends StatelessWidget {
           ],
         ),
         _ => _Page(
+          action: _Action(
+            cubit: cubit,
+            label: action,
+            icon: actionIcon,
+            working: working,
+            failure: state.failure,
+            processing: state.processing,
+          ),
           children: [
             _SelectedPhoto(
               source: state.source!,
@@ -94,16 +102,10 @@ class PhotoToolView extends StatelessWidget {
                 state.phase == PhotoPhase.ready,
               ),
             ),
-            if (state.failure case final failure?)
-              PhotoFailureView(failure, anyFormat: cubit.anyFormat),
-            if (state.processing)
-              _Progress(cubit: cubit, working: working)
-            else ...[
+            if (!state.processing) ...[
               AppCard(child: options(state.phase == PhotoPhase.ready)),
-              _Actions(
+              _ChangePhoto(
                 cubit: cubit,
-                label: action,
-                icon: actionIcon,
                 busy: state.phase == PhotoPhase.picking,
               ),
             ],
@@ -115,16 +117,20 @@ class PhotoToolView extends StatelessWidget {
 }
 
 class _Page extends StatelessWidget {
-  const _Page({super.key, required this.children});
+  const _Page({super.key, required this.children, this.action});
   final List<Widget> children;
+  final Widget? action;
 
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-    padding: AppSpacing.gutter,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppSpacing.lg,
-      children: children,
+  Widget build(BuildContext context) => AppPinnedAction(
+    action: action,
+    child: SingleChildScrollView(
+      padding: AppSpacing.gutter,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.lg,
+        children: children,
+      ),
     ),
   );
 }
@@ -215,16 +221,49 @@ class _PhotoPreview extends StatelessWidget {
   );
 }
 
-class _Actions extends StatelessWidget {
-  const _Actions({
+/// The main button, or the progress it started, below the last failure.
+class _Action extends StatelessWidget {
+  const _Action({
     required this.cubit,
     required this.label,
     required this.icon,
-    required this.busy,
+    required this.working,
+    required this.failure,
+    required this.processing,
   });
   final PhotoTool cubit;
   final String label;
   final IconData icon;
+  final String working;
+  final PhotoFailure? failure;
+  final bool processing;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: AppSpacing.md,
+    children: [
+      if (failure case final failure?)
+        PhotoFailureView(failure, anyFormat: cubit.anyFormat),
+      if (processing)
+        _Progress(cubit: cubit, working: working)
+      else
+        BlocSelector<PhotoTool, PhotoToolStatus, bool>(
+          bloc: cubit,
+          selector: (_) => cubit.canRun,
+          builder: (context, enabled) => AppButton(
+            label,
+            icon: icon,
+            onPressed: enabled ? cubit.run : null,
+          ),
+        ),
+    ],
+  );
+}
+
+class _ChangePhoto extends StatelessWidget {
+  const _ChangePhoto({required this.cubit, required this.busy});
+  final PhotoTool cubit;
   final bool busy;
 
   @override
@@ -232,12 +271,6 @@ class _Actions extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     spacing: AppSpacing.md,
     children: [
-      BlocSelector<PhotoTool, PhotoToolStatus, bool>(
-        bloc: cubit,
-        selector: (_) => cubit.canRun,
-        builder: (context, enabled) =>
-            AppButton(label, icon: icon, onPressed: enabled ? cubit.run : null),
-      ),
       AppTextButton(
         context.l10n.changePhoto,
         onPressed: busy ? null : cubit.pick,
@@ -259,26 +292,24 @@ class _Progress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.l10n;
-    return AppCard(
-      child: BlocSelector<PhotoTool, PhotoToolStatus, (PhotoPhase, double?)>(
-        bloc: cubit,
-        selector: (state) => (state.phase, state.progress),
-        builder: (context, status) {
-          final (phase, progress) = status;
-          final cancellable =
-              phase == PhotoPhase.encoding || phase == PhotoPhase.saving;
-          return ProcessingProgress(
-            label: switch (phase) {
-              PhotoPhase.saving => strings.savingPhoto,
-              PhotoPhase.committing => strings.finishingPhoto,
-              PhotoPhase.cancelling => strings.cancellingPhoto,
-              _ => working,
-            },
-            value: progress,
-            onCancel: cancellable ? cubit.cancel : null,
-          );
-        },
-      ),
+    return BlocSelector<PhotoTool, PhotoToolStatus, (PhotoPhase, double?)>(
+      bloc: cubit,
+      selector: (state) => (state.phase, state.progress),
+      builder: (context, status) {
+        final (phase, progress) = status;
+        final cancellable =
+            phase == PhotoPhase.encoding || phase == PhotoPhase.saving;
+        return ProcessingProgress(
+          label: switch (phase) {
+            PhotoPhase.saving => strings.savingPhoto,
+            PhotoPhase.committing => strings.finishingPhoto,
+            PhotoPhase.cancelling => strings.cancellingPhoto,
+            _ => working,
+          },
+          value: progress,
+          onCancel: cancellable ? cubit.cancel : null,
+        );
+      },
     );
   }
 }
@@ -450,6 +481,7 @@ String photoFailureMessage(AppLocalizations strings, PhotoFailure failure) =>
       PhotoFailure.busy => strings.photoBusy,
       PhotoFailure.cancelled => strings.cancelledPhoto,
       PhotoFailure.noReduction => strings.photoNotSmaller,
+      PhotoFailure.targetSize => strings.workflowTooSmall,
       PhotoFailure.read => strings.fileFailed,
       PhotoFailure.process => strings.photoProcessFailed,
       PhotoFailure.noSubject => strings.noSubject,
@@ -479,6 +511,20 @@ extension PhotoSizes on AppLocalizations {
   /// Isolated as left-to-right, or Arabic text would show the height first.
   String photoSize(PixelSize size) =>
       '\u2066${dimensions(size.width, size.height)}\u2069';
+}
+
+extension PhotoFormatNames on AppLocalizations {
+  String formatName(PhotoFormat format) => switch (format) {
+    PhotoFormat.jpeg => jpegFormat,
+    PhotoFormat.png => pngFormat,
+    PhotoFormat.heif => heifFormat,
+    PhotoFormat.gif => gifFormat,
+    PhotoFormat.webp => webpFormat,
+    PhotoFormat.avif => avifFormat,
+    PhotoFormat.svg => svgFormat,
+    PhotoFormat.bmp => bmpFormat,
+    PhotoFormat.tiff => tiffFormat,
+  };
 }
 
 class PhotoImage extends StatelessWidget {

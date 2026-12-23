@@ -59,6 +59,9 @@ final class PdfToImagesState extends Equatable {
   bool get busy => phase != PdfPagesPhase.idle;
   bool get running =>
       phase == PdfPagesPhase.running || phase == PdfPagesPhase.cancelling;
+
+  /// Images were saved and can be shared.
+  bool get finished => !running && saved.isNotEmpty;
   bool get canRun => !busy && file != null && selected.isNotEmpty;
 
   /// Selected pages in document order.

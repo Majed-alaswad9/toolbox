@@ -35,6 +35,8 @@ extension ToolText on AppLocalizations {
     Tool.speech => speech,
     Tool.transcript => transcript,
     Tool.wordCounter => wordCounter,
+    Tool.uniqueLines => linesTool,
+    Tool.sortLines => sortTool,
     Tool.fileDownload => fileDownloader,
     Tool.videoDownload => videoDownloader,
     Tool.password => passwordTool,
@@ -45,6 +47,12 @@ extension ToolText on AppLocalizations {
     Tool.base64 => base64Tool,
     Tool.url => urlTool,
     Tool.json => jsonTool,
+    Tool.deviceInfo => deviceInfo,
+    Tool.battery => batteryInfo,
+    Tool.storage => storageInfo,
+    Tool.screen => screenInfo,
+    Tool.sensors => sensorInfo,
+    Tool.compass => compass,
     Tool.crop => imageCrop,
     Tool.rotate => imageRotate,
     Tool.watermark => imageWatermark,
@@ -53,6 +61,7 @@ extension ToolText on AppLocalizations {
     Tool.resize => imageResize,
     Tool.convert => imageConvert,
     Tool.metadata => imageMetadata,
+    Tool.workflow => workflowTool,
   };
 
   /// The short name, used in grids.
@@ -83,6 +92,8 @@ extension ToolText on AppLocalizations {
     Tool.speech => speech,
     Tool.transcript => transcript,
     Tool.wordCounter => wordCounter,
+    Tool.uniqueLines => toolLines,
+    Tool.sortLines => sortTool,
     Tool.fileDownload => toolFileDownloader,
     Tool.videoDownload => toolVideoDownloader,
     Tool.password => toolPassword,
@@ -93,6 +104,12 @@ extension ToolText on AppLocalizations {
     Tool.base64 => base64Tool,
     Tool.url => urlTool,
     Tool.json => jsonTool,
+    Tool.deviceInfo => toolDevice,
+    Tool.battery => toolBattery,
+    Tool.storage => toolStorage,
+    Tool.screen => toolScreen,
+    Tool.sensors => toolSensors,
+    Tool.compass => compass,
     Tool.crop => toolCrop,
     Tool.rotate => toolRotate,
     Tool.watermark => toolWatermark,
@@ -101,6 +118,7 @@ extension ToolText on AppLocalizations {
     Tool.resize => toolResize,
     Tool.convert => toolConvert,
     Tool.metadata => toolMetadata,
+    Tool.workflow => workflowTool,
   };
 
   String toolHint(Tool tool) => switch (tool) {
@@ -130,6 +148,8 @@ extension ToolText on AppLocalizations {
     Tool.speech => speechHint,
     Tool.transcript => transcriptHint,
     Tool.wordCounter => wordCounterHint,
+    Tool.uniqueLines => linesHint,
+    Tool.sortLines => sortHint,
     Tool.fileDownload => fileDownloaderHint,
     Tool.videoDownload => videoDownloaderHint,
     Tool.password => passwordHint,
@@ -140,6 +160,12 @@ extension ToolText on AppLocalizations {
     Tool.base64 => base64Hint,
     Tool.url => urlHint,
     Tool.json => jsonHint,
+    Tool.deviceInfo => deviceHint,
+    Tool.battery => batteryHint,
+    Tool.storage => storageHint,
+    Tool.screen => screenHint,
+    Tool.sensors => sensorHint,
+    Tool.compass => compassHint,
     Tool.crop => cropHint,
     Tool.rotate => rotateHint,
     Tool.watermark => watermarkHint,
@@ -148,6 +174,7 @@ extension ToolText on AppLocalizations {
     Tool.resize => resizeHint,
     Tool.convert => convertShortHint,
     Tool.metadata => metadataHint,
+    Tool.workflow => workflowHint,
   };
 
   String categoryName(ToolCategory category) => switch (category) {
@@ -159,6 +186,7 @@ extension ToolText on AppLocalizations {
     ToolCategory.text => categoryText,
     ToolCategory.downloads => categoryDownloads,
     ToolCategory.utilities => categoryUtilities,
+    ToolCategory.device => categoryDevice,
   };
 
   List<String> toolWords(Tool tool) => [
@@ -178,6 +206,7 @@ extension ToolText on AppLocalizations {
     if (tool == Tool.audioConvert) audioConvertWords,
     if (tool == Tool.audioMerge) audioMergeWords,
     if (tool == Tool.metadata) metadataWords,
+    if (tool == Tool.workflow) workflowWords,
     if (tool == Tool.speedTest) speedWords,
     if (tool == Tool.networkInfo) networkWords,
     if (tool == Tool.dnsLookup) dnsWords,
@@ -194,6 +223,8 @@ extension ToolText on AppLocalizations {
     if (tool == Tool.speech) speechWords,
     if (tool == Tool.transcript) transcriptWords,
     if (tool == Tool.wordCounter) wordCounterWords,
+    if (tool == Tool.uniqueLines) linesWords,
+    if (tool == Tool.sortLines) sortWords,
     if (tool == Tool.fileDownload) fileDownloaderWords,
     if (tool == Tool.videoDownload) videoDownloaderWords,
     if (tool == Tool.password) passwordWords,
@@ -204,6 +235,12 @@ extension ToolText on AppLocalizations {
     if (tool == Tool.base64) base64Words,
     if (tool == Tool.url) urlWords,
     if (tool == Tool.json) jsonWords,
+    if (tool == Tool.deviceInfo) deviceWords,
+    if (tool == Tool.battery) batteryWords,
+    if (tool == Tool.storage) storageWords,
+    if (tool == Tool.screen) screenWords,
+    if (tool == Tool.sensors) sensorWords,
+    if (tool == Tool.compass) compassWords,
   ];
 }
 
@@ -235,6 +272,8 @@ extension ToolIcons on Tool {
     Tool.speech => Icons.record_voice_over_outlined,
     Tool.transcript => Icons.mic_none_rounded,
     Tool.wordCounter => Icons.format_list_numbered_rounded,
+    Tool.uniqueLines => Icons.playlist_remove_rounded,
+    Tool.sortLines => Icons.sort_by_alpha_rounded,
     Tool.fileDownload => Icons.file_download_outlined,
     Tool.videoDownload => Icons.video_file_outlined,
     Tool.password => Icons.password_rounded,
@@ -245,6 +284,12 @@ extension ToolIcons on Tool {
     Tool.base64 => Icons.code_rounded,
     Tool.url => Icons.percent_rounded,
     Tool.json => Icons.data_object_rounded,
+    Tool.deviceInfo => Icons.perm_device_information_rounded,
+    Tool.battery => Icons.battery_charging_full_rounded,
+    Tool.storage => Icons.storage_rounded,
+    Tool.screen => Icons.screenshot_rounded,
+    Tool.sensors => Icons.sensors_rounded,
+    Tool.compass => Icons.explore_outlined,
     Tool.crop => Icons.crop_rounded,
     Tool.rotate => Icons.rotate_right_rounded,
     Tool.watermark => Icons.branding_watermark_outlined,
@@ -253,6 +298,7 @@ extension ToolIcons on Tool {
     Tool.resize => Icons.open_in_full_rounded,
     Tool.convert => Icons.sync_rounded,
     Tool.metadata => Icons.location_off_outlined,
+    Tool.workflow => Icons.account_tree_outlined,
   };
 }
 
@@ -266,6 +312,7 @@ extension CategoryLooks on ToolCategory {
     ToolCategory.text => Icons.text_fields_rounded,
     ToolCategory.downloads => Icons.download_rounded,
     ToolCategory.utilities => Icons.handyman_outlined,
+    ToolCategory.device => Icons.smartphone_rounded,
   };
 
   Color get color => switch (this) {
@@ -277,6 +324,7 @@ extension CategoryLooks on ToolCategory {
     ToolCategory.text => AppCategoryColors.text,
     ToolCategory.downloads => AppCategoryColors.downloads,
     ToolCategory.utilities => AppCategoryColors.utilities,
+    ToolCategory.device => AppCategoryColors.device,
   };
 }
 
@@ -365,20 +413,26 @@ class ToolGrid extends StatelessWidget {
       spacing: AppSpacing.xs,
       children: [
         for (final tool in category.tools)
-          InkWell(
-            borderRadius: AppRadius.control,
-            onTap: () => context.push(tool.path),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.xs,
-                vertical: AppSpacing.md,
-              ),
-              child: Column(
-                spacing: AppSpacing.sm,
-                children: [
-                  Icon(tool.icon, color: context.colors.primary),
-                  AppText(context.l10n.toolName(tool), align: TextAlign.center),
-                ],
+          Semantics(
+            button: true,
+            child: InkWell(
+              borderRadius: AppRadius.control,
+              onTap: () => context.push(tool.path),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.xs,
+                  vertical: AppSpacing.md,
+                ),
+                child: Column(
+                  spacing: AppSpacing.sm,
+                  children: [
+                    Icon(tool.icon, color: context.colors.primary),
+                    AppText(
+                      context.l10n.toolName(tool),
+                      align: TextAlign.center,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -395,32 +449,35 @@ class ToolRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.l10n;
-    return InkWell(
-      borderRadius: AppRadius.control,
-      onTap: () => context.push(tool.path),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-        child: Row(
-          spacing: AppSpacing.md,
-          children: [
-            SizedBox.square(
-              dimension: AppSpacing.xxl,
-              child: Icon(tool.icon, size: AppSpacing.iconSmall),
-            ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppText(strings.toolTitle(tool), role: TextRole.label),
-                  AppText(strings.toolHint(tool), role: TextRole.hint),
-                ],
+    return Semantics(
+      button: true,
+      child: InkWell(
+        borderRadius: AppRadius.control,
+        onTap: () => context.push(tool.path),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+          child: Row(
+            spacing: AppSpacing.md,
+            children: [
+              SizedBox.square(
+                dimension: AppSpacing.xxl,
+                child: Icon(tool.icon, size: AppSpacing.iconSmall),
               ),
-            ),
-            Icon(
-              Icons.chevron_right_rounded,
-              color: context.colors.onSurfaceVariant,
-            ),
-          ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppText(strings.toolTitle(tool), role: TextRole.label),
+                    AppText(strings.toolHint(tool), role: TextRole.hint),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: context.colors.onSurfaceVariant,
+              ),
+            ],
+          ),
         ),
       ),
     );

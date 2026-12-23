@@ -17,17 +17,34 @@ class TrimScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AppScaffold(
     title: context.l10n.audioTrim,
-    body: ListView(
-      padding: AppSpacing.gutter,
-      children: const [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.lg,
-          children: [_Source(), _Part(), _Format(), _Action(), _Messages()],
-        ),
-        SizedBox(height: AppSpacing.lg),
-        _Recent(),
-      ],
+    body: BlocBuilder<TrimCubit, TrimState>(
+      buildWhen: (a, b) =>
+          (a.trim == null) != (b.trim == null) ||
+          (a.copy == null) != (b.copy == null),
+      builder: (context, state) {
+        final empty = state.trim == null;
+        return AppPinnedAction(
+          action: empty || state.copy != null ? null : const _Action(),
+          child: ListView(
+            padding: AppSpacing.gutter,
+            children: [
+              const _Result(),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppSpacing.lg,
+                children: [
+                  const _Source(),
+                  const _Part(),
+                  const _Format(),
+                  if (empty) const _Action(),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              const _Recent(),
+            ],
+          ),
+        );
+      },
     ),
   );
 }
@@ -249,6 +266,61 @@ class _Format extends StatelessWidget {
   }
 }
 
+/// The saved file, at the top of the page.
+class _Result extends StatelessWidget {
+  const _Result();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.l10n;
+    final cubit = context.read<TrimCubit>();
+    final (copy, trim) = context.select(
+      (TrimCubit c) => (c.state.copy, c.state.trim),
+    );
+    if (copy == null || trim == null) return const SizedBox.shrink();
+    final failed = context.select((TrimCubit c) => c.state.failure != null);
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.md,
+        children: [
+          AppCard(
+            child: ProcessingResultView(
+              title: s.savedInApp,
+              action: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppSpacing.sm,
+                children: [
+                  Builder(
+                    builder: (context) => AppButton(
+                      s.audioShare,
+                      icon: Icons.ios_share_rounded,
+                      onPressed: () => shareFrom(
+                        context,
+                        (origin) => cubit.share(copy, origin),
+                      ),
+                    ),
+                  ),
+                  AppTextButton(s.audioTrimNew, onPressed: cubit.clear),
+                ],
+              ),
+              child: AppFilePreview(
+                name: copy.name,
+                bytes: copy.bytes,
+                detail: clock(trim.length),
+                thumbnail: const AppGlyph(Icons.audio_file_outlined),
+              ),
+            ),
+          ),
+          if (failed) const _Messages(),
+        ],
+      ),
+    );
+  }
+}
+
+/// The main button, or the progress it started, below the last failure.
 class _Action extends StatelessWidget {
   const _Action();
 
@@ -256,13 +328,13 @@ class _Action extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = context.l10n;
     final cubit = context.read<TrimCubit>();
-    final (phase, progress, copy, canSave, trim) = context.select(
+    final (phase, progress, canSave, empty, failed) = context.select(
       (TrimCubit c) => (
         c.state.phase,
         c.state.progress,
-        c.state.copy,
         c.state.canSave,
-        c.state.trim,
+        c.state.trim == null,
+        c.state.failure != null,
       ),
     );
     if (phase
@@ -283,39 +355,18 @@ class _Action extends StatelessWidget {
             : null,
       );
     }
-    if (trim == null) return const SizedBox.shrink();
-    if (copy != null) {
-      return AppCard(
-        child: ProcessingResultView(
-          title: s.savedInApp,
-          action: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppSpacing.sm,
-            children: [
-              Builder(
-                builder: (context) => AppButton(
-                  s.audioShare,
-                  icon: Icons.ios_share_rounded,
-                  onPressed: () =>
-                      shareFrom(context, (origin) => cubit.share(copy, origin)),
-                ),
-              ),
-              AppTextButton(s.audioTrimNew, onPressed: cubit.clear),
-            ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.md,
+      children: [
+        if (failed) const _Messages(),
+        if (!empty)
+          AppButton(
+            s.audioTrimAction,
+            icon: Icons.content_cut_rounded,
+            onPressed: canSave ? cubit.save : null,
           ),
-          child: AppFilePreview(
-            name: copy.name,
-            bytes: copy.bytes,
-            detail: clock(trim.length),
-            thumbnail: const AppGlyph(Icons.audio_file_outlined),
-          ),
-        ),
-      );
-    }
-    return AppButton(
-      s.audioTrimAction,
-      icon: Icons.content_cut_rounded,
-      onPressed: canSave ? cubit.save : null,
+      ],
     );
   }
 }

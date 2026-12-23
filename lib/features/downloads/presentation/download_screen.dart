@@ -219,7 +219,11 @@ class _Outcome extends StatelessWidget {
                 spacing: AppSpacing.md,
                 children: [
                   if (video) ...[
-                    AppText(s.dlFound(found.length), role: TextRole.title),
+                    AppText(
+                      s.dlFound(found.length),
+                      role: TextRole.title,
+                      heading: false,
+                    ),
                     AppCheckbox(
                       label: s.dlPermission,
                       value: permitted,

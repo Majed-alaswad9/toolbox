@@ -29,6 +29,12 @@ import 'package:toolix/features/audio/presentation/convert_audio_cubit.dart'
 import 'package:toolix/features/audio/presentation/merge_audio_cubit.dart'
     as _i636;
 import 'package:toolix/features/audio/presentation/trim_cubit.dart' as _i1032;
+import 'package:toolix/features/device/data/local_device.dart' as _i405;
+import 'package:toolix/features/device/data/local_motion.dart' as _i992;
+import 'package:toolix/features/device/domain/device_details.dart' as _i691;
+import 'package:toolix/features/device/domain/motion.dart' as _i410;
+import 'package:toolix/features/device/presentation/detail_cubit.dart' as _i453;
+import 'package:toolix/features/device/presentation/live_cubit.dart' as _i296;
 import 'package:toolix/features/downloads/data/download_engine.dart' as _i827;
 import 'package:toolix/features/downloads/data/https_inspector.dart' as _i116;
 import 'package:toolix/features/downloads/data/local_downloads.dart' as _i915;
@@ -123,6 +129,8 @@ import 'package:toolix/features/text/domain/transcript.dart' as _i846;
 import 'package:toolix/features/text/presentation/counter_cubit.dart' as _i470;
 import 'package:toolix/features/text/presentation/image_text_cubit.dart'
     as _i856;
+import 'package:toolix/features/text/presentation/lines_cubit.dart' as _i379;
+import 'package:toolix/features/text/presentation/sort_cubit.dart' as _i287;
 import 'package:toolix/features/text/presentation/speech_cubit.dart' as _i1000;
 import 'package:toolix/features/text/presentation/transcript_cubit.dart'
     as _i556;
@@ -147,6 +155,16 @@ import 'package:toolix/features/videos/presentation/details_cubit.dart'
     as _i374;
 import 'package:toolix/features/videos/presentation/merge_cubit.dart' as _i41;
 import 'package:toolix/features/videos/presentation/video_cubit.dart' as _i245;
+import 'package:toolix/features/workflows/data/local_workflow_runner.dart'
+    as _i392;
+import 'package:toolix/features/workflows/data/local_workflows.dart' as _i814;
+import 'package:toolix/features/workflows/domain/workflow.dart' as _i949;
+import 'package:toolix/features/workflows/presentation/workflow_editor_cubit.dart'
+    as _i1023;
+import 'package:toolix/features/workflows/presentation/workflow_run_cubit.dart'
+    as _i734;
+import 'package:toolix/features/workflows/presentation/workflows_cubit.dart'
+    as _i346;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -158,6 +176,8 @@ extension GetItInjectableX on _i174.GetIt {
     final platformModule = _$PlatformModule();
     gh.factory<_i779.DatabaseFactory>(() => platformModule.database);
     gh.factory<_i470.CounterCubit>(() => _i470.CounterCubit());
+    gh.factory<_i379.LinesCubit>(() => _i379.LinesCubit());
+    gh.factory<_i287.SortCubit>(() => _i287.SortCubit());
     gh.factory<_i710.DeviceValues>(() => _i710.DeviceValues());
     gh.factory<_i930.SecretClipboard>(() => _i930.SecretClipboard());
     gh.factory<_i1014.Base64Cubit>(() => _i1014.Base64Cubit());
@@ -183,6 +203,7 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i916.DnsHistory>(() => _i714.DnsHistoryStore());
     gh.factory<_i828.ConnectionProbe>(() => _i671.HttpsProbe.cloudflare());
+    gh.lazySingleton<_i410.DeviceMotion>(() => const _i992.LocalMotion());
     gh.factory<_i916.DnsLookup>(() => _i450.DnsOverHttps.public());
     gh.lazySingleton<_i936.SpeedHistory>(
       () => _i982.SpeedHistoryStore(gh<_i779.DatabaseFactory>()),
@@ -199,6 +220,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i845.LocalPreferences(),
     );
     gh.lazySingleton<_i596.LinkInspector>(() => _i116.HttpsInspector.secure());
+    gh.lazySingleton<_i691.DeviceDetails>(() => const _i405.LocalDevice());
     gh.factory<_i117.PasswordCubit>(
       () => _i117.PasswordCubit(
         gh<_i710.DeviceValues>(),
@@ -224,6 +246,27 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i61.NetworkInfoCubit>(
       () => _i61.NetworkInfoCubit(gh<_i715.NetworkRepository>()),
+    );
+    gh.factory<_i453.DeviceInfoCubit>(
+      () => _i453.DeviceInfoCubit(gh<_i691.DeviceDetails>()),
+    );
+    gh.factory<_i453.BatteryCubit>(
+      () => _i453.BatteryCubit(gh<_i691.DeviceDetails>()),
+    );
+    gh.factory<_i453.StorageCubit>(
+      () => _i453.StorageCubit(gh<_i691.DeviceDetails>()),
+    );
+    gh.factory<_i453.ScreenCubit>(
+      () => _i453.ScreenCubit(gh<_i691.DeviceDetails>()),
+    );
+    gh.factory<_i296.AccelerometerCubit>(
+      () => _i296.AccelerometerCubit(gh<_i410.DeviceMotion>()),
+    );
+    gh.factory<_i296.GyroscopeCubit>(
+      () => _i296.GyroscopeCubit(gh<_i410.DeviceMotion>()),
+    );
+    gh.factory<_i296.CompassCubit>(
+      () => _i296.CompassCubit(gh<_i410.DeviceMotion>()),
     );
     gh.lazySingleton<_i1065.PhotoTranscoder>(
       () => _i1065.PhotoTranscoder(gh<_i467.ImageCodec>()),
@@ -315,6 +358,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i68.AppDirectories>(),
       ),
     );
+    gh.lazySingleton<_i949.WorkflowRunner>(
+      () => _i392.LocalWorkflowRunner(
+        gh<_i68.LocalFiles>(),
+        gh<_i1065.PhotoTranscoder>(),
+      ),
+    );
     gh.factory<_i774.CompressPdfCubit>(
       () => _i774.CompressPdfCubit(gh<_i299.PdfCompressRepository>()),
     );
@@ -352,6 +401,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i542.RotateCubit>(
       () => _i542.RotateCubit(gh<_i948.PhotoRepository>()),
+    );
+    gh.factoryParam<_i734.WorkflowRunCubit, _i949.Workflow, dynamic>(
+      (workflow, _) => _i734.WorkflowRunCubit(
+        gh<_i948.PhotoRepository>(),
+        gh<_i949.WorkflowRunner>(),
+        workflow,
+      ),
     );
     gh.lazySingleton<_i131.AudioConverter>(
       () => _i895.LocalAudioConvert(
@@ -432,6 +488,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i887.AudioRepository>(),
       ),
     );
+    gh.lazySingleton<_i949.WorkflowRepository>(
+      () => _i814.LocalWorkflows(gh<_i68.LocalFiles>()),
+    );
     gh.lazySingleton<_i846.SpeechRecorder>(
       () => _i929.LocalRecorder(gh<_i68.LocalFiles>()),
     );
@@ -478,11 +537,18 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i846.SpeechRecorder>(),
       ),
     );
+    gh.factoryParam<_i1023.WorkflowEditorCubit, _i949.Workflow, dynamic>(
+      (workflow, _) =>
+          _i1023.WorkflowEditorCubit(gh<_i949.WorkflowRepository>(), workflow),
+    );
     gh.factory<_i89.PdfToImagesCubit>(
       () => _i89.PdfToImagesCubit(
         gh<_i720.PdfPagesRepository>(),
         gh<_i948.PhotoRepository>(),
       ),
+    );
+    gh.factory<_i346.WorkflowsCubit>(
+      () => _i346.WorkflowsCubit(gh<_i949.WorkflowRepository>()),
     );
     return this;
   }

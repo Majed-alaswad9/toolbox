@@ -13,49 +13,37 @@ class ResizeOptions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = context.l10n;
-    final cubit = context.read<VideoCubit>();
     final target = job.target;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppSpacing.lg,
-      children: [
-        AppCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: AppSpacing.md,
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: AppSpacing.md,
+        children: [
+          AppText(s.videoResolution, role: TextRole.title),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.xs,
             children: [
-              AppText(s.videoResolution, role: TextRole.title),
-              Wrap(
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.xs,
-                children: [
-                  for (final resolution in VideoResolution.values)
-                    _ResolutionChip(
-                      VideoResize(job.source, resolution),
-                      selected: job.resolution == resolution,
-                    ),
-                ],
-              ),
-              Semantics(
-                liveRegion: true,
-                child: AppText(
-                  s.resizeTo(s.dimensions(target.width, target.height)),
-                  role: TextRole.label,
+              for (final resolution in VideoResolution.values)
+                _ResolutionChip(
+                  VideoResize(job.source, resolution),
+                  selected: job.resolution == resolution,
                 ),
-              ),
-              AppText(
-                job.enlarges ? s.videoUpscale : s.videoResizeInfo,
-                role: TextRole.hint,
-              ),
             ],
           ),
-        ),
-        AppButton(
-          s.resizeAction,
-          icon: Icons.aspect_ratio_rounded,
-          onPressed: job.unchanged ? null : cubit.process,
-        ),
-      ],
+          Semantics(
+            liveRegion: true,
+            child: AppText(
+              s.resizeTo(s.dimensions(target.width, target.height)),
+              role: TextRole.label,
+            ),
+          ),
+          AppText(
+            job.enlarges ? s.videoUpscale : s.videoResizeInfo,
+            role: TextRole.hint,
+          ),
+        ],
+      ),
     );
   }
 }

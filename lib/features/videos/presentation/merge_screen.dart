@@ -20,6 +20,7 @@ class MergeScreen extends StatelessWidget {
       buildWhen: (a, b) =>
           a.clips != b.clips ||
           a.busy != b.busy ||
+          a.copy != b.copy ||
           a.phase == MergePhase.picking ||
           b.phase == MergePhase.picking,
       builder: (context, state) {
@@ -31,18 +32,24 @@ class MergeScreen extends StatelessWidget {
           );
         }
         final cubit = context.read<VideoMergeCubit>();
-        return ReorderableListView.builder(
-          padding: AppSpacing.gutter,
-          buildDefaultDragHandles: false,
-          header: const _Header(),
-          footer: const _Footer(),
-          itemCount: clips.length,
-          onReorderItem: cubit.move,
-          itemBuilder: (context, index) => _Clip(
-            clips[index],
-            index,
-            key: ValueKey(clips[index].file.path),
-            busy: state.busy,
+        return AppPinnedAction(
+          action: clips.isEmpty || state.copy != null ? null : const _Action(),
+          child: ReorderableListView.builder(
+            padding: AppSpacing.gutter,
+            buildDefaultDragHandles: false,
+            header: const Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [_Result(), _Header()],
+            ),
+            footer: const _Footer(),
+            itemCount: clips.length,
+            onReorderItem: cubit.move,
+            itemBuilder: (context, index) => _Clip(
+              clips[index],
+              index,
+              key: ValueKey(clips[index].file.path),
+              busy: state.busy,
+            ),
           ),
         );
       },
@@ -163,27 +170,20 @@ class _Clip extends StatelessWidget {
   }
 }
 
-class _Footer extends StatelessWidget {
-  const _Footer();
-
-  @override
-  Widget build(BuildContext context) => const Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: AppSpacing.lg,
-    children: [_Actions(), _Messages()],
-  );
-}
-
-class _Actions extends StatelessWidget {
-  const _Actions();
+/// The saved video, at the top of the page.
+class _Result extends StatelessWidget {
+  const _Result();
 
   @override
   Widget build(BuildContext context) {
     final s = context.l10n;
     final cubit = context.read<VideoMergeCubit>();
     final state = context.watch<VideoMergeCubit>().state;
-    if (state.copy case final copy?) {
-      return Column(
+    final copy = state.copy;
+    if (copy == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.lg),
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.md,
         children: [
@@ -208,9 +208,27 @@ class _Actions extends StatelessWidget {
               thumbnail: const AppGlyph(Icons.movie_outlined),
             ),
           ),
+          if (state.failure != null) const _Messages(),
         ],
-      );
-    }
+      ),
+    );
+  }
+
+  static String _detail(AppLocalizations s, VideoMerge job) => [
+    s.dimensions(job.frame.width, job.frame.height),
+    clock(job.duration),
+  ].join(' · ');
+}
+
+/// The main button, or the progress it started, below the last messages.
+class _Action extends StatelessWidget {
+  const _Action();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.l10n;
+    final cubit = context.read<VideoMergeCubit>();
+    final state = context.watch<VideoMergeCubit>().state;
     if (state.phase
         case MergePhase.merging ||
             MergePhase.cancelling ||
@@ -226,7 +244,32 @@ class _Actions extends StatelessWidget {
         onCancel: state.phase == MergePhase.merging ? cubit.cancel : null,
       );
     }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.md,
+      children: [
+        if (state.failure != null || state.failed > 0 || state.limited)
+          const _Messages(),
+        AppButton(
+          s.mergeAction,
+          onPressed: state.job.ready && !state.busy ? cubit.merge : null,
+          icon: Icons.merge_rounded,
+        ),
+      ],
+    );
+  }
+}
+
+class _Footer extends StatelessWidget {
+  const _Footer();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.l10n;
+    final cubit = context.read<VideoMergeCubit>();
+    final state = context.watch<VideoMergeCubit>().state;
     if (state.phase == MergePhase.picking) return const AppLoading();
+    if (state.busy || state.copy != null) return const SizedBox.shrink();
     final job = state.job;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -258,19 +301,9 @@ class _Actions extends StatelessWidget {
             ],
           ),
         ),
-        AppButton(
-          s.mergeAction,
-          onPressed: job.ready ? cubit.merge : null,
-          icon: Icons.merge_rounded,
-        ),
       ],
     );
   }
-
-  static String _detail(AppLocalizations s, VideoMerge job) => [
-    s.dimensions(job.frame.width, job.frame.height),
-    clock(job.duration),
-  ].join(' · ');
 }
 
 class _Messages extends StatelessWidget {

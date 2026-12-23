@@ -17,6 +17,7 @@ class MainActivity : FlutterActivity() {
     private var speech: Speech? = null
     private var recorder: SoundRecorder? = null
     private var files: FileOpener? = null
+    private var device: DeviceDetails? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -41,6 +42,7 @@ class MainActivity : FlutterActivity() {
         speech = Speech(applicationContext, messenger)
         recorder = SoundRecorder(this, messenger)
         files = FileOpener(this, messenger)
+        device = DeviceDetails(this, messenger)
     }
 
     override fun onRequestPermissionsResult(
@@ -77,6 +79,8 @@ class MainActivity : FlutterActivity() {
         recorder = null
         files?.dispose()
         files = null
+        device?.dispose()
+        device = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 }

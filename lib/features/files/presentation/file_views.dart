@@ -19,6 +19,7 @@ Tool? toolOf(String operation) => switch (operation) {
   'image.watermark' => Tool.watermark,
   'image.background' => Tool.background,
   'image.metadata' => Tool.metadata,
+  'image.workflow' || 'image.pack' => Tool.workflow,
   'video.compress' => Tool.videoCompress,
   'video.resize' => Tool.videoResize,
   'video.convert' => Tool.videoConvert,

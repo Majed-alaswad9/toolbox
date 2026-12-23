@@ -2,6 +2,78 @@
 
 On 2026-12-23 the owner approved all features built so far, including those that were awaiting review. What each entry lists as not verified is still open.
 
+## 2026-12-23 · Smart workflow, approved
+
+- Added **Smart workflow** (`/images/workflow`) to the Images category and search. Resize, remove metadata, convert, compress to a file size and export as ZIP run together on up to 20 images with one tap. Workflows are saved on the device, edited, deleted, shared as JSON and opened from JSON.
+- All steps share one encoding, so an image loses quality only once and the order of the steps is fixed. A file size is reached through the quality first and the dimensions second. The result shows both.
+- With the ZIP step only the ZIP is saved. Without it each image is a separate copy, and images that already meet every step are skipped.
+- One package became a direct dependency: archive 4.7.1 (MIT), already in the app through image. No new permission and no native code.
+- Changed for the batch tools: `PhotoBatchCubit` has hooks for a last step after the photos. Their behavior is the same.
+- Found by hand and fixed: a step read "200.0 KB", and each shared JSON left a copy in the cache.
+- All 966 host tests passed, 35 of them new. `dart format` changed nothing. `flutter analyze` shows only the known info in `layout.dart`. The iOS simulator app and the Android debug APK built.
+- `integration_test/workflow_test.dart` passed on the simulator (iPhone 17 Pro Max, iOS 26.5). Three 12 MP photos became 1080×810 WebP files of 111 to 117 KB in one ZIP. JPEG, AVIF and PNG stayed under their limits.
+- By hand on the simulator in Arabic light: the website example on three photos, a HEIC and two JPEGs. The ZIP held three WebP files of 136 to 189 KB without metadata, and macOS opened it. In English dark: the example, sharing it to Files and opening that file again.
+- Not verified: anything on Android beyond building, because no phone was connected. That includes sharing and opening JSON there. A full batch of 20 large photos, tablets, VoiceOver and TalkBack.
+- Limits: images only. HEIC is not a target, because some devices can't write it. PNG and GIF reach a file size only through smaller dimensions. A JSON file is opened from inside the app, not by tapping it elsewhere.
+- This covers much of the deferred idea "جهّز للإرسال" in the development plan. Receiving files from other apps is still open.
+
+## 2026-12-23 · Design fixes, awaiting review
+
+- After a design review the owner approved its first three fixes. No new package, permission, text or native code.
+- **Main button in reach**: `AppPinnedAction` keeps the button of the image, batch, video, audio and PDF tools below the scrolling page. In Watermark it was out of sight even on an iPhone 17 Pro Max. Progress and failures moved into the bar with it, and results to the top of the page, because they would otherwise appear out of sight.
+- **Screen readers**: category tiles, tool tiles, tool rows and tappable cards were read as plain text and are now buttons. Titles are headings. The two sections of Home were read as one.
+- **Tab bar line**: it was drawn behind the opaque bar and never showed.
+- All 931 host tests passed, 9 of them new. They include Watermark on a 320×568 screen in both languages at normal and double text size, with a failure and a retry. `dart format` changed nothing. `flutter analyze` shows only the known info in `layout.dart`. The iOS simulator app and the Android debug APK built.
+- By hand on the simulator (iPhone 17 Pro Max) in Arabic light: the line, the button roles and the Watermark page before and after typing.
+- Not verified: a phone, tablets, landscape, dark mode by hand, and VoiceOver or TalkBack by ear. No video, audio or PDF page was opened by hand.
+- Not changed: the text, network and download tools keep their buttons in the page. The other suggestions of the review are open: recent and favorite tools, search and colors in Tools, shorter video names, file names, one name for Settings, distinct icons and stronger tool names.
+
+## 2026-12-23 · Sensors and compass, awaiting review
+
+- Added **Sensor information** (`/device/sensors`) with the live accelerometer and gyroscope, and **Compass** (`/device/compass`) to the Device category.
+- No new package and no new permission, checked in the built APK. Readings stop when the page closes or the app leaves the front.
+- All 922 host tests passed, 25 of them new. They check the heading for every 15° at tilts from 0 to 100° and for all four turns of the screen. `dart format` changed nothing. `flutter analyze` shows only the known info in `layout.dart`. The iOS simulator app and the Android debug APK built.
+- `integration_test/device_test.dart` passed on the simulator, which has no sensors, so it only proves that a missing sensor is reported. The sensors page showed the same by hand in Arabic dark. Both pages were also looked at with sample readings, in Arabic dark and English light.
+- Not verified: any real reading on a phone, on either system. That covers the direction and calibration of the compass, the signs of the axes and the warning about magnets.
+- Limits: magnetic north only, because true north needs the location. iOS gives no sensor names and no field strength.
+
+## 2026-12-23 · Device tools, awaiting review
+
+- Added the **Device** category with four tools the owner asked for together: **Device information** (`/device/info`), **Battery information** (`/device/battery`), **Storage information** (`/device/storage`) and **Screen information** (`/device/screen`), also in Tools and search.
+- Device: model, manufacturer and system, plus API level, security update and build on Android, with a button that copies them. Battery: level and charging state, followed live, with power saving, and on Android source, condition, temperature and time until full. Storage: total, used and available. Screen: resolution, pixel ratio, size for apps, highest refresh rate, and density on Android.
+- One new native channel on each system. No new package and no new permission, checked in the built APK. Nothing that identifies the device is read.
+- Added `PrivacyInfo.xcprivacy`. It was missing although the image and PDF tools already read the free space, and Apple requires the declaration.
+- Changed for all tools: sizes from 1,000 MB on show in gigabytes.
+- All 897 host tests passed, 27 of them new. `dart format` changed nothing. `flutter analyze` shows only the known info in `layout.dart`. The iOS simulator app and the Android debug APK built.
+- `integration_test/device_test.dart` passed on the simulator (iPhone 17 Pro Max, iOS 26.5): the model's name, the Mac's 494 GB disk, and a screen that matches Flutter's own pixel ratio.
+- By hand on the simulator in Arabic dark: all four pages.
+- Not verified: anything on Android beyond building, because no phone was connected. A real battery on iOS, since the simulator has none. Foldables, tablets and screen readers by hand.
+- Limits: no memory cards. An iPhone newer than Xcode 26.6 shows only its code.
+
+## 2026-12-23 · Text sorter, awaiting review
+
+- Added **Text sorter** at `/text/sort`, also in Tools and search ("sort", "alphabetical", "ترتيب أبجدي"). It sorts lines by letters, by the first number or by length, in either direction, while typing, and copies the result. No new package, no permission and no native code.
+- Arabic follows the alphabet instead of Unicode numbers: أ إ ؤ ئ ء stand with alef, ة with ت and ى with ي. Compared with ICU on 8,390 pairs of random Arabic and Latin words, with no difference in base letters and numbers.
+- Numbers may use Western, Arabic or Persian digits, a minus, decimals and thousands. Lines without one come last in both directions. Blank lines are left out and counted.
+- Remove duplicate lines and this tool share one field, `LinesField`.
+- Found on review: `.5` was read as 5. Fixed.
+- All 870 host tests passed, 15 of them new. `dart format` changed nothing. `flutter analyze` shows only the known info in `layout.dart`. The iOS simulator app and the Android debug APK built.
+- Speed on the development Mac: about 40 ms for 10,000 lines and 0.4 s for 100,000. Over 20,000 characters it waits until typing rests.
+- By hand on the simulator in Arabic dark: a list in two languages sorted by letters and by numbers, largest first, and copied. The clipboard held the text shown.
+- Not verified: a phone, very long lists on a device and screen readers by hand.
+- Limits: ال counts as part of a word. Numbers with a point for thousands, such as 1.500, read as decimals. Languages with an order of their own, such as Swedish or Turkish, follow the English one. Chinese and Japanese sort by Unicode. No text files.
+
+## 2026-12-23 · Remove duplicate lines, awaiting review
+
+- Added **Remove duplicate lines** at `/text/lines`, also in Tools and search ("duplicate", "dedupe", "سطر مكرر"). It works while typing, keeps the first of the same lines as written and in its place, says how many were removed and copies the result. No new package, no permission and no native code.
+- Three switches: upper and lower case (off), spaces at the start and end (on) and blank lines (off). Blank lines never count as duplicates, because they separate paragraphs. Direction marks and other hidden signs never make a difference, because copied Arabic text often holds them.
+- The patterns for line breaks and hidden signs in Word counter are now shared. Its rules did not change.
+- All 855 host tests passed, 13 of them new. `dart format` changed nothing. `flutter analyze` shows only the known info in `layout.dart`. The iOS simulator app and the Android debug APK built.
+- Speed on the development Mac: 7 ms for 10,000 lines and 66 ms for 100,000, or 2.2 million characters.
+- By hand on the simulator in Arabic dark: a list in two languages with a blank line, a space at an end and another case, pasted, reduced with all three switches on, and copied. The clipboard held the text shown.
+- Not verified: a phone, very long lists on a device and screen readers by hand.
+- Limits: no text files, no sorting, and only the first of the same lines can be kept. Vowel marks and spaces inside a line make a difference. So do letters stored in two parts, such as é as e with an accent.
+
 ## 2026-12-23 · JSON formatter and URL encoder, awaiting review
 
 - Added **JSON formatter** at `/utilities/json` and **URL encoder** at `/utilities/url`, also in Tools and search ("json", "minify", "url encode", "تنسيق json", "ترميز رابط"). No new package, no permission and no native code.

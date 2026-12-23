@@ -19,13 +19,23 @@ Import `lib/core/design/design.dart`. The app uses Material 3. Raw values belong
 
 | Group | Public components | Contract |
 | --- | --- | --- |
-| Structure | AppScaffold, AppBar, AppCard, AppText, AppGlyph | Cards are flat and outlined in both modes. AppCard takes `onTap` and `onLongPress`. Safe, width-constrained layout. Material AppBar is themed and re-exported. Use text roles and directional alignment |
+| Structure | AppScaffold, AppPinnedAction, AppBar, AppCard, AppText, AppGlyph | Cards are flat and outlined in both modes. AppCard takes `onTap` and `onLongPress`, and is announced as a button when it has `onTap`. AppText reads titles out as headings. Pass `heading: false` for values, live text and titles inside a tappable card. Safe, width-constrained layout. Material AppBar is themed and re-exported. Use text roles and directional alignment |
 | Actions | AppButton, AppIconButton, AppTextButton | Nullable callbacks disable actions. Supply localized icon tooltips |
 | Forms | AppTextField, AppNumberField, AppSearchField, AppDropdown, AppSlider, AppCheckbox, AppSwitch | Controlled values. The caller owns supplied controllers. AppTextField takes `minLines` and `maxLines` for longer text. AppNumberField converts Arabic and Persian digits, and selects its number on focus so typing replaces it. Dropdown choices map stable values to translated labels. Slider values run from 0 to 1 unless a range is given, with optional divisions and a spoken value formatter |
 | Overlays | AppDialog, AppBottomSheet, AppSnackbar | Use the shared show methods. Sheets and dialogs open above the tabs and their snackbars. Sheets respect keyboard insets and safe areas |
 | Feedback | AppLoading, AppEmptyView, AppErrorView, AppProgressIndicator | Status semantics, centered messages, optional actions and retry. A null progress value is indeterminate |
 | Files | AppFilePicker, AppFileCard, AppFilePreview | The caller provides a real selection callback and metadata. Sizes use the localized `fileSize` extension in decimal KB and MB. An optional detail, such as dimensions, follows the size. Removal clears selection only. An optional thumbnail may replace the file glyph |
 | Processing | ProcessingProgress, ProcessingResultView, BeforeAfterPreview, AppPicturePreview | Supply progress and optional cancellation, result content and actions, or two equal-sized preview widgets. AppPicturePreview shows a saved file at its own proportions and plays animated GIFs. Comparison clips from the reading direction and retains the preview subtrees |
+
+## Main action
+
+Pages that process files keep their main button in `AppPinnedAction`, a bar below the scrolling content, so it is in reach however long the options are.
+
+- The bar holds the button with its hint, and in its place progress with **Cancel**. The last failure stands above the button. Anything the button causes must be in sight.
+- Results open at the top of the page, and the bar goes away. The page returns to its top by itself.
+- Secondary actions, such as **Clear all** or **Change photo**, scroll with the content.
+- The bar takes at most half of the page and scrolls inside, for large text and an open keyboard.
+- Empty pages have no bar. Their button stays in the empty view.
 
 ## Navigation and home
 
@@ -41,7 +51,9 @@ Rotation and flipping share the same fixed preview area. Two wrapping filter chi
 
 Watermark uses wrapping chips for text or logo and black or white lettering. The two percentage sliders and a physical 3 × 3 position grid stack on narrow layouts or with enlarged text. Positions remain physical in RTL. In the photo, the watermark fits inside a 3% inset on each edge. Only controls respond to the system text size.
 
-`PhotoBatchView` lists the chosen photos as outlined cards: a 48 px thumbnail, name, size and dimensions, and one status line. The line is a hint before running, the label style for the photo in progress, the success color for a saved copy and the error color for a failure. A remove button closes each card before running, and a share button replaces it after. Above the list, the count reads "N of 20 photos". Below it, an outlined **Add photos** button, the tool's options card, the filled action button with the photo count and **Clear all**. While running, one card shows the overall progress, "Photo i of n" and Cancel. The result card names how many copies were saved and offers **Share all copies** and **Start a new batch**. Single-photo tools that support batches show **Process several photos at once** as a text button in their empty state. Metadata kinds are joined with the locale's list separator.
+`PhotoBatchView` lists the chosen photos as outlined cards: a 48 px thumbnail, name, size and dimensions, and one status line. The line is a hint before running, the label style for the photo in progress, the success color for a saved copy and the error color for a failure. A remove button closes each card before running, and a share button replaces it after. Above the list, the count reads "N of 20 photos". Below it, an outlined **Add photos** button, the tool's options card and **Clear all**. The pinned action button gives the photo count. While running, one card shows the overall progress, "Photo i of n" and Cancel. The result card names how many copies were saved and offers **Share all copies** and **Start a new batch**. Single-photo tools that support batches show **Process several photos at once** as a text button in their empty state. Metadata kinds are joined with the locale's list separator.
+
+Smart workflow lists saved workflows as cards: the name, then one row per step with an icon, and a menu for edit, share and delete. Tapping the card opens the run page. The empty state offers the website example. The editor has one card per step with a switch. Its field and value chips appear only while the step is on, and errors stand under the field. The run page is `PhotoBatchView` with the steps on top. A ZIP result card gives the number of images and the size, with **Share ZIP** and **Start a new batch**. Write set sizes without decimals through `stepKilobytes`, and measured ones with the usual file size format.
 
 Background removal shows the destination dimensions and the model's limitations. The result uses the shared comparison slider. A checkerboard from the active surface colors is clipped to the output rectangle and is never exported.
 
@@ -83,9 +95,21 @@ The Text category uses `AppCategoryColors.text`.
 
 Word counter shows its three figures above the field, where the keyboard can't cover them. Each has its label, a headline number that shrinks rather than breaks, and a quiet second figure whose line stays reserved. With text above 130% they stack. **Paste** gives way to **Clear** once there is text.
 
+Duplicate lines has one card with the field and three switches, then the result in `CodeResult`. A quiet line above the text says what was removed and what is left. Without duplicates the title says so.
+
+Text sorter uses the same layout, with chips for the order and one switch that turns it around. The switch names the result for the chosen order, such as **Largest first**, instead of a general "reverse".
+
 Use `PasteField` for longer texts in tools without files. It holds **Paste** and **Clear**. Turn `autocorrect` off for codes, which also keeps quotes and dashes straight.
 
 Tools that encode and decode use `CodePage`: mode chips, the field, one switch for the mode's option, then the result with a filled **Copy** button and a text button that turns it back. Codes run from left to right in both languages, and decoded text by its own letters. `CodeResult` also shows formatted JSON, whose lines scroll sideways instead of breaking. A problem in JSON is the field's error, with a button below that selects its place.
+
+## Device tools
+
+Each page opens with one card for its main figure, `DetailHeadline`: a glyph, a headline, a quiet line and, for battery and storage, a labeled bar. A second card lists the values with their labels above them. Names, codes and sizes get their own text direction through `isolated`, so they read correctly inside Arabic. The category uses `AppCategoryColors.device`.
+
+Sensor axes have bars that grow from the middle, to the right for positive values in every language. The compass card turns under a fixed mark by the shortest way, and jumps when the system asks for reduced motion. Only the card is drawn as a picture: the degrees and direction stay text for screen readers.
+
+`fileSize` now shows gigabytes from 1,000 MB on, in every tool.
 
 ## Download tools
 
@@ -95,7 +119,7 @@ File downloader and Video downloader share one page. The first card holds a hint
 
 ## PDF tools
 
-Images to PDF follows Merge videos: a reorderable list of outlined cards with a 48 px thumbnail, the page number as the label, then name, size and dimensions as a hint, a remove button and a drag handle. Holding a card also moves it. The handle and the long press are hidden while a document is being created. Below the list come **Add photos** and **Add from Files**, then an options card with page size and quality dropdowns, a **White margin** switch for paper sizes and one hint line that explains how pages are laid out. Progress, the saved result with **Share PDF** and **New PDF**, and errors take the place of **Create PDF**. Before any photo is chosen, the page shows the empty card and the last five PDFs.
+Images to PDF follows Merge videos: a reorderable list of outlined cards with a 48 px thumbnail, the page number as the label, then name, size and dimensions as a hint, a remove button and a drag handle. Holding a card also moves it. The handle and the long press are hidden while a document is being created. Below the list come **Add photos** and **Add from Files**, then an options card with page size and quality dropdowns, a **White margin** switch for paper sizes and one hint line that explains how pages are laid out. Progress, the saved result with **Share PDF** and **New PDF**, and errors follow the rules of the main action above. Before any photo is chosen, the page shows the empty card and the last five PDFs.
 
 PDF to images shows the chosen file as an `AppFilePreview` card with **Choose another PDF**, then the selection count with one **Select all** or **Select none** button, then a grid of page cells no wider than `AppSpacing.pageCell`. A cell is an outlined card with the thumbnail and the page number. A selected page has a filled check in its top corner at the end side. An unselected page is dimmed and shows an empty circle. Each cell is one button for screen readers, named "Page N" and marked selected. An options card with format and resolution dropdowns and a pixel-size hint follows. Progress, the saved result with thumbnails and **Share all copies**, and errors take the place of **Save images**. The recent list reuses `RecentCopies`.
 

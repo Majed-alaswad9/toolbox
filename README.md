@@ -1,6 +1,6 @@
 # Toolix
 
-An offline-first Flutter app for Android and iOS. It currently offers reading text from photos, turning speech into text and text into speech, counting words, formatting and checking JSON, encoding and decoding links and Base64, file and video downloads, images to PDF, PDF pages to images, PDF merging, a connection monitor, DNS lookup, network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, audio trimming and conversion, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, preferences, a development gallery and local services. Other utility tools are planned.
+An offline-first Flutter app for Android and iOS. It currently offers reading text from photos, turning speech into text and text into speech, counting words, removing duplicate lines, sorting lines, details of the device, its battery, storage, screen and sensors, a compass, formatting and checking JSON, encoding and decoding links and Base64, file and video downloads, images to PDF, PDF pages to images, PDF merging, a connection monitor, DNS lookup, network info, an internet speed test, video compression, resizing, conversion, GIF creation, audio extraction, merging and video details, audio trimming and conversion, image metadata removal, background removal, image watermarking, cropping, rotation and flipping, compression, resizing and format conversion, batches of up to 20 photos for compression, resizing and conversion, saved workflows that run several image steps with one tap, preferences, a development gallery and local services. Other utility tools are planned.
 
 ## Run locally
 
@@ -75,6 +75,22 @@ Open **Text → Word counter** and type or paste. Words, characters and lines ar
 
 A word needs a letter or a digit, so a dash or an emoji alone is none. A letter with its vowel marks is one character, and so is an emoji. Line breaks are not characters. Lines end where you press Enter, not where the screen wraps them. Other apps may count differently.
 
+## Remove duplicate lines
+
+Open **Text → Duplicate lines** and type or paste a list. The first of the same lines stays as written, the later ones go, and the order doesn't change. The result shows how many lines were removed and how many are left, ready to copy.
+
+Three switches decide what counts as the same. **Treat A and a as the same** is off. **Ignore spaces at the start and end** is on. **Remove blank lines** is off, so blank lines stay and never count as duplicates. Marks that can't be seen, such as direction marks, never make a difference. Vowel marks and spaces inside a line do. Works offline, and the text is neither saved nor sent.
+
+## Sort lines
+
+Open **Text → Text sorter** and type or paste a list. Choose an order, and turn it around with the switch below:
+
+- **By letters** puts signs first, then numbers, Latin and Arabic letters. Case and accents only decide between lines that are otherwise the same, and 2 comes before 10. A hamza sorts with alef on any seat, ة with ت and ى with ي.
+- **By numbers** uses the first number in each line, in Western, Arabic or Persian digits, with a minus, decimals and thousands. Lines without a number come last. A comma before three digits groups thousands, so 1,500 is one thousand five hundred.
+- **By length** counts characters as Word counter does, without spaces at the ends of a line.
+
+Lines stay as written. Blank lines are left out. Works offline, and the text is neither saved nor sent.
+
 ## Encode or decode Base64
 
 Open **Utilities → Base64**, choose **Encode** or **Decode**, then type or paste. The result appears at once, ready to copy or to turn back the other way. **For links and file names** uses the alphabet that links don't escape. Decoding takes both alphabets, line breaks, missing padding and `data:` links, and says why a code can't be read.
@@ -92,6 +108,17 @@ It never opens a link. Works offline, and nothing is saved.
 Open **Utilities → JSON formatter** and type or paste. Valid JSON appears indented by 2 or 4 spaces, or in one line with **Minify**, with its size before and after. Otherwise Toolix names the problem with its line and column, and **Show the error** selects the place.
 
 Only spaces and line breaks change. Names, their order, repeated names, numbers and escapes stay as written. The check follows RFC 8259, so comments, trailing commas and single quotes are errors. Up to 200 levels. It works on text, not on files. Works offline, and nothing is saved.
+
+## See device details
+
+The **Device** category has six pages. They need no permission, work offline and save nothing.
+
+- **Device info** shows the model, manufacturer and system. Android adds the API level, security update and build number. **Copy details** copies them, for example for a support request. It holds no serial number or other identifier.
+- **Battery** shows the level and charging state and follows them while the page is open, with power saving. Android adds the power source, condition, temperature and time until full where the phone reports them. iOS gives apps only an approximate level.
+- **Storage** shows the total, used and available space of the device itself, without memory cards. The system counts as used.
+- **Screen** shows the resolution, pixel ratio, size for apps and highest refresh rate. If the system draws at another size than the panel's, that size has its own line.
+- **Sensors** shows the accelerometer in m/s² and the gyroscope in degrees per second, live for each axis. Android adds each sensor's name, maker and range. The accelerometer also feels gravity, so it shows about 9.8 m/s² at rest.
+- **Compass** shows the direction from magnetic north, which differs from the north on maps depending on the place. Hold the phone flat. It asks to calibrate when the system says it isn't accurate, and on Android it also warns when something magnetic is close.
 
 ## Download a file
 
@@ -277,6 +304,41 @@ The picture is never decoded or re-encoded. Its dimensions, format, quality and 
 ## Work on several photos
 
 **Compress**, **Resize** and **Convert** each offer **Process several photos at once** before a photo is chosen. A batch holds up to 20 photos, which can be added in several steps or removed one by one. One setting applies to all: a JPEG quality, a percentage (25, 50 or 75%) or a longest side (1,080, 1,600 or 2,048 px), or a target format. The photos are processed one at a time, with progress and cancellation. A photo that fails does not stop the others, but full storage does. Cancelling keeps the copies already saved. Photos already in the target format or size are skipped. Share all copies in one sheet or each copy alone.
+
+## Run several image steps with one tap
+
+Open **Images → Smart workflow** and tap **New workflow**, or start from the website example. Name it and turn on the steps you need:
+
+| Step | Setting |
+| --- | --- |
+| Resize | Longest side, 16 to 4,096 px. Smaller images are not enlarged |
+| Remove metadata | None |
+| Convert | JPEG, PNG, WebP or AVIF |
+| Compress | Largest file size, 10 to 20,000 KB, where 1 KB is 1,000 bytes |
+| Export as ZIP | None |
+
+Tap a saved workflow, choose up to 20 images and tap **Run workflow**. With the ZIP step, Toolix saves one ZIP whose images are named `image-01`, `image-02` and so on. Without it, each image is saved as its own copy and images that already meet every step are skipped. The originals stay unchanged.
+
+All steps share one encoding, so an image loses quality only once and the order of the steps is fixed. To reach a file size, Toolix lowers the quality first and then the dimensions, and shows both results. An image that still doesn't fit is reported and left out. An image that is encoded again never carries its metadata, even without that step.
+
+**Share as JSON** in a workflow's menu sends its name and steps, never images. **Open a shared workflow** checks such a file and shows it in the editor before anything is saved:
+
+```json
+{
+  "type": "toolix.workflow",
+  "version": 1,
+  "name": "Prepare images for website",
+  "steps": [
+    {"tool": "resize", "longestSide": 1080},
+    {"tool": "removeMetadata"},
+    {"tool": "convert", "format": "webp"},
+    {"tool": "compress", "maxKilobytes": 200},
+    {"tool": "zip"}
+  ]
+}
+```
+
+Up to 50 workflows stay on the device. HEIC is not offered as a target, because some devices can't write it.
 
 ## Remove a background
 

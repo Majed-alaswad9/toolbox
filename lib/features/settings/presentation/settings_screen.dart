@@ -69,7 +69,7 @@ class _LinkCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AppText(title, role: TextRole.title),
+              AppText(title, role: TextRole.title, heading: false),
               AppText(hint, role: TextRole.hint),
             ],
           ),

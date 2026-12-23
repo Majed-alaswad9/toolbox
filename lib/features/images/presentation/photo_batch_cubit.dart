@@ -14,9 +14,18 @@ enum BatchPhase { loading, idle, picking, ready, running, cancelling, done }
 
 /// One chosen photo and, once the batch has run, what became of it.
 final class BatchItem extends Equatable {
-  const BatchItem(this.source, {this.copy, this.failure, this.skipped = false});
+  const BatchItem(
+    this.source, {
+    this.copy,
+    this.size,
+    this.failure,
+    this.skipped = false,
+  });
   final Photo source;
   final SavedPhoto? copy;
+
+  /// Dimensions of [copy].
+  final PixelSize? size;
   final PhotoFailure? failure;
 
   /// The tool had nothing to do for this photo, such as a format it is in.
@@ -25,7 +34,7 @@ final class BatchItem extends Equatable {
   bool get finished => copy != null || failure != null || skipped;
 
   @override
-  List<Object?> get props => [source, copy, failure, skipped];
+  List<Object?> get props => [source, copy, size, failure, skipped];
 }
 
 /// The picking problem, if any, that the page reports.
@@ -50,6 +59,7 @@ final class PhotoBatchState<T> extends Equatable {
     this.recent = const [],
     this.notice,
     this.failure,
+    this.pack,
   });
   final BatchPhase phase;
   final T settings;
@@ -65,6 +75,10 @@ final class PhotoBatchState<T> extends Equatable {
 
   /// Ends the batch early, such as a cancellation or full storage.
   final PhotoFailure? failure;
+
+  /// One saved file that holds every copy, for tools that pack them. The
+  /// copies are then not saved on their own.
+  final SavedPhoto? pack;
 
   bool get processing =>
       phase == BatchPhase.running || phase == BatchPhase.cancelling;
@@ -98,6 +112,7 @@ final class PhotoBatchState<T> extends Equatable {
     recent: recent ?? this.recent,
     notice: notice == null ? this.notice : notice(),
     failure: failure == null ? this.failure : failure(),
+    pack: pack,
   );
 
   @override
@@ -110,6 +125,7 @@ final class PhotoBatchState<T> extends Equatable {
     recent,
     notice,
     failure,
+    pack,
   ];
 }
 
@@ -132,6 +148,44 @@ abstract class PhotoBatchCubit<T> extends Cubit<PhotoBatchState<T>> {
   /// Null when this photo needs no work, which skips it.
   @protected
   PhotoJob? jobFor(Photo source, T settings);
+
+  /// Makes and saves one copy.
+  @protected
+  Future<({SavedPhoto file, PixelSize size})> process(
+    Photo source,
+    PhotoJob job,
+    T settings, {
+    required bool Function() cancelled,
+    required void Function(double fraction) saving,
+  }) async => (
+    file: await _repository.process(
+      source,
+      job,
+      cancelled: cancelled,
+      saving: saving,
+      committing: () {},
+    ),
+    size: job.size,
+  );
+
+  /// Whether [pack] gathers the copies instead of saving each one.
+  @protected
+  bool packs(T settings) => false;
+
+  /// Saves one file that holds [copies].
+  @protected
+  Future<SavedPhoto> pack(
+    List<SavedPhoto> copies, {
+    required bool Function() cancelled,
+    required void Function(double fraction) saving,
+  }) => throw UnsupportedError('This tool saves separate copies');
+
+  /// Opens the share sheet for saved [files].
+  @protected
+  Future<void> deliver(List<SavedPhoto> files, ShareOrigin origin) =>
+      files.length == 1
+      ? _repository.share(files.single, origin)
+      : _repository.shareAll(files, origin);
 
   /// Options after the selection changed. May inspect the new photos.
   @protected
@@ -288,16 +342,14 @@ abstract class PhotoBatchCubit<T> extends Cubit<PhotoBatchState<T>> {
         ),
       );
       try {
-        final copy = await _repository.process(
+        final copy = await process(
           source,
           job,
+          settings,
           cancelled: () => _cancelled,
-          saving: (fraction) {
-            if (!_cancelled) emit(state.copyWith(progress: () => fraction));
-          },
-          committing: () {},
+          saving: _saving,
         );
-        items[i] = BatchItem(source, copy: copy);
+        items[i] = BatchItem(source, copy: copy.file, size: copy.size);
       } catch (error) {
         if (_cancelled) break;
         final failure = _failure(error, PhotoFailure.process);
@@ -308,34 +360,62 @@ abstract class PhotoBatchCubit<T> extends Cubit<PhotoBatchState<T>> {
         }
       }
     }
+    SavedPhoto? packed;
+    if (packs(settings)) {
+      final copies = [for (final item in items) ?item.copy];
+      if (!_cancelled && stopped == null && copies.isNotEmpty) {
+        try {
+          packed = await pack(
+            copies,
+            cancelled: () => _cancelled,
+            saving: _saving,
+          );
+        } catch (error) {
+          stopped = _failure(error, PhotoFailure.process);
+        }
+      }
+      if (packed == null) {
+        // Nothing was saved, so no photo may look finished.
+        for (final (i, item) in items.indexed) {
+          if (item.copy != null) items[i] = BatchItem(item.source);
+        }
+      }
+    }
     if (isClosed) {
       // The codec may have been reading a copy until process() returned.
       return _discardAll([for (final item in items) item.source]);
     }
-    final saved = [for (final item in items) ?item.copy];
+    final saved = [
+      if (packed == null)
+        for (final item in items) ?item.copy,
+    ];
     emit(
       PhotoBatchState(
         BatchPhase.done,
         settings: settings,
         items: List.unmodifiable(items),
         recent: List.unmodifiable([...saved.reversed, ...state.recent].take(5)),
-        failure: state.phase == BatchPhase.cancelling
+        // A file that was finished before the tap on Cancel counts.
+        failure: state.phase == BatchPhase.cancelling && packed == null
             ? PhotoFailure.cancelled
             : stopped,
+        pack: packed,
       ),
     );
+  }
+
+  void _saving(double fraction) {
+    if (!_cancelled) emit(state.copyWith(progress: () => fraction));
   }
 
   /// False only when the copies could not be handed to the platform.
   Future<bool> share(List<SavedPhoto> photos, ShareOrigin origin) async {
     if (_sharing) return true; // The sheet from the first tap is opening.
-    final known = {...state.recent, ...state.copies};
+    final known = {...state.recent, ...state.copies, ?state.pack};
     if (photos.isEmpty || !photos.every(known.contains)) return false;
     _sharing = true;
     try {
-      await (photos.length == 1
-          ? _repository.share(photos.single, origin)
-          : _repository.shareAll(photos, origin));
+      await deliver(photos, origin);
       return true;
     } catch (_) {
       return false;

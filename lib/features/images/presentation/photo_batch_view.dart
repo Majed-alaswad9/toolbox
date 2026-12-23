@@ -24,9 +24,14 @@ class PhotoBatchView extends StatelessWidget {
     required this.outcome,
     required this.skipped,
     this.describe,
+    this.sharePack,
+    this.intro,
   });
   final PhotoBatch cubit;
   final String title;
+
+  /// Shown above the photos until the batch is done.
+  final Widget? intro;
 
   /// Explains the tool before any photo is chosen.
   final String help;
@@ -41,6 +46,9 @@ class PhotoBatchView extends StatelessWidget {
 
   /// The result for one saved copy.
   final String Function(Photo source, SavedPhoto copy) outcome;
+
+  /// The button that shares the file in [PhotoBatchState.pack].
+  final String? sharePack;
 
   /// Why the tool had nothing to do for a photo.
   final String Function(Photo source) skipped;
@@ -72,18 +80,31 @@ class PhotoBatchView extends StatelessWidget {
                   ? () => cubit.remove(item)
                   : null,
               onShare: switch (item.copy) {
-                final copy? => (origin) => cubit.share([copy], origin),
-                null => null,
+                final copy? when state.pack == null => (origin) => cubit.share([
+                  copy,
+                ], origin),
+                _ => null,
               },
             ),
         ];
         return _Page(
           // A new scroll position keeps the summary on screen.
           key: ValueKey(state.phase == BatchPhase.done),
+          action: state.processing
+              ? _Progress(cubit: cubit)
+              : state.items.isNotEmpty && state.phase != BatchPhase.done
+              ? _Run(
+                  cubit: cubit,
+                  label: action(state.items.length),
+                  icon: actionIcon,
+                )
+              : null,
           children: [
             if (state.phase == BatchPhase.done)
-              _Summary(cubit: cubit, state: state)
-            else if (state.items.isEmpty)
+              _Summary(cubit: cubit, state: state, sharePack: sharePack)
+            else
+              ?intro,
+            if (state.items.isEmpty && state.phase != BatchPhase.done)
               AppCard(
                 child: AppEmptyView(
                   icon: Icons.photo_library_outlined,
@@ -95,7 +116,6 @@ class PhotoBatchView extends StatelessWidget {
               ),
             if (state.notice case final notice?)
               _Notice(notice, anyFormat: cubit.anyFormat),
-            if (state.processing) _Progress(cubit: cubit),
             if (state.items.isNotEmpty) ...[
               AppText(
                 context.l10n.batchCount(state.items.length, batchLimit),
@@ -116,11 +136,9 @@ class PhotoBatchView extends StatelessWidget {
               if (state.items.isNotEmpty && options != null)
                 AppCard(child: options!(state.phase == BatchPhase.ready)),
               if (state.items.isNotEmpty)
-                _Actions(
-                  cubit: cubit,
-                  label: action(state.items.length),
-                  icon: actionIcon,
-                  enabled: !picking,
+                AppTextButton(
+                  context.l10n.clearAll,
+                  onPressed: picking ? null : cubit.clear,
                 ),
             ],
             if (state.phase == BatchPhase.idle && state.recent.isNotEmpty)
@@ -170,16 +188,20 @@ class PhotoBatchView extends StatelessWidget {
 enum _Tone { hint, label, success, error }
 
 class _Page extends StatelessWidget {
-  const _Page({super.key, required this.children});
+  const _Page({super.key, required this.children, this.action});
   final List<Widget> children;
+  final Widget? action;
 
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-    padding: AppSpacing.gutter,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppSpacing.md,
-      children: children,
+  Widget build(BuildContext context) => AppPinnedAction(
+    action: action,
+    child: SingleChildScrollView(
+      padding: AppSpacing.gutter,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.md,
+        children: children,
+      ),
     ),
   );
 }
@@ -343,35 +365,20 @@ class _Notice extends StatelessWidget {
   }
 }
 
-class _Actions extends StatelessWidget {
-  const _Actions({
-    required this.cubit,
-    required this.label,
-    required this.icon,
-    required this.enabled,
-  });
+class _Run extends StatelessWidget {
+  const _Run({required this.cubit, required this.label, required this.icon});
   final PhotoBatch cubit;
   final String label;
   final IconData icon;
-  final bool enabled;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: AppSpacing.sm,
-    children: [
+  Widget build(BuildContext context) =>
       BlocSelector<PhotoBatch, PhotoBatchStatus, bool>(
         bloc: cubit,
-        selector: (_) => enabled && cubit.canRun,
+        selector: (state) => state.phase == BatchPhase.ready && cubit.canRun,
         builder: (context, canRun) =>
             AppButton(label, icon: icon, onPressed: canRun ? cubit.run : null),
-      ),
-      AppTextButton(
-        context.l10n.clearAll,
-        onPressed: enabled ? cubit.clear : null,
-      ),
-    ],
-  );
+      );
 }
 
 class _Progress extends StatelessWidget {
@@ -379,35 +386,40 @@ class _Progress extends StatelessWidget {
   final PhotoBatch cubit;
 
   @override
-  Widget build(BuildContext context) => AppCard(
-    child:
-        BlocSelector<PhotoBatch, PhotoBatchStatus, (BatchPhase, int, double)>(
-          bloc: cubit,
-          selector: (state) => (state.phase, state.current ?? 0, state.overall),
-          builder: (context, status) {
-            final (phase, current, overall) = status;
-            final strings = context.l10n;
-            return ProcessingProgress(
-              label: phase == BatchPhase.cancelling
-                  ? strings.cancellingPhoto
-                  : strings.batchWorking(current + 1, cubit.state.items.length),
-              value: overall,
-              onCancel: phase == BatchPhase.running ? cubit.cancel : null,
-            );
-          },
-        ),
-  );
+  Widget build(BuildContext context) =>
+      BlocSelector<PhotoBatch, PhotoBatchStatus, (BatchPhase, int, double)>(
+        bloc: cubit,
+        selector: (state) => (state.phase, state.current ?? 0, state.overall),
+        builder: (context, status) {
+          final (phase, current, overall) = status;
+          final strings = context.l10n;
+          return ProcessingProgress(
+            label: phase == BatchPhase.cancelling
+                ? strings.cancellingPhoto
+                : strings.batchWorking(current + 1, cubit.state.items.length),
+            value: overall,
+            onCancel: phase == BatchPhase.running ? cubit.cancel : null,
+          );
+        },
+      );
 }
 
 class _Summary extends StatelessWidget {
-  const _Summary({required this.cubit, required this.state});
+  const _Summary({
+    required this.cubit,
+    required this.state,
+    required this.sharePack,
+  });
   final PhotoBatch cubit;
   final PhotoBatchStatus state;
+  final String? sharePack;
 
   @override
   Widget build(BuildContext context) {
     final strings = context.l10n;
     final copies = state.copies;
+    final pack = state.pack;
+    final shared = pack == null ? copies : [pack];
     final again = AppTextButton(strings.newBatch, onPressed: cubit.clear);
     return AppCard(
       child: copies.isEmpty
@@ -423,18 +435,24 @@ class _Summary extends StatelessWidget {
               ],
             )
           : ProcessingResultView(
-              title: strings.batchSaved(copies.length, state.items.length),
+              title: pack == null
+                  ? strings.batchSaved(copies.length, state.items.length)
+                  : strings.batchPacked(copies.length, state.items.length),
               action: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: AppSpacing.sm,
                 children: [
                   Builder(
                     builder: (context) => AppButton(
-                      copies.length == 1 ? strings.shareCopy : strings.shareAll,
+                      pack != null && sharePack != null
+                          ? sharePack!
+                          : copies.length == 1
+                          ? strings.shareCopy
+                          : strings.shareAll,
                       icon: Icons.ios_share_rounded,
                       onPressed: () => shareFrom(
                         context,
-                        (origin) => cubit.share(copies, origin),
+                        (origin) => cubit.share(shared, origin),
                       ),
                     ),
                   ),
@@ -446,7 +464,13 @@ class _Summary extends StatelessWidget {
                   failure,
                   anyFormat: cubit.anyFormat,
                 ),
-                null => AppText(strings.savedInApp, role: TextRole.hint),
+                null => AppText(
+                  [
+                    if (pack != null) strings.fileSize(pack.bytes),
+                    strings.savedInApp,
+                  ].join(' · '),
+                  role: TextRole.hint,
+                ),
               },
             ),
     );

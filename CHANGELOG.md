@@ -2,6 +2,31 @@
 
 ## Unreleased · 2026-12-23
 
+### Smart workflow
+
+- Added **Smart workflow** to the **Images** category: resize, remove metadata, convert, compress to a file size and export as ZIP, on up to 20 images with one tap. Workflows are saved on the device and can be shared and opened as JSON.
+
+### Design fixes
+
+- The main button of the image, video, audio and PDF tools now stays at the bottom of the screen, with progress and errors in the same place. Finished files show at the top of the page.
+- Screen readers announce categories, tools and cards as buttons, and section titles as headings.
+- Restored the line above the tab bar.
+
+### Device tools
+
+- Added the **Device** category with **Device information**, **Battery information**, **Storage information** and **Screen information**. They need no permission, work offline and save nothing.
+- Added **Sensor information** with the live accelerometer and gyroscope, and **Compass**.
+- File sizes from 1,000 MB on now show in gigabytes.
+- Added the iOS privacy manifest for reading disk space.
+
+### Text sorter
+
+- Added **Text sorter** to the **Text** category: sort lines by letters, by numbers or by length, in either direction, with a proper Arabic alphabet. Works offline and saves nothing.
+
+### Remove duplicate lines
+
+- Added **Remove duplicate lines** to the **Text** category: keep each line of a list once, in its order, with switches for upper and lower case, spaces at the ends and blank lines. Works offline and saves nothing.
+
 ### JSON formatter and URL encoder
 
 - Added **JSON formatter** to the **Utilities** category: indent by 2 or 4 spaces, minify, and check as you type, with the line and column of a problem. Values stay as written.

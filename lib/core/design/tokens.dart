@@ -27,6 +27,7 @@ abstract final class AppCategoryColors {
   static const text = Color(0xff9333ea);
   static const downloads = Color(0xffa16207);
   static const utilities = Color(0xff64748b);
+  static const device = Color(0xff4d7c0f);
 }
 
 /// The two directions of a speed test, legible on white and on black.

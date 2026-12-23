@@ -13,6 +13,8 @@ import 'package:toolix/features/audio/domain/audio_trim.dart';
 import 'package:toolix/features/images/domain/metadata.dart';
 import 'package:toolix/features/images/domain/photo.dart';
 import 'package:toolix/core/services/file_selection.dart';
+import 'package:toolix/features/device/domain/device_details.dart';
+import 'package:toolix/features/device/domain/motion.dart';
 import 'package:toolix/features/downloads/domain/download.dart';
 import 'package:toolix/features/files/domain/saved_file.dart';
 import 'package:toolix/features/network/domain/dns.dart';
@@ -33,6 +35,7 @@ import 'package:toolix/features/text/domain/speech.dart';
 import 'package:toolix/features/text/domain/transcript.dart';
 import 'package:toolix/features/utilities/data/device_values.dart';
 import 'package:toolix/features/utilities/data/secret_clipboard.dart';
+import 'package:toolix/features/workflows/domain/workflow.dart';
 
 class MemoryPreferences implements PreferencesRepository {
   MemoryPreferences([this.value = const Preferences()]);
@@ -1549,4 +1552,184 @@ class TestSavedFiles implements SavedFiles {
     files.remove(file);
     _changes.add(null);
   }
+}
+
+class TestDetails implements DeviceDetails {
+  DeviceFacts facts = const DeviceFacts(
+    model: 'iPhone 13 mini',
+    code: 'iPhone14,4',
+    manufacturer: 'Apple',
+    system: 'iOS 26.2',
+  );
+  BatteryFacts power = const BatteryFacts(
+    level: 80,
+    state: ChargeState.unplugged,
+    saver: false,
+  );
+  StorageFacts space = const StorageFacts(
+    total: 128000000000,
+    available: 32000000000,
+  );
+  ScreenFacts display = const ScreenFacts(
+    panel: (width: 1080, height: 2340),
+    drawn: (width: 1125, height: 2436),
+    ratio: 3,
+    refresh: 60,
+  );
+  Object? error;
+  int reads = 0;
+  final changed = StreamController<void>.broadcast();
+
+  Future<T> _answer<T>(T value) async {
+    reads++;
+    if (error case final error?) throw error;
+    return value;
+  }
+
+  @override
+  Future<DeviceFacts> device() => _answer(facts);
+  @override
+  Future<BatteryFacts> battery() => _answer(power);
+  @override
+  Future<StorageFacts> storage() => _answer(space);
+  @override
+  Future<ScreenFacts> screen() => _answer(display);
+  @override
+  Stream<void> batteryChanges() => changed.stream;
+}
+
+class TestMotion implements DeviceMotion {
+  final force = StreamController<MotionReading>.broadcast();
+  final spin = StreamController<MotionReading>.broadcast();
+  final heading = StreamController<Heading>.broadcast();
+
+  /// Thrown by every stream when set.
+  Object? error;
+
+  Stream<T> _follow<T>(StreamController<T> readings) => switch (error) {
+    final error? => Stream.error(error),
+    null => readings.stream,
+  };
+
+  @override
+  Stream<MotionReading> accelerometer() => _follow(force);
+  @override
+  Stream<MotionReading> gyroscope() => _follow(spin);
+  @override
+  Stream<Heading> compass() => _follow(heading);
+}
+
+class MemoryWorkflows implements WorkflowRepository {
+  MemoryWorkflows([List<Workflow>? saved]) : saved = saved ?? [];
+  final List<Workflow> saved;
+  bool fail = false;
+  Future<Workflow?> Function() file = () async => null;
+  final shared = <Workflow>[];
+
+  @override
+  Future<List<Workflow>> all() async {
+    if (fail) throw StateError('unavailable');
+    return [...saved];
+  }
+
+  @override
+  Future<Workflow> save(Workflow workflow) async {
+    if (fail) throw StateError('unavailable');
+    final index = saved.indexWhere((other) => other.id == workflow.id);
+    if (index >= 0) return saved[index] = workflow;
+    if (saved.length >= workflowLimit) throw WorkflowFailure.full;
+    saved.add(workflow.withId('${saved.length + 1}'));
+    return saved.last;
+  }
+
+  @override
+  Future<void> remove(Workflow workflow) async {
+    if (fail) throw StateError('unavailable');
+    saved.removeWhere((other) => other.id == workflow.id);
+  }
+
+  @override
+  Future<Workflow?> open() => file();
+
+  @override
+  Future<void> share(Workflow workflow, ShareOrigin origin) async {
+    if (fail) throw StateError('unavailable');
+    shared.add(workflow);
+  }
+}
+
+typedef RunnerCall = ({
+  PhotoJob job,
+  int? maxBytes,
+  String? folder,
+  bool Function() cancelled,
+});
+
+class TestRunner implements WorkflowRunner {
+  final calls = <RunnerCall>[];
+
+  /// Returns the final dimensions, or throws.
+  Future<PixelSize> Function(RunnerCall call) work = (call) async =>
+      call.job.size;
+  Future<void> Function() packing = () async {};
+  final packed = <List<SavedPhoto>>[];
+  final sharedPacks = <SavedPhoto>[];
+  var opened = 0;
+  final closed = <String>[];
+
+  @override
+  Future<WorkflowCopy> process(
+    Photo source,
+    PhotoJob job, {
+    int? maxBytes,
+    String? folder,
+    required bool Function() cancelled,
+    required void Function(double fraction) saving,
+  }) async {
+    final call = (
+      job: job,
+      maxBytes: maxBytes,
+      folder: folder,
+      cancelled: cancelled,
+    );
+    calls.add(call);
+    saving(.5);
+    final size = await work(call);
+    if (cancelled()) throw PhotoFailure.cancelled;
+    final name = 'toolix-${calls.length}.${job.format.extension}';
+    return (
+      file: (
+        name: name,
+        path: '${folder ?? '/documents'}/$name',
+        bytes: 150000 + calls.length,
+      ),
+      size: size,
+    );
+  }
+
+  @override
+  Future<String> openFolder() async => '/draft/${++opened}';
+
+  @override
+  Future<void> closeFolder(String folder) async => closed.add(folder);
+
+  @override
+  Future<SavedPhoto> pack(
+    List<SavedPhoto> images, {
+    required bool Function() cancelled,
+    required void Function(double fraction) saving,
+  }) async {
+    await packing();
+    if (cancelled()) throw PhotoFailure.cancelled;
+    packed.add(images);
+    return (
+      name: 'toolix-9.zip',
+      path: '/documents/toolix-9.zip',
+      bytes: 450000,
+    );
+  }
+
+  @override
+  Future<void> sharePack(SavedPhoto pack, ShareOrigin origin) async =>
+      sharedPacks.add(pack);
 }

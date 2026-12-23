@@ -2342,6 +2342,65 @@
   },
   "countRules": "A letter with its vowel marks is one character, and so is an emoji. Lines end where you press Enter, not where the screen wraps them.",
   "countLocal": "Counted on your device. The text isn’t saved or sent.",
+  "linesTool": "Remove duplicate lines",
+  "toolLines": "Duplicate lines",
+  "linesHint": "Keep each line of a list once",
+  "linesWords": "remove duplicate duplicates repeated lines list unique dedupe deduplicate",
+  "linesCase": "Treat A and a as the same",
+  "linesEdges": "Ignore spaces at the start and end",
+  "linesBlank": "Remove blank lines",
+  "linesResult": "Without duplicates",
+  "linesNone": "No duplicate lines",
+  "linesRepeated": "Duplicates removed: {count}",
+  "@linesRepeated": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "linesBlankRemoved": "Blank lines removed: {count}",
+  "@linesBlankRemoved": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "linesKept": "Lines left: {count}",
+  "@linesKept": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "linesRules": "The first of the same lines stays as written, and the order doesn’t change. Blank lines stay unless you remove them.",
+  "linesLocal": "Done on your device. The text isn’t saved or sent.",
+  "sortTool": "Text sorter",
+  "sortHint": "Put the lines of a list in order",
+  "sortWords": "sort sorter order lines list alphabetical alphabetize a-z numbers length",
+  "sortLetters": "By letters",
+  "sortNumbers": "By numbers",
+  "sortLength": "By length",
+  "sortLettersReverse": "From Z to A",
+  "sortNumbersReverse": "Largest first",
+  "sortLengthReverse": "Longest first",
+  "sortResult": "Sorted text",
+  "sortCount": "Lines: {count}",
+  "@sortCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "sortRules": "By letters, numbers come first, then Latin and Arabic letters, and 2 comes before 10. By numbers uses the first number in each line, and lines without one come last. Blank lines are left out.",
+  "sortLocal": "Sorted on your device. The text isn’t saved or sent.",
   "base64Tool": "Base64",
   "base64Hint": "Encode text to Base64 or decode it",
   "base64Words": "base64 b64 encode encoder encoding decode decoder decoding data url",
@@ -2422,5 +2481,339 @@
         "type": "String"
       }
     }
-  }
+  },
+  "categoryDevice": "Device",
+  "deviceInfo": "Device information",
+  "toolDevice": "Device info",
+  "deviceHint": "Model, manufacturer and system",
+  "deviceWords": "device information info phone tablet model manufacturer brand os system version android ios build api",
+  "deviceModel": "Model",
+  "deviceCode": "Model code",
+  "deviceMaker": "Manufacturer",
+  "deviceSystem": "System",
+  "deviceApi": "API level",
+  "devicePatch": "Security update",
+  "deviceBuild": "Build number",
+  "deviceCopy": "Copy details",
+  "deviceCopied": "Details copied.",
+  "deviceReadFailed": "Couldn’t read these details.",
+  "deviceLocal": "Read on your device. Nothing is saved or sent.",
+  "batteryInfo": "Battery information",
+  "toolBattery": "Battery",
+  "batteryHint": "Level and charging state",
+  "batteryWords": "battery level percentage charge charging charger power health temperature saver",
+  "batteryLevel": "Battery level",
+  "batteryUnknown": "Unknown",
+  "batteryCharging": "Charging",
+  "batteryFull": "Fully charged",
+  "batteryUnplugged": "Not connected to power",
+  "batteryIdle": "Connected, not charging",
+  "batterySource": "Power source",
+  "batteryAc": "Charger",
+  "batteryWireless": "Wireless",
+  "batteryDock": "Dock",
+  "batteryUntilFull": "Until full",
+  "batterySaver": "Power saving",
+  "batteryOn": "On",
+  "batteryOff": "Off",
+  "batteryHealth": "Condition",
+  "batteryGood": "Good",
+  "batteryHot": "Too hot",
+  "batteryCold": "Too cold",
+  "batteryDead": "Worn out",
+  "batteryVoltage": "Voltage too high",
+  "batteryFailure": "Unknown fault",
+  "batteryTemperature": "Temperature",
+  "batteryRounded": "iOS gives apps only an approximate level, so it can differ a little from the status bar.",
+  "batteryMissing": "This device doesn’t report a battery level.",
+  "storageInfo": "Storage information",
+  "toolStorage": "Storage",
+  "storageHint": "Total, used and available space",
+  "storageWords": "storage space disk memory free used available total gb capacity",
+  "storageTotal": "Total",
+  "storageUsed": "Used",
+  "storageAvailable": "Available",
+  "storageRules": "The device’s own storage, without memory cards. The system counts as used. Settings may show slightly different numbers.",
+  "screenInfo": "Screen information",
+  "toolScreen": "Screen",
+  "screenHint": "Resolution and pixel ratio",
+  "screenWords": "screen display resolution pixel ratio density dpi ppi refresh rate hz size",
+  "screenPixels": "Resolution in pixels",
+  "screenResolution": "Resolution",
+  "screenDrawn": "Drawn at",
+  "screenRatio": "Pixel ratio",
+  "screenLogical": "Size for apps",
+  "screenRefresh": "Highest refresh rate",
+  "screenDensity": "Density",
+  "screenRules": "Width × height, held upright. The pixel ratio says how many pixels make one unit in apps, and follows the display size in Settings on Android.",
+  "gigabytes": "{size} GB",
+  "@gigabytes": {
+    "placeholders": {
+      "size": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "batteryCelsius": "{degrees} °C",
+  "@batteryCelsius": {
+    "placeholders": {
+      "degrees": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "batteryMinutes": "About {minutes} min",
+  "@batteryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "storageFree": "{size} available",
+  "@storageFree": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "storageShare": "{share} used",
+  "@storageShare": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "screenHertz": "{rate} Hz",
+  "@screenHertz": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "screenDpi": "{dpi} dpi",
+  "@screenDpi": {
+    "placeholders": {
+      "dpi": {
+        "type": "int"
+      }
+    }
+  },
+  "batteryHours": "About {hours} h {minutes} min",
+  "@batteryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sensorInfo": "Sensor information",
+  "toolSensors": "Sensors",
+  "sensorHint": "Accelerometer and gyroscope, live",
+  "sensorWords": "sensors sensor accelerometer gyroscope gyro acceleration rotation motion gravity tilt axes xyz",
+  "sensorAccelerometer": "Accelerometer",
+  "sensorGyroscope": "Gyroscope",
+  "sensorNoAccelerometer": "This device has no accelerometer.",
+  "sensorNoGyroscope": "This device has no gyroscope.",
+  "sensorSilent": "The sensor sends no readings. Check that sensors aren’t turned off in the system.",
+  "sensorName": "Sensor name",
+  "sensorMaker": "Sensor maker",
+  "sensorRange": "Range",
+  "sensorRules": "With the phone upright, X points to the right, Y to the top and Z out of the screen. The large figure combines all three. The accelerometer also feels gravity, so it shows about 9.8 m/s² at rest. The gyroscope shows how fast the phone turns around each axis.",
+  "compass": "Compass",
+  "compassHint": "Direction from magnetic north",
+  "compassWords": "compass direction heading north south east west magnetic bearing",
+  "compassMissing": "This device has no compass.",
+  "compassN": "N",
+  "compassE": "E",
+  "compassS": "S",
+  "compassW": "W",
+  "compassNorth": "North",
+  "compassNorthEast": "Northeast",
+  "compassEast": "East",
+  "compassSouthEast": "Southeast",
+  "compassSouth": "South",
+  "compassSouthWest": "Southwest",
+  "compassWest": "West",
+  "compassNorthWest": "Northwest",
+  "compassAccuracy": "Accuracy",
+  "compassLow": "Low",
+  "compassMedium": "Medium",
+  "compassHigh": "High",
+  "compassUnknown": "Unknown",
+  "compassField": "Magnetic field",
+  "compassCalibrate": "The compass isn’t accurate yet. Move the phone in a figure eight a few times.",
+  "compassDisturbed": "Something magnetic is close. Move away from metal, magnets and magnetic cases.",
+  "compassRules": "Shows magnetic north, which differs from the north on maps by a few degrees or more depending on the place. Hold the phone flat: the direction is where the top of the screen points.",
+  "sensorAcceleration": "{value} m/s²",
+  "@sensorAcceleration": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "sensorRotation": "{value}°/s",
+  "@sensorRotation": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "compassDegrees": "{value}°",
+  "@compassDegrees": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "compassTesla": "{value} µT",
+  "@compassTesla": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "batchPacked": "ZIP saved with {saved} of {total} images",
+  "@batchPacked": {
+    "placeholders": {
+      "saved": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "workflowTool": "Smart workflow",
+  "workflowHint": "Run several image steps with one tap",
+  "workflowWords": "workflow automation automate steps chain recipe website zip",
+  "workflowEmpty": "Put image steps together once, then run them on up to 20 images with one tap.",
+  "workflowExample": "Start from the website example",
+  "workflowExampleName": "Prepare images for website",
+  "workflowNew": "New workflow",
+  "workflowEdit": "Edit workflow",
+  "workflowImport": "Open a shared workflow",
+  "workflowMenu": "Options for {name}",
+  "@workflowMenu": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workflowShare": "Share as JSON",
+  "workflowDelete": "Delete",
+  "workflowDeleteTitle": "Delete “{name}”?",
+  "@workflowDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workflowDeleteInfo": "Images you already saved with it stay in My files.",
+  "workflowLoadFailed": "Your workflows couldn’t be opened.",
+  "workflowInvalid": "This file isn’t a Toolix workflow, or some of its values aren’t supported.",
+  "workflowNewer": "This workflow was made with a newer version of Toolix. Update the app to use it.",
+  "workflowFull": "You can keep up to {count} workflows. Delete one to make room.",
+  "@workflowFull": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "workflowReadFailed": "The file couldn’t be read. Try choosing it again.",
+  "workflowSaveFailed": "The change couldn’t be saved. Try again.",
+  "workflowName": "Workflow name",
+  "workflowSteps": "Steps",
+  "workflowOnce": "All steps share one encoding, so an image loses quality only once. That’s why their order is fixed.",
+  "workflowSave": "Save workflow",
+  "workflowNeedsName": "Enter a name.",
+  "workflowNeedsStep": "Turn on at least one step.",
+  "workflowRange": "Enter a number from {least} to {most}.",
+  "@workflowRange": {
+    "placeholders": {
+      "least": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "most": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "stepResize": "Resize",
+  "stepMetadata": "Remove metadata",
+  "stepConvert": "Convert",
+  "stepCompress": "Limit the file size",
+  "stepZip": "Export as ZIP",
+  "stepResizeField": "Longest side in pixels",
+  "stepResizeInfo": "Keeps the proportions. Smaller images aren’t enlarged.",
+  "stepMetadataInfo": "Removes location, camera and dates. An image that is resized, converted or compressed loses them in any case.",
+  "stepCompressField": "Largest size in KB",
+  "stepCompressInfo": "Lowers the quality first and then, if needed, the dimensions. PNG and GIF can only lose dimensions.",
+  "stepZipInfo": "Saves one ZIP instead of separate images. They are named image-01, image-02 and so on.",
+  "stepKilobytes": "{count} KB",
+  "@stepKilobytes": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "stepResizeTo": "Resize to {size}",
+  "@stepResizeTo": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "stepConvertTo": "Convert to {format}",
+  "@stepConvertTo": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "stepCompressTo": "Compress to {size}",
+  "@stepCompressTo": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "workflowRun": "Run workflow",
+  "workflowRunHelp": "Choose up to 20 images. Your originals stay unchanged.",
+  "workflowNoChange": "Nothing to change. It will be skipped.",
+  "workflowKept": "Goes into the ZIP as it is",
+  "workflowCleaned": "Only its metadata is removed",
+  "workflowShareZip": "Share ZIP",
+  "workflowTooSmall": "This image can’t be made that small. Choose a larger limit."
 }

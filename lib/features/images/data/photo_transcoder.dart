@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -21,6 +22,12 @@ typedef _Picture = ({PixelSize source, int count, Raster raster});
 
 const _previewEdge = 960;
 const _drawingByteLimit = 64 * 1024 * 1024;
+
+/// Below this, artifacts are easy to see and fewer pixels look better.
+const _lowestQuality = 40;
+
+/// How much smaller the lowest quality can roughly make a file.
+const _qualityGain = 6;
 
 /// Reads and writes every [PhotoFormat].
 ///
@@ -171,6 +178,97 @@ class PhotoTranscoder {
       throw PhotoFailure.process;
     }
     return preview;
+  }
+
+  /// Encodes a [job] without edits so that the file has at most [maxBytes].
+  /// Lowers the quality first, where the format has one, and then the
+  /// dimensions. Returns the dimensions it ended with.
+  Future<PixelSize> encodeWithin(
+    Photo source,
+    PhotoJob job,
+    int maxBytes, {
+    required Directory scratch,
+    required File output,
+    required bool Function() cancelled,
+  }) async {
+    final format = job.format;
+    if (format == PhotoFormat.svg ||
+        job.stripMetadata ||
+        job.removeBackground ||
+        job.crop != null ||
+        job.rotation != null ||
+        job.watermark != null) {
+      throw PhotoFailure.unsupported;
+    }
+    var size = job.size;
+    for (var round = 0; round < 8; round++) {
+      // The codecs never overwrite, so each round has a folder of its own.
+      final folder = await Directory(p.join(scratch.path, 'fit-$round'))
+          .create();
+      final raster = source.format.native && format.native
+          ? null
+          : await _load(
+              source,
+              size,
+              folder,
+              cancelled,
+              animated: source.animated && format.supportsAnimation,
+            );
+      var path = source.path;
+      if (raster != null && format.native) {
+        path = p.join(folder.path, 'pixels');
+        await _write(raster, PhotoFormat.png, path);
+      }
+      var tries = 0;
+      Future<({File file, int bytes})> attempt([int? quality]) async {
+        if (cancelled()) throw PhotoFailure.cancelled;
+        final file = File(p.join(folder.path, 'try-${tries++}'));
+        if (format.native) {
+          await _native.encode(
+            source: path,
+            target: file.path,
+            size: size,
+            format: format,
+            quality: quality ?? job.quality,
+          );
+        } else {
+          await _write(raster!, format, file.path, quality: quality);
+        }
+        return (file: file, bytes: await file.length());
+      }
+
+      var best = await attempt();
+      var expected = maxBytes.toDouble();
+      if (best.bytes > maxBytes && format.lossy) {
+        if (best.bytes > maxBytes * _qualityGain * 2) {
+          // Far too large at any quality. Skip slow encodings that can't fit.
+          expected *= _qualityGain;
+        } else {
+          best = await attempt(_lowestQuality);
+          var (low, high) = (_lowestQuality, job.quality);
+          while (best.bytes <= maxBytes * .92 && high - low > 4) {
+            final middle = (low + high) ~/ 2;
+            final next = await attempt(middle);
+            if (next.bytes <= maxBytes) {
+              (best, low) = (next, middle);
+            } else {
+              high = middle;
+            }
+          }
+        }
+      }
+      if (best.bytes <= maxBytes) {
+        await best.file.rename(output.path);
+        await folder.delete(recursive: true);
+        return size;
+      }
+      await folder.delete(recursive: true);
+      // The file shrinks with the area, or a little less.
+      final factor = sqrt(expected / best.bytes) * .95;
+      size = size.scaled(factor.clamp(.1, .9));
+      if (size.longest < 16) break;
+    }
+    throw PhotoFailure.targetSize;
   }
 
   /// Copies [source] without metadata, then proves the copy opens with the
@@ -348,8 +446,12 @@ class PhotoTranscoder {
     ),
   );
 
-  static Future<void> _write(Raster raster, PhotoFormat format, String path) =>
-      Isolate.run(() => writeRaster(raster, format, path));
+  static Future<void> _write(
+    Raster raster,
+    PhotoFormat format,
+    String path, {
+    int? quality,
+  }) => Isolate.run(() => writeRaster(raster, format, path, quality: quality));
 
   static Future<PhotoFormat?> _sniff(String path) async {
     final file = await File(path).open();

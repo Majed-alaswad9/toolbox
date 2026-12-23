@@ -11,6 +11,14 @@ import '../features/audio/presentation/merge_audio_cubit.dart';
 import '../features/audio/presentation/merge_audio_screen.dart';
 import '../features/audio/presentation/trim_cubit.dart';
 import '../features/audio/presentation/trim_screen.dart';
+import '../features/device/presentation/battery_screen.dart';
+import '../features/device/presentation/compass_screen.dart';
+import '../features/device/presentation/detail_cubit.dart';
+import '../features/device/presentation/device_info_screen.dart';
+import '../features/device/presentation/live_cubit.dart';
+import '../features/device/presentation/screen_info_screen.dart';
+import '../features/device/presentation/sensors_screen.dart';
+import '../features/device/presentation/storage_screen.dart';
 import '../features/downloads/domain/download.dart';
 import '../features/downloads/presentation/download_cubit.dart';
 import '../features/downloads/presentation/download_screen.dart';
@@ -66,6 +74,10 @@ import '../features/text/presentation/counter_cubit.dart';
 import '../features/text/presentation/counter_screen.dart';
 import '../features/text/presentation/image_text_cubit.dart';
 import '../features/text/presentation/image_text_screen.dart';
+import '../features/text/presentation/lines_cubit.dart';
+import '../features/text/presentation/lines_screen.dart';
+import '../features/text/presentation/sort_cubit.dart';
+import '../features/text/presentation/sort_screen.dart';
 import '../features/text/presentation/speech_cubit.dart';
 import '../features/text/presentation/speech_screen.dart';
 import '../features/text/domain/transcript.dart';
@@ -94,6 +106,13 @@ import '../features/utilities/presentation/url_cubit.dart';
 import '../features/utilities/presentation/url_screen.dart';
 import '../features/utilities/presentation/uuid_cubit.dart';
 import '../features/utilities/presentation/uuid_screen.dart';
+import '../features/workflows/domain/workflow.dart';
+import '../features/workflows/presentation/workflow_editor_cubit.dart';
+import '../features/workflows/presentation/workflow_editor_screen.dart';
+import '../features/workflows/presentation/workflow_run_cubit.dart';
+import '../features/workflows/presentation/workflow_run_screen.dart';
+import '../features/workflows/presentation/workflows_cubit.dart';
+import '../features/workflows/presentation/workflows_screen.dart';
 import 'shell.dart';
 
 /// Creates one Cubit per visit to a tool.
@@ -115,6 +134,9 @@ typedef ToolFactories = ({
   CompressionBatchCubit Function() compressionBatch,
   ResizeBatchCubit Function() resizeBatch,
   ConvertBatchCubit Function() convertBatch,
+  WorkflowsCubit Function() workflows,
+  WorkflowEditorCubit Function(Workflow workflow) workflowEditor,
+  WorkflowRunCubit Function(Workflow workflow) workflowRun,
   SpeedTestCubit Function() speed,
   NetworkInfoCubit Function() network,
   DnsCubit Function() dns,
@@ -131,6 +153,8 @@ typedef ToolFactories = ({
   SpeechCubit Function() speech,
   TranscriptCubit Function() transcript,
   CounterCubit Function() counter,
+  LinesCubit Function() lines,
+  SortCubit Function() sort,
   DownloadCubit Function(DownloadKind kind) download,
   PasswordCubit Function() password,
   ColorCubit Function() color,
@@ -140,6 +164,13 @@ typedef ToolFactories = ({
   Base64Cubit Function() base64,
   UrlCubit Function() url,
   JsonCubit Function() json,
+  DeviceInfoCubit Function() deviceInfo,
+  BatteryCubit Function() battery,
+  StorageCubit Function() storage,
+  ScreenCubit Function() screen,
+  AccelerometerCubit Function() accelerometer,
+  GyroscopeCubit Function() gyroscope,
+  CompassCubit Function() compass,
   FilesCubit Function() files,
 });
 
@@ -303,6 +334,14 @@ GoRouter createRouter(FileSelection? galleryFiles, ToolFactories tools) {
             create: (_) => tools.counter(),
             child: const CounterScreen(),
           ),
+          Tool.uniqueLines => () => BlocProvider(
+            create: (_) => tools.lines(),
+            child: const LinesScreen(),
+          ),
+          Tool.sortLines => () => BlocProvider(
+            create: (_) => tools.sort(),
+            child: const SortScreen(),
+          ),
           Tool.fileDownload || Tool.videoDownload => () => BlocProvider(
             create: (_) => tools.download(
               entry == Tool.videoDownload
@@ -334,6 +373,33 @@ GoRouter createRouter(FileSelection? galleryFiles, ToolFactories tools) {
           Tool.json => () => BlocProvider(
             create: (_) => tools.json(),
             child: const JsonScreen(),
+          ),
+          Tool.deviceInfo => () => BlocProvider(
+            create: (_) => tools.deviceInfo()..initialize(),
+            child: const DeviceInfoScreen(),
+          ),
+          Tool.battery => () => BlocProvider(
+            create: (_) => tools.battery()..initialize(),
+            child: const BatteryScreen(),
+          ),
+          Tool.storage => () => BlocProvider(
+            create: (_) => tools.storage()..initialize(),
+            child: const StorageScreen(),
+          ),
+          Tool.screen => () => BlocProvider(
+            create: (_) => tools.screen()..initialize(),
+            child: const ScreenInfoScreen(),
+          ),
+          Tool.sensors => () => MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => tools.accelerometer()..initialize()),
+              BlocProvider(create: (_) => tools.gyroscope()..initialize()),
+            ],
+            child: const SensorsScreen(),
+          ),
+          Tool.compass => () => BlocProvider(
+            create: (_) => tools.compass()..initialize(),
+            child: const CompassScreen(),
           ),
           Tool.base64 => () => BlocProvider(
             create: (_) => tools.base64(),
@@ -379,7 +445,28 @@ GoRouter createRouter(FileSelection? galleryFiles, ToolFactories tools) {
             create: (_) => tools.metadata()..initialize(),
             child: const MetadataScreen(),
           ),
+          Tool.workflow => () => BlocProvider(
+            create: (_) => tools.workflows()..load(),
+            child: const WorkflowsScreen(),
+          ),
         }),
+      GoRoute(
+        path: workflowEditorPath,
+        redirect: _needsWorkflow,
+        builder: (_, state) => BlocProvider(
+          create: (_) => tools.workflowEditor(state.extra! as Workflow),
+          child: const WorkflowEditorScreen(),
+        ),
+      ),
+      GoRoute(
+        path: workflowRunPath,
+        redirect: _needsWorkflow,
+        builder: (_, state) => BlocProvider(
+          create: (_) =>
+              tools.workflowRun(state.extra! as Workflow)..initialize(),
+          child: const WorkflowRunScreen(),
+        ),
+      ),
       for (final entry in Tool.batched)
         GoRoute(
           path: entry.batchPath,
@@ -417,3 +504,7 @@ GoRouter createRouter(FileSelection? galleryFiles, ToolFactories tools) {
     ),
   );
 }
+
+/// These pages get their workflow from the list, never from a link.
+String? _needsWorkflow(BuildContext _, GoRouterState state) =>
+    state.extra is Workflow ? null : Tool.workflow.path;

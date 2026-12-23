@@ -4,7 +4,8 @@ import '../../../core/design/design.dart';
 import '../../../l10n/l10n.dart';
 import '../../images/domain/photo.dart' show ShareOrigin;
 import '../../images/presentation/photo_tool_view.dart' show shareFrom;
-import '../../utilities/presentation/utility_views.dart' show copyText;
+import '../../utilities/presentation/utility_views.dart'
+    show PasteField, copyText;
 import '../domain/image_text.dart';
 
 /// The text a tool found, in a field to correct. Every action uses what the
@@ -110,6 +111,47 @@ class _FoundTextState extends State<FoundText> {
       ),
     );
   }
+}
+
+/// The field of a tool that works on a list of lines.
+class LinesField extends StatefulWidget {
+  const LinesField({
+    super.key,
+    required this.rightToLeft,
+    required this.onChanged,
+  });
+
+  /// Null without letters.
+  final bool? rightToLeft;
+  final ValueChanged<String> onChanged;
+
+  @override
+  State<LinesField> createState() => _LinesFieldState();
+}
+
+/// Owns only the field's controller.
+class _LinesFieldState extends State<LinesField> {
+  final _text = TextEditingController();
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => PasteField(
+    label: context.l10n.countText,
+    controller: _text,
+    onChanged: widget.onChanged,
+    // A corrected word or a curly quote would make lines differ.
+    autocorrect: false,
+    textDirection: switch (widget.rightToLeft) {
+      true => TextDirection.rtl,
+      false => TextDirection.ltr,
+      null => null,
+    },
+  );
 }
 
 /// Text files that a tool saved earlier.

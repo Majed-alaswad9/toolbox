@@ -80,6 +80,15 @@ Accuracy was measured on part of [FLEURS](https://huggingface.co/datasets/google
 
 [characters](https://pub.dev/packages/characters) 1.4.x (Dart team, BSD-3-Clause) finds what a reader sees as one character. Flutter already includes it, so the app doesn't grow. It is now listed as a direct dependency because the counter uses it outside widgets.
 
+## Device tools
+
+No package. [device_info_plus](https://pub.dev/packages/device_info_plus) and [battery_plus](https://pub.dev/packages/battery_plus) cover two of the four pages, and storage and screen would still need native code, so one small channel reads all four.
+
+- The sensors use the same channel instead of [sensors_plus](https://pub.dev/packages/sensors_plus) and a compass package. Android's `SensorManager` needs a permission only above 200 readings a second, and Toolix takes about 15. iOS asks for nothing for `CMMotionManager` ([Apple](https://developer.apple.com/forums/thread/762886)) or for magnetic north.
+- Privacy: no permission, and no identifier such as a serial number, Android ID or the device's own name.
+- `ios/Runner/PrivacyInfo.xcprivacy` declares why the app reads disk space, which [Apple requires](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api): `85F4.1` to show it, and `E174.1` because the image and PDF tools check it before writing. Add a reason there before using another API on Apple's list.
+- `apple_models.dart` comes from `device_traits.db` in Xcode 26.6. Update it with each new Xcode.
+
 ## Downloads
 
 The file and video downloaders add three packages. Downloads must go on when the app is closed, which needs each system's own transfer service, and Flutter has none.
@@ -95,6 +104,10 @@ Privacy: the site in the link, and any site it redirects to, sees the device's I
 ## My files
 
 No package was added. iOS opens files with [Quick Look](https://developer.apple.com/documentation/quicklook/qlpreviewcontroller). Android uses `FileProvider` from AndroidX Core, which was already in the app. background_downloader can open files too, but its provider doesn't cover the folder of saved copies. No new permission.
+
+## Smart workflow
+
+The workflow tool uses [archive](https://pub.dev/packages/archive) 4.7.1 (MIT, pure Dart) to write and check ZIP files. It was already in the app through the image package and is now a direct dependency, so nothing is downloaded or linked in addition. It adds no permission and no native code. Images are stored without compressing again. The existing file_picker opens a shared JSON file and share_plus sends it.
 
 ## Images to PDF
 
@@ -187,6 +200,7 @@ Video conversion explicitly links the existing Media3 Muxer 1.9.0 (AndroidX, Apa
 | [share_plus](https://pub.dev/packages/share_plus) | 13.3.1 | BSD-3-Clause | Flutter Community, system share sheet for saved copies |
 | [file_picker](https://pub.dev/packages/file_picker) | 13.6.3 | MIT | Opens one or several images from the system file picker. file_selector returns whole files as bytes on Android, so conversion does not use it |
 | [image](https://pub.dev/packages/image) | 4.13.1 | MIT | Pure Dart TIFF decoding, PNG, GIF and WebP encoding, and scaling |
+| [archive](https://pub.dev/packages/archive) | 4.7.1 | MIT | Pure Dart, writes and checks the ZIP files of workflows. The image package uses it too |
 | [flutter_svg](https://pub.dev/packages/flutter_svg) | 2.6.0 | MIT | Draws SVG input. It does not follow external links |
 | [avif_native](https://pub.dev/packages/avif_native) | 0.2.0 | MIT, with BSD-2-Clause libavif, libaom and dav1d | AVIF decoding and encoding through FFI. See the risks below |
 | [AndroidX HeifWriter](https://developer.android.com/jetpack/androidx/releases/heifwriter) | 1.2.0 | Apache-2.0 | HEIC output on Android |

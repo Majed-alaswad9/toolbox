@@ -22,24 +22,31 @@ class MergeAudioScreen extends StatelessWidget {
       buildWhen: (a, b) =>
           a.job.sources != b.job.sources ||
           a.busy != b.busy ||
+          a.copy != b.copy ||
           a.phase == MergeAudioPhase.loading,
       builder: (context, state) {
         final sources = state.job.sources;
         if (state.phase == MergeAudioPhase.loading) return const AppLoading();
         if (sources.isEmpty) return const _Empty();
         final cubit = context.read<MergeAudioCubit>();
-        return ReorderableListView.builder(
-          padding: AppSpacing.gutter,
-          buildDefaultDragHandles: false,
-          header: const _Header(),
-          footer: const _Footer(),
-          itemCount: sources.length,
-          onReorderItem: cubit.move,
-          itemBuilder: (context, index) => _Source(
-            sources[index],
-            index,
-            key: ValueKey(sources[index].file.path),
-            busy: state.busy,
+        return AppPinnedAction(
+          action: state.copy == null ? const _Action() : null,
+          child: ReorderableListView.builder(
+            padding: AppSpacing.gutter,
+            buildDefaultDragHandles: false,
+            header: const Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [_Result(), _Header()],
+            ),
+            footer: const _Footer(),
+            itemCount: sources.length,
+            onReorderItem: cubit.move,
+            itemBuilder: (context, index) => _Source(
+              sources[index],
+              index,
+              key: ValueKey(sources[index].file.path),
+              busy: state.busy,
+            ),
           ),
         );
       },
@@ -169,7 +176,7 @@ class _Footer extends StatelessWidget {
   Widget build(BuildContext context) => const Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     spacing: AppSpacing.lg,
-    children: [_Add(), _Options(), _Action(), _Messages()],
+    children: [_Add(), _Options(), _Clear()],
   );
 }
 
@@ -259,6 +266,83 @@ class _Options extends StatelessWidget {
   }
 }
 
+class _Clear extends StatelessWidget {
+  const _Clear();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<MergeAudioCubit>();
+    final (phase, saved) = context.select(
+      (MergeAudioCubit c) => (c.state.phase, c.state.copy != null),
+    );
+    final idle = phase == MergeAudioPhase.idle;
+    if (saved || !idle && phase != MergeAudioPhase.picking) {
+      return const SizedBox.shrink();
+    }
+    return AppTextButton(
+      context.l10n.clearAll,
+      onPressed: idle ? cubit.clear : null,
+    );
+  }
+}
+
+/// The saved file, at the top of the page.
+class _Result extends StatelessWidget {
+  const _Result();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.l10n;
+    final cubit = context.read<MergeAudioCubit>();
+    final (copy, job) = context.select(
+      (MergeAudioCubit c) => (c.state.copy, c.state.job),
+    );
+    if (copy == null) return const SizedBox.shrink();
+    final failed = context.select(
+      (MergeAudioCubit c) => c.state.failure != null || c.state.notice != null,
+    );
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.md,
+        children: [
+          AppCard(
+            child: ProcessingResultView(
+              title: s.savedInApp,
+              action: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppSpacing.sm,
+                children: [
+                  Builder(
+                    builder: (context) => AppButton(
+                      s.audioShare,
+                      icon: Icons.ios_share_rounded,
+                      onPressed: () => shareFrom(
+                        context,
+                        (origin) => cubit.share(copy, origin),
+                      ),
+                    ),
+                  ),
+                  AppTextButton(s.audioMergeNew, onPressed: cubit.clear),
+                ],
+              ),
+              child: AppFilePreview(
+                name: copy.name,
+                bytes: copy.bytes,
+                detail: clock(job.duration),
+                thumbnail: const AppGlyph(Icons.audio_file_outlined),
+              ),
+            ),
+          ),
+          if (failed) const _Messages(),
+        ],
+      ),
+    );
+  }
+}
+
+/// The main button, or the progress it started, below the last messages.
 class _Action extends StatelessWidget {
   const _Action();
 
@@ -266,13 +350,13 @@ class _Action extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = context.l10n;
     final cubit = context.read<MergeAudioCubit>();
-    final (phase, progress, copy, canMerge, job) = context.select(
+    final (phase, progress, canMerge, job, failed) = context.select(
       (MergeAudioCubit c) => (
         c.state.phase,
         c.state.progress,
-        c.state.copy,
         c.state.canMerge,
         c.state.job,
+        c.state.failure != null || c.state.notice != null,
       ),
     );
     if (phase
@@ -289,39 +373,12 @@ class _Action extends StatelessWidget {
         onCancel: phase == MergeAudioPhase.merging ? cubit.cancel : null,
       );
     }
-    if (copy != null) {
-      return AppCard(
-        child: ProcessingResultView(
-          title: s.savedInApp,
-          action: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppSpacing.sm,
-            children: [
-              Builder(
-                builder: (context) => AppButton(
-                  s.audioShare,
-                  icon: Icons.ios_share_rounded,
-                  onPressed: () =>
-                      shareFrom(context, (origin) => cubit.share(copy, origin)),
-                ),
-              ),
-              AppTextButton(s.audioMergeNew, onPressed: cubit.clear),
-            ],
-          ),
-          child: AppFilePreview(
-            name: copy.name,
-            bytes: copy.bytes,
-            detail: clock(job.duration),
-            thumbnail: const AppGlyph(Icons.audio_file_outlined),
-          ),
-        ),
-      );
-    }
     final problem = job.problem;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.md,
       children: [
+        if (failed) const _Messages(),
         Semantics(
           liveRegion: true,
           child: problem != null
@@ -337,10 +394,6 @@ class _Action extends StatelessWidget {
           s.audioMergeAction,
           icon: Icons.merge_rounded,
           onPressed: canMerge ? cubit.merge : null,
-        ),
-        AppTextButton(
-          s.clearAll,
-          onPressed: phase == MergeAudioPhase.idle ? cubit.clear : null,
         ),
       ],
     );

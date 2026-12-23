@@ -126,13 +126,19 @@ Uint8List _scale(img.Image image, PixelSize size) {
   return rgba.toUint8List();
 }
 
-/// Writes the formats without a system encoder on both platforms.
-void writeRaster(Raster raster, PhotoFormat format, String path) {
+/// Writes the formats without a system encoder on both platforms. [quality]
+/// from 40 to 90 trades quality for a smaller WebP or AVIF file.
+void writeRaster(
+  Raster raster,
+  PhotoFormat format,
+  String path, {
+  int? quality,
+}) {
   final bytes = switch (format) {
     PhotoFormat.png => _png(raster),
     PhotoFormat.gif => _gif(raster),
-    PhotoFormat.webp => _webp(raster),
-    PhotoFormat.avif => _avif(raster),
+    PhotoFormat.webp => _webp(raster, quality ?? 94),
+    PhotoFormat.avif => _avif(raster, quality ?? 90),
     PhotoFormat.bmp => _bmp(raster),
     PhotoFormat.tiff => _tiff(raster),
     PhotoFormat.jpeg ||
@@ -146,7 +152,7 @@ Uint8List _png(Raster raster) =>
     img.PngEncoder(level: 4)
         .encode(_image(raster.frames.first.rgba, raster.size));
 
-Uint8List _webp(Raster raster) {
+Uint8List _webp(Raster raster, int quality) {
   img.Image? animation;
   for (final frame in raster.frames) {
     final image = _image(frame.rgba, raster.size)
@@ -161,13 +167,14 @@ Uint8List _webp(Raster raster) {
   }
   return img.WebPEncoder(
     lossless: false,
-    quality: 94,
+    quality: quality,
     method: 4,
     exact: false,
   ).encode(animation!);
 }
 
-Uint8List _avif(Raster raster) => encodeAvifFrames(
+/// AV1 counts the other way, from 0 for the best to 63. 90 means 8 to 20.
+Uint8List _avif(Raster raster, int quality) => encodeAvifFrames(
   width: raster.size.width,
   height: raster.size.height,
   frames: [
@@ -176,8 +183,8 @@ Uint8List _avif(Raster raster) => encodeAvifFrames(
   ],
   options: AvifEncodeOptions(
     speed: 8,
-    minQuantizer: 8,
-    maxQuantizer: 20,
+    minQuantizer: 8 + (90 - quality) * 4 ~/ 5,
+    maxQuantizer: 20 + (90 - quality) * 4 ~/ 5,
     minQuantizerAlpha: 0,
     maxQuantizerAlpha: 8,
     repetitionCount: raster.repeats,

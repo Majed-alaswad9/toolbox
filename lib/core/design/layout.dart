@@ -32,6 +32,63 @@ class AppScaffold extends StatelessWidget {
   );
 }
 
+/// Keeps a page's main action in reach below its scrolling [child].
+class AppPinnedAction extends StatefulWidget {
+  const AppPinnedAction({super.key, required this.child, this.action});
+  final Widget child;
+
+  /// The button with its hints, progress and failures, which would otherwise
+  /// appear out of sight. Once it is gone the page returns to its top, where
+  /// results are shown.
+  final Widget? action;
+
+  @override
+  State<AppPinnedAction> createState() => _AppPinnedActionState();
+}
+
+class _AppPinnedActionState extends State<AppPinnedAction> {
+  @override
+  void didUpdateWidget(AppPinnedAction old) {
+    super.didUpdateWidget(old);
+    if (old.action == null || widget.action != null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final scroll = PrimaryScrollController.maybeOf(context);
+      if (scroll != null && scroll.hasClients) scroll.jumpTo(0);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(child: widget.child),
+        if (widget.action case final action?)
+          ConstrainedBox(
+            // Large text or an open keyboard must not hide the page.
+            constraints: BoxConstraints(maxHeight: box.maxHeight / 2),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border(
+                  top: BorderSide(color: context.colors.outlineVariant),
+                ),
+              ),
+              child: SingleChildScrollView(
+                primary: false,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.lg,
+                  vertical: AppSpacing.md,
+                ),
+                child: action,
+              ),
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
 enum TextRole { display, headline, title, body, hint, label, code }
 
 class AppText extends StatelessWidget {
@@ -42,12 +99,17 @@ class AppText extends StatelessWidget {
     this.color,
     this.maxLines,
     this.align,
+    this.heading,
   });
   final String text;
   final TextRole role;
   final Color? color;
   final int? maxLines;
   final TextAlign? align;
+
+  /// Read out as a heading, so screen readers can jump between sections.
+  /// Titles are headings unless this is false, as for values and links.
+  final bool? heading;
   @override
   Widget build(BuildContext context) {
     final type = Theme.of(context).textTheme;
@@ -62,7 +124,7 @@ class AppText extends StatelessWidget {
         height: 1.5,
       ),
     };
-    return Text(
+    final content = Text(
       text,
       style: style?.copyWith(
         color:
@@ -73,6 +135,10 @@ class AppText extends StatelessWidget {
       maxLines: maxLines,
       overflow: maxLines == null ? null : TextOverflow.ellipsis,
     );
+    return heading ?? role == TextRole.title
+        // A container keeps neighbouring text out of the heading.
+        ? Semantics(container: true, header: true, child: content)
+        : content;
   }
 }
 
@@ -96,7 +162,14 @@ class AppCard extends StatelessWidget {
       clipBehavior: onTap == null ? Clip.none : Clip.antiAlias,
       child: onTap == null
           ? content
-          : InkWell(onTap: onTap, onLongPress: onLongPress, child: content),
+          : Semantics(
+              button: true,
+              child: InkWell(
+                onTap: onTap,
+                onLongPress: onLongPress,
+                child: content,
+              ),
+            ),
     );
   }
 }

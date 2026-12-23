@@ -121,11 +121,6 @@ class GifOptions extends StatelessWidget {
             ],
           ),
         ),
-        AppButton(
-          s.gifAction,
-          icon: Icons.gif_box_outlined,
-          onPressed: cubit.process,
-        ),
       ],
     );
   }

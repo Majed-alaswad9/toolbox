@@ -47,7 +47,7 @@ class LocalPhotos implements PhotoRepository {
       return picked == null ? null : await _prepare(picked, anyFormat);
     } catch (error) {
       if (picked != null) await _files.discardTemporary(picked.path);
-      throw _failure(error, PhotoFailure.read);
+      throw failureOf(error, PhotoFailure.read);
     }
   }
 
@@ -69,7 +69,7 @@ class LocalPhotos implements PhotoRepository {
           ? [?await _picker.pick()]
           : await _picker.pickMany(limit);
     } catch (error) {
-      throw _failure(error, PhotoFailure.read);
+      throw failureOf(error, PhotoFailure.read);
     }
     final photos = <Photo>[];
     var failed = 0;
@@ -86,7 +86,7 @@ class LocalPhotos implements PhotoRepository {
         } catch (error) {
           await _files.discardTemporary(file.path);
           failed++;
-          failure ??= _failure(error, PhotoFailure.read);
+          failure ??= failureOf(error, PhotoFailure.read);
         }
       }
     }
@@ -103,7 +103,7 @@ class LocalPhotos implements PhotoRepository {
     try {
       return await _transcoder.metadata(source);
     } catch (error) {
-      throw _failure(error, PhotoFailure.read);
+      throw failureOf(error, PhotoFailure.read);
     }
   }
 
@@ -173,11 +173,11 @@ class LocalPhotos implements PhotoRepository {
         return (name: name, path: result.path, bytes: bytes);
       });
     } catch (error) {
-      throw _failure(error, PhotoFailure.process);
+      throw failureOf(error, PhotoFailure.process);
     }
   }
 
-  static PhotoFailure _failure(Object error, PhotoFailure fallback) {
+  static PhotoFailure failureOf(Object error, PhotoFailure fallback) {
     if (error is PhotoFailure) return error;
     if (error is OutOfMemoryError) return PhotoFailure.tooLarge;
     return switch (AppFailure.from(error)) {

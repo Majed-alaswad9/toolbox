@@ -20,6 +20,7 @@ class ImagesToPdfScreen extends StatelessWidget {
       buildWhen: (a, b) =>
           a.photos != b.photos ||
           a.busy != b.busy ||
+          a.copy != b.copy ||
           (a.phase == PdfPhase.loading) != (b.phase == PdfPhase.loading),
       builder: (context, state) {
         if (state.phase == PdfPhase.loading) return const AppLoading();
@@ -36,18 +37,24 @@ class ImagesToPdfScreen extends StatelessWidget {
           );
         }
         final cubit = context.read<ImagesToPdfCubit>();
-        return ReorderableListView.builder(
-          padding: AppSpacing.gutter,
-          buildDefaultDragHandles: false,
-          header: const _Header(),
-          footer: const _Footer(),
-          itemCount: photos.length,
-          onReorderItem: cubit.move,
-          itemBuilder: (context, index) => _PageTile(
-            photos[index],
-            index,
-            key: ValueKey(photos[index].path),
-            busy: state.busy,
+        return AppPinnedAction(
+          action: state.copy == null ? const _Action() : null,
+          child: ReorderableListView.builder(
+            padding: AppSpacing.gutter,
+            buildDefaultDragHandles: false,
+            header: const Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [_Result(), _Header()],
+            ),
+            footer: const _Footer(),
+            itemCount: photos.length,
+            onReorderItem: cubit.move,
+            itemBuilder: (context, index) => _PageTile(
+              photos[index],
+              index,
+              key: ValueKey(photos[index].path),
+              busy: state.busy,
+            ),
           ),
         );
       },
@@ -199,7 +206,7 @@ class _Footer extends StatelessWidget {
   Widget build(BuildContext context) => const Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     spacing: AppSpacing.lg,
-    children: [_Add(), _Options(), _Action(), _Messages()],
+    children: [_Add(), _Options(), _Clear()],
   );
 }
 
@@ -284,6 +291,82 @@ class _Options extends StatelessWidget {
   }
 }
 
+class _Clear extends StatelessWidget {
+  const _Clear();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<ImagesToPdfCubit>();
+    final (phase, saved) = context.select(
+      (ImagesToPdfCubit c) => (c.state.phase, c.state.copy != null),
+    );
+    final idle = phase == PdfPhase.idle;
+    if (saved || !idle && phase != PdfPhase.picking) {
+      return const SizedBox.shrink();
+    }
+    return AppTextButton(
+      context.l10n.clearAll,
+      onPressed: idle ? cubit.clear : null,
+    );
+  }
+}
+
+/// The saved file, at the top of the page.
+class _Result extends StatelessWidget {
+  const _Result();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.l10n;
+    final cubit = context.read<ImagesToPdfCubit>();
+    final copy = context.select((ImagesToPdfCubit c) => c.state.copy);
+    if (copy == null) return const SizedBox.shrink();
+    final (:pdf, :pages) = copy;
+    final failed = context.select(
+      (ImagesToPdfCubit c) => c.state.failure != null || c.state.notice != null,
+    );
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.md,
+        children: [
+          AppCard(
+            child: ProcessingResultView(
+              title: s.savedInApp,
+              action: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppSpacing.sm,
+                children: [
+                  Builder(
+                    builder: (context) => AppButton(
+                      s.pdfShare,
+                      icon: Icons.ios_share_rounded,
+                      onPressed: () => shareFrom(
+                        context,
+                        (origin) => cubit.share(pdf, origin),
+                      ),
+                    ),
+                  ),
+                  AppTextButton(s.pdfNew, onPressed: cubit.clear),
+                ],
+              ),
+              child: AppFilePreview(
+                name: pdf.name,
+                bytes: pdf.bytes,
+                detail: s.pdfSummary(pages),
+                thumbnail: const AppGlyph(Icons.picture_as_pdf_outlined),
+              ),
+            ),
+          ),
+          if (failed) const _Messages(),
+        ],
+      ),
+    );
+  }
+}
+
+/// The main button, or the progress it started, below the last messages.
 class _Action extends StatelessWidget {
   const _Action();
 
@@ -291,9 +374,13 @@ class _Action extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = context.l10n;
     final cubit = context.read<ImagesToPdfCubit>();
-    final (phase, progress, copy, canCreate) = context.select(
-      (ImagesToPdfCubit c) =>
-          (c.state.phase, c.state.progress, c.state.copy, c.state.canCreate),
+    final (phase, progress, canCreate, failed) = context.select(
+      (ImagesToPdfCubit c) => (
+        c.state.phase,
+        c.state.progress,
+        c.state.canCreate,
+        c.state.failure != null || c.state.notice != null,
+      ),
     );
     if (phase
         case PdfPhase.creating || PdfPhase.cancelling || PdfPhase.committing) {
@@ -307,46 +394,15 @@ class _Action extends StatelessWidget {
         onCancel: phase == PdfPhase.creating ? cubit.cancel : null,
       );
     }
-    if (copy case (:final pdf, :final pages)) {
-      return AppCard(
-        child: ProcessingResultView(
-          title: s.savedInApp,
-          action: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppSpacing.sm,
-            children: [
-              Builder(
-                builder: (context) => AppButton(
-                  s.pdfShare,
-                  icon: Icons.ios_share_rounded,
-                  onPressed: () =>
-                      shareFrom(context, (origin) => cubit.share(pdf, origin)),
-                ),
-              ),
-              AppTextButton(s.pdfNew, onPressed: cubit.clear),
-            ],
-          ),
-          child: AppFilePreview(
-            name: pdf.name,
-            bytes: pdf.bytes,
-            detail: s.pdfSummary(pages),
-            thumbnail: const AppGlyph(Icons.picture_as_pdf_outlined),
-          ),
-        ),
-      );
-    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.sm,
       children: [
+        if (failed) const _Messages(),
         AppButton(
           s.pdfCreate,
           icon: Icons.picture_as_pdf_outlined,
           onPressed: canCreate ? cubit.create : null,
-        ),
-        AppTextButton(
-          s.clearAll,
-          onPressed: phase == PdfPhase.idle ? cubit.clear : null,
         ),
       ],
     );

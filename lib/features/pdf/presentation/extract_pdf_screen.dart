@@ -19,6 +19,7 @@ class ExtractPdfScreen extends StatelessWidget {
     body: BlocBuilder<ExtractPdfCubit, ExtractPdfState>(
       buildWhen: (a, b) =>
           (a.file == null) != (b.file == null) ||
+          (a.copy == null) != (b.copy == null) ||
           (a.phase == PdfPhase.loading) != (b.phase == PdfPhase.loading),
       builder: (context, state) {
         if (state.phase == PdfPhase.loading) return const AppLoading();
@@ -34,30 +35,31 @@ class ExtractPdfScreen extends StatelessWidget {
           );
         }
         const gap = SizedBox(height: AppSpacing.lg);
-        return CustomScrollView(
-          slivers: [
-            SliverPadding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                AppSpacing.lg,
-                AppSpacing.lg,
-                AppSpacing.lg,
-                AppSpacing.md,
+        return AppPinnedAction(
+          action: state.copy == null ? const _Action() : null,
+          child: CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  AppSpacing.lg,
+                  AppSpacing.lg,
+                  AppSpacing.lg,
+                  AppSpacing.md,
+                ),
+                sliver: SliverList.list(
+                  children: const [_Result(), _File(), gap, _Selection()],
+                ),
               ),
-              sliver: SliverList.list(
-                children: const [_File(), gap, _Selection()],
+              const SliverPadding(
+                padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                sliver: _Grid(),
               ),
-            ),
-            const SliverPadding(
-              padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-              sliver: _Grid(),
-            ),
-            SliverPadding(
-              padding: AppSpacing.gutter,
-              sliver: SliverList.list(
-                children: const [_Action(), _Messages(), gap, _Recent()],
+              SliverPadding(
+                padding: AppSpacing.gutter,
+                sliver: SliverList.list(children: const [_Recent()]),
               ),
-            ),
-          ],
+            ],
+          ),
         );
       },
     ),
@@ -151,6 +153,7 @@ class _Selection extends StatelessWidget {
                 child: AppText(
                   s.pdfSelected(count, total),
                   role: TextRole.title,
+                  heading: false,
                 ),
               ),
             ),
@@ -342,6 +345,62 @@ class _PageCell extends StatelessWidget {
   }
 }
 
+/// The saved file, at the top of the page.
+class _Result extends StatelessWidget {
+  const _Result();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.l10n;
+    final cubit = context.read<ExtractPdfCubit>();
+    final copy = context.select((ExtractPdfCubit c) => c.state.copy);
+    if (copy == null) return const SizedBox.shrink();
+    final (:pdf, :pages) = copy;
+    final failed = context.select(
+      (ExtractPdfCubit c) => c.state.failure != null,
+    );
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.md,
+        children: [
+          AppCard(
+            child: ProcessingResultView(
+              title: s.savedInApp,
+              action: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppSpacing.sm,
+                children: [
+                  Builder(
+                    builder: (context) => AppButton(
+                      s.pdfShare,
+                      icon: Icons.ios_share_rounded,
+                      onPressed: () => shareFrom(
+                        context,
+                        (origin) => cubit.share(pdf, origin),
+                      ),
+                    ),
+                  ),
+                  AppTextButton(s.pdfExtractNew, onPressed: cubit.clear),
+                ],
+              ),
+              child: AppFilePreview(
+                name: pdf.name,
+                bytes: pdf.bytes,
+                detail: s.pdfSummary(pages),
+                thumbnail: const AppGlyph(Icons.picture_as_pdf_outlined),
+              ),
+            ),
+          ),
+          if (failed) const _Messages(),
+        ],
+      ),
+    );
+  }
+}
+
+/// The main button, or the progress it started, below the last failure.
 class _Action extends StatelessWidget {
   const _Action();
 
@@ -349,12 +408,12 @@ class _Action extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = context.l10n;
     final cubit = context.read<ExtractPdfCubit>();
-    final (phase, progress, copy, canSave, count, everyPage) = context.select(
+    final (phase, progress, canSave, failed, count, everyPage) = context.select(
       (ExtractPdfCubit c) => (
         c.state.phase,
         c.state.progress,
-        c.state.copy,
         c.state.canSave,
+        c.state.failure != null,
         c.state.selected.length,
         c.state.everyPage,
       ),
@@ -371,38 +430,11 @@ class _Action extends StatelessWidget {
         onCancel: phase == PdfPhase.creating ? cubit.cancel : null,
       );
     }
-    if (copy case (:final pdf, :final pages)) {
-      return AppCard(
-        child: ProcessingResultView(
-          title: s.savedInApp,
-          action: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppSpacing.sm,
-            children: [
-              Builder(
-                builder: (context) => AppButton(
-                  s.pdfShare,
-                  icon: Icons.ios_share_rounded,
-                  onPressed: () =>
-                      shareFrom(context, (origin) => cubit.share(pdf, origin)),
-                ),
-              ),
-              AppTextButton(s.pdfExtractNew, onPressed: cubit.clear),
-            ],
-          ),
-          child: AppFilePreview(
-            name: pdf.name,
-            bytes: pdf.bytes,
-            detail: s.pdfSummary(pages),
-            thumbnail: const AppGlyph(Icons.picture_as_pdf_outlined),
-          ),
-        ),
-      );
-    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.sm,
       children: [
+        if (failed) const _Messages(),
         AppButton(
           s.pdfExtractSave,
           icon: Icons.save_alt_rounded,

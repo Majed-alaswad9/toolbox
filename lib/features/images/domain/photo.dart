@@ -70,6 +70,10 @@ enum PhotoFormat {
   bool get native => this == jpeg || this == png || this == heif;
   bool get supportsAnimation => this == gif || this == webp || this == avif;
 
+  /// A lower quality makes the file smaller at the same dimensions.
+  bool get lossy =>
+      this == jpeg || this == heif || this == webp || this == avif;
+
   /// Flutter cannot show a saved copy of this format on every device.
   bool get needsPreview =>
       this == heif || this == avif || this == svg || this == tiff;
@@ -241,6 +245,9 @@ enum PhotoFailure implements Exception {
   busy,
   cancelled,
   noReduction,
+
+  /// No usable copy is as small as the user asked for.
+  targetSize,
   noSubject,
   noText,
   noCamera,

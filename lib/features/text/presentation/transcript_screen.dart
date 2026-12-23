@@ -180,6 +180,7 @@ class _Recording extends StatelessWidget {
             builder: (context, seconds) => AppText(
               wholeClock(Duration(seconds: seconds)),
               role: TextRole.title,
+              heading: false,
               align: TextAlign.center,
             ),
           ),

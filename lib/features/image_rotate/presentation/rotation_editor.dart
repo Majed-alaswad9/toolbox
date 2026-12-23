@@ -152,6 +152,7 @@ class _Controls extends StatelessWidget {
           child: AppText(
             _degrees(angle.quarterTurns * 900 + angle.tenths),
             role: TextRole.title,
+            heading: false,
             color: marker,
           ),
         ),

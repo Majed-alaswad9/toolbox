@@ -36,9 +36,13 @@ import 'features/pdf/presentation/merge_pdf_cubit.dart';
 import 'features/pdf/presentation/pdf_to_images_cubit.dart';
 import 'features/pdf/presentation/reorder_pdf_cubit.dart';
 import 'features/pdf/presentation/images_to_pdf_cubit.dart';
+import 'features/device/presentation/detail_cubit.dart';
+import 'features/device/presentation/live_cubit.dart';
 import 'features/settings/presentation/settings_cubit.dart';
 import 'features/text/presentation/counter_cubit.dart';
 import 'features/text/presentation/image_text_cubit.dart';
+import 'features/text/presentation/lines_cubit.dart';
+import 'features/text/presentation/sort_cubit.dart';
 import 'features/text/presentation/speech_cubit.dart';
 import 'features/text/presentation/transcript_cubit.dart';
 import 'features/utilities/presentation/password_cubit.dart';
@@ -49,6 +53,9 @@ import 'features/utilities/presentation/base64_cubit.dart';
 import 'features/utilities/presentation/json_cubit.dart';
 import 'features/utilities/presentation/url_cubit.dart';
 import 'features/utilities/presentation/uuid_cubit.dart';
+import 'features/workflows/presentation/workflow_editor_cubit.dart';
+import 'features/workflows/presentation/workflow_run_cubit.dart';
+import 'features/workflows/presentation/workflows_cubit.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -94,6 +101,10 @@ Future<void> main() async {
         compressionBatch: () => services<CompressionBatchCubit>(),
         resizeBatch: () => services<ResizeBatchCubit>(),
         convertBatch: () => services<ConvertBatchCubit>(),
+        workflows: () => services<WorkflowsCubit>(),
+        workflowEditor: (workflow) =>
+            services<WorkflowEditorCubit>(param1: workflow),
+        workflowRun: (workflow) => services<WorkflowRunCubit>(param1: workflow),
         speed: () => services<SpeedTestCubit>(),
         network: () => services<NetworkInfoCubit>(),
         dns: () => services<DnsCubit>(),
@@ -110,6 +121,8 @@ Future<void> main() async {
         speech: () => services<SpeechCubit>(),
         transcript: () => services<TranscriptCubit>(),
         counter: () => services<CounterCubit>(),
+        lines: () => services<LinesCubit>(),
+        sort: () => services<SortCubit>(),
         download: (kind) => services<DownloadCubit>(param1: kind),
         password: () => services<PasswordCubit>(),
         color: () => services<ColorCubit>(),
@@ -119,6 +132,13 @@ Future<void> main() async {
         base64: () => services<Base64Cubit>(),
         url: () => services<UrlCubit>(),
         json: () => services<JsonCubit>(),
+        deviceInfo: () => services<DeviceInfoCubit>(),
+        battery: () => services<BatteryCubit>(),
+        storage: () => services<StorageCubit>(),
+        screen: () => services<ScreenCubit>(),
+        accelerometer: () => services<AccelerometerCubit>(),
+        gyroscope: () => services<GyroscopeCubit>(),
+        compass: () => services<CompassCubit>(),
         files: () => services<FilesCubit>(),
       ),
       downloads: services<Downloads>(),

@@ -4097,6 +4097,116 @@ class AppLocalizationsEn extends AppLocalizations {
       'Counted on your device. The text isn’t saved or sent.';
 
   @override
+  String get linesTool => 'Remove duplicate lines';
+
+  @override
+  String get toolLines => 'Duplicate lines';
+
+  @override
+  String get linesHint => 'Keep each line of a list once';
+
+  @override
+  String get linesWords =>
+      'remove duplicate duplicates repeated lines list unique dedupe deduplicate';
+
+  @override
+  String get linesCase => 'Treat A and a as the same';
+
+  @override
+  String get linesEdges => 'Ignore spaces at the start and end';
+
+  @override
+  String get linesBlank => 'Remove blank lines';
+
+  @override
+  String get linesResult => 'Without duplicates';
+
+  @override
+  String get linesNone => 'No duplicate lines';
+
+  @override
+  String linesRepeated(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Duplicates removed: $countString';
+  }
+
+  @override
+  String linesBlankRemoved(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Blank lines removed: $countString';
+  }
+
+  @override
+  String linesKept(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Lines left: $countString';
+  }
+
+  @override
+  String get linesRules =>
+      'The first of the same lines stays as written, and the order doesn’t change. Blank lines stay unless you remove them.';
+
+  @override
+  String get linesLocal => 'Done on your device. The text isn’t saved or sent.';
+
+  @override
+  String get sortTool => 'Text sorter';
+
+  @override
+  String get sortHint => 'Put the lines of a list in order';
+
+  @override
+  String get sortWords =>
+      'sort sorter order lines list alphabetical alphabetize a-z numbers length';
+
+  @override
+  String get sortLetters => 'By letters';
+
+  @override
+  String get sortNumbers => 'By numbers';
+
+  @override
+  String get sortLength => 'By length';
+
+  @override
+  String get sortLettersReverse => 'From Z to A';
+
+  @override
+  String get sortNumbersReverse => 'Largest first';
+
+  @override
+  String get sortLengthReverse => 'Longest first';
+
+  @override
+  String get sortResult => 'Sorted text';
+
+  @override
+  String sortCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Lines: $countString';
+  }
+
+  @override
+  String get sortRules =>
+      'By letters, numbers come first, then Latin and Arabic letters, and 2 comes before 10. By numbers uses the first number in each line, and lines without one come last. Blank lines are left out.';
+
+  @override
+  String get sortLocal =>
+      'Sorted on your device. The text isn’t saved or sent.';
+
+  @override
   String get base64Tool => 'Base64';
 
   @override
@@ -4269,4 +4379,602 @@ class AppLocalizationsEn extends AppLocalizations {
   String jsonProblem(int line, int column, String problem) {
     return 'Line $line, column $column: $problem';
   }
+
+  @override
+  String get categoryDevice => 'Device';
+
+  @override
+  String get deviceInfo => 'Device information';
+
+  @override
+  String get toolDevice => 'Device info';
+
+  @override
+  String get deviceHint => 'Model, manufacturer and system';
+
+  @override
+  String get deviceWords =>
+      'device information info phone tablet model manufacturer brand os system version android ios build api';
+
+  @override
+  String get deviceModel => 'Model';
+
+  @override
+  String get deviceCode => 'Model code';
+
+  @override
+  String get deviceMaker => 'Manufacturer';
+
+  @override
+  String get deviceSystem => 'System';
+
+  @override
+  String get deviceApi => 'API level';
+
+  @override
+  String get devicePatch => 'Security update';
+
+  @override
+  String get deviceBuild => 'Build number';
+
+  @override
+  String get deviceCopy => 'Copy details';
+
+  @override
+  String get deviceCopied => 'Details copied.';
+
+  @override
+  String get deviceReadFailed => 'Couldn’t read these details.';
+
+  @override
+  String get deviceLocal => 'Read on your device. Nothing is saved or sent.';
+
+  @override
+  String get batteryInfo => 'Battery information';
+
+  @override
+  String get toolBattery => 'Battery';
+
+  @override
+  String get batteryHint => 'Level and charging state';
+
+  @override
+  String get batteryWords =>
+      'battery level percentage charge charging charger power health temperature saver';
+
+  @override
+  String get batteryLevel => 'Battery level';
+
+  @override
+  String get batteryUnknown => 'Unknown';
+
+  @override
+  String get batteryCharging => 'Charging';
+
+  @override
+  String get batteryFull => 'Fully charged';
+
+  @override
+  String get batteryUnplugged => 'Not connected to power';
+
+  @override
+  String get batteryIdle => 'Connected, not charging';
+
+  @override
+  String get batterySource => 'Power source';
+
+  @override
+  String get batteryAc => 'Charger';
+
+  @override
+  String get batteryWireless => 'Wireless';
+
+  @override
+  String get batteryDock => 'Dock';
+
+  @override
+  String get batteryUntilFull => 'Until full';
+
+  @override
+  String get batterySaver => 'Power saving';
+
+  @override
+  String get batteryOn => 'On';
+
+  @override
+  String get batteryOff => 'Off';
+
+  @override
+  String get batteryHealth => 'Condition';
+
+  @override
+  String get batteryGood => 'Good';
+
+  @override
+  String get batteryHot => 'Too hot';
+
+  @override
+  String get batteryCold => 'Too cold';
+
+  @override
+  String get batteryDead => 'Worn out';
+
+  @override
+  String get batteryVoltage => 'Voltage too high';
+
+  @override
+  String get batteryFailure => 'Unknown fault';
+
+  @override
+  String get batteryTemperature => 'Temperature';
+
+  @override
+  String get batteryRounded =>
+      'iOS gives apps only an approximate level, so it can differ a little from the status bar.';
+
+  @override
+  String get batteryMissing => 'This device doesn’t report a battery level.';
+
+  @override
+  String get storageInfo => 'Storage information';
+
+  @override
+  String get toolStorage => 'Storage';
+
+  @override
+  String get storageHint => 'Total, used and available space';
+
+  @override
+  String get storageWords =>
+      'storage space disk memory free used available total gb capacity';
+
+  @override
+  String get storageTotal => 'Total';
+
+  @override
+  String get storageUsed => 'Used';
+
+  @override
+  String get storageAvailable => 'Available';
+
+  @override
+  String get storageRules =>
+      'The device’s own storage, without memory cards. The system counts as used. Settings may show slightly different numbers.';
+
+  @override
+  String get screenInfo => 'Screen information';
+
+  @override
+  String get toolScreen => 'Screen';
+
+  @override
+  String get screenHint => 'Resolution and pixel ratio';
+
+  @override
+  String get screenWords =>
+      'screen display resolution pixel ratio density dpi ppi refresh rate hz size';
+
+  @override
+  String get screenPixels => 'Resolution in pixels';
+
+  @override
+  String get screenResolution => 'Resolution';
+
+  @override
+  String get screenDrawn => 'Drawn at';
+
+  @override
+  String get screenRatio => 'Pixel ratio';
+
+  @override
+  String get screenLogical => 'Size for apps';
+
+  @override
+  String get screenRefresh => 'Highest refresh rate';
+
+  @override
+  String get screenDensity => 'Density';
+
+  @override
+  String get screenRules =>
+      'Width × height, held upright. The pixel ratio says how many pixels make one unit in apps, and follows the display size in Settings on Android.';
+
+  @override
+  String gigabytes(double size) {
+    final intl.NumberFormat sizeNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String sizeString = sizeNumberFormat.format(size);
+
+    return '$sizeString GB';
+  }
+
+  @override
+  String batteryCelsius(double degrees) {
+    final intl.NumberFormat degreesNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String degreesString = degreesNumberFormat.format(degrees);
+
+    return '$degreesString °C';
+  }
+
+  @override
+  String batteryMinutes(int minutes) {
+    return 'About $minutes min';
+  }
+
+  @override
+  String storageFree(String size) {
+    return '$size available';
+  }
+
+  @override
+  String storageShare(String share) {
+    return '$share used';
+  }
+
+  @override
+  String screenHertz(int rate) {
+    return '$rate Hz';
+  }
+
+  @override
+  String screenDpi(int dpi) {
+    return '$dpi dpi';
+  }
+
+  @override
+  String batteryHours(int hours, int minutes) {
+    return 'About $hours h $minutes min';
+  }
+
+  @override
+  String get sensorInfo => 'Sensor information';
+
+  @override
+  String get toolSensors => 'Sensors';
+
+  @override
+  String get sensorHint => 'Accelerometer and gyroscope, live';
+
+  @override
+  String get sensorWords =>
+      'sensors sensor accelerometer gyroscope gyro acceleration rotation motion gravity tilt axes xyz';
+
+  @override
+  String get sensorAccelerometer => 'Accelerometer';
+
+  @override
+  String get sensorGyroscope => 'Gyroscope';
+
+  @override
+  String get sensorNoAccelerometer => 'This device has no accelerometer.';
+
+  @override
+  String get sensorNoGyroscope => 'This device has no gyroscope.';
+
+  @override
+  String get sensorSilent =>
+      'The sensor sends no readings. Check that sensors aren’t turned off in the system.';
+
+  @override
+  String get sensorName => 'Sensor name';
+
+  @override
+  String get sensorMaker => 'Sensor maker';
+
+  @override
+  String get sensorRange => 'Range';
+
+  @override
+  String get sensorRules =>
+      'With the phone upright, X points to the right, Y to the top and Z out of the screen. The large figure combines all three. The accelerometer also feels gravity, so it shows about 9.8 m/s² at rest. The gyroscope shows how fast the phone turns around each axis.';
+
+  @override
+  String get compass => 'Compass';
+
+  @override
+  String get compassHint => 'Direction from magnetic north';
+
+  @override
+  String get compassWords =>
+      'compass direction heading north south east west magnetic bearing';
+
+  @override
+  String get compassMissing => 'This device has no compass.';
+
+  @override
+  String get compassN => 'N';
+
+  @override
+  String get compassE => 'E';
+
+  @override
+  String get compassS => 'S';
+
+  @override
+  String get compassW => 'W';
+
+  @override
+  String get compassNorth => 'North';
+
+  @override
+  String get compassNorthEast => 'Northeast';
+
+  @override
+  String get compassEast => 'East';
+
+  @override
+  String get compassSouthEast => 'Southeast';
+
+  @override
+  String get compassSouth => 'South';
+
+  @override
+  String get compassSouthWest => 'Southwest';
+
+  @override
+  String get compassWest => 'West';
+
+  @override
+  String get compassNorthWest => 'Northwest';
+
+  @override
+  String get compassAccuracy => 'Accuracy';
+
+  @override
+  String get compassLow => 'Low';
+
+  @override
+  String get compassMedium => 'Medium';
+
+  @override
+  String get compassHigh => 'High';
+
+  @override
+  String get compassUnknown => 'Unknown';
+
+  @override
+  String get compassField => 'Magnetic field';
+
+  @override
+  String get compassCalibrate =>
+      'The compass isn’t accurate yet. Move the phone in a figure eight a few times.';
+
+  @override
+  String get compassDisturbed =>
+      'Something magnetic is close. Move away from metal, magnets and magnetic cases.';
+
+  @override
+  String get compassRules =>
+      'Shows magnetic north, which differs from the north on maps by a few degrees or more depending on the place. Hold the phone flat: the direction is where the top of the screen points.';
+
+  @override
+  String sensorAcceleration(String value) {
+    return '$value m/s²';
+  }
+
+  @override
+  String sensorRotation(String value) {
+    return '$value°/s';
+  }
+
+  @override
+  String compassDegrees(String value) {
+    return '$value°';
+  }
+
+  @override
+  String compassTesla(String value) {
+    return '$value µT';
+  }
+
+  @override
+  String batchPacked(int saved, int total) {
+    final intl.NumberFormat savedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String savedString = savedNumberFormat.format(saved);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'ZIP saved with $savedString of $totalString images';
+  }
+
+  @override
+  String get workflowTool => 'Smart workflow';
+
+  @override
+  String get workflowHint => 'Run several image steps with one tap';
+
+  @override
+  String get workflowWords =>
+      'workflow automation automate steps chain recipe website zip';
+
+  @override
+  String get workflowEmpty =>
+      'Put image steps together once, then run them on up to 20 images with one tap.';
+
+  @override
+  String get workflowExample => 'Start from the website example';
+
+  @override
+  String get workflowExampleName => 'Prepare images for website';
+
+  @override
+  String get workflowNew => 'New workflow';
+
+  @override
+  String get workflowEdit => 'Edit workflow';
+
+  @override
+  String get workflowImport => 'Open a shared workflow';
+
+  @override
+  String workflowMenu(String name) {
+    return 'Options for $name';
+  }
+
+  @override
+  String get workflowShare => 'Share as JSON';
+
+  @override
+  String get workflowDelete => 'Delete';
+
+  @override
+  String workflowDeleteTitle(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get workflowDeleteInfo =>
+      'Images you already saved with it stay in My files.';
+
+  @override
+  String get workflowLoadFailed => 'Your workflows couldn’t be opened.';
+
+  @override
+  String get workflowInvalid =>
+      'This file isn’t a Toolix workflow, or some of its values aren’t supported.';
+
+  @override
+  String get workflowNewer =>
+      'This workflow was made with a newer version of Toolix. Update the app to use it.';
+
+  @override
+  String workflowFull(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'You can keep up to $countString workflows. Delete one to make room.';
+  }
+
+  @override
+  String get workflowReadFailed =>
+      'The file couldn’t be read. Try choosing it again.';
+
+  @override
+  String get workflowSaveFailed => 'The change couldn’t be saved. Try again.';
+
+  @override
+  String get workflowName => 'Workflow name';
+
+  @override
+  String get workflowSteps => 'Steps';
+
+  @override
+  String get workflowOnce =>
+      'All steps share one encoding, so an image loses quality only once. That’s why their order is fixed.';
+
+  @override
+  String get workflowSave => 'Save workflow';
+
+  @override
+  String get workflowNeedsName => 'Enter a name.';
+
+  @override
+  String get workflowNeedsStep => 'Turn on at least one step.';
+
+  @override
+  String workflowRange(int least, int most) {
+    final intl.NumberFormat leastNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String leastString = leastNumberFormat.format(least);
+    final intl.NumberFormat mostNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String mostString = mostNumberFormat.format(most);
+
+    return 'Enter a number from $leastString to $mostString.';
+  }
+
+  @override
+  String get stepResize => 'Resize';
+
+  @override
+  String get stepMetadata => 'Remove metadata';
+
+  @override
+  String get stepConvert => 'Convert';
+
+  @override
+  String get stepCompress => 'Limit the file size';
+
+  @override
+  String get stepZip => 'Export as ZIP';
+
+  @override
+  String get stepResizeField => 'Longest side in pixels';
+
+  @override
+  String get stepResizeInfo =>
+      'Keeps the proportions. Smaller images aren’t enlarged.';
+
+  @override
+  String get stepMetadataInfo =>
+      'Removes location, camera and dates. An image that is resized, converted or compressed loses them in any case.';
+
+  @override
+  String get stepCompressField => 'Largest size in KB';
+
+  @override
+  String get stepCompressInfo =>
+      'Lowers the quality first and then, if needed, the dimensions. PNG and GIF can only lose dimensions.';
+
+  @override
+  String get stepZipInfo =>
+      'Saves one ZIP instead of separate images. They are named image-01, image-02 and so on.';
+
+  @override
+  String stepKilobytes(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString KB';
+  }
+
+  @override
+  String stepResizeTo(String size) {
+    return 'Resize to $size';
+  }
+
+  @override
+  String stepConvertTo(String format) {
+    return 'Convert to $format';
+  }
+
+  @override
+  String stepCompressTo(String size) {
+    return 'Compress to $size';
+  }
+
+  @override
+  String get workflowRun => 'Run workflow';
+
+  @override
+  String get workflowRunHelp =>
+      'Choose up to 20 images. Your originals stay unchanged.';
+
+  @override
+  String get workflowNoChange => 'Nothing to change. It will be skipped.';
+
+  @override
+  String get workflowKept => 'Goes into the ZIP as it is';
+
+  @override
+  String get workflowCleaned => 'Only its metadata is removed';
+
+  @override
+  String get workflowShareZip => 'Share ZIP';
+
+  @override
+  String get workflowTooSmall =>
+      'This image can’t be made that small. Choose a larger limit.';
 }

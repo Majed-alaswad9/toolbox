@@ -191,18 +191,6 @@ class _BatchFormats extends StatelessWidget {
 }
 
 extension on AppLocalizations {
-  String formatName(PhotoFormat format) => switch (format) {
-    PhotoFormat.jpeg => jpegFormat,
-    PhotoFormat.png => pngFormat,
-    PhotoFormat.heif => heifFormat,
-    PhotoFormat.gif => gifFormat,
-    PhotoFormat.webp => webpFormat,
-    PhotoFormat.avif => avifFormat,
-    PhotoFormat.svg => svgFormat,
-    PhotoFormat.bmp => bmpFormat,
-    PhotoFormat.tiff => tiffFormat,
-  };
-
   String formatInfo(PhotoFormat format) => switch (format) {
     PhotoFormat.jpeg => convertJpegInfo(percentValue(conversionQuality)),
     PhotoFormat.png => convertPngInfo,

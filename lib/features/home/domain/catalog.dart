@@ -8,6 +8,7 @@ enum ToolCategory {
   text,
   downloads,
   utilities,
+  device,
 }
 
 enum Tool {
@@ -19,6 +20,7 @@ enum Tool {
   watermark(ToolCategory.images, '/images/watermark'),
   background(ToolCategory.images, '/images/background'),
   metadata(ToolCategory.images, '/images/metadata'),
+  workflow(ToolCategory.images, '/images/workflow'),
   videoCompress(ToolCategory.video, '/video/compress'),
   videoResize(ToolCategory.video, '/video/resize'),
   videoConvert(ToolCategory.video, '/video/convert'),
@@ -45,6 +47,8 @@ enum Tool {
   speech(ToolCategory.text, '/text/speech'),
   transcript(ToolCategory.text, '/text/transcript'),
   wordCounter(ToolCategory.text, '/text/counter'),
+  uniqueLines(ToolCategory.text, '/text/lines'),
+  sortLines(ToolCategory.text, '/text/sort'),
   fileDownload(ToolCategory.downloads, '/downloads/file'),
   videoDownload(ToolCategory.downloads, '/downloads/video'),
   password(ToolCategory.utilities, '/utilities/password'),
@@ -54,7 +58,13 @@ enum Tool {
   uuid(ToolCategory.utilities, '/utilities/uuid'),
   base64(ToolCategory.utilities, '/utilities/base64'),
   url(ToolCategory.utilities, '/utilities/url'),
-  json(ToolCategory.utilities, '/utilities/json');
+  json(ToolCategory.utilities, '/utilities/json'),
+  deviceInfo(ToolCategory.device, '/device/info'),
+  battery(ToolCategory.device, '/device/battery'),
+  storage(ToolCategory.device, '/device/storage'),
+  screen(ToolCategory.device, '/device/screen'),
+  sensors(ToolCategory.device, '/device/sensors'),
+  compass(ToolCategory.device, '/device/compass');
 
   const Tool(this.category, this.path);
   final ToolCategory category;

@@ -6647,6 +6647,168 @@ abstract class AppLocalizations {
   /// **'Counted on your device. The text isn’t saved or sent.'**
   String get countLocal;
 
+  /// No description provided for @linesTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove duplicate lines'**
+  String get linesTool;
+
+  /// No description provided for @toolLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate lines'**
+  String get toolLines;
+
+  /// No description provided for @linesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep each line of a list once'**
+  String get linesHint;
+
+  /// No description provided for @linesWords.
+  ///
+  /// In en, this message translates to:
+  /// **'remove duplicate duplicates repeated lines list unique dedupe deduplicate'**
+  String get linesWords;
+
+  /// No description provided for @linesCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Treat A and a as the same'**
+  String get linesCase;
+
+  /// No description provided for @linesEdges.
+  ///
+  /// In en, this message translates to:
+  /// **'Ignore spaces at the start and end'**
+  String get linesEdges;
+
+  /// No description provided for @linesBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove blank lines'**
+  String get linesBlank;
+
+  /// No description provided for @linesResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Without duplicates'**
+  String get linesResult;
+
+  /// No description provided for @linesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No duplicate lines'**
+  String get linesNone;
+
+  /// No description provided for @linesRepeated.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicates removed: {count}'**
+  String linesRepeated(int count);
+
+  /// No description provided for @linesBlankRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Blank lines removed: {count}'**
+  String linesBlankRemoved(int count);
+
+  /// No description provided for @linesKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines left: {count}'**
+  String linesKept(int count);
+
+  /// No description provided for @linesRules.
+  ///
+  /// In en, this message translates to:
+  /// **'The first of the same lines stays as written, and the order doesn’t change. Blank lines stay unless you remove them.'**
+  String get linesRules;
+
+  /// No description provided for @linesLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Done on your device. The text isn’t saved or sent.'**
+  String get linesLocal;
+
+  /// No description provided for @sortTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Text sorter'**
+  String get sortTool;
+
+  /// No description provided for @sortHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the lines of a list in order'**
+  String get sortHint;
+
+  /// No description provided for @sortWords.
+  ///
+  /// In en, this message translates to:
+  /// **'sort sorter order lines list alphabetical alphabetize a-z numbers length'**
+  String get sortWords;
+
+  /// No description provided for @sortLetters.
+  ///
+  /// In en, this message translates to:
+  /// **'By letters'**
+  String get sortLetters;
+
+  /// No description provided for @sortNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'By numbers'**
+  String get sortNumbers;
+
+  /// No description provided for @sortLength.
+  ///
+  /// In en, this message translates to:
+  /// **'By length'**
+  String get sortLength;
+
+  /// No description provided for @sortLettersReverse.
+  ///
+  /// In en, this message translates to:
+  /// **'From Z to A'**
+  String get sortLettersReverse;
+
+  /// No description provided for @sortNumbersReverse.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest first'**
+  String get sortNumbersReverse;
+
+  /// No description provided for @sortLengthReverse.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest first'**
+  String get sortLengthReverse;
+
+  /// No description provided for @sortResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorted text'**
+  String get sortResult;
+
+  /// No description provided for @sortCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines: {count}'**
+  String sortCount(int count);
+
+  /// No description provided for @sortRules.
+  ///
+  /// In en, this message translates to:
+  /// **'By letters, numbers come first, then Latin and Arabic letters, and 2 comes before 10. By numbers uses the first number in each line, and lines without one come last. Blank lines are left out.'**
+  String get sortRules;
+
+  /// No description provided for @sortLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorted on your device. The text isn’t saved or sent.'**
+  String get sortLocal;
+
   /// No description provided for @base64Tool.
   ///
   /// In en, this message translates to:
@@ -6952,6 +7114,990 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Line {line}, column {column}: {problem}'**
   String jsonProblem(int line, int column, String problem);
+
+  /// No description provided for @categoryDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get categoryDevice;
+
+  /// No description provided for @deviceInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Device information'**
+  String get deviceInfo;
+
+  /// No description provided for @toolDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Device info'**
+  String get toolDevice;
+
+  /// No description provided for @deviceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Model, manufacturer and system'**
+  String get deviceHint;
+
+  /// No description provided for @deviceWords.
+  ///
+  /// In en, this message translates to:
+  /// **'device information info phone tablet model manufacturer brand os system version android ios build api'**
+  String get deviceWords;
+
+  /// No description provided for @deviceModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get deviceModel;
+
+  /// No description provided for @deviceCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Model code'**
+  String get deviceCode;
+
+  /// No description provided for @deviceMaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer'**
+  String get deviceMaker;
+
+  /// No description provided for @deviceSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get deviceSystem;
+
+  /// No description provided for @deviceApi.
+  ///
+  /// In en, this message translates to:
+  /// **'API level'**
+  String get deviceApi;
+
+  /// No description provided for @devicePatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Security update'**
+  String get devicePatch;
+
+  /// No description provided for @deviceBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Build number'**
+  String get deviceBuild;
+
+  /// No description provided for @deviceCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy details'**
+  String get deviceCopy;
+
+  /// No description provided for @deviceCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Details copied.'**
+  String get deviceCopied;
+
+  /// No description provided for @deviceReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t read these details.'**
+  String get deviceReadFailed;
+
+  /// No description provided for @deviceLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Read on your device. Nothing is saved or sent.'**
+  String get deviceLocal;
+
+  /// No description provided for @batteryInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery information'**
+  String get batteryInfo;
+
+  /// No description provided for @toolBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery'**
+  String get toolBattery;
+
+  /// No description provided for @batteryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Level and charging state'**
+  String get batteryHint;
+
+  /// No description provided for @batteryWords.
+  ///
+  /// In en, this message translates to:
+  /// **'battery level percentage charge charging charger power health temperature saver'**
+  String get batteryWords;
+
+  /// No description provided for @batteryLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery level'**
+  String get batteryLevel;
+
+  /// No description provided for @batteryUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get batteryUnknown;
+
+  /// No description provided for @batteryCharging.
+  ///
+  /// In en, this message translates to:
+  /// **'Charging'**
+  String get batteryCharging;
+
+  /// No description provided for @batteryFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully charged'**
+  String get batteryFull;
+
+  /// No description provided for @batteryUnplugged.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected to power'**
+  String get batteryUnplugged;
+
+  /// No description provided for @batteryIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected, not charging'**
+  String get batteryIdle;
+
+  /// No description provided for @batterySource.
+  ///
+  /// In en, this message translates to:
+  /// **'Power source'**
+  String get batterySource;
+
+  /// No description provided for @batteryAc.
+  ///
+  /// In en, this message translates to:
+  /// **'Charger'**
+  String get batteryAc;
+
+  /// No description provided for @batteryWireless.
+  ///
+  /// In en, this message translates to:
+  /// **'Wireless'**
+  String get batteryWireless;
+
+  /// No description provided for @batteryDock.
+  ///
+  /// In en, this message translates to:
+  /// **'Dock'**
+  String get batteryDock;
+
+  /// No description provided for @batteryUntilFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Until full'**
+  String get batteryUntilFull;
+
+  /// No description provided for @batterySaver.
+  ///
+  /// In en, this message translates to:
+  /// **'Power saving'**
+  String get batterySaver;
+
+  /// No description provided for @batteryOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get batteryOn;
+
+  /// No description provided for @batteryOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get batteryOff;
+
+  /// No description provided for @batteryHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition'**
+  String get batteryHealth;
+
+  /// No description provided for @batteryGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get batteryGood;
+
+  /// No description provided for @batteryHot.
+  ///
+  /// In en, this message translates to:
+  /// **'Too hot'**
+  String get batteryHot;
+
+  /// No description provided for @batteryCold.
+  ///
+  /// In en, this message translates to:
+  /// **'Too cold'**
+  String get batteryCold;
+
+  /// No description provided for @batteryDead.
+  ///
+  /// In en, this message translates to:
+  /// **'Worn out'**
+  String get batteryDead;
+
+  /// No description provided for @batteryVoltage.
+  ///
+  /// In en, this message translates to:
+  /// **'Voltage too high'**
+  String get batteryVoltage;
+
+  /// No description provided for @batteryFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown fault'**
+  String get batteryFailure;
+
+  /// No description provided for @batteryTemperature.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature'**
+  String get batteryTemperature;
+
+  /// No description provided for @batteryRounded.
+  ///
+  /// In en, this message translates to:
+  /// **'iOS gives apps only an approximate level, so it can differ a little from the status bar.'**
+  String get batteryRounded;
+
+  /// No description provided for @batteryMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This device doesn’t report a battery level.'**
+  String get batteryMissing;
+
+  /// No description provided for @storageInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage information'**
+  String get storageInfo;
+
+  /// No description provided for @toolStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage'**
+  String get toolStorage;
+
+  /// No description provided for @storageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Total, used and available space'**
+  String get storageHint;
+
+  /// No description provided for @storageWords.
+  ///
+  /// In en, this message translates to:
+  /// **'storage space disk memory free used available total gb capacity'**
+  String get storageWords;
+
+  /// No description provided for @storageTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get storageTotal;
+
+  /// No description provided for @storageUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get storageUsed;
+
+  /// No description provided for @storageAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get storageAvailable;
+
+  /// No description provided for @storageRules.
+  ///
+  /// In en, this message translates to:
+  /// **'The device’s own storage, without memory cards. The system counts as used. Settings may show slightly different numbers.'**
+  String get storageRules;
+
+  /// No description provided for @screenInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen information'**
+  String get screenInfo;
+
+  /// No description provided for @toolScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen'**
+  String get toolScreen;
+
+  /// No description provided for @screenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolution and pixel ratio'**
+  String get screenHint;
+
+  /// No description provided for @screenWords.
+  ///
+  /// In en, this message translates to:
+  /// **'screen display resolution pixel ratio density dpi ppi refresh rate hz size'**
+  String get screenWords;
+
+  /// No description provided for @screenPixels.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolution in pixels'**
+  String get screenPixels;
+
+  /// No description provided for @screenResolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolution'**
+  String get screenResolution;
+
+  /// No description provided for @screenDrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawn at'**
+  String get screenDrawn;
+
+  /// No description provided for @screenRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Pixel ratio'**
+  String get screenRatio;
+
+  /// No description provided for @screenLogical.
+  ///
+  /// In en, this message translates to:
+  /// **'Size for apps'**
+  String get screenLogical;
+
+  /// No description provided for @screenRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest refresh rate'**
+  String get screenRefresh;
+
+  /// No description provided for @screenDensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Density'**
+  String get screenDensity;
+
+  /// No description provided for @screenRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Width × height, held upright. The pixel ratio says how many pixels make one unit in apps, and follows the display size in Settings on Android.'**
+  String get screenRules;
+
+  /// No description provided for @gigabytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} GB'**
+  String gigabytes(double size);
+
+  /// No description provided for @batteryCelsius.
+  ///
+  /// In en, this message translates to:
+  /// **'{degrees} °C'**
+  String batteryCelsius(double degrees);
+
+  /// No description provided for @batteryMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'About {minutes} min'**
+  String batteryMinutes(int minutes);
+
+  /// No description provided for @storageFree.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} available'**
+  String storageFree(String size);
+
+  /// No description provided for @storageShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{share} used'**
+  String storageShare(String share);
+
+  /// No description provided for @screenHertz.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} Hz'**
+  String screenHertz(int rate);
+
+  /// No description provided for @screenDpi.
+  ///
+  /// In en, this message translates to:
+  /// **'{dpi} dpi'**
+  String screenDpi(int dpi);
+
+  /// No description provided for @batteryHours.
+  ///
+  /// In en, this message translates to:
+  /// **'About {hours} h {minutes} min'**
+  String batteryHours(int hours, int minutes);
+
+  /// No description provided for @sensorInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensor information'**
+  String get sensorInfo;
+
+  /// No description provided for @toolSensors.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensors'**
+  String get toolSensors;
+
+  /// No description provided for @sensorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Accelerometer and gyroscope, live'**
+  String get sensorHint;
+
+  /// No description provided for @sensorWords.
+  ///
+  /// In en, this message translates to:
+  /// **'sensors sensor accelerometer gyroscope gyro acceleration rotation motion gravity tilt axes xyz'**
+  String get sensorWords;
+
+  /// No description provided for @sensorAccelerometer.
+  ///
+  /// In en, this message translates to:
+  /// **'Accelerometer'**
+  String get sensorAccelerometer;
+
+  /// No description provided for @sensorGyroscope.
+  ///
+  /// In en, this message translates to:
+  /// **'Gyroscope'**
+  String get sensorGyroscope;
+
+  /// No description provided for @sensorNoAccelerometer.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no accelerometer.'**
+  String get sensorNoAccelerometer;
+
+  /// No description provided for @sensorNoGyroscope.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no gyroscope.'**
+  String get sensorNoGyroscope;
+
+  /// No description provided for @sensorSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'The sensor sends no readings. Check that sensors aren’t turned off in the system.'**
+  String get sensorSilent;
+
+  /// No description provided for @sensorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensor name'**
+  String get sensorName;
+
+  /// No description provided for @sensorMaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensor maker'**
+  String get sensorMaker;
+
+  /// No description provided for @sensorRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Range'**
+  String get sensorRange;
+
+  /// No description provided for @sensorRules.
+  ///
+  /// In en, this message translates to:
+  /// **'With the phone upright, X points to the right, Y to the top and Z out of the screen. The large figure combines all three. The accelerometer also feels gravity, so it shows about 9.8 m/s² at rest. The gyroscope shows how fast the phone turns around each axis.'**
+  String get sensorRules;
+
+  /// No description provided for @compass.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass'**
+  String get compass;
+
+  /// No description provided for @compassHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction from magnetic north'**
+  String get compassHint;
+
+  /// No description provided for @compassWords.
+  ///
+  /// In en, this message translates to:
+  /// **'compass direction heading north south east west magnetic bearing'**
+  String get compassWords;
+
+  /// No description provided for @compassMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no compass.'**
+  String get compassMissing;
+
+  /// No description provided for @compassN.
+  ///
+  /// In en, this message translates to:
+  /// **'N'**
+  String get compassN;
+
+  /// No description provided for @compassE.
+  ///
+  /// In en, this message translates to:
+  /// **'E'**
+  String get compassE;
+
+  /// No description provided for @compassS.
+  ///
+  /// In en, this message translates to:
+  /// **'S'**
+  String get compassS;
+
+  /// No description provided for @compassW.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get compassW;
+
+  /// No description provided for @compassNorth.
+  ///
+  /// In en, this message translates to:
+  /// **'North'**
+  String get compassNorth;
+
+  /// No description provided for @compassNorthEast.
+  ///
+  /// In en, this message translates to:
+  /// **'Northeast'**
+  String get compassNorthEast;
+
+  /// No description provided for @compassEast.
+  ///
+  /// In en, this message translates to:
+  /// **'East'**
+  String get compassEast;
+
+  /// No description provided for @compassSouthEast.
+  ///
+  /// In en, this message translates to:
+  /// **'Southeast'**
+  String get compassSouthEast;
+
+  /// No description provided for @compassSouth.
+  ///
+  /// In en, this message translates to:
+  /// **'South'**
+  String get compassSouth;
+
+  /// No description provided for @compassSouthWest.
+  ///
+  /// In en, this message translates to:
+  /// **'Southwest'**
+  String get compassSouthWest;
+
+  /// No description provided for @compassWest.
+  ///
+  /// In en, this message translates to:
+  /// **'West'**
+  String get compassWest;
+
+  /// No description provided for @compassNorthWest.
+  ///
+  /// In en, this message translates to:
+  /// **'Northwest'**
+  String get compassNorthWest;
+
+  /// No description provided for @compassAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy'**
+  String get compassAccuracy;
+
+  /// No description provided for @compassLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get compassLow;
+
+  /// No description provided for @compassMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get compassMedium;
+
+  /// No description provided for @compassHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get compassHigh;
+
+  /// No description provided for @compassUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get compassUnknown;
+
+  /// No description provided for @compassField.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnetic field'**
+  String get compassField;
+
+  /// No description provided for @compassCalibrate.
+  ///
+  /// In en, this message translates to:
+  /// **'The compass isn’t accurate yet. Move the phone in a figure eight a few times.'**
+  String get compassCalibrate;
+
+  /// No description provided for @compassDisturbed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something magnetic is close. Move away from metal, magnets and magnetic cases.'**
+  String get compassDisturbed;
+
+  /// No description provided for @compassRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows magnetic north, which differs from the north on maps by a few degrees or more depending on the place. Hold the phone flat: the direction is where the top of the screen points.'**
+  String get compassRules;
+
+  /// No description provided for @sensorAcceleration.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} m/s²'**
+  String sensorAcceleration(String value);
+
+  /// No description provided for @sensorRotation.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}°/s'**
+  String sensorRotation(String value);
+
+  /// No description provided for @compassDegrees.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}°'**
+  String compassDegrees(String value);
+
+  /// No description provided for @compassTesla.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} µT'**
+  String compassTesla(String value);
+
+  /// No description provided for @batchPacked.
+  ///
+  /// In en, this message translates to:
+  /// **'ZIP saved with {saved} of {total} images'**
+  String batchPacked(int saved, int total);
+
+  /// No description provided for @workflowTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart workflow'**
+  String get workflowTool;
+
+  /// No description provided for @workflowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Run several image steps with one tap'**
+  String get workflowHint;
+
+  /// No description provided for @workflowWords.
+  ///
+  /// In en, this message translates to:
+  /// **'workflow automation automate steps chain recipe website zip'**
+  String get workflowWords;
+
+  /// No description provided for @workflowEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Put image steps together once, then run them on up to 20 images with one tap.'**
+  String get workflowEmpty;
+
+  /// No description provided for @workflowExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from the website example'**
+  String get workflowExample;
+
+  /// No description provided for @workflowExampleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare images for website'**
+  String get workflowExampleName;
+
+  /// No description provided for @workflowNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New workflow'**
+  String get workflowNew;
+
+  /// No description provided for @workflowEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit workflow'**
+  String get workflowEdit;
+
+  /// No description provided for @workflowImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a shared workflow'**
+  String get workflowImport;
+
+  /// No description provided for @workflowMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Options for {name}'**
+  String workflowMenu(String name);
+
+  /// No description provided for @workflowShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share as JSON'**
+  String get workflowShare;
+
+  /// No description provided for @workflowDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get workflowDelete;
+
+  /// No description provided for @workflowDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}”?'**
+  String workflowDeleteTitle(String name);
+
+  /// No description provided for @workflowDeleteInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Images you already saved with it stay in My files.'**
+  String get workflowDeleteInfo;
+
+  /// No description provided for @workflowLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your workflows couldn’t be opened.'**
+  String get workflowLoadFailed;
+
+  /// No description provided for @workflowInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This file isn’t a Toolix workflow, or some of its values aren’t supported.'**
+  String get workflowInvalid;
+
+  /// No description provided for @workflowNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This workflow was made with a newer version of Toolix. Update the app to use it.'**
+  String get workflowNewer;
+
+  /// No description provided for @workflowFull.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep up to {count} workflows. Delete one to make room.'**
+  String workflowFull(int count);
+
+  /// No description provided for @workflowReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file couldn’t be read. Try choosing it again.'**
+  String get workflowReadFailed;
+
+  /// No description provided for @workflowSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The change couldn’t be saved. Try again.'**
+  String get workflowSaveFailed;
+
+  /// No description provided for @workflowName.
+  ///
+  /// In en, this message translates to:
+  /// **'Workflow name'**
+  String get workflowName;
+
+  /// No description provided for @workflowSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get workflowSteps;
+
+  /// No description provided for @workflowOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'All steps share one encoding, so an image loses quality only once. That’s why their order is fixed.'**
+  String get workflowOnce;
+
+  /// No description provided for @workflowSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save workflow'**
+  String get workflowSave;
+
+  /// No description provided for @workflowNeedsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name.'**
+  String get workflowNeedsName;
+
+  /// No description provided for @workflowNeedsStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on at least one step.'**
+  String get workflowNeedsStep;
+
+  /// No description provided for @workflowRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from {least} to {most}.'**
+  String workflowRange(int least, int most);
+
+  /// No description provided for @stepResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize'**
+  String get stepResize;
+
+  /// No description provided for @stepMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove metadata'**
+  String get stepMetadata;
+
+  /// No description provided for @stepConvert.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert'**
+  String get stepConvert;
+
+  /// No description provided for @stepCompress.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit the file size'**
+  String get stepCompress;
+
+  /// No description provided for @stepZip.
+  ///
+  /// In en, this message translates to:
+  /// **'Export as ZIP'**
+  String get stepZip;
+
+  /// No description provided for @stepResizeField.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest side in pixels'**
+  String get stepResizeField;
+
+  /// No description provided for @stepResizeInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps the proportions. Smaller images aren’t enlarged.'**
+  String get stepResizeInfo;
+
+  /// No description provided for @stepMetadataInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes location, camera and dates. An image that is resized, converted or compressed loses them in any case.'**
+  String get stepMetadataInfo;
+
+  /// No description provided for @stepCompressField.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest size in KB'**
+  String get stepCompressField;
+
+  /// No description provided for @stepCompressInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowers the quality first and then, if needed, the dimensions. PNG and GIF can only lose dimensions.'**
+  String get stepCompressInfo;
+
+  /// No description provided for @stepZipInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves one ZIP instead of separate images. They are named image-01, image-02 and so on.'**
+  String get stepZipInfo;
+
+  /// No description provided for @stepKilobytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} KB'**
+  String stepKilobytes(int count);
+
+  /// No description provided for @stepResizeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize to {size}'**
+  String stepResizeTo(String size);
+
+  /// No description provided for @stepConvertTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert to {format}'**
+  String stepConvertTo(String format);
+
+  /// No description provided for @stepCompressTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress to {size}'**
+  String stepCompressTo(String size);
+
+  /// No description provided for @workflowRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run workflow'**
+  String get workflowRun;
+
+  /// No description provided for @workflowRunHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose up to 20 images. Your originals stay unchanged.'**
+  String get workflowRunHelp;
+
+  /// No description provided for @workflowNoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to change. It will be skipped.'**
+  String get workflowNoChange;
+
+  /// No description provided for @workflowKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes into the ZIP as it is'**
+  String get workflowKept;
+
+  /// No description provided for @workflowCleaned.
+  ///
+  /// In en, this message translates to:
+  /// **'Only its metadata is removed'**
+  String get workflowCleaned;
+
+  /// No description provided for @workflowShareZip.
+  ///
+  /// In en, this message translates to:
+  /// **'Share ZIP'**
+  String get workflowShareZip;
+
+  /// No description provided for @workflowTooSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'This image can’t be made that small. Choose a larger limit.'**
+  String get workflowTooSmall;
 }
 
 class _AppLocalizationsDelegate

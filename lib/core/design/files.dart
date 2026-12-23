@@ -28,7 +28,8 @@ extension FileSizes on AppLocalizations {
   String fileSize(int count) => switch (count) {
     < 1000 => bytes(count),
     < 999950 => kilobytes(count / 1000),
-    _ => megabytes(count / 1000000),
+    < 999950000 => megabytes(count / 1000000),
+    _ => gigabytes(count / 1000000000),
   };
 }
 

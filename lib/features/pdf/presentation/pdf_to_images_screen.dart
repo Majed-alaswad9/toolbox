@@ -17,6 +17,7 @@ class PdfToImagesScreen extends StatelessWidget {
     body: BlocBuilder<PdfToImagesCubit, PdfToImagesState>(
       buildWhen: (a, b) =>
           a.file != b.file ||
+          a.finished != b.finished ||
           (a.phase == PdfPagesPhase.loading) !=
               (b.phase == PdfPagesPhase.loading),
       builder: (context, state) {
@@ -34,47 +35,43 @@ class PdfToImagesScreen extends StatelessWidget {
           );
         }
         const gap = SizedBox(height: AppSpacing.lg);
-        return CustomScrollView(
-          slivers: [
-            SliverPadding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                AppSpacing.lg,
-                AppSpacing.lg,
-                AppSpacing.lg,
-                AppSpacing.md,
-              ),
-              sliver: SliverList.list(
-                children: const [_File(), gap, _Selection()],
-              ),
-            ),
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-              sliver: SliverGrid.builder(
-                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                  maxCrossAxisExtent: AppSpacing.pageCell,
-                  mainAxisSpacing: AppSpacing.sm,
-                  crossAxisSpacing: AppSpacing.sm,
-                  childAspectRatio: 3 / 4,
+        return AppPinnedAction(
+          action: state.finished ? null : const _Action(),
+          child: CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  AppSpacing.lg,
+                  AppSpacing.lg,
+                  AppSpacing.lg,
+                  AppSpacing.md,
                 ),
-                itemCount: file.pages.length,
-                itemBuilder: (context, page) =>
-                    _PageCell(page, key: ValueKey(page)),
+                sliver: SliverList.list(
+                  children: const [_Result(), _File(), gap, _Selection()],
+                ),
               ),
-            ),
-            SliverPadding(
-              padding: AppSpacing.gutter,
-              sliver: SliverList.list(
-                children: const [
-                  _Options(),
-                  gap,
-                  _Action(),
-                  _Messages(),
-                  gap,
-                  _Recent(),
-                ],
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                sliver: SliverGrid.builder(
+                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: AppSpacing.pageCell,
+                    mainAxisSpacing: AppSpacing.sm,
+                    crossAxisSpacing: AppSpacing.sm,
+                    childAspectRatio: 3 / 4,
+                  ),
+                  itemCount: file.pages.length,
+                  itemBuilder: (context, page) =>
+                      _PageCell(page, key: ValueKey(page)),
+                ),
               ),
-            ),
-          ],
+              SliverPadding(
+                padding: AppSpacing.gutter,
+                sliver: SliverList.list(
+                  children: const [_Options(), gap, _Recent()],
+                ),
+              ),
+            ],
+          ),
         );
       },
     ),
@@ -170,6 +167,7 @@ class _Selection extends StatelessWidget {
                 child: AppText(
                   s.pdfSelected(count, total),
                   role: TextRole.title,
+                  heading: false,
                 ),
               ),
             ),
@@ -339,6 +337,73 @@ class _Options extends StatelessWidget {
   }
 }
 
+/// The saved images, at the top of the page.
+class _Result extends StatelessWidget {
+  const _Result();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.l10n;
+    final cubit = context.read<PdfToImagesCubit>();
+    final (finished, saved, requested, failed) = context.select(
+      (PdfToImagesCubit c) => (
+        c.state.finished,
+        c.state.saved,
+        c.state.requested,
+        c.state.failure != null,
+      ),
+    );
+    if (!finished) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.md,
+        children: [
+          AppCard(
+            child: ProcessingResultView(
+              title: saved.length == requested
+                  ? s.pdfImagesSaved(saved.length)
+                  : s.pdfImagesPartial(saved.length, requested),
+              action: Builder(
+                builder: (context) => AppButton(
+                  saved.length == 1 ? s.shareCopy : s.shareAll,
+                  icon: Icons.ios_share_rounded,
+                  onPressed: () => shareFrom(
+                    context,
+                    (origin) => cubit.share(saved, origin),
+                  ),
+                ),
+              ),
+              child: SizedBox(
+                height: AppSpacing.iconTile,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: saved.length,
+                  separatorBuilder: (_, _) =>
+                      const SizedBox(width: AppSpacing.sm),
+                  itemBuilder: (context, index) => ClipRRect(
+                    borderRadius: AppRadius.control,
+                    child: SizedBox.square(
+                      dimension: AppSpacing.iconTile,
+                      child: PhotoImage(
+                        savedImage(saved[index], thumbnailEdge),
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          if (failed) const _Messages(),
+        ],
+      ),
+    );
+  }
+}
+
+/// The main button, or the progress it started, below the last failure.
 class _Action extends StatelessWidget {
   const _Action();
 
@@ -346,63 +411,38 @@ class _Action extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = context.l10n;
     final cubit = context.read<PdfToImagesCubit>();
-    final (phase, progress, requested, saved, count) = context.select(
+    final (phase, progress, requested, saved, count, failed) = context.select(
       (PdfToImagesCubit c) => (
         c.state.phase,
         c.state.progress,
         c.state.requested,
-        c.state.saved,
+        c.state.saved.length,
         c.state.selected.length,
+        c.state.failure != null,
       ),
     );
     if (phase case PdfPagesPhase.running || PdfPagesPhase.cancelling) {
       return ProcessingProgress(
         label: phase == PdfPagesPhase.cancelling
             ? s.cancellingPhoto
-            : s.pdfRendering((saved.length + 1).clamp(1, requested), requested),
+            : s.pdfRendering((saved + 1).clamp(1, requested), requested),
         value: progress,
         onCancel: phase == PdfPagesPhase.running ? cubit.cancel : null,
       );
     }
-    if (saved.isNotEmpty) {
-      return AppCard(
-        child: ProcessingResultView(
-          title: saved.length == requested
-              ? s.pdfImagesSaved(saved.length)
-              : s.pdfImagesPartial(saved.length, requested),
-          action: Builder(
-            builder: (context) => AppButton(
-              saved.length == 1 ? s.shareCopy : s.shareAll,
-              icon: Icons.ios_share_rounded,
-              onPressed: () =>
-                  shareFrom(context, (origin) => cubit.share(saved, origin)),
-            ),
-          ),
-          child: SizedBox(
-            height: AppSpacing.iconTile,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: saved.length,
-              separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.sm),
-              itemBuilder: (context, index) => ClipRRect(
-                borderRadius: AppRadius.control,
-                child: SizedBox.square(
-                  dimension: AppSpacing.iconTile,
-                  child: PhotoImage(
-                    savedImage(saved[index], thumbnailEdge),
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-            ),
-          ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.sm,
+      children: [
+        if (failed) const _Messages(),
+        AppButton(
+          s.pdfSaveImages(count),
+          icon: Icons.collections_outlined,
+          onPressed: phase == PdfPagesPhase.idle && count > 0
+              ? cubit.run
+              : null,
         ),
-      );
-    }
-    return AppButton(
-      s.pdfSaveImages(count),
-      icon: Icons.collections_outlined,
-      onPressed: phase == PdfPagesPhase.idle && count > 0 ? cubit.run : null,
+      ],
     );
   }
 }

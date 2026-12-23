@@ -177,11 +177,76 @@ void main() {
     expect(findTools('word count', english.toolWords), [Tool.wordCounter]);
     expect(findTools('characters', english.toolWords), [Tool.wordCounter]);
     expect(findTools('عدد الكلمات', arabic.toolWords), [Tool.wordCounter]);
-    expect(findTools('أسطر', arabic.toolWords), [Tool.wordCounter]);
+    expect(findTools('أسطر', arabic.toolWords), [
+      Tool.wordCounter,
+      Tool.uniqueLines,
+      Tool.sortLines,
+    ]);
+    expect(findTools('alphabetical', english.toolWords), [Tool.sortLines]);
+    expect(findTools('ترتيب أبجدي', arabic.toolWords), [Tool.sortLines]);
+    expect(findTools('duplicate', english.toolWords), [Tool.uniqueLines]);
+    expect(findTools('manufacturer', english.toolWords), [Tool.deviceInfo]);
+    expect(findTools('بطارية', arabic.toolWords), [Tool.battery]);
+    expect(findTools('storage', english.toolWords), [Tool.storage]);
+    expect(findTools('دقة الشاشة', arabic.toolWords), [Tool.screen]);
+    expect(findTools('gyroscope', english.toolWords), [Tool.sensors]);
+    expect(findTools('حساسات', arabic.toolWords), [Tool.sensors]);
+    expect(findTools('بوصلة', arabic.toolWords), [Tool.compass]);
+    expect(findTools('سطر مكرر', arabic.toolWords), [Tool.uniqueLines]);
     for (final category in ToolCategory.values) {
       expect(category.tools, isNotEmpty);
     }
     expect(quickTools.toSet().length, quickTools.length);
+  });
+
+  testWidgets('screen readers get tools as buttons and sections as headings', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await launch(tester);
+    final s = lookupAppLocalizations(const Locale('en'));
+    void isButton(Finder target) => expect(
+      tester.getSemantics(target),
+      isSemantics(isButton: true, hasTapAction: true),
+    );
+    void isHeading(String text) => expect(
+      tester.getSemantics(find.text(text)),
+      isSemantics(label: text, isHeader: true),
+    );
+
+    isButton(find.text(s.categoryImages));
+    isHeading(s.categories);
+    await tester.scrollUntilVisible(
+      find.text(s.quickTools),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    isHeading(s.quickTools);
+    await tester.scrollUntilVisible(
+      find.text(s.imageCompression),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    isButton(find.text(s.imageCompression));
+
+    await tapVisible(tester, find.text(s.navTools));
+    isHeading(s.categoryImages);
+    isButton(find.text(s.toolCrop));
+    semantics.dispose();
+  });
+
+  testWidgets('a line drawn over the bar separates the tabs', (tester) async {
+    await launch(tester);
+    final line = tester.widget<DecoratedBox>(
+      find
+          .ancestor(
+            of: find.byType(NavigationBar),
+            matching: find.byType(DecoratedBox),
+          )
+          .first,
+    );
+    // Behind the opaque bar it would not show.
+    expect(line.position, DecorationPosition.foreground);
   });
 
   for (final language in [AppLanguage.en, AppLanguage.ar]) {
@@ -201,7 +266,7 @@ void main() {
             expect(find.text(strings.toolTitle(tool)), findsOneWidget);
           }
           // Only built tools are offered.
-          expect(find.byType(CategoryTile), findsNWidgets(8));
+          expect(find.byType(CategoryTile), findsNWidgets(9));
 
           await tapVisible(tester, find.text(strings.viewAll));
           expect(find.byType(ToolsScreen), findsOneWidget);

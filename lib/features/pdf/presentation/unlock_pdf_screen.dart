@@ -18,24 +18,21 @@ class UnlockPdfScreen extends StatelessWidget {
     body: BlocBuilder<UnlockPdfCubit, UnlockPdfState>(
       buildWhen: (a, b) =>
           (a.file == null) != (b.file == null) ||
+          (a.copy == null) != (b.copy == null) ||
           (a.phase == PdfPhase.loading) != (b.phase == PdfPhase.loading),
       builder: (context, state) {
         if (state.phase == PdfPhase.loading) return const AppLoading();
         const gap = SizedBox(height: AppSpacing.lg);
-        return ListView(
-          padding: AppSpacing.gutter,
-          children: state.file == null
-              ? const [_Empty(), _Messages(), gap, _Recent()]
-              : const [
-                  _File(),
-                  gap,
-                  _Password(),
-                  gap,
-                  _Action(),
-                  _Messages(),
-                  gap,
-                  _Recent(),
-                ],
+        return AppPinnedAction(
+          action: state.file == null || state.copy != null
+              ? null
+              : const _Action(),
+          child: ListView(
+            padding: AppSpacing.gutter,
+            children: state.file == null
+                ? const [_Empty(), _Messages(), gap, _Recent()]
+                : const [_Result(), _File(), gap, _Password(), gap, _Recent()],
+          ),
         );
       },
     ),
@@ -212,6 +209,69 @@ class _PasswordFieldState extends State<_PasswordField> {
   }
 }
 
+/// The saved file, at the top of the page.
+class _Result extends StatelessWidget {
+  const _Result();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.l10n;
+    final cubit = context.read<UnlockPdfCubit>();
+    final copy = context.select((UnlockPdfCubit c) => c.state.copy);
+    if (copy == null) return const SizedBox.shrink();
+    final (:pdf, :pages) = copy;
+    final failed = context.select(
+      (UnlockPdfCubit c) => c.state.failure != null,
+    );
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.md,
+        children: [
+          AppCard(
+            child: ProcessingResultView(
+              title: s.savedInApp,
+              action: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppSpacing.sm,
+                children: [
+                  Builder(
+                    builder: (context) => AppButton(
+                      s.pdfShare,
+                      icon: Icons.ios_share_rounded,
+                      onPressed: () => shareFrom(
+                        context,
+                        (origin) => cubit.share(pdf, origin),
+                      ),
+                    ),
+                  ),
+                  AppTextButton(s.pdfUnlockNew, onPressed: cubit.clear),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppSpacing.sm,
+                children: [
+                  AppFilePreview(
+                    name: pdf.name,
+                    bytes: pdf.bytes,
+                    detail: s.pdfSummary(pages),
+                    thumbnail: const AppGlyph(Icons.lock_open_rounded),
+                  ),
+                  AppText(s.pdfUnlockDone, role: TextRole.hint),
+                ],
+              ),
+            ),
+          ),
+          if (failed) const _Messages(),
+        ],
+      ),
+    );
+  }
+}
+
+/// The main button, or the progress it started, below the last failure.
 class _Action extends StatelessWidget {
   const _Action();
 
@@ -219,9 +279,13 @@ class _Action extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = context.l10n;
     final cubit = context.read<UnlockPdfCubit>();
-    final (phase, progress, copy, canUnlock) = context.select(
-      (UnlockPdfCubit c) =>
-          (c.state.phase, c.state.progress, c.state.copy, c.state.canUnlock),
+    final (phase, progress, canUnlock, failed) = context.select(
+      (UnlockPdfCubit c) => (
+        c.state.phase,
+        c.state.progress,
+        c.state.canUnlock,
+        c.state.failure != null,
+      ),
     );
     if (phase
         case PdfPhase.creating || PdfPhase.cancelling || PdfPhase.committing) {
@@ -235,48 +299,20 @@ class _Action extends StatelessWidget {
         onCancel: phase == PdfPhase.creating ? cubit.cancel : null,
       );
     }
-    if (copy case (:final pdf, :final pages)) {
-      return AppCard(
-        child: ProcessingResultView(
-          title: s.savedInApp,
-          action: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppSpacing.sm,
-            children: [
-              Builder(
-                builder: (context) => AppButton(
-                  s.pdfShare,
-                  icon: Icons.ios_share_rounded,
-                  onPressed: () =>
-                      shareFrom(context, (origin) => cubit.share(pdf, origin)),
-                ),
-              ),
-              AppTextButton(s.pdfUnlockNew, onPressed: cubit.clear),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppSpacing.sm,
-            children: [
-              AppFilePreview(
-                name: pdf.name,
-                bytes: pdf.bytes,
-                detail: s.pdfSummary(pages),
-                thumbnail: const AppGlyph(Icons.lock_open_rounded),
-              ),
-              AppText(s.pdfUnlockDone, role: TextRole.hint),
-            ],
-          ),
-        ),
-      );
-    }
     final needsPassword = context.select(
       (UnlockPdfCubit c) => c.state.file?.needsPassword ?? true,
     );
-    return AppButton(
-      needsPassword ? s.pdfUnlockSave : s.pdfUnlockSaveRestricted,
-      icon: Icons.lock_open_rounded,
-      onPressed: canUnlock ? cubit.unlock : null,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.sm,
+      children: [
+        if (failed) const _Messages(),
+        AppButton(
+          needsPassword ? s.pdfUnlockSave : s.pdfUnlockSaveRestricted,
+          icon: Icons.lock_open_rounded,
+          onPressed: canUnlock ? cubit.unlock : null,
+        ),
+      ],
     );
   }
 }

@@ -39,6 +39,7 @@ class CompressionScreen extends StatelessWidget {
           AppText(
             strings.savedBytes(strings.fileSize(source.bytes - copy.bytes)),
             role: TextRole.title,
+            heading: false,
             color: context.palette.success,
           ),
         ],

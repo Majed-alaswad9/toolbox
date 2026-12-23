@@ -4147,6 +4147,115 @@ class AppLocalizationsAr extends AppLocalizations {
   String get countLocal => 'يجري العدّ على جهازك. لا يُحفظ النص ولا يُرسل.';
 
   @override
+  String get linesTool => 'إزالة الأسطر المكررة';
+
+  @override
+  String get toolLines => 'الأسطر المكررة';
+
+  @override
+  String get linesHint => 'أبقِ كل سطر في القائمة مرة واحدة';
+
+  @override
+  String get linesWords =>
+      'حذف الأسطر المكررة سطر مكرر تكرار قائمة بدون تكرار duplicate lines';
+
+  @override
+  String get linesCase => 'تجاهل الفرق بين A وa';
+
+  @override
+  String get linesEdges => 'تجاهل المسافات في أول السطر وآخره';
+
+  @override
+  String get linesBlank => 'إزالة الأسطر الفارغة';
+
+  @override
+  String get linesResult => 'النص دون تكرار';
+
+  @override
+  String get linesNone => 'لا توجد أسطر مكررة';
+
+  @override
+  String linesRepeated(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'المكرر المحذوف: $countString';
+  }
+
+  @override
+  String linesBlankRemoved(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'الفارغ المحذوف: $countString';
+  }
+
+  @override
+  String linesKept(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'الأسطر الباقية: $countString';
+  }
+
+  @override
+  String get linesRules =>
+      'يبقى أول سطر من الأسطر المتطابقة كما كُتب، ولا يتغير الترتيب. تبقى الأسطر الفارغة ما لم تختر إزالتها.';
+
+  @override
+  String get linesLocal => 'تجري الإزالة على جهازك. لا يُحفظ النص ولا يُرسل.';
+
+  @override
+  String get sortTool => 'ترتيب الأسطر';
+
+  @override
+  String get sortHint => 'رتّب أسطر القائمة';
+
+  @override
+  String get sortWords =>
+      'ترتيب أبجدي ترتيب هجائي فرز ترتيب نص قائمة تصاعدي تنازلي ترتيب أرقام sort';
+
+  @override
+  String get sortLetters => 'حسب الحروف';
+
+  @override
+  String get sortNumbers => 'حسب الأرقام';
+
+  @override
+  String get sortLength => 'حسب الطول';
+
+  @override
+  String get sortLettersReverse => 'من الياء إلى الألف';
+
+  @override
+  String get sortNumbersReverse => 'الأكبر أولًا';
+
+  @override
+  String get sortLengthReverse => 'الأطول أولًا';
+
+  @override
+  String get sortResult => 'النص مرتّبًا';
+
+  @override
+  String sortCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'الأسطر: $countString';
+  }
+
+  @override
+  String get sortRules =>
+      'في الترتيب حسب الحروف تأتي الأرقام أولًا، ثم الحروف اللاتينية ثم العربية، ويسبق 2 العدد 10. يعتمد الترتيب حسب الأرقام على أول رقم في كل سطر، وتأتي الأسطر التي بلا رقم في النهاية. تُحذف الأسطر الفارغة.';
+
+  @override
+  String get sortLocal => 'يجري الترتيب على جهازك. لا يُحفظ النص ولا يُرسل.';
+
+  @override
   String get base64Tool => 'Base64';
 
   @override
@@ -4312,4 +4421,600 @@ class AppLocalizationsAr extends AppLocalizations {
   String jsonProblem(int line, int column, String problem) {
     return 'السطر $line، العمود $column: $problem';
   }
+
+  @override
+  String get categoryDevice => 'الجهاز';
+
+  @override
+  String get deviceInfo => 'معلومات الجهاز';
+
+  @override
+  String get toolDevice => 'معلومات الجهاز';
+
+  @override
+  String get deviceHint => 'الطراز والشركة المصنّعة والنظام';
+
+  @override
+  String get deviceWords =>
+      'معلومات الجهاز الهاتف الجوال الموديل الطراز الشركة النظام الإصدار أندرويد';
+
+  @override
+  String get deviceModel => 'الطراز';
+
+  @override
+  String get deviceCode => 'رمز الطراز';
+
+  @override
+  String get deviceMaker => 'الشركة المصنّعة';
+
+  @override
+  String get deviceSystem => 'النظام';
+
+  @override
+  String get deviceApi => 'مستوى API';
+
+  @override
+  String get devicePatch => 'تحديث الأمان';
+
+  @override
+  String get deviceBuild => 'رقم الإصدار';
+
+  @override
+  String get deviceCopy => 'نسخ المعلومات';
+
+  @override
+  String get deviceCopied => 'نُسخت المعلومات.';
+
+  @override
+  String get deviceReadFailed => 'تعذّرت قراءة هذه المعلومات.';
+
+  @override
+  String get deviceLocal => 'تُقرأ على جهازك. لا يُحفظ شيء ولا يُرسل.';
+
+  @override
+  String get batteryInfo => 'معلومات البطارية';
+
+  @override
+  String get toolBattery => 'البطارية';
+
+  @override
+  String get batteryHint => 'النسبة وحالة الشحن';
+
+  @override
+  String get batteryWords =>
+      'بطارية شحن نسبة الشحن الشاحن حرارة البطارية توفير الطاقة صحة';
+
+  @override
+  String get batteryLevel => 'نسبة البطارية';
+
+  @override
+  String get batteryUnknown => 'غير معروفة';
+
+  @override
+  String get batteryCharging => 'قيد الشحن';
+
+  @override
+  String get batteryFull => 'مشحونة بالكامل';
+
+  @override
+  String get batteryUnplugged => 'غير موصولة بالكهرباء';
+
+  @override
+  String get batteryIdle => 'موصولة دون شحن';
+
+  @override
+  String get batterySource => 'مصدر الطاقة';
+
+  @override
+  String get batteryAc => 'شاحن';
+
+  @override
+  String get batteryWireless => 'لاسلكي';
+
+  @override
+  String get batteryDock => 'قاعدة شحن';
+
+  @override
+  String get batteryUntilFull => 'حتى اكتمال الشحن';
+
+  @override
+  String get batterySaver => 'توفير الطاقة';
+
+  @override
+  String get batteryOn => 'مفعّل';
+
+  @override
+  String get batteryOff => 'متوقف';
+
+  @override
+  String get batteryHealth => 'الحالة';
+
+  @override
+  String get batteryGood => 'جيدة';
+
+  @override
+  String get batteryHot => 'ساخنة جدًا';
+
+  @override
+  String get batteryCold => 'باردة جدًا';
+
+  @override
+  String get batteryDead => 'تالفة';
+
+  @override
+  String get batteryVoltage => 'الجهد مرتفع جدًا';
+
+  @override
+  String get batteryFailure => 'عطل غير معروف';
+
+  @override
+  String get batteryTemperature => 'الحرارة';
+
+  @override
+  String get batteryRounded =>
+      'يعطي iOS التطبيقات نسبة تقريبية، فقد تختلف قليلًا عن شريط الحالة.';
+
+  @override
+  String get batteryMissing => 'لا يعطي هذا الجهاز نسبة البطارية.';
+
+  @override
+  String get storageInfo => 'معلومات التخزين';
+
+  @override
+  String get toolStorage => 'التخزين';
+
+  @override
+  String get storageHint => 'المساحة الكلية والمستخدمة والمتاحة';
+
+  @override
+  String get storageWords =>
+      'تخزين مساحة ذاكرة الهاتف المساحة المتبقية فارغة مستخدمة متاحة سعة';
+
+  @override
+  String get storageTotal => 'الكلية';
+
+  @override
+  String get storageUsed => 'المستخدمة';
+
+  @override
+  String get storageAvailable => 'المتاحة';
+
+  @override
+  String get storageRules =>
+      'تخزين الجهاز نفسه دون بطاقات الذاكرة. يُحسب النظام ضمن المستخدم. قد تختلف الأرقام قليلًا في الإعدادات.';
+
+  @override
+  String get screenInfo => 'معلومات الشاشة';
+
+  @override
+  String get toolScreen => 'الشاشة';
+
+  @override
+  String get screenHint => 'الدقة ونسبة البكسل';
+
+  @override
+  String get screenWords =>
+      'شاشة دقة الشاشة بكسل كثافة معدل التحديث هرتز أبعاد';
+
+  @override
+  String get screenPixels => 'الدقة بالبكسل';
+
+  @override
+  String get screenResolution => 'الدقة';
+
+  @override
+  String get screenDrawn => 'يُرسم بدقة';
+
+  @override
+  String get screenRatio => 'نسبة البكسل';
+
+  @override
+  String get screenLogical => 'الأبعاد للتطبيقات';
+
+  @override
+  String get screenRefresh => 'أعلى معدل تحديث';
+
+  @override
+  String get screenDensity => 'الكثافة';
+
+  @override
+  String get screenRules =>
+      'العرض × الارتفاع والجهاز قائم. نسبة البكسل هي عدد وحدات البكسل لكل وحدة في التطبيقات، وتتبع حجم العرض في إعدادات Android.';
+
+  @override
+  String gigabytes(double size) {
+    final intl.NumberFormat sizeNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String sizeString = sizeNumberFormat.format(size);
+
+    return '$sizeString غيغابايت';
+  }
+
+  @override
+  String batteryCelsius(double degrees) {
+    final intl.NumberFormat degreesNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String degreesString = degreesNumberFormat.format(degrees);
+
+    return '$degreesString °C';
+  }
+
+  @override
+  String batteryMinutes(int minutes) {
+    return 'نحو $minutes د';
+  }
+
+  @override
+  String storageFree(String size) {
+    return 'المتاح $size';
+  }
+
+  @override
+  String storageShare(String share) {
+    return 'المستخدم $share';
+  }
+
+  @override
+  String screenHertz(int rate) {
+    return '$rate هرتز';
+  }
+
+  @override
+  String screenDpi(int dpi) {
+    return '$dpi dpi';
+  }
+
+  @override
+  String batteryHours(int hours, int minutes) {
+    return 'نحو $hours س $minutes د';
+  }
+
+  @override
+  String get sensorInfo => 'معلومات المستشعرات';
+
+  @override
+  String get toolSensors => 'المستشعرات';
+
+  @override
+  String get sensorHint => 'مقياس التسارع والجيروسكوب مباشرة';
+
+  @override
+  String get sensorWords =>
+      'مستشعرات حساسات حساس مستشعر التسارع جيروسكوب الجيروسكوب دوران حركة جاذبية ميل محاور';
+
+  @override
+  String get sensorAccelerometer => 'مقياس التسارع';
+
+  @override
+  String get sensorGyroscope => 'الجيروسكوب';
+
+  @override
+  String get sensorNoAccelerometer => 'لا يوجد مقياس تسارع في هذا الجهاز.';
+
+  @override
+  String get sensorNoGyroscope => 'لا يوجد جيروسكوب في هذا الجهاز.';
+
+  @override
+  String get sensorSilent =>
+      'لا يرسل المستشعر أي قراءة. تأكد أن المستشعرات غير موقوفة في النظام.';
+
+  @override
+  String get sensorName => 'اسم المستشعر';
+
+  @override
+  String get sensorMaker => 'صانع المستشعر';
+
+  @override
+  String get sensorRange => 'المدى';
+
+  @override
+  String get sensorRules =>
+      'والهاتف قائم، يتجه المحور X إلى اليمين وY إلى الأعلى وZ إلى خارج الشاشة. الرقم الكبير يجمع المحاور الثلاثة. يشعر مقياس التسارع بالجاذبية أيضًا، فيعرض نحو 9.8 م/ث² والهاتف ساكن. ويعرض الجيروسكوب سرعة دوران الهاتف حول كل محور.';
+
+  @override
+  String get compass => 'البوصلة';
+
+  @override
+  String get compassHint => 'الاتجاه من الشمال المغناطيسي';
+
+  @override
+  String get compassWords =>
+      'بوصلة اتجاه الاتجاهات شمال جنوب شرق غرب الشمال المغناطيسي';
+
+  @override
+  String get compassMissing => 'لا توجد بوصلة في هذا الجهاز.';
+
+  @override
+  String get compassN => 'ش';
+
+  @override
+  String get compassE => 'ق';
+
+  @override
+  String get compassS => 'ج';
+
+  @override
+  String get compassW => 'غ';
+
+  @override
+  String get compassNorth => 'شمال';
+
+  @override
+  String get compassNorthEast => 'شمال شرق';
+
+  @override
+  String get compassEast => 'شرق';
+
+  @override
+  String get compassSouthEast => 'جنوب شرق';
+
+  @override
+  String get compassSouth => 'جنوب';
+
+  @override
+  String get compassSouthWest => 'جنوب غرب';
+
+  @override
+  String get compassWest => 'غرب';
+
+  @override
+  String get compassNorthWest => 'شمال غرب';
+
+  @override
+  String get compassAccuracy => 'الدقة';
+
+  @override
+  String get compassLow => 'منخفضة';
+
+  @override
+  String get compassMedium => 'متوسطة';
+
+  @override
+  String get compassHigh => 'عالية';
+
+  @override
+  String get compassUnknown => 'غير معروفة';
+
+  @override
+  String get compassField => 'المجال المغناطيسي';
+
+  @override
+  String get compassCalibrate =>
+      'البوصلة غير دقيقة بعد. حرّك الهاتف على شكل الرقم 8 عدة مرات.';
+
+  @override
+  String get compassDisturbed =>
+      'يوجد شيء مغناطيسي قريب. ابتعد عن المعادن والمغناطيس والأغطية المغناطيسية.';
+
+  @override
+  String get compassRules =>
+      'تعرض الشمال المغناطيسي، وهو يختلف عن الشمال في الخرائط ببضع درجات أو أكثر بحسب المكان. أمسك الهاتف مستويًا: الاتجاه هو ما يشير إليه أعلى الشاشة.';
+
+  @override
+  String sensorAcceleration(String value) {
+    return '$value م/ث²';
+  }
+
+  @override
+  String sensorRotation(String value) {
+    return '$value°/ث';
+  }
+
+  @override
+  String compassDegrees(String value) {
+    return '$value°';
+  }
+
+  @override
+  String compassTesla(String value) {
+    return '$value µT';
+  }
+
+  @override
+  String batchPacked(int saved, int total) {
+    final intl.NumberFormat savedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String savedString = savedNumberFormat.format(saved);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'حُفظ ملف ZIP فيه $savedString من $totalString صورة';
+  }
+
+  @override
+  String get workflowTool => 'سير عمل ذكي';
+
+  @override
+  String get workflowHint => 'نفّذ عدة خطوات على الصور بضغطة واحدة';
+
+  @override
+  String get workflowWords =>
+      'سير العمل أتمتة تلقائي خطوات سلسلة عمليات موقع ويب workflow zip';
+
+  @override
+  String get workflowEmpty =>
+      'اجمع خطوات الصور مرة واحدة، ثم نفّذها على 20 صورة كحد أقصى بضغطة واحدة.';
+
+  @override
+  String get workflowExample => 'ابدأ من مثال الموقع';
+
+  @override
+  String get workflowExampleName => 'تجهيز الصور للموقع';
+
+  @override
+  String get workflowNew => 'سير عمل جديد';
+
+  @override
+  String get workflowEdit => 'تعديل سير العمل';
+
+  @override
+  String get workflowImport => 'فتح سير عمل مُشارَك';
+
+  @override
+  String workflowMenu(String name) {
+    return 'خيارات $name';
+  }
+
+  @override
+  String get workflowShare => 'مشاركة بصيغة JSON';
+
+  @override
+  String get workflowDelete => 'حذف';
+
+  @override
+  String workflowDeleteTitle(String name) {
+    return 'حذف «$name»؟';
+  }
+
+  @override
+  String get workflowDeleteInfo =>
+      'الصور التي حفظتها به سابقًا تبقى في ملفاتي.';
+
+  @override
+  String get workflowLoadFailed => 'تعذّر فتح مسارات العمل المحفوظة.';
+
+  @override
+  String get workflowInvalid =>
+      'هذا الملف ليس سير عمل من Toolix، أو أن بعض قيمه غير مدعومة.';
+
+  @override
+  String get workflowNewer =>
+      'أُنشئ سير العمل هذا بإصدار أحدث من Toolix. حدّث التطبيق لاستخدامه.';
+
+  @override
+  String workflowFull(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'يمكنك الاحتفاظ بـ $countString مسار عمل كحد أقصى. احذف واحدًا لإضافة غيره.';
+  }
+
+  @override
+  String get workflowReadFailed => 'تعذّرت قراءة الملف. حاول اختياره مجددًا.';
+
+  @override
+  String get workflowSaveFailed => 'تعذّر حفظ التغيير. حاول مجددًا.';
+
+  @override
+  String get workflowName => 'اسم سير العمل';
+
+  @override
+  String get workflowSteps => 'الخطوات';
+
+  @override
+  String get workflowOnce =>
+      'تُنفَّذ كل الخطوات في ترميز واحد، فلا تنخفض جودة الصورة إلا مرة واحدة. لهذا ترتيبها ثابت.';
+
+  @override
+  String get workflowSave => 'حفظ سير العمل';
+
+  @override
+  String get workflowNeedsName => 'أدخل اسمًا.';
+
+  @override
+  String get workflowNeedsStep => 'فعّل خطوة واحدة على الأقل.';
+
+  @override
+  String workflowRange(int least, int most) {
+    final intl.NumberFormat leastNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String leastString = leastNumberFormat.format(least);
+    final intl.NumberFormat mostNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String mostString = mostNumberFormat.format(most);
+
+    return 'أدخل رقمًا من $leastString إلى $mostString.';
+  }
+
+  @override
+  String get stepResize => 'تغيير الحجم';
+
+  @override
+  String get stepMetadata => 'إزالة البيانات الوصفية';
+
+  @override
+  String get stepConvert => 'تحويل الصيغة';
+
+  @override
+  String get stepCompress => 'تحديد حجم الملف';
+
+  @override
+  String get stepZip => 'تصدير ملف ZIP';
+
+  @override
+  String get stepResizeField => 'أطول ضلع بالبكسل';
+
+  @override
+  String get stepResizeInfo => 'تبقى النسب كما هي، ولا تُكبَّر الصور الأصغر.';
+
+  @override
+  String get stepMetadataInfo =>
+      'تحذف الموقع وبيانات الكاميرا والتواريخ. وتُحذف في كل الأحوال من أي صورة يتغير حجمها أو صيغتها أو تُضغط.';
+
+  @override
+  String get stepCompressField => 'أكبر حجم بالكيلوبايت';
+
+  @override
+  String get stepCompressInfo =>
+      'تُخفَّض الجودة أولًا، ثم الأبعاد عند الحاجة. صور PNG وGIF لا يمكن تصغيرها إلا بالأبعاد.';
+
+  @override
+  String get stepZipInfo =>
+      'يُحفظ ملف ZIP واحد بدل صور منفصلة، وتُسمّى الصور image-01 وimage-02 وهكذا.';
+
+  @override
+  String stepKilobytes(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString كيلوبايت';
+  }
+
+  @override
+  String stepResizeTo(String size) {
+    return 'تغيير الحجم إلى $size';
+  }
+
+  @override
+  String stepConvertTo(String format) {
+    return 'التحويل إلى $format';
+  }
+
+  @override
+  String stepCompressTo(String size) {
+    return 'الضغط إلى $size';
+  }
+
+  @override
+  String get workflowRun => 'تشغيل سير العمل';
+
+  @override
+  String get workflowRunHelp =>
+      'اختر 20 صورة كحد أقصى. تبقى الصور الأصلية كما هي.';
+
+  @override
+  String get workflowNoChange => 'لا شيء لتغييره، لذا ستُتخطّى.';
+
+  @override
+  String get workflowKept => 'ستوضع في ملف ZIP كما هي';
+
+  @override
+  String get workflowCleaned => 'ستُحذف بياناتها الوصفية فقط';
+
+  @override
+  String get workflowShareZip => 'مشاركة ملف ZIP';
+
+  @override
+  String get workflowTooSmall =>
+      'لا يمكن تصغير هذه الصورة إلى هذا الحد. اختر حجمًا أكبر.';
 }

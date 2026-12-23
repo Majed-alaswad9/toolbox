@@ -1,6 +1,14 @@
 import 'package:characters/characters.dart';
 import 'package:equatable/equatable.dart';
 
+/// Every kind of line break.
+final lineBreak = RegExp('\r\n|[\n\r\u000b\u000c\u0085\u2028\u2029]');
+
+/// Direction marks and other signs without a width, common in copied text.
+final hiddenSigns = RegExp(
+  '[\u061c\u200b\u200e\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff]',
+);
+
 /// What a text holds.
 final class TextCounts extends Equatable {
   const TextCounts({
@@ -35,20 +43,14 @@ final class TextCounts extends Equatable {
     '[^\\s\\u200b\\u2014$_signs]*',
     unicode: true,
   );
-  static final _break = RegExp('\r\n|[\n\r\u000b\u000c\u0085\u2028\u2029]');
-
-  /// Direction marks and other signs without a width, common in copied text.
-  static final _hidden = RegExp(
-    '[\u061c\u200b\u200e\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff]',
-  );
 
   static TextCounts of(String text) {
     if (text.isEmpty) return const TextCounts();
     var characters = 0, visible = 0, filled = 0;
-    final lines = text.split(_break);
+    final lines = text.split(lineBreak);
     for (final line in lines) {
       var shown = 0;
-      for (final character in line.replaceAll(_hidden, '').characters) {
+      for (final character in line.replaceAll(hiddenSigns, '').characters) {
         characters++;
         if (character.trim().isNotEmpty) shown++;
       }

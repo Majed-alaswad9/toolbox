@@ -32,12 +32,16 @@ import 'package:toolix/features/pdf/presentation/unlock_pdf_cubit.dart';
 import 'package:toolix/features/pdf/presentation/merge_pdf_cubit.dart';
 import 'package:toolix/features/pdf/presentation/pdf_to_images_cubit.dart';
 import 'package:toolix/features/settings/domain/preferences.dart';
+import 'package:toolix/features/device/presentation/detail_cubit.dart';
+import 'package:toolix/features/device/presentation/live_cubit.dart';
 import 'package:toolix/features/settings/presentation/settings_cubit.dart';
 import 'package:toolix/features/settings/presentation/settings_screen.dart';
 import 'package:toolix/features/showcase/presentation/gallery_screen.dart';
 
 import 'package:toolix/features/text/presentation/counter_cubit.dart';
 import 'package:toolix/features/text/presentation/image_text_cubit.dart';
+import 'package:toolix/features/text/presentation/lines_cubit.dart';
+import 'package:toolix/features/text/presentation/sort_cubit.dart';
 import 'package:toolix/features/text/presentation/speech_cubit.dart';
 import 'package:toolix/features/text/presentation/transcript_cubit.dart';
 import 'package:toolix/features/utilities/presentation/password_cubit.dart';
@@ -52,6 +56,9 @@ import 'package:toolix/features/videos/presentation/details_cubit.dart';
 import 'package:toolix/features/videos/presentation/merge_cubit.dart';
 import 'package:toolix/features/videos/presentation/video_cubit.dart';
 import 'package:toolix/features/videos/domain/video.dart';
+import 'package:toolix/features/workflows/presentation/workflow_editor_cubit.dart';
+import 'package:toolix/features/workflows/presentation/workflow_run_cubit.dart';
+import 'package:toolix/features/workflows/presentation/workflows_cubit.dart';
 
 import 'fakes.dart';
 
@@ -87,8 +94,13 @@ Future<SettingsCubit> launch(
   TestRecorder? recorder,
   TestSavedFiles? saved,
   TestDevice? device,
+  TestDetails? facts,
+  TestMotion? motion,
   TestClipboard? clipboard,
+  MemoryWorkflows? workflows,
+  TestRunner? runner,
 }) async {
+  final flows = workflows ?? MemoryWorkflows();
   final cubit = SettingsCubit(MemoryPreferences(initial));
   await cubit.restore();
   await tester.pumpWidget(
@@ -114,6 +126,13 @@ Future<SettingsCubit> launch(
         compressionBatch: () => CompressionBatchCubit(photos ?? TestPhotos()),
         resizeBatch: () => ResizeBatchCubit(photos ?? TestPhotos()),
         convertBatch: () => ConvertBatchCubit(photos ?? TestPhotos()),
+        workflows: () => WorkflowsCubit(flows),
+        workflowEditor: (workflow) => WorkflowEditorCubit(flows, workflow),
+        workflowRun: (workflow) => WorkflowRunCubit(
+          photos ?? TestPhotos(),
+          runner ?? TestRunner(),
+          workflow,
+        ),
         speed: () => SpeedTestCubit(
           speed ?? TestSpeedTester(),
           speedHistory ?? MemorySpeedHistory(),
@@ -141,6 +160,8 @@ Future<SettingsCubit> launch(
         speech: () =>
             SpeechCubit(speeches ?? TestSpeeches(), audio ?? TestAudio()),
         counter: CounterCubit.new,
+        lines: LinesCubit.new,
+        sort: SortCubit.new,
         transcript: () => TranscriptCubit(
           transcripts ?? TestTranscripts(),
           recorder ?? TestRecorder(),
@@ -158,6 +179,13 @@ Future<SettingsCubit> launch(
         base64: Base64Cubit.new,
         url: UrlCubit.new,
         json: JsonCubit.new,
+        deviceInfo: () => DeviceInfoCubit(facts ?? TestDetails()),
+        battery: () => BatteryCubit(facts ?? TestDetails()),
+        storage: () => StorageCubit(facts ?? TestDetails()),
+        screen: () => ScreenCubit(facts ?? TestDetails()),
+        accelerometer: () => AccelerometerCubit(motion ?? TestMotion()),
+        gyroscope: () => GyroscopeCubit(motion ?? TestMotion()),
+        compass: () => CompassCubit(motion ?? TestMotion()),
         uuid: () => UuidCubit(device ?? TestDevice()),
         files: () => FilesCubit(saved ?? TestSavedFiles()),
       ),

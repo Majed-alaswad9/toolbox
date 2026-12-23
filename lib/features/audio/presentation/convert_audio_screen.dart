@@ -31,71 +31,76 @@ class ConvertAudioScreen extends StatelessWidget {
           if (phase == ConvertPhase.loading) return const AppLoading();
           final ready = phase == ConvertPhase.ready;
           final picking = phase == ConvertPhase.picking;
-          return SingleChildScrollView(
-            // A new scroll position keeps the summary on screen.
-            key: ValueKey(phase == ConvertPhase.done),
-            padding: AppSpacing.gutter,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppSpacing.md,
-              children: [
-                if (phase == ConvertPhase.done)
-                  _Summary(state)
-                else if (items.isEmpty)
-                  AppEmptyView(
-                    icon: Icons.library_music_outlined,
-                    message: s.audioConvertHelp(convertLimit),
-                    action: picking
-                        ? const AppLoading()
-                        : AppButton(
-                            s.audioPickMany,
-                            icon: Icons.add_rounded,
-                            onPressed: cubit.pick,
-                          ),
-                  ),
-                if (notice != null)
-                  SoundNoticeView(notice, limit: convertLimit),
-                if (state.processing) const _Progress(),
-                if (items.isNotEmpty) ...[
-                  AppText(
-                    s.audioCount(items.length, convertLimit),
-                    role: TextRole.title,
-                  ),
-                  for (final (index, item) in items.indexed)
-                    _Tile(
-                      key: ValueKey(item.source.file.path),
-                      item: item,
-                      status: _status(s, state, index, item),
-                      onRemove: ready ? () => cubit.remove(item) : null,
+          return AppPinnedAction(
+            action: state.processing
+                ? const _Progress()
+                : items.isNotEmpty && phase != ConvertPhase.done
+                ? AppButton(
+                    s.audioConvertAction,
+                    icon: Icons.sync_rounded,
+                    onPressed: state.canRun ? cubit.run : null,
+                  )
+                : null,
+            child: SingleChildScrollView(
+              // A new scroll position keeps the summary on screen.
+              key: ValueKey(phase == ConvertPhase.done),
+              padding: AppSpacing.gutter,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppSpacing.md,
+                children: [
+                  if (phase == ConvertPhase.done)
+                    _Summary(state)
+                  else if (items.isEmpty)
+                    AppEmptyView(
+                      icon: Icons.library_music_outlined,
+                      message: s.audioConvertHelp(convertLimit),
+                      action: picking
+                          ? const AppLoading()
+                          : AppButton(
+                              s.audioPickMany,
+                              icon: Icons.add_rounded,
+                              onPressed: cubit.pick,
+                            ),
                     ),
-                  if (picking) const AppLoading(),
-                  if (ready && state.canAdd)
-                    OutlinedButton.icon(
-                      onPressed: cubit.pick,
-                      icon: const Icon(Icons.add_rounded),
-                      label: Text(s.audioAddMore),
-                    )
-                  else if (ready)
-                    AppText(s.audioFull(convertLimit), role: TextRole.hint),
-                  if (ready || picking) ...[
-                    _Options(state, enabled: ready),
-                    AppButton(
-                      s.audioConvertAction,
-                      icon: Icons.sync_rounded,
-                      onPressed: state.canRun ? cubit.run : null,
+                  if (notice != null)
+                    SoundNoticeView(notice, limit: convertLimit),
+                  if (items.isNotEmpty) ...[
+                    AppText(
+                      s.audioCount(items.length, convertLimit),
+                      role: TextRole.title,
                     ),
-                    AppTextButton(
-                      s.clearAll,
-                      onPressed: ready ? cubit.clear : null,
-                    ),
+                    for (final (index, item) in items.indexed)
+                      _Tile(
+                        key: ValueKey(item.source.file.path),
+                        item: item,
+                        status: _status(s, state, index, item),
+                        onRemove: ready ? () => cubit.remove(item) : null,
+                      ),
+                    if (picking) const AppLoading(),
+                    if (ready && state.canAdd)
+                      OutlinedButton.icon(
+                        onPressed: cubit.pick,
+                        icon: const Icon(Icons.add_rounded),
+                        label: Text(s.audioAddMore),
+                      )
+                    else if (ready)
+                      AppText(s.audioFull(convertLimit), role: TextRole.hint),
+                    if (ready || picking) ...[
+                      _Options(state, enabled: ready),
+                      AppTextButton(
+                        s.clearAll,
+                        onPressed: ready ? cubit.clear : null,
+                      ),
+                    ],
                   ],
+                  if (ready && items.isEmpty)
+                    RecentSounds(
+                      state.recent,
+                      onShare: (copy, origin) => cubit.share([copy], origin),
+                    ),
                 ],
-                if (ready && items.isEmpty)
-                  RecentSounds(
-                    state.recent,
-                    onShare: (copy, origin) => cubit.share([copy], origin),
-                  ),
-              ],
+              ),
             ),
           );
         },
@@ -296,14 +301,12 @@ class _Progress extends StatelessWidget {
         c.state.overall,
       ),
     );
-    return AppCard(
-      child: ProcessingProgress(
-        label: running
-            ? s.audioConverting(current + 1, total)
-            : s.cancellingPhoto,
-        value: overall,
-        onCancel: running ? cubit.cancel : null,
-      ),
+    return ProcessingProgress(
+      label: running
+          ? s.audioConverting(current + 1, total)
+          : s.cancellingPhoto,
+      value: overall,
+      onCancel: running ? cubit.cancel : null,
     );
   }
 }

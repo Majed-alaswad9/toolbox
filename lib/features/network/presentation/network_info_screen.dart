@@ -327,15 +327,12 @@ class _Section extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.md,
       children: [
-        Semantics(
-          header: true,
-          child: Row(
-            spacing: AppSpacing.sm,
-            children: [
-              Icon(icon, color: _accent, size: AppSpacing.iconSmall),
-              Expanded(child: AppText(title, role: TextRole.title)),
-            ],
-          ),
+        Row(
+          spacing: AppSpacing.sm,
+          children: [
+            Icon(icon, color: _accent, size: AppSpacing.iconSmall),
+            Expanded(child: AppText(title, role: TextRole.title)),
+          ],
         ),
         ...children,
       ],
