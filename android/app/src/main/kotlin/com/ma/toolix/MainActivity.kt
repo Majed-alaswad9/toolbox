@@ -1,5 +1,6 @@
 package com.ma.toolix
 
+import android.content.Intent
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -18,6 +19,7 @@ class MainActivity : FlutterActivity() {
     private var recorder: SoundRecorder? = null
     private var files: FileOpener? = null
     private var device: DeviceDetails? = null
+    private var jsonInbox: JsonInbox? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -43,6 +45,14 @@ class MainActivity : FlutterActivity() {
         recorder = SoundRecorder(this, messenger)
         files = FileOpener(this, messenger)
         device = DeviceDetails(this, messenger)
+        jsonInbox = JsonInbox(applicationContext, messenger)
+        jsonInbox?.receive(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        jsonInbox?.receive(intent)
     }
 
     override fun onRequestPermissionsResult(
@@ -58,6 +68,8 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        jsonInbox?.dispose()
+        jsonInbox = null
         video?.dispose()
         video = null
         audio?.dispose()

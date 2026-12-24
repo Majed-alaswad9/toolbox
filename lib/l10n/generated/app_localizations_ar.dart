@@ -4340,13 +4340,14 @@ class AppLocalizationsAr extends AppLocalizations {
       'رمّز القيمة الواحدة كما هي. فعّل «رابط كامل» للإبقاء على رموز مثل / ? & التي تكوّن الرابط.';
 
   @override
-  String get jsonTool => 'منسّق JSON';
+  String get jsonTool => 'قارئ ومنسّق JSON';
 
   @override
-  String get jsonHint => 'تنسيق JSON وتصغيره والتحقق منه';
+  String get jsonHint => 'فتح وقراءة وتنسيق وفحص ملفات JSON';
 
   @override
-  String get jsonWords => 'تنسيق json تصغير json تحقق فحص json مدقق';
+  String get jsonWords =>
+      'قارئ عارض فتح قراءة ملف json ملفات تنسيق json تصغير json تحقق فحص json مدقق';
 
   @override
   String get jsonTwo => 'مسافتان';
@@ -5017,4 +5018,30 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get workflowTooSmall =>
       'لا يمكن تصغير هذه الصورة إلى هذا الحد. اختر حجمًا أكبر.';
+
+  @override
+  String get jsonChooseFile => 'فتح ملف JSON';
+
+  @override
+  String get jsonFileTooLarge =>
+      'حجم الملف أكبر من 1 ميغابايت. اختر ملف JSON أصغر.';
+
+  @override
+  String get jsonFileUnreadable => 'تعذّرت قراءة الملف بترميز UTF-8.';
+
+  @override
+  String get jsonFileUnsupported => 'اختر مستند JSON وليس رابطاً أو ملفاً آخر.';
+
+  @override
+  String get jsonFileEmpty => 'هذا الملف فارغ.';
+
+  @override
+  String get jsonOutputTooLarge =>
+      'الناتج المنسّق كبير جداً. اعرض الأصل أو اختر التصغير.';
+
+  @override
+  String get jsonViewOriginal => 'عرض المحتوى الأصلي كاملاً';
+
+  @override
+  String get jsonViewFormatted => 'عرض JSON المنسّق كاملاً';
 }

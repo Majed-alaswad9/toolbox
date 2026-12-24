@@ -142,6 +142,7 @@ Future<void> main() async {
         files: () => services<FilesCubit>(),
       ),
       downloads: services<Downloads>(),
+      receiveJson: true,
       galleryFiles: kDebugMode ? services<FileSelection>() : null,
       onDispose: () => services.reset(),
     ),

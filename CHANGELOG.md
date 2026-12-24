@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased · 2026-12-23
+## Unreleased · 2026-12-24
+
+### JSON viewer
+
+- Open JSON documents within the existing formatter and view the full original or formatted text. File contents stay local and are not added to history.
+- Receive single JSON files on Android via Share and Open with, and register Toolix as an alternative JSON document viewer on iOS. No new dependency or storage permission. UTF-8, up to 1 MiB per file.
 
 ### Smart workflow
 

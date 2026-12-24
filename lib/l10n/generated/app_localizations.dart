@@ -6974,19 +6974,19 @@ abstract class AppLocalizations {
   /// No description provided for @jsonTool.
   ///
   /// In en, this message translates to:
-  /// **'JSON formatter'**
+  /// **'JSON viewer & formatter'**
   String get jsonTool;
 
   /// No description provided for @jsonHint.
   ///
   /// In en, this message translates to:
-  /// **'Format, minify and check JSON'**
+  /// **'Open, read, format and check JSON files'**
   String get jsonHint;
 
   /// No description provided for @jsonWords.
   ///
   /// In en, this message translates to:
-  /// **'json format formatter pretty print beautify minify validate validator lint'**
+  /// **'json viewer file open reader read format formatter pretty print beautify minify validate validator lint'**
   String get jsonWords;
 
   /// No description provided for @jsonTwo.
@@ -8098,6 +8098,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This image can’t be made that small. Choose a larger limit.'**
   String get workflowTooSmall;
+
+  /// No description provided for @jsonChooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open JSON file'**
+  String get jsonChooseFile;
+
+  /// No description provided for @jsonFileTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This file exceeds 1 MB. Choose a smaller JSON file.'**
+  String get jsonFileTooLarge;
+
+  /// No description provided for @jsonFileUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read the file as UTF-8.'**
+  String get jsonFileUnreadable;
+
+  /// No description provided for @jsonFileUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a JSON document rather than a link or other file.'**
+  String get jsonFileUnsupported;
+
+  /// No description provided for @jsonFileEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is empty.'**
+  String get jsonFileEmpty;
+
+  /// No description provided for @jsonOutputTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The formatted output is too large. View the original or choose Minify.'**
+  String get jsonOutputTooLarge;
+
+  /// No description provided for @jsonViewOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'View full original'**
+  String get jsonViewOriginal;
+
+  /// No description provided for @jsonViewFormatted.
+  ///
+  /// In en, this message translates to:
+  /// **'View full formatted JSON'**
+  String get jsonViewFormatted;
 }
 
 class _AppLocalizationsDelegate

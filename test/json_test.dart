@@ -156,7 +156,7 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await launch(tester);
     await tapVisible(tester, find.text('Utilities'));
-    await tapVisible(tester, find.text('JSON formatter'));
+    await tapVisible(tester, find.text('JSON viewer & formatter'));
     final lines = [for (var i = 0; i < 80; i++) '"n$i": $i,'];
     final source = '{\n${lines.join('\n')}\n"x" 1,\n${lines.join('\n')}}';
     await tester.enterText(find.byType(TextField), source);

@@ -4296,14 +4296,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Encode a single value as it is. Turn on “Whole link” to keep signs such as / ? & that build the link.';
 
   @override
-  String get jsonTool => 'JSON formatter';
+  String get jsonTool => 'JSON viewer & formatter';
 
   @override
-  String get jsonHint => 'Format, minify and check JSON';
+  String get jsonHint => 'Open, read, format and check JSON files';
 
   @override
   String get jsonWords =>
-      'json format formatter pretty print beautify minify validate validator lint';
+      'json viewer file open reader read format formatter pretty print beautify minify validate validator lint';
 
   @override
   String get jsonTwo => '2 spaces';
@@ -4977,4 +4977,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get workflowTooSmall =>
       'This image can’t be made that small. Choose a larger limit.';
+
+  @override
+  String get jsonChooseFile => 'Open JSON file';
+
+  @override
+  String get jsonFileTooLarge =>
+      'This file exceeds 1 MB. Choose a smaller JSON file.';
+
+  @override
+  String get jsonFileUnreadable => 'Could not read the file as UTF-8.';
+
+  @override
+  String get jsonFileUnsupported =>
+      'Choose a JSON document rather than a link or other file.';
+
+  @override
+  String get jsonFileEmpty => 'This file is empty.';
+
+  @override
+  String get jsonOutputTooLarge =>
+      'The formatted output is too large. View the original or choose Minify.';
+
+  @override
+  String get jsonViewOriginal => 'View full original';
+
+  @override
+  String get jsonViewFormatted => 'View full formatted JSON';
 }

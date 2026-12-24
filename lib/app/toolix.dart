@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter/services.dart';
 
 import '../core/design/design.dart';
 import '../core/services/file_selection.dart';
@@ -9,6 +10,7 @@ import '../features/downloads/domain/download.dart';
 import '../features/downloads/presentation/download_screen.dart';
 import '../features/home/domain/catalog.dart';
 import '../features/settings/domain/preferences.dart';
+import '../features/utilities/data/json_files.dart';
 import '../features/settings/presentation/settings_cubit.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../l10n/l10n.dart';
@@ -23,6 +25,7 @@ class ToolixApp extends StatefulWidget {
     this.downloads,
     this.galleryFiles,
     this.onDispose,
+    this.receiveJson = false,
   });
   final SettingsCubit settings;
   final ToolFactories tools;
@@ -31,12 +34,62 @@ class ToolixApp extends StatefulWidget {
   final Downloads? downloads;
   final FileSelection? galleryFiles;
   final Future<void> Function()? onDispose;
+  final bool receiveJson;
   @override
   State<ToolixApp> createState() => _ToolixAppState();
 }
 
 class _ToolixAppState extends State<ToolixApp> {
   late final _router = createRouter(widget.galleryFiles, widget.tools);
+
+  static const _jsonInbox = MethodChannel('com.ma.toolix/json_inbox');
+  bool _draining = false;
+  bool _drainAgain = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.receiveJson) {
+      _jsonInbox.setMethodCallHandler((call) async {
+        if (call.method == 'available') await _takeJson();
+      });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_takeJson());
+      });
+    }
+  }
+
+  /// Pulling a pending value handles both launch and shares while running.
+  Future<void> _takeJson() async {
+    if (_draining) {
+      _drainAgain = true;
+      return;
+    }
+    _draining = true;
+    try {
+      do {
+        _drainAgain = false;
+        final message = await _jsonInbox.invokeMapMethod<Object?, Object?>(
+          'take',
+        );
+        if (!mounted) return;
+        if (message != null) {
+          final file = SharedJson.fromMessage(message);
+          if (_router.state.matchedLocation == Tool.json.path) {
+            unawaited(_router.pushReplacement(Tool.json.path, extra: file));
+          } else {
+            unawaited(_router.push(Tool.json.path, extra: file));
+          }
+        }
+      } while (_drainAgain);
+    } on PlatformException {
+      // The inbox passes read failures as data for the JSON screen.
+    } on MissingPluginException {
+      // Tests and non-mobile hosts have no document inbox.
+    } finally {
+      _draining = false;
+    }
+  }
 
   /// Shows the tool whose notification was tapped, unless it is on screen.
   void _open(DownloadKind kind) {
@@ -49,6 +102,7 @@ class _ToolixAppState extends State<ToolixApp> {
 
   @override
   void dispose() {
+    if (widget.receiveJson) _jsonInbox.setMethodCallHandler(null);
     _router.dispose();
     unawaited(widget.settings.close().then((_) => widget.onDispose?.call()));
     super.dispose();
