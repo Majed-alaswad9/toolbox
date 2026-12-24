@@ -44,6 +44,7 @@ import background_downloader
       Speech.register(with: registrar.messenger())
       SoundRecorder.register(with: registrar.messenger())
       FileExporter.register(with: registrar)
+      JsonInbox.register(with: registrar.messenger())
       SecretClipboard.register(with: registrar.messenger())
       DeviceDetails.register(with: registrar.messenger())
     }

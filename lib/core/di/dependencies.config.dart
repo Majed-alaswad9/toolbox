@@ -182,7 +182,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i930.SecretClipboard>(() => _i930.SecretClipboard());
     gh.factory<_i1014.Base64Cubit>(() => _i1014.Base64Cubit());
     gh.factory<_i265.ColorCubit>(() => _i265.ColorCubit());
-    gh.factory<_i19.JsonCubit>(() => _i19.JsonCubit());
     gh.factory<_i43.UrlCubit>(() => _i43.UrlCubit());
     gh.lazySingleton<_i46.DeviceSaver>(() => _i46.DeviceSaver());
     gh.lazySingleton<_i88.FileSelection>(() => _i88.FileSelection());
@@ -375,6 +374,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i679.PdfPageRenderer>(),
       ),
     );
+    gh.factory<_i19.JsonCubit>(() => _i19.JsonCubit(gh<_i68.LocalFiles>()));
     gh.factory<_i885.BackgroundCubit>(
       () => _i885.BackgroundCubit(gh<_i948.PhotoRepository>()),
     );

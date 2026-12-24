@@ -100,6 +100,7 @@ import '../features/utilities/presentation/age_cubit.dart';
 import '../features/utilities/presentation/age_screen.dart';
 import '../features/utilities/presentation/base64_cubit.dart';
 import '../features/utilities/presentation/base64_screen.dart';
+import '../features/utilities/data/json_files.dart';
 import '../features/utilities/presentation/json_cubit.dart';
 import '../features/utilities/presentation/json_screen.dart';
 import '../features/utilities/presentation/url_cubit.dart';
@@ -179,8 +180,18 @@ typedef ToolFactories = ({
 GoRouter createRouter(FileSelection? galleryFiles, ToolFactories tools) {
   const gallery = '/gallery';
   final enabled = kDebugMode && galleryFiles != null;
-  GoRoute tool(Tool tool, Widget Function() page) =>
-      GoRoute(path: tool.path, builder: (_, _) => page());
+  GoRoute tool(Tool tool, Widget Function() page) => GoRoute(
+    path: tool.path,
+    builder: (_, state) {
+      if (tool == Tool.json && state.extra is SharedJson) {
+        return BlocProvider(
+          create: (_) => tools.json()..openShared(state.extra! as SharedJson),
+          child: const JsonScreen(),
+        );
+      }
+      return page();
+    },
+  );
   return GoRouter(
     routes: [
       StatefulShellRoute.indexedStack(

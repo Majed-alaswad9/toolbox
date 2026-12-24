@@ -278,3 +278,10 @@ The rules were compared once with `Intl.Collator` on 8,390 pairs of random Arabi
 ## Errors and privacy
 
 Application failures distinguish full storage, unsupported formats, I/O errors, busy work and cancellation. The UI shows translated messages without rendering exception text. Debug builds retain Flutter diagnostics. Profile and release handlers log only exception types locally. See [Handling errors in Flutter](https://docs.flutter.dev/testing/errors). Native OS backup policy and document-provider caching are independent of this app-level behavior.
+
+
+### JSON files and external opening
+
+The existing JSON Formatter now reads files through `json_files.dart` using the existing file picker and scoped cleanup. `JsonCubit` owns the current document and style; its lexeme-preserving formatter keeps numeric precision and duplicate keys, and the complete read-only viewer lays out rows lazily. Files are bounded at 1 MiB; pretty output is bounded at 2 Mi code units. Nothing is retained in history or transferred over the network.
+
+The `com.ma.toolix/json_inbox` MethodChannel is an in-memory single-document inbox: Android's content URI grant and iOS's coordinated security-scoped document URL are read on background workers with bounded streams. Flutter pulls pending content after mounting, and also on an availability signal, to open the existing JSON route on cold and warm starts. Generic Android MIME types require a JSON filename or concrete JSON MIME; links and unrelated files are refused. iOS uses document association, not a separate Share Extension. Source: [Android receive](https://developer.android.com/training/sharing/receive), [Apple document types](https://developer.apple.com/documentation/bundleresources/information-property-list/cfbundledocumenttypes), [Flutter platform channels](https://docs.flutter.dev/platform-integration/platform-channels).

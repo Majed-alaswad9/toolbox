@@ -99,6 +99,7 @@ Future<SettingsCubit> launch(
   TestClipboard? clipboard,
   MemoryWorkflows? workflows,
   TestRunner? runner,
+  bool receiveJson = false,
 }) async {
   final flows = workflows ?? MemoryWorkflows();
   final cubit = SettingsCubit(MemoryPreferences(initial));
@@ -108,6 +109,7 @@ Future<SettingsCubit> launch(
       settings: cubit,
       galleryFiles: files,
       downloads: downloads,
+      receiveJson: receiveJson,
       tools: (
         video: () => VideoCubit(videos!),
         merge: () => VideoMergeCubit(videos!),
@@ -178,7 +180,7 @@ Future<SettingsCubit> launch(
         age: () => AgeCubit(device ?? TestDevice()),
         base64: Base64Cubit.new,
         url: UrlCubit.new,
-        json: JsonCubit.new,
+        json: JsonCubit.withoutPicker,
         deviceInfo: () => DeviceInfoCubit(facts ?? TestDetails()),
         battery: () => BatteryCubit(facts ?? TestDetails()),
         storage: () => StorageCubit(facts ?? TestDetails()),

@@ -105,7 +105,7 @@ It never opens a link. Works offline, and nothing is saved.
 
 ## Format, minify or check JSON
 
-Open **Utilities → JSON formatter** and type or paste. Valid JSON appears indented by 2 or 4 spaces, or in one line with **Minify**, with its size before and after. Otherwise Toolix names the problem with its line and column, and **Show the error** selects the place.
+Open **Utilities → JSON viewer & formatter** and type or paste, or choose **Open JSON file**. On Android, a JSON document shared as a file or opened from a compatible file manager can launch this tool. On iOS, Toolix declares the JSON document type as an alternative viewer in Files and compatible apps. The document is read-only and its contents stay in memory; the original is unchanged. Open the full original or formatted view and copy the text only when needed. Files must be UTF-8 and at most 1 MiB; oversized formatted results can be read in original or minified form. Valid JSON appears indented by 2 or 4 spaces, or in one line with **Minify**, with its size before and after. Otherwise Toolix names the problem with its line and column, and **Show the error** selects the place for typed or pasted input.
 
 Only spaces and line breaks change. Names, their order, repeated names, numbers and escapes stay as written. The check follows RFC 8259, so comments, trailing commas and single quotes are errors. Up to 200 levels. It works on text, not on files. Works offline, and nothing is saved.
 

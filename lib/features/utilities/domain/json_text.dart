@@ -55,19 +55,25 @@ final class JsonProblem extends Equatable implements Exception {
 /// Deeper texts would mostly be indentation.
 const jsonDepth = 200;
 
+/// Bounds output expansion for files, whose formatting can add many spaces.
+final class JsonOutputLimit implements Exception {
+  const JsonOutputLimit();
+}
+
 /// Checks [source] against RFC 8259 and writes it again with [indent] for
 /// each level, or in one line without it. Names, their order, numbers and
 /// texts stay as they were written. Throws a [JsonProblem]. Blank text gives
-/// an empty result.
-String formatJson(String source, {String? indent}) =>
-    _Writer(source, indent).run();
+/// an empty result. An optional [maxOutput] bounds the result in code units.
+String formatJson(String source, {String? indent, int? maxOutput}) =>
+    _Writer(source, indent, maxOutput).run();
 
 enum _Next { value, valueOrEnd, name, nameOrEnd, colon, commaOrEnd }
 
 class _Writer {
-  _Writer(this.source, this.indent);
+  _Writer(this.source, this.indent, this.maxOutput);
   final String source;
   final String? indent;
+  final int? maxOutput;
   final _out = StringBuffer();
 
   /// The open brackets.
@@ -100,6 +106,9 @@ class _Writer {
     if (source.startsWith('\ufeff')) _at = 1;
     var next = _Next.value;
     while (true) {
+      if (maxOutput case final limit? when _out.length > limit) {
+        throw const JsonOutputLimit();
+      }
       while (_at < source.length && ' \t\r\n'.contains(source[_at])) {
         _at++;
       }

@@ -2428,9 +2428,9 @@
   "urlPercent": "A % must be followed by two digits or letters from A to F.",
   "urlNotText": "The escaped part isn’t text in UTF-8, or it was cut off.",
   "urlRules": "Encode a single value as it is. Turn on “Whole link” to keep signs such as / ? & that build the link.",
-  "jsonTool": "JSON formatter",
-  "jsonHint": "Format, minify and check JSON",
-  "jsonWords": "json format formatter pretty print beautify minify validate validator lint",
+  "jsonTool": "JSON viewer & formatter",
+  "jsonHint": "Open, read, format and check JSON files",
+  "jsonWords": "json viewer file open reader read format formatter pretty print beautify minify validate validator lint",
   "jsonTwo": "2 spaces",
   "jsonFour": "4 spaces",
   "jsonMinify": "Minify",
@@ -2815,5 +2815,13 @@
   "workflowKept": "Goes into the ZIP as it is",
   "workflowCleaned": "Only its metadata is removed",
   "workflowShareZip": "Share ZIP",
-  "workflowTooSmall": "This image can’t be made that small. Choose a larger limit."
+  "workflowTooSmall": "This image can’t be made that small. Choose a larger limit.",
+  "jsonChooseFile": "Open JSON file",
+  "jsonFileTooLarge": "This file exceeds 1 MB. Choose a smaller JSON file.",
+  "jsonFileUnreadable": "Could not read the file as UTF-8.",
+  "jsonFileUnsupported": "Choose a JSON document rather than a link or other file.",
+  "jsonFileEmpty": "This file is empty.",
+  "jsonOutputTooLarge": "The formatted output is too large. View the original or choose Minify.",
+  "jsonViewOriginal": "View full original",
+  "jsonViewFormatted": "View full formatted JSON"
 }

@@ -1296,9 +1296,9 @@
   "urlPercent": "يجب أن يتبع % رقمان أو حرفان من A إلى F.",
   "urlNotText": "الجزء المرمّز ليس نصًا بترميز UTF-8، أو أنه مقطوع.",
   "urlRules": "رمّز القيمة الواحدة كما هي. فعّل «رابط كامل» للإبقاء على رموز مثل / ? & التي تكوّن الرابط.",
-  "jsonTool": "منسّق JSON",
-  "jsonHint": "تنسيق JSON وتصغيره والتحقق منه",
-  "jsonWords": "تنسيق json تصغير json تحقق فحص json مدقق",
+  "jsonTool": "قارئ ومنسّق JSON",
+  "jsonHint": "فتح وقراءة وتنسيق وفحص ملفات JSON",
+  "jsonWords": "قارئ عارض فتح قراءة ملف json ملفات تنسيق json تصغير json تحقق فحص json مدقق",
   "jsonTwo": "مسافتان",
   "jsonFour": "4 مسافات",
   "jsonMinify": "تصغير",
@@ -1483,5 +1483,13 @@
   "workflowKept": "ستوضع في ملف ZIP كما هي",
   "workflowCleaned": "ستُحذف بياناتها الوصفية فقط",
   "workflowShareZip": "مشاركة ملف ZIP",
-  "workflowTooSmall": "لا يمكن تصغير هذه الصورة إلى هذا الحد. اختر حجمًا أكبر."
+  "workflowTooSmall": "لا يمكن تصغير هذه الصورة إلى هذا الحد. اختر حجمًا أكبر.",
+  "jsonChooseFile": "فتح ملف JSON",
+  "jsonFileTooLarge": "حجم الملف أكبر من 1 ميغابايت. اختر ملف JSON أصغر.",
+  "jsonFileUnreadable": "تعذّرت قراءة الملف بترميز UTF-8.",
+  "jsonFileUnsupported": "اختر مستند JSON وليس رابطاً أو ملفاً آخر.",
+  "jsonFileEmpty": "هذا الملف فارغ.",
+  "jsonOutputTooLarge": "الناتج المنسّق كبير جداً. اعرض الأصل أو اختر التصغير.",
+  "jsonViewOriginal": "عرض المحتوى الأصلي كاملاً",
+  "jsonViewFormatted": "عرض JSON المنسّق كاملاً"
 }

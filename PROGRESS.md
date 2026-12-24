@@ -2,6 +2,15 @@
 
 On 2026-12-23 the owner approved all features built so far, including those that were awaiting review. What each entry lists as not verified is still open.
 
+
+## 2026-12-24 · JSON viewer and external document opening, awaiting review
+
+- Extended the existing JSON formatter at its current Utilities route with a local file picker, full read-only original and formatted views, explicit copy, and validation. The parser still preserves exact number and string lexemes, order and duplicate keys. Large lines are laid out in bounded rows; file-size and output-expansion limits are 1 MiB and 2 Mi code units.
+- Android accepts one explicitly shared/opened content URI (JSON MIME, or generic MIME with a JSON filename), reads at most 1 MiB on its worker, and hands the result to Flutter via the pending inbox. iOS declares `public.json` as a document viewer and reads the coordinated URL under its security scope. It is not a Share Extension for arbitrary iOS share sheets.
+- No new package, permission, history record, upload, or modification of the original file. Picked copies are cleaned through LocalFiles. Both locales include file and output-limit errors. The inbox handles pending launch files and new files while running.
+- Validated on Linux with Flutter 3.50.3 / Dart 3.14.3: all 16 focused JSON parser and widget tests passed, including mocked launch and second incoming document, precision/Arabic/invalid/oversize input, cancellation and output bounds. The full host suite then passed all 972 tests. Injectable and localization generation succeeded. Analyzer reported only the existing deprecated import info in layout.dart. Android manifest, iOS plist and localization key parity checks passed.
+- Native APK/device validation remains open (Android SDK unavailable on this host; iOS requires Xcode). Rebuild and reinstall on both platforms. On Android share a synthetic .json from Files and a messenger, then use Open with, both after force-stop and while the viewer is already open. On iOS verify Files' Open in and compatible app document opening in both lifecycle states. Also test a generic MIME, invalid/oversize file, cancellation and unchanged original. Do not use real credentials for QA.
+
 ## 2026-12-23 · Smart workflow, approved
 
 - Added **Smart workflow** (`/images/workflow`) to the Images category and search. Resize, remove metadata, convert, compress to a file size and export as ZIP run together on up to 20 images with one tap. Workflows are saved on the device, edited, deleted, shared as JSON and opened from JSON.
